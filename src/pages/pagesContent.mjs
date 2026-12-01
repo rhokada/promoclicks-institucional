@@ -1497,7 +1497,7 @@ export function getContatoContent() {
               <strong>Horário operacional:</strong> Segunda a sexta-feira, das 09h às 18h (horário de Brasília).
             </p>
             <p style="font-size: 0.95rem; margin-bottom: 0;">
-              <strong>Instagram oficial:</strong> <a href="https://www.instagram.com/campanhas.promoclicks/" target="_blank" rel="noopener noreferrer" style="color: var(--color-brand-red); font-weight: 600;">${SITE_CONFIG.socialInstagram}</a>
+              <strong>Instagram oficial:</strong> <a href="${SITE_CONFIG.socialInstagramUrl}" target="_blank" rel="noopener noreferrer" style="color: var(--color-brand-red); font-weight: 600;">${SITE_CONFIG.socialInstagram}</a>
             </p>
           </div>
 

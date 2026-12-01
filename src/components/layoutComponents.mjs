@@ -410,7 +410,7 @@ export function renderFooter() {
               <li><a href="/politica-de-privacidade/">Política de Privacidade (Estrutura LGPD)</a></li>
               <li><a href="/termos-de-uso/">Termos de Uso</a></li>
               <li><a href="/regulamento/">Regulamento da Campanha (Status)</a></li>
-              <li><span>Instagram: ${SITE_CONFIG.socialInstagram}</span></li>
+              <li><a href="${SITE_CONFIG.socialInstagramUrl}" target="_blank" rel="noopener noreferrer">Instagram: ${SITE_CONFIG.socialInstagram}</a></li>
               <li><span>Atendimento comercial: via formulário oficial</span></li>
             </ul>
           </div>
