@@ -61,13 +61,11 @@
   Cache-Control: public, max-age=31536000, stale-while-revalidate=86400
 /assets/images/*
   Cache-Control: public, max-age=31536000, stale-while-revalidate=604800
-/
-  Link: </.well-known/api-catalog>; rel="api-catalog", </.well-known/ai-catalog.json>; rel="service-desc", </auth.md>; rel="service-doc"
-  Content-Signal: ai-train=no, search=yes, ai-input=no
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Vary: Accept
   Link: </.well-known/api-catalog>; rel="api-catalog", </.well-known/ai-catalog.json>; rel="service-desc", </auth.md>; rel="service-doc"
   Content-Signal: ai-train=no, search=yes, ai-input=no
