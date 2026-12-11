@@ -15,6 +15,31 @@ export const SITE_CONFIG = {
   themeColor: '#141414',
   defaultOgImage: '/assets/images/brand/og-promoclicks-share.jpg',
 
+  ceo: {
+    name: 'Roberto Okada',
+    alternateName: 'Roberto H. Okada',
+    jobTitle: 'Fundador e CEO',
+    organization: 'PromoClicks (Big Data Helix Tecnologia Ltda.)',
+    location: 'São Paulo, SP — Brasil',
+    foundedYear: 2016,
+    linkedinUrl: 'https://www.linkedin.com/in/robertookada',
+    authorPath: '/blog/autor/roberto-okada/',
+    photoWebp: '/assets/images/team/roberto-okada.webp',
+    photoJpg: '/assets/images/team/roberto-okada.jpg',
+    photoWidth: 400,
+    photoHeight: 400,
+    shortBio:
+      'Fundador e CEO da PromoClicks e da Big Data Helix Tecnologia Ltda. (fundada em 2016 em São Paulo). Especialista em tecnologia aplicada a promoções comerciais legalizadas (SPA/MF), arquitetura de dados (Big Data) e soluções para aceleração de vendas no varejo e na indústria.',
+    knowsAbout: [
+      'Promoções Comerciais Regulamentadas (Lei nº 5.768/71 e SPA/MF)',
+      'Marketing Promocional e Aceleração de Vendas no Varejo',
+      'Big Data, Engenharia de Dados e Desenvolvimento de Sistemas',
+      'Campanhas Promocionais Coletivas e Exclusivas',
+      'Sorteios Eletrônicos pela Loteria Federal e Auditoria de Cupons Fiscais',
+      'Governança Regulatória e Conformidade LGPD'
+    ]
+  },
+
   navigation: [
     { label: 'Início', path: '/' },
     { label: 'Quem somos', path: '/quem-somos/' },
@@ -357,6 +382,30 @@ export const SITE_CONFIG = {
       breadcrumbs: [
         { name: 'Início', path: '/' },
         { name: 'Contato', path: '/contato/' }
+      ]
+    },
+    '/blog/autor/roberto-okada/': {
+      path: '/blog/autor/roberto-okada/',
+      outputFile: 'blog/autor/roberto-okada/index.html',
+      title: 'Roberto Okada — Fundador, CEO e Autor | Blog PromoClicks',
+      description:
+        'Conheça Roberto Okada, fundador e CEO da PromoClicks (Big Data Helix Tecnologia). Especialista em promoções comerciais legalizadas SPA/MF, Big Data e varejo.',
+      robots: 'index, follow',
+      ogImage: '/assets/images/team/roberto-okada.jpg',
+      ogImageAlt: 'Roberto Okada — Fundador e CEO da PromoClicks',
+      h1: 'Roberto Okada',
+      searchIntent: 'Institucional e Autoridade Editorial (Perfil E-E-A-T do Fundador, CEO e Autor da PromoClicks)',
+      primaryKeyword: 'Roberto Okada PromoClicks',
+      secondaryKeywords: [
+        'Roberto Okada CEO PromoClicks',
+        'Roberto Okada Big Data Helix Tecnologia',
+        'autor blog PromoClicks',
+        'especialista em promoções comerciais SPA/MF'
+      ],
+      breadcrumbs: [
+        { name: 'Início', path: '/' },
+        { name: 'Quem somos', path: '/quem-somos/' },
+        { name: 'Roberto Okada', path: '/blog/autor/roberto-okada/' }
       ]
     },
     '/politica-de-privacidade/': {

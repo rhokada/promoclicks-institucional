@@ -17,6 +17,7 @@ export function getOrganizationSchema() {
     name: SITE_CONFIG.brandName,
     legalName: 'BIG DATA HELIX TECNOLOGIA LTDA',
     taxID: '26.702.873/0001-30',
+    foundingDate: '2016-12-13',
     url: `${SITE_CONFIG.baseUrl}/`,
     logo: {
       '@type': 'ImageObject',
@@ -38,7 +39,44 @@ export function getOrganizationSchema() {
       '@type': 'Brand',
       name: SITE_CONFIG.brandName
     },
+    founder: {
+      '@id': `${SITE_CONFIG.baseUrl}${SITE_CONFIG.ceo.authorPath}#person`
+    },
     sameAs: [SITE_CONFIG.socialInstagramUrl]
+  };
+}
+
+export function getCeoPersonSchema() {
+  const ceo = SITE_CONFIG.ceo;
+  const authorUrl = `${SITE_CONFIG.baseUrl}${ceo.authorPath}`;
+  return {
+    '@type': 'Person',
+    '@id': `${authorUrl}#person`,
+    name: ceo.name,
+    alternateName: ceo.alternateName,
+    jobTitle: ceo.jobTitle,
+    description: ceo.shortBio,
+    url: authorUrl,
+    image: {
+      '@type': 'ImageObject',
+      url: `${SITE_CONFIG.baseUrl}${ceo.photoJpg}`,
+      width: ceo.photoWidth,
+      height: ceo.photoHeight
+    },
+    worksFor: {
+      '@id': `${SITE_CONFIG.baseUrl}/#organization`
+    },
+    affiliation: {
+      '@id': `${SITE_CONFIG.baseUrl}/#organization`
+    },
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'São Paulo',
+      addressRegion: 'SP',
+      addressCountry: 'BR'
+    },
+    knowsAbout: ceo.knowsAbout,
+    sameAs: [ceo.linkedinUrl]
   };
 }
 
@@ -90,6 +128,7 @@ export function generateJsonLdForRoute(routeKey) {
     });
   } else if (routeKey === '/quem-somos/') {
     graph.push(getOrganizationSchema());
+    graph.push(getCeoPersonSchema());
     graph.push({
       '@type': 'AboutPage',
       '@id': `${canonicalUrl}#aboutpage`,
@@ -97,7 +136,8 @@ export function generateJsonLdForRoute(routeKey) {
       name: route.title,
       description: route.description,
       inLanguage: SITE_CONFIG.locale,
-      mainEntity: { '@id': `${SITE_CONFIG.baseUrl}/#organization` }
+      mainEntity: { '@id': `${SITE_CONFIG.baseUrl}/#organization` },
+      mentions: { '@id': `${SITE_CONFIG.baseUrl}${SITE_CONFIG.ceo.authorPath}#person` }
     });
   } else if (routeKey === '/servicos/') {
     graph.push(getOrganizationSchema());
@@ -214,6 +254,20 @@ export function generateJsonLdForRoute(routeKey) {
       inLanguage: SITE_CONFIG.locale,
       mainEntity: { '@id': `${SITE_CONFIG.baseUrl}/#organization` }
     });
+  } else if (routeKey === '/blog/autor/roberto-okada/') {
+    graph.push(getOrganizationSchema());
+    graph.push(getCeoPersonSchema());
+    graph.push({
+      '@type': 'ProfilePage',
+      '@id': `${canonicalUrl}#profilepage`,
+      url: canonicalUrl,
+      name: route.title,
+      description: route.description,
+      inLanguage: SITE_CONFIG.locale,
+      dateCreated: '2026-12-11',
+      dateModified: '2026-12-11',
+      mainEntity: { '@id': `${SITE_CONFIG.baseUrl}${SITE_CONFIG.ceo.authorPath}#person` }
+    });
   } else if (routeKey === '/blog/') {
     graph.push(getOrganizationSchema());
     graph.push({
@@ -244,6 +298,7 @@ export function generateJsonLdForRoute(routeKey) {
   } else if (routeKey.startsWith('/blog/')) {
     const post = BLOG_POSTS.find((p) => p.path === routeKey);
     graph.push(getOrganizationSchema());
+    graph.push(getCeoPersonSchema());
     if (post) {
       const coverUrl = post.coverImage
         ? `${SITE_CONFIG.baseUrl}${post.coverImage.src}`
@@ -266,9 +321,7 @@ export function generateJsonLdForRoute(routeKey) {
         articleSection: post.category,
         keywords: post.keywords.join(', '),
         author: {
-          '@type': 'Organization',
-          '@id': `${SITE_CONFIG.baseUrl}/#organization`,
-          name: post.author.name
+          '@id': `${SITE_CONFIG.baseUrl}${SITE_CONFIG.ceo.authorPath}#person`
         },
         publisher: {
           '@id': `${SITE_CONFIG.baseUrl}/#organization`

@@ -416,6 +416,8 @@ Este documento define as diretrizes de autenticação e registro para agentes au
 - [Natal Premiado 2026 - Guia Completo e Planos](${baseUrl}/natal-premiado/)
 - [Jornada de Participação (Lojista e Consumidor)](${baseUrl}/participe/)
 - [Cases de Sucesso e Big Numbers](${baseUrl}/cases/)
+- [Sobre a PromoClicks e Liderança](${baseUrl}/quem-somos/)
+- [Roberto Okada — Fundador, CEO e Autor](${baseUrl}/blog/autor/roberto-okada/)
 - [Contato Comercial e Briefing](${baseUrl}/contato/)
 
 ## Catálogos e Descoberta de Agentes (AI Ready)
@@ -601,8 +603,24 @@ Tecnologia para leitura de QR Code fiscal, identificação de produtos promocion
 
 Razão Social: BIG DATA HELIX TECNOLOGIA LTDA
 CNPJ: 26.702.873/0001-30
+Fundador e CEO: Roberto Okada (${baseUrl}/blog/autor/roberto-okada/ | ${SITE_CONFIG.ceo.linkedinUrl})
 
 A PromoClicks nasceu para democratizar o acesso às grandes campanhas promocionais. Combinamos expertise jurídica regulatória (Lei nº 5.768/71 perante a SPA/MF) com infraestrutura tecnológica de alta performance para engajar consumidores e impulsionar o faturamento dos lojistas.
+`;
+
+  // Rota Autor / CEO (/blog/autor/roberto-okada/)
+  routeMarkdownMap['blog/autor/roberto-okada/index.md'] = `# Roberto Okada — Fundador, CEO e Autor | PromoClicks
+
+> ${SITE_CONFIG.ceo.shortBio}
+
+- **Cargo:** ${SITE_CONFIG.ceo.jobTitle} — ${SITE_CONFIG.ceo.organization}
+- **Empresa:** BIG DATA HELIX TECNOLOGIA LTDA (CNPJ: 26.702.873/0001-30, fundada em 2016)
+- **Localização:** ${SITE_CONFIG.ceo.location}
+- **LinkedIn:** ${SITE_CONFIG.ceo.linkedinUrl}
+- **Página Oficial:** ${baseUrl}${SITE_CONFIG.ceo.authorPath}
+
+## Áreas de Especialidade
+${SITE_CONFIG.ceo.knowsAbout.map((k) => `- ${k}`).join('\n')}
 `;
 
   // Rota Cases (/cases/)
@@ -658,6 +676,7 @@ Diretrizes e termos para navegação institucional e utilização das plataforma
 Todas as operações promocionais da PromoClicks seguem a Lei nº 5.768/1971, o Decreto nº 70.951/1972 e as normas da Secretaria de Prêmios e Apostas do Ministério da Fazenda (SPA/MF).`;
 
   // Espelhamento para arquivos .md planos (ex: natal-premiado.md)
+  routeMarkdownMap['blog/autor/roberto-okada.md'] = routeMarkdownMap['blog/autor/roberto-okada/index.md'];
   routeMarkdownMap['natal-premiado.md'] = routeMarkdownMap['natal-premiado/index.md'];
   routeMarkdownMap['servicos.md'] = routeMarkdownMap['servicos/index.md'];
   routeMarkdownMap['quem-somos.md'] = routeMarkdownMap['quem-somos/index.md'];

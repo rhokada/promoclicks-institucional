@@ -86,6 +86,8 @@ const redirectsTxt = [
   '/index.html                                  /                                      301',
   '/quem-somos                                  /quem-somos/                           301',
   '/quem-somos/index.html                       /quem-somos/                           301',
+  '/blog/autor/roberto-okada                    /blog/autor/roberto-okada/             301',
+  '/blog/autor/roberto-okada/index.html         /blog/autor/roberto-okada/             301',
   '/servicos                                    /servicos/                             301',
   '/servicos/index.html                         /servicos/                             301',
   '/servicos/campanhas-coletivas                /servicos/campanhas-coletivas/         301',

@@ -284,6 +284,58 @@ export function getQuemSomosContent() {
       light: true
     })}
 
+    <!-- Liderança Executiva: Fundador e CEO -->
+    <section class="section surface-warm" id="lideranca">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Liderança Executiva · Fundador e CEO</span>
+            <h2>Quem está à frente da PromoClicks</h2>
+          </div>
+          <p class="section-lede">
+            À frente da operação da ${BRAND_HTML} e da <strong>BIG DATA HELIX TECNOLOGIA LTDA</strong> (fundada em 2016 em São Paulo), unindo engenharia de dados, tecnologia promocional e rigor regulatório.
+          </p>
+        </div>
+
+        <article class="ceo-profile-card">
+          <div class="ceo-photo-frame">
+            <picture>
+              <source srcset="${SITE_CONFIG.ceo.photoWebp}" type="image/webp">
+              <img
+                src="${SITE_CONFIG.ceo.photoJpg}"
+                alt="${SITE_CONFIG.ceo.name} — ${SITE_CONFIG.ceo.jobTitle} da PromoClicks"
+                width="${SITE_CONFIG.ceo.photoWidth}"
+                height="${SITE_CONFIG.ceo.photoHeight}"
+                loading="lazy"
+                decoding="async"
+                class="ceo-photo-img">
+            </picture>
+          </div>
+          <div class="ceo-profile-body">
+            <span class="ceo-role-badge">${SITE_CONFIG.ceo.jobTitle} · ${SITE_CONFIG.ceo.organization}</span>
+            <h3>${SITE_CONFIG.ceo.name}</h3>
+            <p>
+              Fundador da <strong>BIG DATA HELIX TECNOLOGIA LTDA</strong> (CNPJ: 26.702.873/0001-30), constituída em dezembro de 2016 em São Paulo – SP para desenvolver sistemas de alta disponibilidade e soluções de análise de dados (Big Data) voltadas ao mercado promocional brasileiro.
+            </p>
+            <p>
+              Como CEO da ${BRAND_HTML}, lidera a arquitetura tecnológica de validação de cupons fiscais, a inteligência comercial de campanhas coletivas e exclusivas e a governança perante a Secretaria de Prêmios e Apostas do Ministério da Fazenda (SPA/MF) — experiência validada em operações de marcas como Urbano Alimentos, Ultrafarma, L'Oréal Paris, Seara, SIG Combibloc, TCL, Sococo e Sicoob.
+            </p>
+            <ul class="ceo-expertise-tags" aria-label="Áreas de especialidade de ${SITE_CONFIG.ceo.name}">
+              ${SITE_CONFIG.ceo.knowsAbout.map((item) => `<li class="ceo-expertise-tag">${item}</li>`).join('\n              ')}
+            </ul>
+            <div class="cta-group">
+              <a href="${SITE_CONFIG.ceo.authorPath}" class="btn btn--primary" data-track="quem_somos_ceo_author">
+                Ver página de autor e especialidades <span aria-hidden="true">→</span>
+              </a>
+              <a href="${SITE_CONFIG.ceo.linkedinUrl}" target="_blank" rel="noopener noreferrer" class="btn btn--outline" data-track="quem_somos_ceo_linkedin">
+                Perfil no LinkedIn <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <!-- Manifesto e Tese Institucional -->
     <section class="section surface-light">
       <div class="container">
@@ -1881,7 +1933,7 @@ export function getBlogHubContent() {
           <p class="blog-card__excerpt">${post.excerpt}</p>
         </div>
         <div class="blog-card__footer">
-          <span class="blog-card__author">Por ${post.author.name}</span>
+          <a href="${post.author.url || SITE_CONFIG.ceo.authorPath}" class="blog-card__author">Por ${post.author.name}</a>
           <a href="${post.path}" class="blog-card__readmore" aria-label="Ler artigo: ${post.title}">
             Ler artigo completo <span aria-hidden="true">→</span>
           </a>
@@ -1982,7 +2034,7 @@ export function getBlogPostContent(slug) {
           <div class="blog-article-meta">
             <div>
               <span>Publicado por: </span>
-              <strong>${post.author.name}</strong>
+              <strong><a href="${post.author.url || SITE_CONFIG.ceo.authorPath}">${post.author.name}</a></strong>
             </div>
             <div>
               <span>Especialidade: </span>
@@ -2038,9 +2090,173 @@ export function getBlogPostContent(slug) {
   `;
 }
 
+export function getAuthorRobertoOkadaContent() {
+  const ceo = SITE_CONFIG.ceo;
+  const h1 = SITE_CONFIG.routes['/blog/autor/roberto-okada/'].h1;
+  const editorialGuides = [
+    {
+      num: '01 · Legislação & Compliance SPA',
+      title: 'Regulamentação SPA/MF e Lei nº 5.768/71 sem Risco Jurídico',
+      excerpt:
+        'Taxas de fiscalização, prazos no SCPC e estruturação jurídica para sorteios vinculados à Loteria Federal em campanhas de varejo e indústria.',
+      href: '/servicos/campanhas-coletivas/',
+      ctaLabel: 'Explorar campanhas regulamentadas'
+    },
+    {
+      num: '02 · Estratégia Promocional B2B',
+      title: 'Campanhas Coletivas vs. Projetos Exclusivos sob Medida',
+      excerpt:
+        'Comparativo de investimento, tempo de go-to-market, rateio de prêmios e personalização de marca para comércios locais e grandes redes.',
+      href: '/servicos/campanhas-exclusivas/',
+      ctaLabel: 'Ver campanhas exclusivas'
+    },
+    {
+      num: '03 · Gamificação & Dados',
+      title: 'Cupons Fiscais em Recompra, Ticket Médio e Base LGPD',
+      excerpt:
+        'Validação automatizada de NFC-e e SAT via celular para transformar participação promocional em inteligência analítica e retenção.',
+      href: '/servicos/inteligencia-de-dados/',
+      ctaLabel: 'Conhecer inteligência de dados'
+    },
+    {
+      num: '04 · Varejo & Sazonalidade',
+      title: 'Estratégias Sazonais e Planos do Natal Premiado 2026',
+      excerpt:
+        'Como estabelecimentos utilizam cotas compartilhadas a partir de R$ 399 com QR Code exclusivo para atrair fluxo e disputar compras de fim de ano.',
+      href: '/natal-premiado/',
+      ctaLabel: 'Ver planos do Natal Premiado'
+    }
+  ];
+
+  return `
+    <!-- Hero do Autor / Perfil Executivo -->
+    <section class="page-hero">
+      <div class="container author-hero-grid">
+        <div class="author-avatar-wrap">
+          <picture>
+            <source srcset="${ceo.photoWebp}" type="image/webp">
+            <img
+              src="${ceo.photoJpg}"
+              alt="${ceo.name} — ${ceo.jobTitle} da PromoClicks"
+              width="${ceo.photoWidth}"
+              height="${ceo.photoHeight}"
+              loading="eager"
+              fetchpriority="high"
+              class="author-avatar-img">
+          </picture>
+        </div>
+
+        <div>
+          <span class="eyebrow">Autor do Blog &amp; Liderança · PromoClicks</span>
+          <h1>${h1}</h1>
+          <p class="author-hero-role">${ceo.jobTitle} da ${BRAND_HTML} · BIG DATA HELIX TECNOLOGIA LTDA</p>
+          <p class="lead">
+            ${ceo.shortBio}
+          </p>
+          <div class="author-meta-pills" role="list" aria-label="Credenciais corporativas de ${ceo.name}">
+            <span class="author-meta-pill" role="listitem">${ceo.location}</span>
+            <span class="author-meta-pill" role="listitem">Fundador desde ${ceo.foundedYear}</span>
+            <span class="author-meta-pill" role="listitem">CNPJ 26.702.873/0001-30</span>
+          </div>
+          <div class="cta-group">
+            <a href="${ceo.linkedinUrl}" target="_blank" rel="noopener noreferrer" class="btn btn--primary" data-track="author_linkedin_click">
+              Conectar no LinkedIn <span aria-hidden="true">↗</span>
+            </a>
+            <a href="/quem-somos/" class="btn btn--secondary">Sobre a PromoClicks</a>
+            <a href="/contato/?assunto=Quero+falar+com+a+diretoria+PromoClicks" class="btn btn--secondary">Contato comercial</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Áreas de Especialidade e Atuação Executiva -->
+    <section class="section surface-light">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Especialidades &amp; Governança</span>
+            <h2>Áreas de atuação em promoções regulamentadas, Big Data e varejo.</h2>
+          </div>
+          <p class="section-lede">
+            A condução técnica e estratégica de ${ceo.name} integra infraestrutura de software, conformidade regulatória e inteligência de consumo.
+          </p>
+        </div>
+
+        <div class="cards-grid cards-grid--3">
+          <article class="card card--featured">
+            <span class="card-num">01 · Governança SPA/MF</span>
+            <h3>Promoções Comerciais Legalizadas</h3>
+            <p>
+              Estruturação operacional e documental em conformidade com a Lei nº 5.768/71 e as diretrizes da Secretaria de Prêmios e Apostas do Ministério da Fazenda (SPA/MF), com apurações vinculadas à Loteria Federal.
+            </p>
+          </article>
+          <article class="card">
+            <span class="card-num">02 · Engenharia &amp; Big Data</span>
+            <h3>Plataforma Web Mobile e Dados</h3>
+            <p>
+              Arquitetura pela Big Data Helix Tecnologia Ltda. (fundada em 2016) para captura ágil de cupons fiscais via QR Code, validação antifraude e geração de indicadores de conversão em conformidade com a LGPD.
+            </p>
+          </article>
+          <article class="card">
+            <span class="card-num">03 · Estratégia B2B</span>
+            <h3>Aceleração de Vendas e Ticket Médio</h3>
+            <p>
+              Desenho de mecânicas coletivas com custos rateados para lojistas e projetos exclusivos sob medida para indústrias, redes de varejo e grandes marcas nacionais.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pautas e Guias Editoriais Assinados -->
+    <section class="section surface-warm">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Produção Editorial &amp; Estratégia</span>
+            <h2>Conteúdos estratégicos e frentes editoriais de ${ceo.name}.</h2>
+          </div>
+          <p class="section-lede">
+            Temas técnicos conduzidos pela liderança da ${BRAND_HTML} para apoiar lojistas, gestores comerciais e departamentos de marketing em todo o Brasil.
+          </p>
+        </div>
+
+        <div class="cards-grid cards-grid--2">
+          ${editorialGuides
+            .map(
+              (guide) => `
+          <article class="card">
+            <span class="card-num">${guide.num}</span>
+            <h3>${guide.title}</h3>
+            <p>${guide.excerpt}</p>
+            <a href="${guide.href}" class="card-link">
+              ${guide.ctaLabel} <span aria-hidden="true">→</span>
+            </a>
+          </article>`
+            )
+            .join('')}
+        </div>
+
+        <div class="cta-group" style="margin-top: 2rem;">
+          <a href="/cases/" class="btn btn--primary">Ver cases e big numbers da PromoClicks <span aria-hidden="true">→</span></a>
+          <a href="/contato/" class="btn btn--outline">Falar com nossa equipe</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marcas Atendidas -->
+    ${renderClientLogosTrustStrip({
+      title: 'Marcas e Redes que Confiam na PromoClicks',
+      subtitle: 'Operações conduzidas pela Big Data Helix Tecnologia / PromoClicks em bens de consumo, varejo farmacêutico, eletroeletrônicos e cooperativas.',
+      light: true
+    })}
+  `;
+}
+
 export const PAGE_RENDERERS = {
   '/': getHomeContent,
   '/quem-somos/': getQuemSomosContent,
+  '/blog/autor/roberto-okada/': getAuthorRobertoOkadaContent,
   '/servicos/': getServicosContent,
   '/servicos/campanhas-coletivas/': getServicoColetivasContent,
   '/servicos/campanhas-exclusivas/': getServicoExclusivasContent,

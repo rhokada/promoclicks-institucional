@@ -4,6 +4,17 @@
  * conformidade jurídica SPA/MF, gamificação no PDV e inteligência promocional.
  */
 
+export const BLOG_AUTHORS = {
+  'roberto-okada': {
+    id: 'roberto-okada',
+    name: 'Roberto Okada',
+    role: 'Fundador e CEO — PromoClicks (Big Data Helix Tecnologia)',
+    url: '/blog/autor/roberto-okada/',
+    linkedinUrl: 'https://www.linkedin.com/in/robertookada',
+    image: '/assets/images/team/roberto-okada.webp'
+  }
+};
+
 export const BLOG_CATEGORIES = [
   { id: 'todos', name: 'Todos os Artigos', slug: '' },
   { id: 'compliance', name: 'Legislação & Compliance SPA', slug: 'compliance' },
@@ -136,8 +147,9 @@ export const BLOG_POSTS = [
     updatedAt: '2026-10-21',
     readingTime: '7 min de leitura',
     author: {
-      name: 'Equipe de Estratégia e Compliance PromoClicks',
-      role: 'Especialistas em Homologação SPA/MF e Direito Promocional'
+      name: 'Roberto Okada',
+      role: 'Fundador e CEO — PromoClicks',
+      url: '/blog/autor/roberto-okada/'
     },
     coverImage: {
       slug: 'blog-regulamentacao-spa-compliance',
@@ -256,8 +268,9 @@ export const BLOG_POSTS = [
     updatedAt: '2026-10-21',
     readingTime: '6 min de leitura',
     author: {
-      name: 'Diretoria de Estratégia Comercial PromoClicks',
-      role: 'Planejamento de Campanhas Promocionais e Inteligência de Varejo'
+      name: 'Roberto Okada',
+      role: 'Fundador e CEO — PromoClicks',
+      url: '/blog/autor/roberto-okada/'
     },
     coverImage: {
       slug: 'blog-campanhas-coletivas-vs-exclusivas',
@@ -392,8 +405,9 @@ export const BLOG_POSTS = [
     updatedAt: '2026-10-21',
     readingTime: '8 min de leitura',
     author: {
-      name: 'Laboratório de Produto e Tecnologia PromoClicks',
-      role: 'Engenharia de Software Promocional e Ciência de Dados'
+      name: 'Roberto Okada',
+      role: 'Fundador e CEO — PromoClicks',
+      url: '/blog/autor/roberto-okada/'
     },
     coverImage: {
       slug: 'blog-gamificacao-pdv-ticket-medio',
@@ -489,8 +503,9 @@ export const BLOG_POSTS = [
     updatedAt: '2026-10-21',
     readingTime: '6 min de leitura',
     author: {
-      name: 'Comitê Operacional do Natal Premiado',
-      role: 'Coordenação de Campanhas Coletivas e Relações com Lojistas'
+      name: 'Roberto Okada',
+      role: 'Fundador e CEO — PromoClicks',
+      url: '/blog/autor/roberto-okada/'
     },
     coverImage: {
       slug: 'blog-natal-premiado-estrategia-lojistas',

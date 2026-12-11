@@ -86,7 +86,7 @@ export function renderHead(routeKey) {
 
   <link rel="preload" as="image" href="/assets/images/brand/promoclicks-logo-horizontal-light.webp" type="image/webp" fetchpriority="high">${lcpPreload}
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=3.2">
+  <link rel="stylesheet" href="/assets/css/main.css?v=3.3">
   <!-- Descoberta de Agentes de IA e Catálogos de Recursos (RFC 8288, RFC 9727, ARD & llmstxt.org) -->
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Documentation">
   <link rel="api-catalog" href="/.well-known/api-catalog" type="application/linkset+json">
@@ -393,6 +393,7 @@ export function renderFooter() {
             <ul class="footer-links">
               <li><a href="/">Início</a></li>
               <li><a href="/quem-somos/">Quem somos</a></li>
+              <li><a href="/blog/autor/roberto-okada/">CEO &amp; Autor: Roberto Okada</a></li>
               <li><a href="/servicos/">Nossas soluções</a></li>
               <li><a href="/natal-premiado/">Natal Premiado 2026</a></li>
               <li><a href="/cases/">Cases e indicadores</a></li>
