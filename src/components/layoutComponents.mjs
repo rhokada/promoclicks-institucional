@@ -38,6 +38,13 @@ export function renderHead(routeKey) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="${SITE_CONFIG.themeColor}">
+  <!-- Google Tag (GTM / gtag) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=G-46VFZQHG6N"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   <title>${route.title}</title>
   <meta name="description" content="${route.description}">
   <meta name="robots" content="${route.robots}">
