@@ -1,6 +1,6 @@
 # Natal Premiado 2026 — PromoClicks
 
-> Participe da maior campanha promocional coletiva de Natal. Seu estabelecimento comercial oferece um super prêmio com investimento acessível e respaldo jurídico total.
+> Nesta edição, 14 empresas aderiram à nossa campanha Natal Premiado. A oferta foi muito clara, simples e efetiva para seus clientes: a cada R$ 50,00 em compras concorrerem ao sorteio do Prêmio de R$ 1.000! O estímulo que faltava para aumentar as vendas e engajar seus clientes.
 
 ## Informações Gerais da Campanha
 - **Período de Compras**: 01 a 25 de dezembro de 2026.

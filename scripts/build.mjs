@@ -2,7 +2,7 @@
  * PromoClicks — Pipeline de Build Estático (pré-renderização multipáginas)
  * Gera HTML independente por rota + sitemap.xml + robots.txt + _redirects + Artefatos AI Ready em /dist.
  */
-import { mkdirSync, writeFileSync, rmSync, cpSync, existsSync } from 'node:fs';
+import { mkdirSync, writeFileSync, rmSync, cpSync, existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE_CONFIG } from '../src/config/siteConfig.mjs';
@@ -12,6 +12,17 @@ import { generateAgentReadyArtifacts } from '../src/agent/agentReadyGenerator.mj
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
+
+// Alerta caso existam edições manuais na raiz divergentes de dist/ antes da reconstrução
+for (const route of Object.values(SITE_CONFIG.routes)) {
+  const rootFile = join(ROOT, route.outputFile);
+  const distFile = join(DIST, route.outputFile);
+  if (existsSync(rootFile) && existsSync(distFile)) {
+    if (!readFileSync(rootFile).equals(readFileSync(distFile))) {
+      console.warn(`⚠ Aviso: ${route.outputFile} na raiz difere de dist/${route.outputFile} e será reconstruído a partir de src/.`);
+    }
+  }
+}
 
 if (existsSync(DIST)) rmSync(DIST, { recursive: true, force: true });
 mkdirSync(DIST, { recursive: true });

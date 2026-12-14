@@ -941,7 +941,7 @@ export function getNatalPremiadoContent() {
           <span class="eyebrow">Campanha Coletiva Sazonal · Edição 2026</span>
           <h1>${h1}</h1>
           <p class="lead">
-            Seus clientes realizam compras elegíveis, cadastram o comprovante pelo celular e concorrem ao sorteio do <span class="badge-prize">Prêmio de R$ 1.000</span>. Sua empresa conta com identidade visual e QR Code exclusivo para a loja, e cadastro de compras diretamente pelo link <code>natalpremiado.promoclicks.com.br/SUALOJA</code> com custos rateados.
+            Nesta edição, 14 empresas aderiram à nossa campanha Natal Premiado. A oferta foi muito clara, simples e efetiva para seus clientes, a cada R$ 50,00 em compras concorrerem ao sorteio do <span class="badge-prize">Prêmio de R$ 1.000</span>! <br>O estímulo que faltava para aumentar as vendas e engajar seus clientes.
           </p>
           <div class="cta-group">
             <a href="#planos" class="btn btn--primary" data-track="natal_hero_planos" data-track-label="Natal Hero: Escolher plano da loja">

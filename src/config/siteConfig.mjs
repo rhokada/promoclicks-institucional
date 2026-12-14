@@ -311,7 +311,7 @@ export const SITE_CONFIG = {
       robots: 'index, follow',
       ogImage: '/assets/images/brand/og-natal-premiado.jpg',
       ogImageAlt: 'Natal Premiado 2026 — Campanha Coletiva de Vendas para Lojistas e Varejo | PromoClicks',
-      h1: 'Natal Premiado: mais um motivo para comprar na sua loja.',
+      h1: 'Natal Premiado: mais um motivo para seus clientes comprarem na sua loja.',
       searchIntent: 'Transacional B2B e Informativa B2C (Adesão de estabelecimentos aos planos de Natal e consulta da mecânica)',
       primaryKeyword: 'campanha Natal Premiado 2026 para lojistas',
       secondaryKeywords: [
