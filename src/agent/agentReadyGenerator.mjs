@@ -18,6 +18,7 @@ import crypto from 'node:crypto';
 import { SITE_CONFIG } from '../config/siteConfig.mjs';
 import { NATAL_PREMIADO_2026, getCampaignPhase } from '../config/campaignConfig.mjs';
 import { CASES_CATALOG } from '../config/casesConfig.mjs';
+import { BLOG_POSTS } from '../config/blogConfig.mjs';
 
 export function generateAgentReadyArtifacts() {
   const baseUrl = SITE_CONFIG.baseUrl;
@@ -439,6 +440,8 @@ Este documento define as diretrizes de descoberta e interação para agentes de 
 ${CASES_CATALOG.map((c) => `- [Case ${c.brandName}](${baseUrl}/cases/${c.slug}/)`).join('\n')}
 - [Sobre a PromoClicks e Liderança](${baseUrl}/quem-somos/)
 - [Roberto Okada — Fundador e CEO](${baseUrl}/blog/autor/roberto-okada/)
+- [Blog de Inteligência Promocional](${baseUrl}/blog/)
+${BLOG_POSTS.map((p) => `- [Artigo: ${p.title.replace(' | PromoClicks', '')}](${baseUrl}${p.path})`).join('\n')}
 - [Contato Comercial e Suporte](${baseUrl}/contato/)
 
 ## Portal Oficial da Campanha Natal Premiado 2026
@@ -659,6 +662,27 @@ A PromoClicks atua desde 2016 combinando expertise regulatória (Lei nº 5.768/7
 ## Áreas de Especialidade
 ${SITE_CONFIG.ceo.knowsAbout.map((k) => `- ${k}`).join('\n')}
 `;
+
+  // Rotas de Blog (/blog/ e artigos)
+  routeMarkdownMap['blog/index.md'] = `# Blog de Inteligência Promocional e Estratégia de Varejo | PromoClicks
+
+Artigos técnicos sobre regulamentação SPA/MF (Lei nº 5.768/71), campanhas coletivas regulamentadas, engajamento no ponto de venda e estratégias para o Natal Premiado:
+${BLOG_POSTS.map((p) => `- [${p.h1}](${baseUrl}${p.path}): ${p.excerpt}`).join('\n')}
+`;
+  routeMarkdownMap['blog.md'] = routeMarkdownMap['blog/index.md'];
+
+  BLOG_POSTS.forEach((post) => {
+    routeMarkdownMap[`blog/${post.slug}/index.md`] = `# ${post.h1}
+
+> ${post.lead}
+
+- **Categoria:** ${post.category}
+- **Autor:** ${post.author.name} (${baseUrl}${post.author.url})
+- **Leitura:** ${post.readingTime}
+- **Resumo:** ${post.excerpt}
+- **Artigo completo:** ${baseUrl}${post.path}
+`;
+  });
 
   // Rota Cases (/cases/) e individuais
   routeMarkdownMap['cases/index.md'] = `# Cases e Resultados de Campanhas Promocionais | PromoClicks

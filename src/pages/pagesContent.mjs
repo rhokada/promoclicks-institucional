@@ -312,10 +312,10 @@ export function getHomeContent() {
         <div class="hero-centered-copy">
           <h1>${h1}</h1>
           <p class="lead">
-            A PromoClicks planeja e opera campanhas promocionais para lojas, redes de varejo, marcas e indústrias em todo o Brasil.
+            Participe de <strong>campanhas coletivas regulamentadas pela SPA/MF</strong> e ofereça sorteios oficiais com investimento menor que o valor do próprio prêmio — ou contrate uma campanha exclusiva sob medida para sua marca.
           </p>
           <p class="lead">
-            Sua empresa pode compartilhar custos em uma campanha coletiva ou criar uma ação exclusiva. A equipe cuida do regulamento, da tecnologia de participação e da validação dos comprovantes.
+            Na modalidade coletiva, lojistas e empresas dividem os custos da premiação, das taxas e da homologação jurídica pela Lei nº 5.768/71. A PromoClicks cuida do regulamento, do QR Code da sua loja e da validação antifraude dos cupons fiscais.
           </p>
           <div class="cta-group cta-group--centered">
             <a href="/contato/?perfil=Lojista&amp;assunto=Campanha+Coletiva" class="btn btn--primary" data-track="hero_cta_primary" data-track-label="Home Hero: Planejar uma campanha">
@@ -369,6 +369,121 @@ export function getHomeContent() {
       subtitle: 'Operações conduzidas em bens de consumo, varejo farmacêutico, embalagens e alimentos com foco em mecânicas regulamentadas e dados.',
       light: true
     })}
+
+    <!-- Proposta Explícita: Campanhas Coletivas Regulamentadas -->
+    <section class="section surface-warm collective-spotlight" id="campanhas-coletivas-destaque">
+      <div class="container collective-spotlight__grid">
+        <div>
+          <h2>Campanhas coletivas regulamentadas: estrutura de grande rede com investimento menor que o prêmio</h2>
+          <p class="lead">
+            Em vez de arcar sozinho com premiação, assessoria jurídica, taxa governamental e tecnologia, seu negócio entra em uma promoção oficial compartilhada — autorizada perante a SPA/MF e vinculada à Loteria Federal.
+          </p>
+
+          <ul class="collective-benefits-list">
+            <li class="collective-benefit-item">
+              ${renderBenefitIcon('shield')}
+              <div>
+                <strong>Homologação SPA/MF resolvida de ponta a ponta</strong>
+                <span>Operação amparada pela Lei nº 5.768/71, com certificado oficial, regulamento pronto e prestação de contas centralizada.</span>
+              </div>
+            </li>
+            <li class="collective-benefit-item">
+              ${renderBenefitIcon('qr')}
+              <div>
+                <strong>Página personalizada da loja e QR Code próprio</strong>
+                <span>Sua empresa ganha endereço exclusivo (ex.: <code>/SUALOJA</code>) e peças de balcão para divulgar sem depender de terceiros.</span>
+              </div>
+            </li>
+            <li class="collective-benefit-item">
+              ${renderBenefitIcon('percent')}
+              <div>
+                <strong>Investimento menor que o próprio prêmio</strong>
+                <span>Premiação, taxas do SCPC e plataforma tecnológica são rateadas entre os estabelecimentos participantes.</span>
+              </div>
+            </li>
+            <li class="collective-benefit-item">
+              ${renderBenefitIcon('store')}
+              <div>
+                <strong>Ativação rápida sem integração com ERP ou TI</strong>
+                <span>O cliente lê o QR Code na hora do pagamento, fotografa o cupom fiscal pelo navegador do celular e já concorre.</span>
+              </div>
+            </li>
+          </ul>
+
+          <div class="cta-group">
+            <a href="/contato/?perfil=Lojista&amp;assunto=Campanha+Coletiva" class="btn btn--primary" data-track="home_coletiva_cta">
+              Quero participar da próxima campanha coletiva <span aria-hidden="true">→</span>
+            </a>
+            <a href="#roi-calculator-app" class="btn btn--outline">Simular ROI da minha loja ↓</a>
+            <a href="/servicos/campanhas-coletivas/" class="btn btn--outline">Detalhes das campanhas coletivas</a>
+          </div>
+        </div>
+
+        <div class="collective-spotlight__side">
+          <div class="collective-compare-card" role="region" aria-label="Comparativo entre fazer promoção sozinho e Campanha Coletiva PromoClicks">
+            <div class="collective-compare-head">
+              <strong>Fazer sozinho vs. Campanha Coletiva PromoClicks</strong>
+              <span>Por que o rateio reduz custos e risco jurídico</span>
+            </div>
+
+            <div class="collective-compare-row">
+              <div class="collective-compare-col collective-compare-col--alone">
+                <span>Fazer sozinho</span>
+                <strong>Paga 100% do prêmio e taxas</strong>
+              </div>
+              <div class="collective-compare-col collective-compare-col--promo">
+                <span>Coletiva PromoClicks</span>
+                <strong>Custo rateado menor que o prêmio</strong>
+              </div>
+            </div>
+
+            <div class="collective-compare-row">
+              <div class="collective-compare-col collective-compare-col--alone">
+                <span>Fazer sozinho</span>
+                <strong>Burocracia SPA/MF por sua conta</strong>
+              </div>
+              <div class="collective-compare-col collective-compare-col--promo">
+                <span>Coletiva PromoClicks</span>
+                <strong>Homologação e auditoria prontas</strong>
+              </div>
+            </div>
+
+            <div class="collective-compare-row">
+              <div class="collective-compare-col collective-compare-col--alone">
+                <span>Fazer sozinho</span>
+                <strong>Contratar site, OCR e antifraude</strong>
+              </div>
+              <div class="collective-compare-col collective-compare-col--promo">
+                <span>Coletiva PromoClicks</span>
+                <strong>Página /SUALOJA e QR Code ativos</strong>
+              </div>
+            </div>
+
+            <div class="collective-compare-row">
+              <div class="collective-compare-col collective-compare-col--alone">
+                <span>Fazer sozinho</span>
+                <strong>Meses de projeto antes de lançar</strong>
+              </div>
+              <div class="collective-compare-col collective-compare-col--promo">
+                <span>Coletiva PromoClicks</span>
+                <strong>Entrada rápida no próximo ciclo</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-media card-media--compact" style="margin-top: 1.25rem; margin-bottom: 0;">
+            ${renderResponsiveImage({
+              slug: 'servicos-coletivas-comercio-local',
+              alt: 'Lojistas participantes de campanha coletiva regulamentada com QR Code e comunicação visual integrada',
+              priority: false,
+              lightCard: true,
+              sizes: '(max-width: 960px) 100vw, 480px'
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Apresentação das Soluções (Hub de Serviços) -->
     <section class="section surface-light">
       <div class="container">
@@ -537,6 +652,48 @@ export function getHomeContent() {
             alt: 'Vitrine iluminada de loja elegante com decoração festiva de fim de ano atraindo consumidores no varejo',
             lightCard: false
           })}
+        </div>
+      </div>
+    </section>
+
+    <!-- Conteúdo Editorial e Guias Práticos (Blog) -->
+    <section class="section surface-light home-blog-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Guias práticos para planejar e regulamentar sua campanha</h2>
+          </div>
+          <p>
+            Aprofunde-se na legislação da SPA/MF, compare campanhas coletivas e exclusivas e veja como ativar sua equipe de caixa para aumentar o ticket médio.
+          </p>
+        </div>
+
+        <div class="home-blog-grid">
+          ${BLOG_POSTS.map((post) => `
+          <article class="home-blog-card">
+            <a href="${post.path}" class="card-media card-media--compact" tabindex="-1" aria-hidden="true">
+              ${renderResponsiveImage({
+                slug: post.coverImage.slug,
+                alt: post.coverImage.alt,
+                priority: false,
+                lightCard: true,
+                sizes: '(max-width: 768px) 100vw, 50vw'
+              })}
+            </a>
+            <div class="home-blog-meta">
+              <span>${post.category}</span>
+              <span>${post.readingTime}</span>
+            </div>
+            <h3><a href="${post.path}">${post.title.replace(' | PromoClicks', '')}</a></h3>
+            <p>${post.excerpt}</p>
+            <a href="${post.path}" class="card-link" data-track="home_blog_click" data-track-label="${post.slug}">
+              Ler guia completo <span aria-hidden="true">→</span>
+            </a>
+          </article>`).join('')}
+        </div>
+
+        <div class="cta-group" style="margin-top: 2rem;">
+          <a href="/blog/" class="btn btn--outline">Ver todos os artigos do blog <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
@@ -2376,10 +2533,6 @@ export function getBlogPostContent(slug) {
     <article class="blog-article">
       <header class="blog-article-hero">
         <div class="container blog-article-hero__header">
-          <div class="blog-card__header" style="margin-bottom: 0.5rem;">
-            <span class="blog-card__category">${post.category}</span>
-            <span class="blog-card__meta">${post.readingTime} · Publicado em ${post.publishedAt.split('-').reverse().join('/')}</span>
-          </div>
           <h1>${post.h1}</h1>
           <p class="lead">${post.lead}</p>
 
@@ -2389,12 +2542,12 @@ export function getBlogPostContent(slug) {
               <strong><a href="${post.author.url || SITE_CONFIG.ceo.authorPath}">${post.author.name}</a></strong>
             </div>
             <div>
-              <span>Especialidade: </span>
-              <span>${post.author.role}</span>
+              <span>Tema: </span>
+              <span>${post.category}</span>
             </div>
             <div>
-              <span>Status: </span>
-              <strong>Revisado &amp; Vigente</strong>
+              <span>Leitura e atualização: </span>
+              <strong>${post.readingTime} · ${post.updatedAt.split('-').reverse().join('/')}</strong>
             </div>
           </div>
 
@@ -2412,12 +2565,27 @@ export function getBlogPostContent(slug) {
       <section class="section surface-light">
         <div class="container">
           ${post.contentHtml}
+
+          <aside class="article-author-box" aria-label="Sobre o autor do artigo">
+            <picture>
+              <source srcset="${SITE_CONFIG.ceo.photoWebp}" type="image/webp">
+              <img src="${SITE_CONFIG.ceo.photoJpg}" alt="${SITE_CONFIG.ceo.name} — ${SITE_CONFIG.ceo.jobTitle}" width="${SITE_CONFIG.ceo.photoWidth}" height="${SITE_CONFIG.ceo.photoHeight}" loading="lazy" decoding="async" class="article-author-avatar">
+            </picture>
+            <div class="article-author-body">
+              <strong>Escrito por ${SITE_CONFIG.ceo.name} · ${SITE_CONFIG.ceo.jobTitle} da PromoClicks</strong>
+              <p>${SITE_CONFIG.ceo.shortBio}</p>
+              <div class="cta-group" style="margin-top: 0.75rem;">
+                <a href="${SITE_CONFIG.ceo.authorPath}" class="btn btn--outline btn--sm">Ver perfil e artigos do autor</a>
+                <a href="${SITE_CONFIG.ceo.linkedinUrl}" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">LinkedIn ↗</a>
+              </div>
+            </div>
+          </aside>
         </div>
       </section>
 
       <!-- Artigos Relacionados -->
       <section class="section surface-warm" style="border-top: 1px solid var(--pc-border-light);">
-        <div class="container" style="max-width: 920px;">
+        <div class="container">
           <div class="section-header" style="margin-bottom: 2rem;">
             <div>
               <h2>Artigos recomendados sobre estratégia promocional</h2>
@@ -2425,7 +2593,7 @@ export function getBlogPostContent(slug) {
             <a href="/blog/" class="btn btn--secondary btn--sm">Ver todos os artigos <span aria-hidden="true">→</span></a>
           </div>
 
-          <div class="cards-grid cards-grid--2">
+          <div class="cards-grid cards-grid--3">
             ${relatedCardsHtml}
           </div>
         </div>
@@ -2446,36 +2614,32 @@ export function getAuthorRobertoOkadaContent() {
   const h1 = SITE_CONFIG.routes['/blog/autor/roberto-okada/'].h1;
   const editorialGuides = [
     {
-      num: '01 · Legislação & Compliance SPA',
       title: 'Regulamentação SPA/MF e Lei nº 5.768/71 sem Risco Jurídico',
       excerpt:
-        'Taxas de fiscalização, prazos no SCPC e estruturação jurídica para sorteios vinculados à Loteria Federal em campanhas de varejo e indústria.',
-      href: '/servicos/campanhas-coletivas/',
-      ctaLabel: 'Explorar campanhas regulamentadas'
+        'Taxas de fiscalização (GRU), prazos no SCPC, regras para Cartão Pré-Pago e prestação de contas em sorteios vinculados à Loteria Federal.',
+      href: '/blog/como-funciona-regulamentacao-spa-campanhas-promocionais/',
+      ctaLabel: 'Ler guia completo de SPA/MF'
     },
     {
-      num: '02 · Estratégia Promocional B2B',
       title: 'Campanhas Coletivas vs. Projetos Exclusivos sob Medida',
       excerpt:
-        'Comparativo de investimento, tempo de go-to-market, rateio de prêmios e personalização de marca para comércios locais e grandes redes.',
-      href: '/servicos/campanhas-exclusivas/',
-      ctaLabel: 'Ver campanhas exclusivas'
+        'Comparativo de rateio de custos, tempo de lançamento e simulações ilustrativas de ROI por porte para comércios locais e grandes redes.',
+      href: '/blog/campanhas-coletivas-vs-exclusivas-qual-escolher/',
+      ctaLabel: 'Ler comparativo completo'
     },
     {
-      num: '03 · Gamificação & Dados',
       title: 'Cupons Fiscais em Recompra, Ticket Médio e Base LGPD',
       excerpt:
-        'Validação automatizada de NFC-e e SAT via celular para transformar participação promocional em inteligência analítica e retenção.',
-      href: '/servicos/inteligencia-de-dados/',
-      ctaLabel: 'Conhecer inteligência de dados'
+        'Validação automatizada de NFC-e e SAT via QR Code sem aplicativo para transformar participação promocional em inteligência analítica e retenção.',
+      href: '/blog/gamificacao-no-pdv-aumento-ticket-medio-engajamento/',
+      ctaLabel: 'Ler guia de PDV e dados'
     },
     {
-      num: '04 · Varejo & Sazonalidade',
-      title: 'Natal Premiado 2026: Operação Coletiva SPA/MF',
+      title: 'Natal Premiado 2026: Estratégias para Lojistas no Fim de Ano',
       excerpt:
-        `Campanha coletiva autorizada (${NATAL_PREMIADO_2026.certificateFull}) com ${NATAL_PREMIADO_2026.participatingCompaniesCount} empresas participantes, compras a cada R$ 50,00 e apuração vinculada à Loteria Federal.`,
-      href: '/natal-premiado/',
-      ctaLabel: 'Ver campanha Natal Premiado 2026'
+        `Playbook prático baseado na campanha coletiva (${NATAL_PREMIADO_2026.certificateFull}) com ${NATAL_PREMIADO_2026.participatingCompaniesCount} empresas participantes e foco em ativação no balcão.`,
+      href: '/blog/como-lojistas-lucram-no-natal-premiado/',
+      ctaLabel: 'Ler playbook para lojistas'
     }
   ];
 

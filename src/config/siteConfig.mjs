@@ -63,6 +63,7 @@ export const SITE_CONFIG = {
     { label: 'Serviços', path: '/servicos/' },
     { label: 'Natal Premiado', path: '/natal-premiado/' },
     { label: 'Cases', path: '/cases/' },
+    { label: 'Blog', path: '/blog/' },
     { label: 'Participe', path: '/participe/' },
     { label: 'Contato', path: '/contato/' }
   ],
@@ -449,6 +450,122 @@ export const SITE_CONFIG = {
         { name: 'Início', path: '/' },
         { name: 'Página não encontrada', path: '/404.html' }
       ]
+    },
+    '/blog/': {
+      path: '/blog/',
+      outputFile: 'blog/index.html',
+      title: 'Blog de Inteligência Promocional e Estratégia de Varejo | PromoClicks',
+      description:
+        'Artigos estratégicos sobre campanhas coletivas regulamentadas, conformidade SPA/MF e aceleração de vendas para empresas e redes.',
+      robots: 'index, follow',
+      lastModified: '2026-12-16',
+      h1: 'Inteligência Promocional e Estratégia de Varejo.',
+      searchIntent: 'Informativa e Educacional B2B (Estratégias de trade marketing e promoções comerciais)',
+      primaryKeyword: 'blog de inteligência promocional para varejo',
+      secondaryKeywords: [
+        'artigos sobre promoções comerciais',
+        'como fazer sorteios no varejo',
+        'regulamentação SPA MF promoções'
+      ],
+      breadcrumbs: [
+        { name: 'Início', path: '/' },
+        { name: 'Blog', path: '/blog/' }
+      ]
+    },
+    '/blog/como-funciona-regulamentacao-spa-campanhas-promocionais/': {
+      path: '/blog/como-funciona-regulamentacao-spa-campanhas-promocionais/',
+      outputFile: 'blog/como-funciona-regulamentacao-spa-campanhas-promocionais/index.html',
+      title: 'Regulamentação SPA/MF: Promoções sem Risco Jurídico | PromoClicks',
+      description:
+        'Entenda os prazos da SPA/MF, taxas de fiscalização (GRU), regras para sorteios pela Loteria Federal e o protocolo SCPC para proteger sua marca.',
+      robots: 'index, follow',
+      lastModified: '2026-12-16',
+      h1: 'Regulamentação SPA/MF: Como Homologar Promoções Comerciais na Lei nº 5.768/71 sem Risco Jurídico.',
+      ogImage: '/assets/images/editorial/blog-regulamentacao-spa-compliance.jpg',
+      ogImageAlt: 'Mesa corporativa de governança e auditoria fiscal em São Paulo analisando conformidade jurídica de campanhas comerciais na SPA/MF',
+      searchIntent: 'Informativa Regulatória e Compliance B2B (Autorização de promoções na SPA/MF)',
+      primaryKeyword: 'autorização SPA MF promoção comercial',
+      secondaryKeywords: [
+        'Secretaria de Prêmios e Apostas Ministério da Fazenda',
+        'como registrar promoção no Ministério da Fazenda',
+        'sorteio comercial Lei 5768 71'
+      ],
+      breadcrumbs: [
+        { name: 'Início', path: '/' },
+        { name: 'Blog', path: '/blog/' },
+        { name: 'Regulamentação SPA/MF', path: '/blog/como-funciona-regulamentacao-spa-campanhas-promocionais/' }
+      ]
+    },
+    '/blog/campanhas-coletivas-vs-exclusivas-qual-escolher/': {
+      path: '/blog/campanhas-coletivas-vs-exclusivas-qual-escolher/',
+      outputFile: 'blog/campanhas-coletivas-vs-exclusivas-qual-escolher/index.html',
+      title: 'Campanhas Coletivas vs. Exclusivas: Qual o Modelo Ideal? | PromoClicks',
+      description:
+        'Compare rateio de custos, simulações de ROI, prazo de lançamento e governança entre campanhas coletivas e exclusivas no varejo.',
+      robots: 'index, follow',
+      lastModified: '2026-12-16',
+      h1: 'Campanhas Coletivas vs. Exclusivas: Qual o Modelo Ideal para a Escala Comercial do seu Varejo?',
+      ogImage: '/assets/images/editorial/blog-campanhas-coletivas-vs-exclusivas.jpg',
+      ogImageAlt: 'Galeria comercial sofisticada com vitrines iluminadas e consumidores com sacolas de compras em centro de varejo',
+      searchIntent: 'Comercial e Comparativa B2B (Escolha entre campanha coletiva ou exclusiva)',
+      primaryKeyword: 'campanha promocional coletiva ou exclusiva',
+      secondaryKeywords: [
+        'vantagens promoção coletiva lojistas',
+        'campanha de vendas sob medida varejo',
+        'estratégia promocional comparativo b2b'
+      ],
+      breadcrumbs: [
+        { name: 'Início', path: '/' },
+        { name: 'Blog', path: '/blog/' },
+        { name: 'Coletivas vs. Exclusivas', path: '/blog/campanhas-coletivas-vs-exclusivas-qual-escolher/' }
+      ]
+    },
+    '/blog/gamificacao-no-pdv-aumento-ticket-medio-engajamento/': {
+      path: '/blog/gamificacao-no-pdv-aumento-ticket-medio-engajamento/',
+      outputFile: 'blog/gamificacao-no-pdv-aumento-ticket-medio-engajamento/index.html',
+      title: 'Engajamento no PDV: Transforme Cupons em Dados e Recompra | PromoClicks',
+      description:
+        'Descubra como dinâmicas no ponto de venda com QR Code e validação de NFC-e elevam o ticket médio e estruturam bases LGPD.',
+      robots: 'index, follow',
+      lastModified: '2026-12-16',
+      h1: 'Engajamento no Ponto de Venda: Como Converter Cupons Fiscais em Recompra, Ticket Médio e Dados LGPD.',
+      ogImage: '/assets/images/editorial/blog-gamificacao-pdv-ticket-medio.jpg',
+      ogImageAlt: 'Consumidor no caixa de loja contemporânea utilizando smartphone com interface luminosa para escanear cupom fiscal em terminal de PDV',
+      searchIntent: 'Educacional e Tecnológica B2B (Mecânicas de engajamento no ponto de venda)',
+      primaryKeyword: 'engajamento ponto de venda varejo',
+      secondaryKeywords: [
+        'como aumentar ticket médio com promoção',
+        'lgpd em campanhas promocionais varejo'
+      ],
+      breadcrumbs: [
+        { name: 'Início', path: '/' },
+        { name: 'Blog', path: '/blog/' },
+        { name: 'Engajamento no PDV', path: '/blog/gamificacao-no-pdv-aumento-ticket-medio-engajamento/' }
+      ]
+    },
+    '/blog/como-lojistas-lucram-no-natal-premiado/': {
+      path: '/blog/como-lojistas-lucram-no-natal-premiado/',
+      outputFile: 'blog/como-lojistas-lucram-no-natal-premiado/index.html',
+      title: 'Natal Premiado: Estratégias para Lojistas Lucrarem Mais | PromoClicks',
+      description:
+        'Aprenda como pequenos e médios lojistas usam campanhas coletivas regulamentadas como o Natal Premiado para atrair fluxo e aumentar o ticket.',
+      robots: 'index, follow',
+      lastModified: '2026-12-16',
+      h1: 'Natal Premiado 2026: Estratégias Táticas para Lojistas Multiplicarem Vendas no Fim de Ano.',
+      ogImage: '/assets/images/editorial/blog-natal-premiado-estrategia-lojistas.jpg',
+      ogImageAlt: 'Ambiente refinado de boutique brasileira no período natalino com iluminação festiva dourada e caixas de presente elegantes',
+      searchIntent: 'Comercial e Tática B2B (Estratégias de vendas de Natal para lojistas)',
+      primaryKeyword: 'natal premiado lojistas como funciona',
+      secondaryKeywords: [
+        'estratégia vendas fim de ano comércio',
+        'campanha coletiva natal varejo',
+        'planos natal premiado promoclicks'
+      ],
+      breadcrumbs: [
+        { name: 'Início', path: '/' },
+        { name: 'Blog', path: '/blog/' },
+        { name: 'Estratégias Natal Premiado', path: '/blog/como-lojistas-lucram-no-natal-premiado/' }
+      ]
     }
   },
 
@@ -519,121 +636,5 @@ export const SITE_CONFIG = {
     }
   },
 
-  /**
-   * Rotas inativas / sob demanda (ex.: Blog retirado temporariamente a pedido do cliente)
-   * Preservadas com todas as configurações para reativação imediata.
-   */
-  inactiveRoutes: {
-    '/blog/': {
-      path: '/blog/',
-      outputFile: 'blog/index.html',
-      title: 'Blog de Inteligência Promocional e Estratégia de Varejo | PromoClicks',
-      description:
-        'Artigos estratégicos sobre promoções comerciais, conformidade SPA/MF e aceleração de receita para marcas e redes varejistas.',
-      robots: 'index, follow',
-      h1: 'Inteligência Promocional e Estratégia de Varejo.',
-      searchIntent: 'Informativa e Educacional B2B (Estratégias de trade marketing e promoções comerciais)',
-      primaryKeyword: 'blog de inteligência promocional para varejo',
-      secondaryKeywords: [
-        'artigos sobre promoções comerciais',
-        'como fazer sorteios no varejo',
-        'regulamentação SPA MF promoções'
-      ],
-      breadcrumbs: [
-        { name: 'Início', path: '/' },
-        { name: 'Blog', path: '/blog/' }
-      ]
-    },
-    '/blog/como-funciona-regulamentacao-spa-campanhas-promocionais/': {
-      path: '/blog/como-funciona-regulamentacao-spa-campanhas-promocionais/',
-      outputFile: 'blog/como-funciona-regulamentacao-spa-campanhas-promocionais/index.html',
-      title: 'Regulamentação SPA/MF: Promoções no Varejo sem Risco Jurídico | PromoClicks',
-      description:
-        'Entenda os prazos da SPA/MF, taxas de fiscalização, regras para sorteios na Loteria Federal para proteger sua marca e faturar mais.',
-      robots: 'index, follow',
-      h1: 'Regulamentação SPA/MF: Como Homologar Promoções Comerciais na Lei nº 5.768/71 sem Risco Jurídico.',
-      ogImage: '/assets/images/editorial/blog-regulamentacao-spa-compliance.jpg',
-      ogImageAlt: 'Mesa corporativa de governança e auditoria fiscal em São Paulo analisando conformidade jurídica de campanhas comerciais na SPA/MF',
-      searchIntent: 'Informativa Regulatória e Compliance B2B (Autorização de promoções na SPA/MF)',
-      primaryKeyword: 'autorização SPA MF promoção comercial',
-      secondaryKeywords: [
-        'Secretaria de Prêmios e Apostas Ministério da Fazenda',
-        'como registrar promoção no Ministério da Fazenda',
-        'sorteio comercial Lei 5768 71'
-      ],
-      breadcrumbs: [
-        { name: 'Início', path: '/' },
-        { name: 'Blog', path: '/blog/' },
-        { name: 'Regulamentação SPA/MF', path: '/blog/como-funciona-regulamentacao-spa-campanhas-promocionais/' }
-      ]
-    },
-    '/blog/campanhas-coletivas-vs-exclusivas-qual-escolher/': {
-      path: '/blog/campanhas-coletivas-vs-exclusivas-qual-escolher/',
-      outputFile: 'blog/campanhas-coletivas-vs-exclusivas-qual-escolher/index.html',
-      title: 'Campanhas Coletivas vs. Exclusivas: Qual o Modelo Ideal? | PromoClicks',
-      description:
-        'Compare custos, retorno sobre investimento, tempo de go-to-market e impacto de marca entre promoções compartilhadas e campanhas proprietárias no varejo.',
-      robots: 'index, follow',
-      h1: 'Campanhas Coletivas vs. Exclusivas: Qual o Modelo Ideal para a Escala Comercial do seu Varejo?',
-      ogImage: '/assets/images/editorial/blog-campanhas-coletivas-vs-exclusivas.jpg',
-      ogImageAlt: 'Galeria comercial sofisticada com vitrines iluminadas e consumidores com sacolas de compras em centro de varejo',
-      searchIntent: 'Comercial e Comparativa B2B (Escolha entre campanha coletiva ou exclusiva)',
-      primaryKeyword: 'campanha promocional coletiva ou exclusiva',
-      secondaryKeywords: [
-        'vantagens promoção coletiva lojistas',
-        'campanha de vendas sob medida varejo',
-        'estratégia promocional comparativo b2b'
-      ],
-      breadcrumbs: [
-        { name: 'Início', path: '/' },
-        { name: 'Blog', path: '/blog/' },
-        { name: 'Coletivas vs. Exclusivas', path: '/blog/campanhas-coletivas-vs-exclusivas-qual-escolher/' }
-      ]
-    },
-    '/blog/gamificacao-no-pdv-aumento-ticket-medio-engajamento/': {
-      path: '/blog/gamificacao-no-pdv-aumento-ticket-medio-engajamento/',
-      outputFile: 'blog/gamificacao-no-pdv-aumento-ticket-medio-engajamento/index.html',
-      title: 'Engajamento no PDV: Transforme Cupons em Dados e Recompra | PromoClicks',
-      description:
-        'Descubra como dinâmicas no ponto de venda aumentam o ticket médio, engajam o consumidor no PDV e constroem bases seguras.',
-      robots: 'index, follow',
-      h1: 'Engajamento no Ponto de Venda: Como Converter Cupons Fiscais em Recompra, Ticket Médio e Dados LGPD.',
-      ogImage: '/assets/images/editorial/blog-gamificacao-pdv-ticket-medio.jpg',
-      ogImageAlt: 'Consumidor no caixa de loja contemporânea utilizando smartphone com interface luminosa para escanear cupom fiscal em terminal de PDV',
-      searchIntent: 'Educacional e Tecnológica B2B (Mecânicas de engajamento no ponto de venda)',
-      primaryKeyword: 'engajamento ponto de venda varejo',
-      secondaryKeywords: [
-        'como aumentar ticket médio com promoção',
-        'lgpd em campanhas promocionais varejo'
-      ],
-      breadcrumbs: [
-        { name: 'Início', path: '/' },
-        { name: 'Blog', path: '/blog/' },
-        { name: 'Engajamento no PDV', path: '/blog/gamificacao-no-pdv-aumento-ticket-medio-engajamento/' }
-      ]
-    },
-    '/blog/como-lojistas-lucram-no-natal-premiado/': {
-      path: '/blog/como-lojistas-lucram-no-natal-premiado/',
-      outputFile: 'blog/como-lojistas-lucram-no-natal-premiado/index.html',
-      title: 'Natal Premiado: Estratégias para Lojistas Lucrarem Mais | PromoClicks',
-      description:
-        'Aprenda como pequenos e médios varejistas utilizam os planos do Natal Premiado para competir com grandes magazines e atrair fluxo qualificado de compras.',
-      robots: 'index, follow',
-      h1: 'Natal Premiado 2026: Estratégias Táticas para Lojistas Multiplicarem Vendas no Fim de Ano.',
-      ogImage: '/assets/images/editorial/blog-natal-premiado-estrategia-lojistas.jpg',
-      ogImageAlt: 'Ambiente refinado de boutique brasileira no período natalino com iluminação festiva dourada e caixas de presente elegantes',
-      searchIntent: 'Comercial e Tática B2B (Estratégias de vendas de Natal para lojistas)',
-      primaryKeyword: 'natal premiado lojistas como funciona',
-      secondaryKeywords: [
-        'estratégia vendas fim de ano comércio',
-        'campanha coletiva natal varejo',
-        'planos natal premiado promoclicks'
-      ],
-      breadcrumbs: [
-        { name: 'Início', path: '/' },
-        { name: 'Blog', path: '/blog/' },
-        { name: 'Estratégias Natal Premiado', path: '/blog/como-lojistas-lucram-no-natal-premiado/' }
-      ]
-    }
-  }
+  inactiveRoutes: {}
 };

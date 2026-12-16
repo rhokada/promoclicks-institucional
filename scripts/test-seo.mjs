@@ -10,6 +10,7 @@ import { SITE_CONFIG } from '../src/config/siteConfig.mjs';
 import { NATAL_PREMIADO_2026, getCampaignPhase } from '../src/config/campaignConfig.mjs';
 import { ROI_DEFAULTS, ROI_SEGMENTS, calculateRoiScenario } from '../src/config/roiCalculatorConfig.mjs';
 import { CASES_CATALOG } from '../src/config/casesConfig.mjs';
+import { BLOG_POSTS } from '../src/config/blogConfig.mjs';
 import { validateInternalHref } from './seoValidators.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -64,7 +65,10 @@ function runTests() {
   );
   const sitemap = readFileSync(join(DIST, 'sitemap.xml'), 'utf8');
   assert.equal(sitemap.includes('/regulamento/'), false, '/regulamento/ (noindex) não pode constar no sitemap.xml');
-  assert.equal(sitemap.includes('/blog/como-funciona'), false, 'Rotas inativas de blog não podem constar no sitemap.xml');
+  assert.equal(sitemap.includes('/blog/'), true, 'Hub /blog/ ativo deve constar no sitemap.xml');
+  for (const post of BLOG_POSTS) {
+    assert.equal(sitemap.includes(post.path), true, `Artigo ${post.path} deve constar no sitemap.xml`);
+  }
 
   // 4. Varredura negativa de regressões em artefatos públicos compilados
   const forbiddenPatterns = [
@@ -163,6 +167,19 @@ function runTests() {
   assert.equal(homeHtml.includes('data-promo-rotator'), true, 'Banner rotativo deve incluir atributo data-promo-rotator');
   assert.equal(homeHtml.includes('process-storyboard'), true, 'Home deve conter o novo bloco visual Como Funciona (process-storyboard)');
   assert.equal(homeHtml.includes('class="eyebrow'), false, 'Home não deve conter spans eyebrow acima dos títulos');
+  assert.equal(homeHtml.includes('id="campanhas-coletivas-destaque"'), true, 'Home deve destacar explicitamente campanhas coletivas regulamentadas');
+  assert.equal(homeHtml.includes('collective-compare-card'), true, 'Home deve exibir comparativo direto de campanha coletiva');
+
+  assert.equal(BLOG_POSTS.length, 4, 'Devem existir exatamente 4 artigos no blog');
+  for (const post of BLOG_POSTS) {
+    const postPath = join(DIST, post.outputFile);
+    assert.equal(existsSync(postPath), true, `Artigo ${post.path} deve existir em dist/`);
+    const postHtml = readFileSync(postPath, 'utf8');
+    assert.equal(postHtml.includes('"BlogPosting"'), true, `Artigo ${post.slug} deve emitir JSON-LD BlogPosting`);
+    assert.equal(postHtml.includes('article-takeaways'), true, `Artigo ${post.slug} deve conter quadro article-takeaways`);
+    assert.equal(postHtml.includes('article-toc'), true, `Artigo ${post.slug} deve conter sumário article-toc`);
+    assert.equal(postHtml.includes('article-faq'), true, `Artigo ${post.slug} deve conter FAQ article-faq`);
+  }
 
   assert.equal(CASES_CATALOG.length, 12, 'Catálogo de cases deve conter exatamente 12 marcas');
   for (const item of CASES_CATALOG) {

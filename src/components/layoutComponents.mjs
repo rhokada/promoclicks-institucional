@@ -5,12 +5,16 @@
 
 import { SITE_CONFIG } from '../config/siteConfig.mjs';
 import { NATAL_PREMIADO_2026 } from '../config/campaignConfig.mjs';
-import { CLIENT_LOGOS } from '../config/blogConfig.mjs';
+import { CLIENT_LOGOS, BLOG_POSTS } from '../config/blogConfig.mjs';
 import { CASES_CATALOG } from '../config/casesConfig.mjs';
 import { generateJsonLdForRoute } from '../seo/schemaGenerator.mjs';
 
 const CASE_LCP_MAP = Object.fromEntries(
   CASES_CATALOG.map((item) => [`/cases/${item.slug}/`, item.heroImageSlug])
+);
+
+const BLOG_LCP_MAP = Object.fromEntries(
+  BLOG_POSTS.map((post) => [post.path, post.coverImage.slug])
 );
 
 const ROUTE_LCP_IMAGES = {
@@ -23,6 +27,8 @@ const ROUTE_LCP_IMAGES = {
   '/natal-premiado/': 'natal-premiado-experiencia-varejo-sazonal',
   '/cases/': 'cases-sucesso-crescimento-comercial',
   ...CASE_LCP_MAP,
+  '/blog/': 'blog-regulamentacao-spa-compliance',
+  ...BLOG_LCP_MAP,
   '/participe/': 'participe-jornada-mobile-comprovante'
 };
 
@@ -93,7 +99,7 @@ export function renderHead(routeKey, customRoute = null) {
 
   <link rel="preload" as="image" href="/assets/images/brand/promoclicks-logo-horizontal-light.webp" type="image/webp" fetchpriority="high">${lcpPreload}
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=3.6">
+  <link rel="stylesheet" href="/assets/css/main.css?v=3.7">
   <!-- Descoberta de Agentes de IA e Catálogos de Recursos (RFC 8288, RFC 9727, ARD & llmstxt.org) -->
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Documentation">
   <link rel="api-catalog" href="/.well-known/api-catalog" type="application/linkset+json">
@@ -106,6 +112,7 @@ export function renderHead(routeKey, customRoute = null) {
 export function renderHeader(currentPath) {
   const isCurrent = (p) => p === currentPath;
   const isServicos = currentPath.startsWith('/servicos/');
+  const isBlog = currentPath.startsWith('/blog/') && currentPath !== '/blog/autor/roberto-okada/';
 
   return `<a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
   <div class="header-scroll-progress" id="header-scroll-progress" aria-hidden="true"></div>
@@ -203,13 +210,18 @@ export function renderHeader(currentPath) {
             <span>Cases</span>
           </a>
 
+          <!-- Blog -->
+          <a class="nav-link${isBlog ? ' nav-link--active' : ''}" href="/blog/" ${isBlog ? 'aria-current="page"' : ''} style="--nav-i: 6">
+            <span>Blog</span>
+          </a>
+
           <!-- Participe -->
-          <a class="nav-link${isCurrent('/participe/') ? ' nav-link--active' : ''}" href="/participe/" ${isCurrent('/participe/') ? 'aria-current="page"' : ''} style="--nav-i: 6">
+          <a class="nav-link${isCurrent('/participe/') ? ' nav-link--active' : ''}" href="/participe/" ${isCurrent('/participe/') ? 'aria-current="page"' : ''} style="--nav-i: 7">
             <span>Participe</span>
           </a>
 
           <!-- Contato -->
-          <a class="nav-link${isCurrent('/contato/') ? ' nav-link--active' : ''}" href="/contato/" ${isCurrent('/contato/') ? 'aria-current="page"' : ''} style="--nav-i: 7">
+          <a class="nav-link${isCurrent('/contato/') ? ' nav-link--active' : ''}" href="/contato/" ${isCurrent('/contato/') ? 'aria-current="page"' : ''} style="--nav-i: 8">
             <span>Contato</span>
           </a>
         </div>
@@ -374,6 +386,7 @@ export function renderFooter(currentPath = '') {
               <li><a href="/servicos/">Nossas soluções</a></li>
               <li><a href="/natal-premiado/">Natal Premiado 2026</a></li>
               <li><a href="/cases/">Cases e indicadores</a></li>
+              <li><a href="/blog/">Blog e guias SPA/MF</a></li>
               <li><a href="/participe/">Como participar</a></li>
               <li><a href="/contato/">Contato comercial</a></li>
             </ul>
