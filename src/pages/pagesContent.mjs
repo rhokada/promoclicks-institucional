@@ -22,14 +22,238 @@ import {
 
 export const BRAND_HTML = '<span class="brand-name"><span class="brand-promo">Promo</span><span class="brand-clicks">Clicks</span></span>';
 
+const SERVICE_CARD_MEDIA = {
+  'campanhas-coletivas': {
+    slug: 'servicos-coletivas-comercio-local',
+    alt: 'Galeria comercial com lojistas locais e clientes participando de campanha promocional coletiva'
+  },
+  'campanhas-exclusivas': {
+    slug: 'servicos-exclusivas-flagship-store',
+    alt: 'Loja flagship com atendimento consultivo e campanha promocional exclusiva para grande marca'
+  },
+  'inteligencia-de-dados': {
+    slug: 'servicos-dados-analytics-varejo',
+    alt: 'Painel analítico com métricas de participação, cadastro de cupons e ticket médio no varejo'
+  }
+};
+
+function renderBenefitIcon(name, { dark = false } = {}) {
+  const icons = {
+    trending: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>',
+    store: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
+    shield: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>',
+    target: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>',
+    qr: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20 14v7"/><path d="M14 20h3"/></svg>',
+    percent: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>',
+    gift: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>',
+    layers: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+    chart: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg>'
+  };
+  const cls = dark ? 'benefit-icon-badge benefit-icon-badge--dark' : 'benefit-icon-badge';
+  return `<span class="${cls}" aria-hidden="true">${icons[name] || icons.shield}</span>`;
+}
+
+export function renderRoiSimulatorSection({ isHome = false } = {}) {
+  const fmtCurrency = new Intl.NumberFormat('pt-BR', {
+    style: 'currency',
+    currency: 'BRL',
+    maximumFractionDigits: 0
+  });
+  const fmtInt = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 });
+
+  const initialSeg = ROI_SEGMENTS[0];
+  const initialCalc = calculateRoiScenario({
+    monthlyRevenue: initialSeg.monthlyRevenue,
+    averageTicket: initialSeg.averageTicket,
+    ...ROI_DEFAULTS
+  });
+
+  const segmentOptions = ROI_SEGMENTS.map(
+    (seg, idx) => `<option value="${seg.id}"${idx === 0 ? ' selected' : ''}>${seg.name}</option>`
+  ).join('\n                ');
+
+  const quickPresets = [
+    { id: 'minimercado', label: 'Minimercado' },
+    { id: 'supermercado', label: 'Supermercado' },
+    { id: 'farmacia', label: 'Farmácia' },
+    { id: 'posto-de-combustiveis', label: 'Posto' }
+  ];
+
+  const quickPresetButtons = quickPresets
+    .map(
+      (preset, idx) =>
+        `<button type="button" class="roi-preset-chip${idx === 0 ? ' is-selected' : ''}" data-roi-load="${preset.id}" aria-pressed="${idx === 0 ? 'true' : 'false'}">${preset.label}</button>`
+    )
+    .join('\n                ');
+
+  const embeddedConfig = JSON.stringify({
+    defaults: ROI_DEFAULTS,
+    segments: ROI_SEGMENTS
+  }).replace(/</g, '\\u003c');
+
+  const sectionSurface = isHome ? 'surface-warm' : 'surface-light';
+  const headingTitle = isHome
+    ? 'Simule o ROI estimado da campanha para o seu segmento'
+    : 'Simule os resultados estimados para o seu estabelecimento';
+  const headingDesc = isHome
+    ? 'Selecione um dos 24 segmentos de referência ou personalize faturamento, ticket médio e margem para projetar o impacto financeiro da campanha na sua loja.'
+    : 'Altere qualquer campo para recalcular instantaneamente em seu navegador. Nenhuma informação digitada é enviada para servidores externos.';
+  const secondaryCta = isHome
+    ? '<a href="/calculadora-roi/" class="btn btn--outline" data-track="home_roi_table_cta">Ver tabela completa dos 24 segmentos <span aria-hidden="true">→</span></a>'
+    : '<a href="/servicos/campanhas-coletivas/" class="btn btn--outline">Ver Campanhas Coletivas</a>';
+
+  return `
+    <!-- Simulador Interativo de ROI -->
+    <section class="section ${sectionSurface}" id="roi-calculator-app">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Simulador de ROI · 24 Segmentos</span>
+            <h2>${headingTitle}</h2>
+          </div>
+          <p>${headingDesc}</p>
+        </div>
+
+        <script type="application/json" id="roi-segments-data">${embeddedConfig}</script>
+
+        <div class="roi-quick-presets" role="group" aria-label="Atalhos rápidos de segmento para simulação">
+          <span class="roi-quick-presets__label">Simulação rápida:</span>
+          ${quickPresetButtons}
+        </div>
+
+        <div class="roi-layout">
+          <!-- Coluna de Entradas -->
+          <div class="roi-panel">
+            <div class="roi-panel__header">
+              <h3>Premissas da simulação</h3>
+              <button type="button" class="btn btn--outline btn--sm" id="roi-reset-btn">Restaurar padrão</button>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-field form-field--full">
+                <label for="roi-segment">Segmento comercial de referência</label>
+                <select id="roi-segment" class="form-control">
+                  ${segmentOptions}
+                  <option value="personalizado">Personalizado (valores editados manualmente)</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="roi-revenue">Faturamento mensal (R$)</label>
+                <input type="number" id="roi-revenue" class="form-control" min="0" step="1000" value="${initialSeg.monthlyRevenue}">
+              </div>
+
+              <div class="form-field">
+                <label for="roi-ticket">Ticket médio atual (R$)</label>
+                <input type="number" id="roi-ticket" class="form-control" min="1" step="1" value="${initialSeg.averageTicket}">
+              </div>
+
+              <div class="form-field">
+                <label for="roi-sales-lift">Aumento estimado de vendas (%)</label>
+                <input type="number" id="roi-sales-lift" class="form-control" min="0" step="0.5" value="${ROI_DEFAULTS.salesLiftPct}">
+              </div>
+
+              <div class="form-field">
+                <label for="roi-margin">Margem de contribuição estimada (%)</label>
+                <input type="number" id="roi-margin" class="form-control" min="0" max="100" step="1" value="${ROI_DEFAULTS.contributionMarginPct}">
+              </div>
+
+              <div class="form-field">
+                <label for="roi-plan-cost">Valor simulado do plano / ação (R$)</label>
+                <input type="number" id="roi-plan-cost" class="form-control" min="1" step="10" value="${ROI_DEFAULTS.planCost}">
+              </div>
+
+              <div class="form-field">
+                <label for="roi-ticket-activation">Transações com aumento do ticket (%)</label>
+                <input type="number" id="roi-ticket-activation" class="form-control" min="0" max="100" step="1" value="${ROI_DEFAULTS.ticketActivationPct}">
+              </div>
+
+              <div class="form-field form-field--full">
+                <label for="roi-ticket-lift">Aumento percentual no ticket médio (%)</label>
+                <input type="number" id="roi-ticket-lift" class="form-control" min="0" step="0.5" value="${ROI_DEFAULTS.ticketLiftPct}">
+              </div>
+            </div>
+
+            <p class="roi-inline-disclosure">
+              Estimativa matemática editável com premissas ilustrativas (${ROI_DEFAULTS.salesLiftPct}% de aumento de vendas, ${ROI_DEFAULTS.contributionMarginPct}% de margem e investimento simulado de ${fmtCurrency.format(ROI_DEFAULTS.planCost)}). Não constitui garantia de retorno financeiro.
+            </p>
+          </div>
+
+          <!-- Coluna de Resultados -->
+          <div class="roi-results-col">
+            <div class="roi-results-card roi-results-card--primary">
+              <span class="roi-card-eyebrow">Bloco 1 · Impacto Principal</span>
+              <h3>Impacto estimado em vendas e ROI</h3>
+
+              <div class="roi-highlight-box">
+                <span class="roi-highlight-label">ROI Estimado sobre o Investimento</span>
+                <strong class="roi-highlight-value" id="roi-out-roi-pct">${fmtInt.format(Math.round(initialCalc.roiPct))}%</strong>
+              </div>
+
+              <div class="roi-kpi-grid">
+                <div class="roi-kpi-item">
+                  <span class="roi-kpi-label">Aumento de faturamento</span>
+                  <strong class="roi-kpi-val" id="roi-out-revenue-increase">${fmtCurrency.format(initialCalc.revenueIncrease)}</strong>
+                </div>
+                <div class="roi-kpi-item">
+                  <span class="roi-kpi-label">Margem extra estimada</span>
+                  <strong class="roi-kpi-val" id="roi-out-extra-margin">${fmtCurrency.format(initialCalc.extraMargin)}</strong>
+                </div>
+                <div class="roi-kpi-item">
+                  <span class="roi-kpi-label">Investimento simulado</span>
+                  <strong class="roi-kpi-val" id="roi-out-plan-cost">${fmtCurrency.format(initialCalc.planCost)}</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="roi-results-card">
+              <span class="roi-card-eyebrow roi-card-eyebrow--dark">Bloco 2 · Alavanca no Caixa</span>
+              <h3>Impacto adicional no ticket médio</h3>
+
+              <div class="roi-kpi-grid roi-kpi-grid--2">
+                <div class="roi-kpi-item roi-kpi-item--light">
+                  <span class="roi-kpi-label roi-kpi-label--dark">Qtd média de transações</span>
+                  <strong class="roi-kpi-val roi-kpi-val--dark" id="roi-out-transactions">${fmtInt.format(Math.round(initialCalc.avgTransactions))}</strong>
+                </div>
+                <div class="roi-kpi-item roi-kpi-item--light">
+                  <span class="roi-kpi-label roi-kpi-label--dark">Transações com aumento do ticket</span>
+                  <strong class="roi-kpi-val roi-kpi-val--dark" id="roi-out-ticket-activated">${fmtInt.format(Math.round(initialCalc.ticketActivatedTransactions))}</strong>
+                </div>
+                <div class="roi-kpi-item roi-kpi-item--light">
+                  <span class="roi-kpi-label roi-kpi-label--dark">Valor médio de incremento</span>
+                  <strong class="roi-kpi-val roi-kpi-val--dark" id="roi-out-ticket-increment">${fmtCurrency.format(initialCalc.ticketAvgIncrement)}</strong>
+                </div>
+                <div class="roi-kpi-item roi-kpi-item--light">
+                  <span class="roi-kpi-label roi-kpi-label--dark">Aumento extra no faturamento</span>
+                  <strong class="roi-kpi-val roi-kpi-val--dark" id="roi-out-ticket-extra-rev">${fmtCurrency.format(initialCalc.ticketExtraRevenue)}</strong>
+                </div>
+              </div>
+
+              <p class="roi-combined-note">
+                Soma ilustrativa de vendas + ticket médio: <strong id="roi-out-total-combined">${fmtCurrency.format(initialCalc.totalCombinedRevenueIncrease)}</strong>/mês.
+              </p>
+            </div>
+
+            <div class="cta-group">
+              <a href="/contato/?perfil=Lojista&amp;assunto=Campanha+Coletiva" class="btn btn--primary" data-track="roi_cta_contato">
+                Solicitar proposta para minha loja <span aria-hidden="true">→</span>
+              </a>
+              ${secondaryCta}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>`;
+}
+
 export function getHomeContent() {
   const h1 = SITE_CONFIG.routes['/'].h1;
   return `
-    <!-- Hero Principal (Superfície Escura — Governança e Inteligência) -->
-    <section class="hero-section">
-      <div class="container hero-grid">
-        <div>
-          <span class="eyebrow">Promoções Regulamentadas SPA/MF · Campanhas Coletivas e Exclusivas</span>
+    <!-- Hero Principal Centralizado (Superfície Escura — Governança e Inteligência) -->
+    <section class="hero-section hero-section--centered">
+      <div class="container hero-centered-stack">
+        <div class="hero-centered-copy">
+          <span class="eyebrow eyebrow--centered">Promoções Regulamentadas SPA/MF · Campanhas Coletivas e Exclusivas</span>
           <h1>${h1}</h1>
           <p class="lead">
             A PromoClicks planeja e opera campanhas promocionais para lojas, redes de varejo, marcas e indústrias em todo o Brasil.
@@ -37,7 +261,7 @@ export function getHomeContent() {
           <p class="lead">
             Sua empresa pode compartilhar custos em uma campanha coletiva ou criar uma ação exclusiva. A equipe cuida do regulamento, da tecnologia de participação e da validação dos comprovantes.
           </p>
-          <div class="cta-group">
+          <div class="cta-group cta-group--centered">
             <a href="/contato/?perfil=Lojista&amp;assunto=Campanha+Coletiva" class="btn btn--primary" data-track="hero_cta_primary" data-track-label="Home Hero: Planejar uma campanha">
               Planejar uma campanha <span aria-hidden="true">→</span>
             </a>
@@ -45,27 +269,39 @@ export function getHomeContent() {
               Participar de uma promoção (Natal Premiado 2026)
             </a>
           </div>
-          <div class="trust-strip" role="list" aria-label="Pilares estratégicos da PromoClicks">
-            <div class="trust-pill" role="listitem">
+        </div>
+
+        <div class="trust-strip trust-strip--centered" role="list" aria-label="Pilares estratégicos da PromoClicks">
+          <div class="trust-pill trust-pill--icon" role="listitem">
+            ${renderBenefitIcon('trending', { dark: true })}
+            <div>
               <strong>Foco em Receita e Giro</strong>
               <span>Mecânicas atreladas a compras reais e aumento de ticket médio</span>
             </div>
-            <div class="trust-pill" role="listitem">
+          </div>
+          <div class="trust-pill trust-pill--icon" role="listitem">
+            ${renderBenefitIcon('store', { dark: true })}
+            <div>
               <strong>Com a Cara do seu Negócio</strong>
               <span>Página customizada da sua loja, QR Code próprio e materiais personalizados</span>
             </div>
-            <div class="trust-pill" role="listitem">
+          </div>
+          <div class="trust-pill trust-pill--icon" role="listitem">
+            ${renderBenefitIcon('shield', { dark: true })}
+            <div>
               <strong>Segurança e Legalidade</strong>
               <span>Campanhas legalizadas e autorizadas perante a SPA/MF com gestão documental completa</span>
             </div>
           </div>
         </div>
-        <div>
+
+        <div class="hero-visual-stage">
           ${renderResponsiveImage({
             slug: 'hero-varejo-inteligencia-promocional',
             alt: 'Ambiente de varejo moderno com cliente interagindo via smartphone no ponto de venda após realizar compra elegível',
             priority: true,
-            lightCard: false
+            lightCard: false,
+            sizes: '(max-width: 920px) 100vw, 960px'
           })}
         </div>
       </div>
@@ -92,17 +328,28 @@ export function getHomeContent() {
 
         <div class="cards-grid cards-grid--3">
           ${SITE_CONFIG.serviceItems
-            .map(
-              (srv) => `
+            .map((srv) => {
+              const media = SERVICE_CARD_MEDIA[srv.slug];
+              const mediaHtml = media
+                ? `<div class="card-media">${renderResponsiveImage({
+                    slug: media.slug,
+                    alt: media.alt,
+                    priority: false,
+                    lightCard: true,
+                    sizes: '(max-width: 640px) 100vw, (max-width: 960px) 50vw, 33vw'
+                  })}</div>`
+                : '';
+              return `
           <article class="card ${srv.featured ? 'card--featured' : ''}">
+            ${mediaHtml}
             <span class="card-num">${srv.num} · ${srv.shortTitle}</span>
             <h3>${srv.title}</h3>
             <p>${srv.summary}</p>
             <a class="card-link" href="${srv.path}" data-track="service_card_click" data-track-label="${srv.title}">
               ${srv.ctaLabel} <span aria-hidden="true">→</span>
             </a>
-          </article>`
-            )
+          </article>`;
+            })
             .join('')}
         </div>
 
@@ -112,7 +359,7 @@ export function getHomeContent() {
       </div>
     </section>
 
-    <!-- Proposta de Valor e Pilares de Execução (Posicionada após Soluções para equilíbrio de portfólio) -->
+    <!-- Proposta de Valor e Pilares de Execução -->
     <section class="section surface-warm">
       <div class="container">
         <div class="section-header">
@@ -127,24 +374,72 @@ export function getHomeContent() {
 
         <div class="cards-grid cards-grid--4">
           <article class="card">
-            <span class="card-num">01 · Estratégia</span>
+            <div class="card-head-row">
+              ${renderBenefitIcon('target')}
+              <span class="card-num">01 · Estratégia</span>
+            </div>
             <h3>Estímulo real à compra</h3>
             <p>Criamos um motivo concreto para o consumidor escolher o seu estabelecimento, antecipar decisões de compra e elevar o ticket médio por comprovante fiscal.</p>
           </article>
           <article class="card">
-            <span class="card-num">02 · Identidade</span>
+            <div class="card-head-row">
+              ${renderBenefitIcon('qr')}
+              <span class="card-num">02 · Identidade</span>
+            </div>
             <h3>Com a cara da sua loja</h3>
             <p>Sua empresa ganha uma página exclusiva da campanha (ex.: <code>natalpremiado.promoclicks.com.br/SUALOJA</code>), materiais personalizados e QR Code próprio.</p>
           </article>
           <article class="card">
-            <span class="card-num">03 · Acessibilidade</span>
+            <div class="card-head-row">
+              ${renderBenefitIcon('percent')}
+              <span class="card-num">03 · Acessibilidade</span>
+            </div>
             <h3>Excelente relação custo-benefício e alto alcance</h3>
             <p>Custos legais, impostos e burocracia são rateados entre os participantes, com investimento menor que o valor do próprio prêmio.</p>
           </article>
           <article class="card">
-            <span class="card-num">04 · Governança</span>
+            <div class="card-head-row">
+              ${renderBenefitIcon('shield')}
+              <span class="card-num">04 · Governança</span>
+            </div>
             <h3>100% de conformidade legal</h3>
             <p>Processos homologados perante a SPA (Secretaria de Prêmios e Apostas do Ministério da Fazenda), garantindo total tranquilidade jurídica para o seu negócio.</p>
+          </article>
+        </div>
+
+        <div class="editorial-duo-grid">
+          <article class="editorial-visual-card">
+            <div class="card-media">
+              ${renderResponsiveImage({
+                slug: 'blog-gamificacao-pdv-ticket-medio',
+                alt: 'Consumidor realizando registro promocional via smartphone no ponto de venda com incentivo de ticket médio',
+                priority: false,
+                lightCard: true,
+                sizes: '(max-width: 768px) 100vw, 50vw'
+              })}
+            </div>
+            <div class="editorial-visual-card__body">
+              <span class="card-num">No Ponto de Venda · Conversão e Recompra</span>
+              <h3>Experiência sem atrito que estimula o aumento do ticket médio</h3>
+              <p>O cliente escaneia o QR Code da sua loja no checkout, envia a foto do comprovante fiscal e passa a preferir o seu estabelecimento nas compras seguintes.</p>
+            </div>
+          </article>
+
+          <article class="editorial-visual-card">
+            <div class="card-media">
+              ${renderResponsiveImage({
+                slug: 'blog-regulamentacao-spa-compliance',
+                alt: 'Documentação e governança regulatória de promoções comerciais autorizadas pela SPA/MF',
+                priority: false,
+                lightCard: true,
+                sizes: '(max-width: 768px) 100vw, 50vw'
+              })}
+            </div>
+            <div class="editorial-visual-card__body">
+              <span class="card-num">Segurança Jurídica · SPA / Ministério da Fazenda</span>
+              <h3>Auditoria completa de cupons e respaldo legal de ponta a ponta</h3>
+              <p>Assumimos redação do regulamento, protocolo perante a SPA/MF, validação antifraude dos documentos fiscais e prestação de contas final da campanha.</p>
+            </div>
           </article>
         </div>
       </div>
@@ -169,11 +464,13 @@ export function getHomeContent() {
           <a href="/contato/?perfil=Lojista&amp;assunto=Campanha+Coletiva" class="btn btn--primary" data-track="hiw_visual_cta">
             Planejar campanha para minha empresa <span aria-hidden="true">→</span>
           </a>
-          <a href="/calculadora-roi/" class="btn btn--outline" data-track="hiw_roi_cta">Simular ROI da minha loja →</a>
+          <a href="#roi-calculator-app" class="btn btn--outline" data-track="hiw_roi_cta">Simular ROI da minha loja ↓</a>
           <a href="/natal-premiado/" class="btn btn--outline">Ver campanha Natal Premiado 2026</a>
         </div>
       </div>
     </section>
+
+    ${renderRoiSimulatorSection({ isHome: true })}
 
     <!-- Destaque Comercial: Campanha Natal Premiado 2026 -->
     <section class="section surface-dark">
@@ -222,7 +519,19 @@ export function getHomeContent() {
 
         <div class="cards-grid cards-grid--2">
           <article class="card card--featured">
-            <span class="card-num">Perfil B2B · Estabelecimentos, Indústrias e Marcas</span>
+            <div class="card-media card-media--compact">
+              ${renderResponsiveImage({
+                slug: 'blog-campanhas-coletivas-vs-exclusivas',
+                alt: 'Gestores de varejo e indústria avaliando formatos de campanha promocional coletiva e exclusiva',
+                priority: false,
+                lightCard: true,
+                sizes: '(max-width: 768px) 100vw, 50vw'
+              })}
+            </div>
+            <div class="card-head-row">
+              ${renderBenefitIcon('store')}
+              <span class="card-num">Perfil B2B · Estabelecimentos, Indústrias e Marcas</span>
+            </div>
             <h3>Sou Lojista, Gestor Comercial ou Indústria</h3>
             <p>
               Quero planejar uma próxima campanha coletiva compartilhada ou estruturar uma promoção comercial exclusiva sob medida para minha loja, rede ou indústria.
@@ -236,7 +545,19 @@ export function getHomeContent() {
           </article>
 
           <article class="card">
-            <span class="card-num">Perfil B2C · Clientes das 14 Empresas Participantes</span>
+            <div class="card-media card-media--compact">
+              ${renderResponsiveImage({
+                slug: 'participe-jornada-mobile-comprovante',
+                alt: 'Consumidor fotografando cupom fiscal pelo celular para cadastrar participação em promoção',
+                priority: false,
+                lightCard: true,
+                sizes: '(max-width: 768px) 100vw, 50vw'
+              })}
+            </div>
+            <div class="card-head-row">
+              ${renderBenefitIcon('gift')}
+              <span class="card-num">Perfil B2C · Clientes das 14 Empresas Participantes</span>
+            </div>
             <h3>Sou Consumidor Participante</h3>
             <p>
               Realizei uma compra a partir de ${NATAL_PREMIADO_2026.rules.minimumPurchaseValue} em uma empresa participante e quero cadastrar meu comprovante fiscal ou consultar o regulamento (${NATAL_PREMIADO_2026.certificateFull}).
@@ -423,19 +744,64 @@ export function getQuemSomosContent() {
 
         <div class="cards-grid cards-grid--3">
           <article class="card">
-            <span class="card-num">Camada 01 · Ponto de Venda</span>
+            <div class="card-head-row">
+              ${renderBenefitIcon('qr')}
+              <span class="card-num">Camada 01 · Ponto de Venda</span>
+            </div>
             <h3>Identificação imediata por loja</h3>
             <p>Cada estabelecimento participante conta com página customizada (ex.: <code>natalpremiado.promoclicks.com.br/SUALOJA</code>) e QR Code próprio, facilitando a divulgação no balcão e nas redes sociais.</p>
           </article>
           <article class="card">
-            <span class="card-num">Camada 02 · Ambiente Digital</span>
+            <div class="card-head-row">
+              ${renderBenefitIcon('gift')}
+              <span class="card-num">Camada 02 · Ambiente Digital</span>
+            </div>
             <h3>Captação fluida via mobile</h3>
             <p>O consumidor realiza o cadastro e o envio do comprovante fiscal diretamente pelo smartphone, sem filas na loja e com regras de participação apresentadas de forma transparente.</p>
           </article>
           <article class="card">
-            <span class="card-num">Camada 03 · Gestão e Leitura</span>
+            <div class="card-head-row">
+              ${renderBenefitIcon('shield')}
+              <span class="card-num">Camada 03 · Gestão e Leitura</span>
+            </div>
             <h3>Acompanhamento e conformidade</h3>
             <p>Monitoramos os registros de participação, validamos os critérios previstos no regulamento e entregamos conformidade e segurança jurídica do início ao fim.</p>
+          </article>
+        </div>
+
+        <div class="editorial-duo-grid">
+          <article class="editorial-visual-card">
+            <div class="card-media">
+              ${renderResponsiveImage({
+                slug: 'cases-sucesso-crescimento-comercial',
+                alt: 'Equipe de varejo acompanhando crescimento comercial e indicadores de campanhas em operação',
+                priority: false,
+                lightCard: true,
+                sizes: '(max-width: 768px) 100vw, 50vw'
+              })}
+            </div>
+            <div class="editorial-visual-card__body">
+              <span class="card-num">Histórico de Mercado · Varejo e Indústria</span>
+              <h3>Escala operacional validada em grandes campanhas nacionais</h3>
+              <p>Conheça as operações já conduzidas com marcas líderes em alimentos, varejo farmacêutico e bens de consumo.</p>
+            </div>
+          </article>
+
+          <article class="editorial-visual-card">
+            <div class="card-media">
+              ${renderResponsiveImage({
+                slug: 'blog-regulamentacao-spa-compliance',
+                alt: 'Processo regulatório e prestação de contas em conformidade com a SPA/MF',
+                priority: false,
+                lightCard: true,
+                sizes: '(max-width: 768px) 100vw, 50vw'
+              })}
+            </div>
+            <div class="editorial-visual-card__body">
+              <span class="card-num">Compliance · Lei nº 5.768/71 e SPA/MF</span>
+              <h3>Governança jurídica integral em todas as frentes</h3>
+              <p>Da elaboração do regulamento oficial à validação dos comprovantes fiscais e entrega dos prêmios com total transparência.</p>
+            </div>
           </article>
         </div>
 
@@ -491,6 +857,15 @@ export function getServicosContent() {
 
         <div class="cards-grid cards-grid--3">
           <article class="card card--featured">
+            <div class="card-media">
+              ${renderResponsiveImage({
+                slug: 'servicos-coletivas-comercio-local',
+                alt: 'Galeria comercial com lojistas locais em campanha coletiva',
+                priority: false,
+                lightCard: true,
+                sizes: '(max-width: 640px) 100vw, (max-width: 960px) 50vw, 33vw'
+              })}
+            </div>
             <span class="card-num">01 · Adesão Compartilhada</span>
             <h3>Campanhas Coletivas</h3>
             <p>
@@ -506,6 +881,15 @@ export function getServicosContent() {
           </article>
 
           <article class="card">
+            <div class="card-media">
+              ${renderResponsiveImage({
+                slug: 'servicos-exclusivas-flagship-store',
+                alt: 'Loja flagship com campanha promocional exclusiva sob medida',
+                priority: false,
+                lightCard: true,
+                sizes: '(max-width: 640px) 100vw, (max-width: 960px) 50vw, 33vw'
+              })}
+            </div>
             <span class="card-num">02 · Projeto Sob Medida</span>
             <h3>Campanhas Exclusivas para Marcas e Indústrias</h3>
             <p>
@@ -521,6 +905,15 @@ export function getServicosContent() {
           </article>
 
           <article class="card">
+            <div class="card-media">
+              ${renderResponsiveImage({
+                slug: 'servicos-dados-analytics-varejo',
+                alt: 'Painel de inteligência de dados promocionais no varejo',
+                priority: false,
+                lightCard: true,
+                sizes: '(max-width: 640px) 100vw, (max-width: 960px) 50vw, 33vw'
+              })}
+            </div>
             <span class="card-num">03 · Inovação PromoClicks</span>
             <h3>Campanhas Inovadoras PromoClicks</h3>
             <p>
@@ -644,19 +1037,64 @@ export function getServicoColetivasContent() {
 
         <div class="cards-grid cards-grid--3">
           <article class="card">
-            <span class="card-num">Vantagem 01</span>
+            <div class="card-head-row">
+              ${renderBenefitIcon('percent')}
+              <span class="card-num">Vantagem 01</span>
+            </div>
             <h3>Investimento menor que o prêmio</h3>
             <p>Custos legais, impostos, burocracia e premiação são rateados entre os participantes. Na edição Natal Premiado 2026, por exemplo, a estrutura atende 14 estabelecimentos participantes com premiação principal em <span class="badge-prize">Cartão Pré-Pago de ${NATAL_PREMIADO_2026.prizes.mainPrizeValue}</span> (sem saque ou transferência).</p>
           </article>
           <article class="card">
-            <span class="card-num">Vantagem 02</span>
+            <div class="card-head-row">
+              ${renderBenefitIcon('qr')}
+              <span class="card-num">Vantagem 02</span>
+            </div>
             <h3>Identidade visual e QR Code exclusivo</h3>
             <p>Seu estabelecimento recebe identidade visual própria, página exclusiva dentro do portal (<code>natalpremiado.promoclicks.com.br/SUALOJA</code>) e QR Code individual para o balcão.</p>
           </article>
           <article class="card">
-            <span class="card-num">Vantagem 03</span>
+            <div class="card-head-row">
+              ${renderBenefitIcon('shield')}
+              <span class="card-num">Vantagem 03</span>
+            </div>
             <h3>Total legalidade perante a SPA/MF</h3>
             <p>A ${BRAND_HTML} cuida de todo o processo regulatório junto à Secretaria de Prêmios e Apostas do Ministério da Fazenda (a exemplo do ${NATAL_PREMIADO_2026.certificateFull}), protegendo sua operação contra irregularidades.</p>
+          </article>
+        </div>
+
+        <div class="editorial-duo-grid">
+          <article class="editorial-visual-card">
+            <div class="card-media">
+              ${renderResponsiveImage({
+                slug: 'blog-natal-premiado-estrategia-lojistas',
+                alt: 'Vitrine decorada de fim de ano em campanha coletiva para atração de clientes no varejo',
+                priority: false,
+                lightCard: true,
+                sizes: '(max-width: 768px) 100vw, 50vw'
+              })}
+            </div>
+            <div class="editorial-visual-card__body">
+              <span class="card-num">Calendário Varejo · Campanhas Sazonais</span>
+              <h3>Atração qualificada no ponto de venda físico e digital</h3>
+              <p>Campanhas sazonais coletivas elevam o fluxo de loja e estimulam compras de maior valor para acumular números da sorte.</p>
+            </div>
+          </article>
+
+          <article class="editorial-visual-card">
+            <div class="card-media">
+              ${renderResponsiveImage({
+                slug: 'blog-gamificacao-pdv-ticket-medio',
+                alt: 'Consumidor utilizando QR Code de promoção no balcão da loja após realizar compra',
+                priority: false,
+                lightCard: true,
+                sizes: '(max-width: 768px) 100vw, 50vw'
+              })}
+            </div>
+            <div class="editorial-visual-card__body">
+              <span class="card-num">Ativação Mobile · Sem Atrito no Caixa</span>
+              <h3>Cadastro instantâneo do comprovante direto pelo celular</h3>
+              <p>Seus atendentes não perdem tempo no caixa: o cliente aponta a câmera para o QR Code da sua loja e conclui o cadastro sozinho.</p>
+            </div>
           </article>
         </div>
       </div>
@@ -736,22 +1174,34 @@ export function getServicoExclusivasContent() {
 
         <div class="cards-grid cards-grid--4">
           <article class="card">
-            <span class="card-num">Etapa 01 · Estratégia</span>
+            <div class="card-head-row">
+              ${renderBenefitIcon('target')}
+              <span class="card-num">Etapa 01 · Estratégia</span>
+            </div>
             <h3>Modelos inovadores e exclusivos</h3>
             <p>Criamos dinâmicas de participação customizadas para produtos aceleradores, ticket médio e sell-out de indústrias e redes em múltiplos pontos de venda.</p>
           </article>
           <article class="card">
-            <span class="card-num">Etapa 02 · Governança</span>
+            <div class="card-head-row">
+              ${renderBenefitIcon('shield')}
+              <span class="card-num">Etapa 02 · Governança</span>
+            </div>
             <h3>Homologação integral SPA/MF</h3>
             <p>Conduzimos todo o processo regulatório perante a Secretaria de Prêmios e Apostas do Ministério da Fazenda, da submissão inicial à prestação final de contas.</p>
           </article>
           <article class="card">
-            <span class="card-num">Etapa 03 · Tecnologia</span>
+            <div class="card-head-row">
+              ${renderBenefitIcon('layers')}
+              <span class="card-num">Etapa 03 · Tecnologia</span>
+            </div>
             <h3>Hotsite e jornada dedicados</h3>
             <p>Disponibilizamos ambiente digital responsivo com a identidade visual da sua marca ou indústria para cadastro de participantes e upload de notas fiscais.</p>
           </article>
           <article class="card">
-            <span class="card-num">Etapa 04 · Resultados</span>
+            <div class="card-head-row">
+              ${renderBenefitIcon('chart')}
+              <span class="card-num">Etapa 04 · Resultados</span>
+            </div>
             <h3>Apuração e metas avançadas</h3>
             <p>Validamos os ganhadores com base no sorteio oficial e consolidamos os indicadores de adesão para orientar futuras decisões de expansão e recompra.</p>
           </article>
@@ -2399,17 +2849,6 @@ export function getCalculadoraRoiContent() {
   });
   const fmtInt = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 });
 
-  const initialSeg = ROI_SEGMENTS[0];
-  const initialCalc = calculateRoiScenario({
-    monthlyRevenue: initialSeg.monthlyRevenue,
-    averageTicket: initialSeg.averageTicket,
-    ...ROI_DEFAULTS
-  });
-
-  const segmentOptions = ROI_SEGMENTS.map(
-    (seg, idx) => `<option value="${seg.id}"${idx === 0 ? ' selected' : ''}>${seg.name}</option>`
-  ).join('\n                ');
-
   const tableRows = ROI_SEGMENTS.map((seg) => {
     const r = calculateRoiScenario({
       monthlyRevenue: seg.monthlyRevenue,
@@ -2429,15 +2868,10 @@ export function getCalculadoraRoiContent() {
                   <td>${fmtCurrency.format(r.ticketAvgIncrement)}</td>
                   <td>${fmtCurrency.format(r.ticketExtraRevenue)}</td>
                   <td>
-                    <button type="button" class="roi-load-btn" data-roi-load="${seg.id}">Simular</button>
+                    <button type="button" class="roi-load-btn" data-roi-load="${seg.id}" data-roi-scroll="true">Simular</button>
                   </td>
                 </tr>`;
   }).join('\n                ');
-
-  const embeddedConfig = JSON.stringify({
-    defaults: ROI_DEFAULTS,
-    segments: ROI_SEGMENTS
-  }).replace(/</g, '\\u003c');
 
   return `
     <!-- Hero Calculadora de ROI -->
@@ -2455,140 +2889,7 @@ export function getCalculadoraRoiContent() {
       </div>
     </section>
 
-    <!-- Simulador Interativo -->
-    <section class="section surface-light" id="roi-calculator-app">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="eyebrow">Simulação Interativa Editável</span>
-            <h2>Simule os resultados estimados para o seu estabelecimento</h2>
-          </div>
-          <p>
-            Altere qualquer campo para recalcular instantaneamente em seu navegador. Nenhuma informação digitada é enviada para servidores externos.
-          </p>
-        </div>
-
-        <script type="application/json" id="roi-segments-data">${embeddedConfig}</script>
-
-        <div class="roi-layout">
-          <!-- Coluna de Entradas -->
-          <div class="roi-panel">
-            <div class="roi-panel__header">
-              <h3>Premissas da simulação</h3>
-              <button type="button" class="btn btn--outline btn--sm" id="roi-reset-btn">Restaurar padrão</button>
-            </div>
-
-            <div class="form-grid">
-              <div class="form-field form-field--full">
-                <label for="roi-segment">Segmento comercial de referência</label>
-                <select id="roi-segment" class="form-control">
-                  ${segmentOptions}
-                  <option value="personalizado">Personalizado (valores editados manualmente)</option>
-                </select>
-              </div>
-
-              <div class="form-field">
-                <label for="roi-revenue">Faturamento mensal (R$)</label>
-                <input type="number" id="roi-revenue" class="form-control" min="0" step="1000" value="${initialSeg.monthlyRevenue}">
-              </div>
-
-              <div class="form-field">
-                <label for="roi-ticket">Ticket médio atual (R$)</label>
-                <input type="number" id="roi-ticket" class="form-control" min="1" step="1" value="${initialSeg.averageTicket}">
-              </div>
-
-              <div class="form-field">
-                <label for="roi-sales-lift">Aumento estimado de vendas (%)</label>
-                <input type="number" id="roi-sales-lift" class="form-control" min="0" step="0.5" value="${ROI_DEFAULTS.salesLiftPct}">
-              </div>
-
-              <div class="form-field">
-                <label for="roi-margin">Margem de contribuição estimada (%)</label>
-                <input type="number" id="roi-margin" class="form-control" min="0" max="100" step="1" value="${ROI_DEFAULTS.contributionMarginPct}">
-              </div>
-
-              <div class="form-field">
-                <label for="roi-plan-cost">Valor simulado do plano / ação (R$)</label>
-                <input type="number" id="roi-plan-cost" class="form-control" min="1" step="10" value="${ROI_DEFAULTS.planCost}">
-              </div>
-
-              <div class="form-field">
-                <label for="roi-ticket-activation">Transações com aumento do ticket (%)</label>
-                <input type="number" id="roi-ticket-activation" class="form-control" min="0" max="100" step="1" value="${ROI_DEFAULTS.ticketActivationPct}">
-              </div>
-
-              <div class="form-field form-field--full">
-                <label for="roi-ticket-lift">Aumento percentual no ticket médio (%)</label>
-                <input type="number" id="roi-ticket-lift" class="form-control" min="0" step="0.5" value="${ROI_DEFAULTS.ticketLiftPct}">
-              </div>
-            </div>
-          </div>
-
-          <!-- Coluna de Resultados -->
-          <div class="roi-results-col">
-            <div class="roi-results-card roi-results-card--primary">
-              <span class="roi-card-eyebrow">Bloco 1 · Impacto Principal</span>
-              <h3>Impacto estimado em vendas e ROI</h3>
-
-              <div class="roi-highlight-box">
-                <span class="roi-highlight-label">ROI Estimado sobre o Investimento</span>
-                <strong class="roi-highlight-value" id="roi-out-roi-pct">${fmtInt.format(Math.round(initialCalc.roiPct))}%</strong>
-              </div>
-
-              <div class="roi-kpi-grid">
-                <div class="roi-kpi-item">
-                  <span class="roi-kpi-label">Aumento de faturamento</span>
-                  <strong class="roi-kpi-val" id="roi-out-revenue-increase">${fmtCurrency.format(initialCalc.revenueIncrease)}</strong>
-                </div>
-                <div class="roi-kpi-item">
-                  <span class="roi-kpi-label">Margem extra estimada</span>
-                  <strong class="roi-kpi-val" id="roi-out-extra-margin">${fmtCurrency.format(initialCalc.extraMargin)}</strong>
-                </div>
-                <div class="roi-kpi-item">
-                  <span class="roi-kpi-label">Investimento simulado</span>
-                  <strong class="roi-kpi-val" id="roi-out-plan-cost">${fmtCurrency.format(initialCalc.planCost)}</strong>
-                </div>
-              </div>
-            </div>
-
-            <div class="roi-results-card">
-              <span class="roi-card-eyebrow roi-card-eyebrow--dark">Bloco 2 · Alavanca no Caixa</span>
-              <h3>Impacto adicional no ticket médio</h3>
-
-              <div class="roi-kpi-grid roi-kpi-grid--2">
-                <div class="roi-kpi-item roi-kpi-item--light">
-                  <span class="roi-kpi-label roi-kpi-label--dark">Qtd média de transações</span>
-                  <strong class="roi-kpi-val roi-kpi-val--dark" id="roi-out-transactions">${fmtInt.format(Math.round(initialCalc.avgTransactions))}</strong>
-                </div>
-                <div class="roi-kpi-item roi-kpi-item--light">
-                  <span class="roi-kpi-label roi-kpi-label--dark">Transações com aumento do ticket</span>
-                  <strong class="roi-kpi-val roi-kpi-val--dark" id="roi-out-ticket-activated">${fmtInt.format(Math.round(initialCalc.ticketActivatedTransactions))}</strong>
-                </div>
-                <div class="roi-kpi-item roi-kpi-item--light">
-                  <span class="roi-kpi-label roi-kpi-label--dark">Valor médio de incremento</span>
-                  <strong class="roi-kpi-val roi-kpi-val--dark" id="roi-out-ticket-increment">${fmtCurrency.format(initialCalc.ticketAvgIncrement)}</strong>
-                </div>
-                <div class="roi-kpi-item roi-kpi-item--light">
-                  <span class="roi-kpi-label roi-kpi-label--dark">Aumento extra no faturamento</span>
-                  <strong class="roi-kpi-val roi-kpi-val--dark" id="roi-out-ticket-extra-rev">${fmtCurrency.format(initialCalc.ticketExtraRevenue)}</strong>
-                </div>
-              </div>
-
-              <p class="roi-combined-note">
-                Soma ilustrativa de vendas + ticket médio: <strong id="roi-out-total-combined">${fmtCurrency.format(initialCalc.totalCombinedRevenueIncrease)}</strong>/mês.
-              </p>
-            </div>
-
-            <div class="cta-group">
-              <a href="/contato/?perfil=Lojista&amp;assunto=Campanha+Coletiva" class="btn btn--primary" data-track="roi_cta_contato">
-                Solicitar proposta para minha loja <span aria-hidden="true">→</span>
-              </a>
-              <a href="/servicos/campanhas-coletivas/" class="btn btn--outline">Ver Campanhas Coletivas</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+    ${renderRoiSimulatorSection({ isHome: false })}
 
     <!-- Tabela Completa dos 24 Segmentos -->
     <section class="section surface-warm">

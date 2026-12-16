@@ -1,6 +1,6 @@
 /**
  * PromoClicks — Calculadora Interativa de ROI (Frontend Progressivo)
- * Carregado exclusivamente na rota /calculadora-roi/.
+ * Carregada na Home (/) e em /calculadora-roi/.
  */
 (() => {
   'use strict';
@@ -84,12 +84,23 @@
     if (outTotalCombined) outTotalCombined.textContent = fmtCurrency.format(totalCombined);
   }
 
+  const presetButtons = Array.from(document.querySelectorAll('.roi-preset-chip[data-roi-load]'));
+
+  function syncPresetChips(activeId) {
+    presetButtons.forEach((btn) => {
+      const isMatch = Boolean(activeId) && btn.getAttribute('data-roi-load') === activeId;
+      btn.classList.toggle('is-selected', isMatch);
+      btn.setAttribute('aria-pressed', String(isMatch));
+    });
+  }
+
   function loadSegment(segId, scrollToApp = false) {
     const seg = segmentsById.get(segId);
     if (!seg) return;
     if (elSegment) elSegment.value = seg.id;
     if (elRevenue) elRevenue.value = String(seg.monthlyRevenue);
     if (elTicket) elTicket.value = String(seg.averageTicket);
+    syncPresetChips(seg.id);
     recalculate();
 
     if (window.PromoClicksAnalytics && typeof window.PromoClicksAnalytics.track === 'function') {
@@ -112,8 +123,9 @@
   [elRevenue, elTicket, elSalesLift, elMargin, elPlan, elTicketAct, elTicketLift].forEach((input) => {
     if (!input) return;
     input.addEventListener('input', () => {
-      if ((input === elRevenue || input === elTicket) && elSegment) {
-        elSegment.value = 'personalizado';
+      if (input === elRevenue || input === elTicket) {
+        if (elSegment) elSegment.value = 'personalizado';
+        syncPresetChips(null);
       }
       recalculate();
     });
@@ -142,9 +154,13 @@
 
   document.querySelectorAll('[data-roi-load]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      loadSegment(btn.getAttribute('data-roi-load'), true);
+      const shouldScroll = btn.getAttribute('data-roi-scroll') === 'true';
+      loadSegment(btn.getAttribute('data-roi-load'), shouldScroll);
     });
   });
 
+  if (elSegment && elSegment.value) {
+    syncPresetChips(elSegment.value);
+  }
   recalculate();
 })();

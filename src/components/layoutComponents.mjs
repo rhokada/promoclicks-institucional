@@ -90,7 +90,7 @@ export function renderHead(routeKey, customRoute = null) {
 
   <link rel="preload" as="image" href="/assets/images/brand/promoclicks-logo-horizontal-light.webp" type="image/webp" fetchpriority="high">${lcpPreload}
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=3.3">
+  <link rel="stylesheet" href="/assets/css/main.css?v=3.4">
   <!-- Descoberta de Agentes de IA e Catálogos de Recursos (RFC 8288, RFC 9727, ARD & llmstxt.org) -->
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Documentation">
   <link rel="api-catalog" href="/.well-known/api-catalog" type="application/linkset+json">
@@ -342,8 +342,8 @@ export function renderClientLogosTrustStrip({
 }
 
 export function renderFooter(currentPath = '') {
-  const roiScriptTag = currentPath === '/calculadora-roi/'
-    ? '\n  <script src="/assets/js/roi-calculator.js?v=1.0" defer></script>'
+  const roiScriptTag = currentPath === '/' || currentPath === '/calculadora-roi/'
+    ? '\n  <script src="/assets/js/roi-calculator.js?v=1.1" defer></script>'
     : '';
   return `<footer class="site-footer">
     <div class="container">
@@ -424,7 +424,7 @@ export function renderFooter(currentPath = '') {
     </a>
   </aside>
   <script src="/assets/js/analytics.js" defer></script>
-  <script src="/assets/js/main.js?v=3.0" defer></script>${roiScriptTag}`;
+  <script src="/assets/js/main.js?v=3.1" defer></script>${roiScriptTag}`;
 }
 
 export function renderPageLayout(routeKey, mainContentHtml, customRoute = null) {

@@ -52,7 +52,7 @@
 
   <link rel="preload" as="image" href="/assets/images/brand/promoclicks-logo-horizontal-light.webp" type="image/webp" fetchpriority="high">
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=3.3">
+  <link rel="stylesheet" href="/assets/css/main.css?v=3.4">
   <!-- Descoberta de Agentes de IA e Catálogos de Recursos (RFC 8288, RFC 9727, ARD & llmstxt.org) -->
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Documentation">
   <link rel="api-catalog" href="/.well-known/api-catalog" type="application/linkset+json">
@@ -222,20 +222,27 @@
       </div>
     </section>
 
-    <!-- Simulador Interativo -->
+    
+    <!-- Simulador Interativo de ROI -->
     <section class="section surface-light" id="roi-calculator-app">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="eyebrow">Simulação Interativa Editável</span>
+            <span class="eyebrow">Simulador de ROI · 24 Segmentos</span>
             <h2>Simule os resultados estimados para o seu estabelecimento</h2>
           </div>
-          <p>
-            Altere qualquer campo para recalcular instantaneamente em seu navegador. Nenhuma informação digitada é enviada para servidores externos.
-          </p>
+          <p>Altere qualquer campo para recalcular instantaneamente em seu navegador. Nenhuma informação digitada é enviada para servidores externos.</p>
         </div>
 
         <script type="application/json" id="roi-segments-data">{"defaults":{"salesLiftPct":5,"contributionMarginPct":30,"planCost":400,"ticketActivationPct":10,"ticketLiftPct":5},"segments":[{"id":"minimercado","name":"Minimercado / Mercearia","monthlyRevenue":100000,"averageTicket":35},{"id":"supermercado","name":"Supermercado de bairro","monthlyRevenue":500000,"averageTicket":120},{"id":"padaria","name":"Padaria","monthlyRevenue":80000,"averageTicket":25},{"id":"acougue","name":"Açougue","monthlyRevenue":90000,"averageTicket":85},{"id":"hortifruti","name":"Hortifruti","monthlyRevenue":70000,"averageTicket":40},{"id":"farmacia","name":"Farmácia","monthlyRevenue":180000,"averageTicket":65},{"id":"loja-de-roupas","name":"Loja de roupas","monthlyRevenue":45000,"averageTicket":180},{"id":"loja-de-calcados","name":"Loja de calçados","monthlyRevenue":55000,"averageTicket":220},{"id":"loja-de-moveis","name":"Loja de móveis","monthlyRevenue":120000,"averageTicket":1200},{"id":"eletrodomesticos","name":"Eletrodomésticos","monthlyRevenue":150000,"averageTicket":900},{"id":"material-de-construcao","name":"Material de construção","monthlyRevenue":180000,"averageTicket":350},{"id":"autopecas","name":"Autopeças","monthlyRevenue":100000,"averageTicket":250},{"id":"posto-de-combustiveis","name":"Posto de combustíveis","monthlyRevenue":700000,"averageTicket":150},{"id":"pet-shop","name":"Pet shop","monthlyRevenue":50000,"averageTicket":120},{"id":"cosmeticos-perfumaria","name":"Cosméticos / Perfumaria","monthlyRevenue":50000,"averageTicket":100},{"id":"papelaria","name":"Papelaria","monthlyRevenue":40000,"averageTicket":60},{"id":"restaurante","name":"Restaurante","monthlyRevenue":90000,"averageTicket":65},{"id":"lanchonete","name":"Lanchonete","monthlyRevenue":40000,"averageTicket":35},{"id":"loja-de-conveniencia","name":"Loja de conveniência","monthlyRevenue":65000,"averageTicket":45},{"id":"otica","name":"Ótica","monthlyRevenue":65000,"averageTicket":500},{"id":"eletronicos-e-celulares","name":"Eletrônicos e celulares","monthlyRevenue":100000,"averageTicket":450},{"id":"utilidades-domesticas","name":"Utilidades domésticas","monthlyRevenue":60000,"averageTicket":100},{"id":"distribuidora-de-bebidas","name":"Distribuidora de bebidas","monthlyRevenue":150000,"averageTicket":100},{"id":"produtos-agropecuarios","name":"Produtos agropecuários","monthlyRevenue":150000,"averageTicket":250}]}</script>
+
+        <div class="roi-quick-presets" role="group" aria-label="Atalhos rápidos de segmento para simulação">
+          <span class="roi-quick-presets__label">Simulação rápida:</span>
+          <button type="button" class="roi-preset-chip is-selected" data-roi-load="minimercado" aria-pressed="true">Minimercado</button>
+                <button type="button" class="roi-preset-chip" data-roi-load="supermercado" aria-pressed="false">Supermercado</button>
+                <button type="button" class="roi-preset-chip" data-roi-load="farmacia" aria-pressed="false">Farmácia</button>
+                <button type="button" class="roi-preset-chip" data-roi-load="posto-de-combustiveis" aria-pressed="false">Posto</button>
+        </div>
 
         <div class="roi-layout">
           <!-- Coluna de Entradas -->
@@ -312,6 +319,10 @@
                 <input type="number" id="roi-ticket-lift" class="form-control" min="0" step="0.5" value="5">
               </div>
             </div>
+
+            <p class="roi-inline-disclosure">
+              Estimativa matemática editável com premissas ilustrativas (5% de aumento de vendas, 30% de margem e investimento simulado de R$ 400). Não constitui garantia de retorno financeiro.
+            </p>
           </div>
 
           <!-- Coluna de Resultados -->
@@ -426,7 +437,7 @@
                   <td>R$ 2</td>
                   <td>R$ 500</td>
                   <td>
-                    <button type="button" class="roi-load-btn" data-roi-load="minimercado">Simular</button>
+                    <button type="button" class="roi-load-btn" data-roi-load="minimercado" data-roi-scroll="true">Simular</button>
                   </td>
                 </tr>
                 <tr>
@@ -442,7 +453,7 @@
                   <td>R$ 6</td>
                   <td>R$ 2.500</td>
                   <td>
-                    <button type="button" class="roi-load-btn" data-roi-load="supermercado">Simular</button>
+                    <button type="button" class="roi-load-btn" data-roi-load="supermercado" data-roi-scroll="true">Simular</button>
                   </td>
                 </tr>
                 <tr>
@@ -458,7 +469,7 @@
                   <td>R$ 1</td>
                   <td>R$ 400</td>
                   <td>
-                    <button type="button" class="roi-load-btn" data-roi-load="padaria">Simular</button>
+                    <button type="button" class="roi-load-btn" data-roi-load="padaria" data-roi-scroll="true">Simular</button>
                   </td>
                 </tr>
                 <tr>
@@ -474,7 +485,7 @@
                   <td>R$ 4</td>
                   <td>R$ 450</td>
                   <td>
-                    <button type="button" class="roi-load-btn" data-roi-load="acougue">Simular</button>
+                    <button type="button" class="roi-load-btn" data-roi-load="acougue" data-roi-scroll="true">Simular</button>
                   </td>
                 </tr>
                 <tr>
@@ -490,7 +501,7 @@
                   <td>R$ 2</td>
                   <td>R$ 350</td>
                   <td>
-                    <button type="button" class="roi-load-btn" data-roi-load="hortifruti">Simular</button>
+                    <button type="button" class="roi-load-btn" data-roi-load="hortifruti" data-roi-scroll="true">Simular</button>
                   </td>
                 </tr>
                 <tr>
@@ -506,7 +517,7 @@
                   <td>R$ 3</td>
                   <td>R$ 900</td>
                   <td>
-                    <button type="button" class="roi-load-btn" data-roi-load="farmacia">Simular</button>
+                    <button type="button" class="roi-load-btn" data-roi-load="farmacia" data-roi-scroll="true">Simular</button>
                   </td>
                 </tr>
                 <tr>
@@ -522,7 +533,7 @@
                   <td>R$ 9</td>
                   <td>R$ 225</td>
                   <td>
-                    <button type="button" class="roi-load-btn" data-roi-load="loja-de-roupas">Simular</button>
+                    <button type="button" class="roi-load-btn" data-roi-load="loja-de-roupas" data-roi-scroll="true">Simular</button>
                   </td>
                 </tr>
                 <tr>
@@ -538,7 +549,7 @@
                   <td>R$ 11</td>
                   <td>R$ 275</td>
                   <td>
-                    <button type="button" class="roi-load-btn" data-roi-load="loja-de-calcados">Simular</button>
+                    <button type="button" class="roi-load-btn" data-roi-load="loja-de-calcados" data-roi-scroll="true">Simular</button>
                   </td>
                 </tr>
                 <tr>
@@ -554,7 +565,7 @@
                   <td>R$ 60</td>
                   <td>R$ 600</td>
                   <td>
-                    <button type="button" class="roi-load-btn" data-roi-load="loja-de-moveis">Simular</button>
+                    <button type="button" class="roi-load-btn" data-roi-load="loja-de-moveis" data-roi-scroll="true">Simular</button>
                   </td>
                 </tr>
                 <tr>
@@ -570,7 +581,7 @@
                   <td>R$ 45</td>
                   <td>R$ 750</td>
                   <td>
-                    <button type="button" class="roi-load-btn" data-roi-load="eletrodomesticos">Simular</button>
+                    <button type="button" class="roi-load-btn" data-roi-load="eletrodomesticos" data-roi-scroll="true">Simular</button>
                   </td>
                 </tr>
                 <tr>
@@ -586,7 +597,7 @@
                   <td>R$ 18</td>
                   <td>R$ 900</td>
                   <td>
-                    <button type="button" class="roi-load-btn" data-roi-load="material-de-construcao">Simular</button>
+                    <button type="button" class="roi-load-btn" data-roi-load="material-de-construcao" data-roi-scroll="true">Simular</button>
                   </td>
                 </tr>
                 <tr>
@@ -602,7 +613,7 @@
                   <td>R$ 13</td>
                   <td>R$ 500</td>
                   <td>
-                    <button type="button" class="roi-load-btn" data-roi-load="autopecas">Simular</button>
+                    <button type="button" class="roi-load-btn" data-roi-load="autopecas" data-roi-scroll="true">Simular</button>
                   </td>
                 </tr>
                 <tr>
@@ -618,7 +629,7 @@
                   <td>R$ 8</td>
                   <td>R$ 3.500</td>
                   <td>
-                    <button type="button" class="roi-load-btn" data-roi-load="posto-de-combustiveis">Simular</button>
+                    <button type="button" class="roi-load-btn" data-roi-load="posto-de-combustiveis" data-roi-scroll="true">Simular</button>
                   </td>
                 </tr>
                 <tr>
@@ -634,7 +645,7 @@
                   <td>R$ 6</td>
                   <td>R$ 250</td>
                   <td>
-                    <button type="button" class="roi-load-btn" data-roi-load="pet-shop">Simular</button>
+                    <button type="button" class="roi-load-btn" data-roi-load="pet-shop" data-roi-scroll="true">Simular</button>
                   </td>
                 </tr>
                 <tr>
@@ -650,7 +661,7 @@
                   <td>R$ 5</td>
                   <td>R$ 250</td>
                   <td>
-                    <button type="button" class="roi-load-btn" data-roi-load="cosmeticos-perfumaria">Simular</button>
+                    <button type="button" class="roi-load-btn" data-roi-load="cosmeticos-perfumaria" data-roi-scroll="true">Simular</button>
                   </td>
                 </tr>
                 <tr>
@@ -666,7 +677,7 @@
                   <td>R$ 3</td>
                   <td>R$ 200</td>
                   <td>
-                    <button type="button" class="roi-load-btn" data-roi-load="papelaria">Simular</button>
+                    <button type="button" class="roi-load-btn" data-roi-load="papelaria" data-roi-scroll="true">Simular</button>
                   </td>
                 </tr>
                 <tr>
@@ -682,7 +693,7 @@
                   <td>R$ 3</td>
                   <td>R$ 450</td>
                   <td>
-                    <button type="button" class="roi-load-btn" data-roi-load="restaurante">Simular</button>
+                    <button type="button" class="roi-load-btn" data-roi-load="restaurante" data-roi-scroll="true">Simular</button>
                   </td>
                 </tr>
                 <tr>
@@ -698,7 +709,7 @@
                   <td>R$ 2</td>
                   <td>R$ 200</td>
                   <td>
-                    <button type="button" class="roi-load-btn" data-roi-load="lanchonete">Simular</button>
+                    <button type="button" class="roi-load-btn" data-roi-load="lanchonete" data-roi-scroll="true">Simular</button>
                   </td>
                 </tr>
                 <tr>
@@ -714,7 +725,7 @@
                   <td>R$ 2</td>
                   <td>R$ 325</td>
                   <td>
-                    <button type="button" class="roi-load-btn" data-roi-load="loja-de-conveniencia">Simular</button>
+                    <button type="button" class="roi-load-btn" data-roi-load="loja-de-conveniencia" data-roi-scroll="true">Simular</button>
                   </td>
                 </tr>
                 <tr>
@@ -730,7 +741,7 @@
                   <td>R$ 25</td>
                   <td>R$ 325</td>
                   <td>
-                    <button type="button" class="roi-load-btn" data-roi-load="otica">Simular</button>
+                    <button type="button" class="roi-load-btn" data-roi-load="otica" data-roi-scroll="true">Simular</button>
                   </td>
                 </tr>
                 <tr>
@@ -746,7 +757,7 @@
                   <td>R$ 23</td>
                   <td>R$ 500</td>
                   <td>
-                    <button type="button" class="roi-load-btn" data-roi-load="eletronicos-e-celulares">Simular</button>
+                    <button type="button" class="roi-load-btn" data-roi-load="eletronicos-e-celulares" data-roi-scroll="true">Simular</button>
                   </td>
                 </tr>
                 <tr>
@@ -762,7 +773,7 @@
                   <td>R$ 5</td>
                   <td>R$ 300</td>
                   <td>
-                    <button type="button" class="roi-load-btn" data-roi-load="utilidades-domesticas">Simular</button>
+                    <button type="button" class="roi-load-btn" data-roi-load="utilidades-domesticas" data-roi-scroll="true">Simular</button>
                   </td>
                 </tr>
                 <tr>
@@ -778,7 +789,7 @@
                   <td>R$ 5</td>
                   <td>R$ 750</td>
                   <td>
-                    <button type="button" class="roi-load-btn" data-roi-load="distribuidora-de-bebidas">Simular</button>
+                    <button type="button" class="roi-load-btn" data-roi-load="distribuidora-de-bebidas" data-roi-scroll="true">Simular</button>
                   </td>
                 </tr>
                 <tr>
@@ -794,7 +805,7 @@
                   <td>R$ 13</td>
                   <td>R$ 750</td>
                   <td>
-                    <button type="button" class="roi-load-btn" data-roi-load="produtos-agropecuarios">Simular</button>
+                    <button type="button" class="roi-load-btn" data-roi-load="produtos-agropecuarios" data-roi-scroll="true">Simular</button>
                   </td>
                 </tr>
             </tbody>
@@ -883,7 +894,7 @@
     </a>
   </aside>
   <script src="/assets/js/analytics.js" defer></script>
-  <script src="/assets/js/main.js?v=3.0" defer></script>
-  <script src="/assets/js/roi-calculator.js?v=1.0" defer></script>
+  <script src="/assets/js/main.js?v=3.1" defer></script>
+  <script src="/assets/js/roi-calculator.js?v=1.1" defer></script>
 </body>
 </html>

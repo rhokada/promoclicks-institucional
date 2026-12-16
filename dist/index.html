@@ -54,7 +54,7 @@
   <!-- Preload da Imagem LCP (PageSpeed Insights Mobile & Desktop) -->
   <link rel="preload" as="image" href="/assets/images/editorial/hero-varejo-inteligencia-promocional-480w.webp" imagesrcset="/assets/images/editorial/hero-varejo-inteligencia-promocional-480w.webp 480w, /assets/images/editorial/hero-varejo-inteligencia-promocional-800w.webp 800w, /assets/images/editorial/hero-varejo-inteligencia-promocional-1200w.webp 1200w" imagesizes="(max-width: 920px) 100vw, 50vw" fetchpriority="high">
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=3.3">
+  <link rel="stylesheet" href="/assets/css/main.css?v=3.4">
   <!-- Descoberta de Agentes de IA e Catálogos de Recursos (RFC 8288, RFC 9727, ARD & llmstxt.org) -->
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Documentation">
   <link rel="api-catalog" href="/.well-known/api-catalog" type="application/linkset+json">
@@ -205,11 +205,11 @@
   
   <main id="conteudo-principal">
     
-    <!-- Hero Principal (Superfície Escura — Governança e Inteligência) -->
-    <section class="hero-section">
-      <div class="container hero-grid">
-        <div>
-          <span class="eyebrow">Promoções Regulamentadas SPA/MF · Campanhas Coletivas e Exclusivas</span>
+    <!-- Hero Principal Centralizado (Superfície Escura — Governança e Inteligência) -->
+    <section class="hero-section hero-section--centered">
+      <div class="container hero-centered-stack">
+        <div class="hero-centered-copy">
+          <span class="eyebrow eyebrow--centered">Promoções Regulamentadas SPA/MF · Campanhas Coletivas e Exclusivas</span>
           <h1>Promoções comerciais e sorteios legalizados para empresas</h1>
           <p class="lead">
             A PromoClicks planeja e opera campanhas promocionais para lojas, redes de varejo, marcas e indústrias em todo o Brasil.
@@ -217,7 +217,7 @@
           <p class="lead">
             Sua empresa pode compartilhar custos em uma campanha coletiva ou criar uma ação exclusiva. A equipe cuida do regulamento, da tecnologia de participação e da validação dos comprovantes.
           </p>
-          <div class="cta-group">
+          <div class="cta-group cta-group--centered">
             <a href="/contato/?perfil=Lojista&amp;assunto=Campanha+Coletiva" class="btn btn--primary" data-track="hero_cta_primary" data-track-label="Home Hero: Planejar uma campanha">
               Planejar uma campanha <span aria-hidden="true">→</span>
             </a>
@@ -225,28 +225,39 @@
               Participar de uma promoção (Natal Premiado 2026)
             </a>
           </div>
-          <div class="trust-strip" role="list" aria-label="Pilares estratégicos da PromoClicks">
-            <div class="trust-pill" role="listitem">
+        </div>
+
+        <div class="trust-strip trust-strip--centered" role="list" aria-label="Pilares estratégicos da PromoClicks">
+          <div class="trust-pill trust-pill--icon" role="listitem">
+            <span class="benefit-icon-badge benefit-icon-badge--dark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></span>
+            <div>
               <strong>Foco em Receita e Giro</strong>
               <span>Mecânicas atreladas a compras reais e aumento de ticket médio</span>
             </div>
-            <div class="trust-pill" role="listitem">
+          </div>
+          <div class="trust-pill trust-pill--icon" role="listitem">
+            <span class="benefit-icon-badge benefit-icon-badge--dark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+            <div>
               <strong>Com a Cara do seu Negócio</strong>
               <span>Página customizada da sua loja, QR Code próprio e materiais personalizados</span>
             </div>
-            <div class="trust-pill" role="listitem">
+          </div>
+          <div class="trust-pill trust-pill--icon" role="listitem">
+            <span class="benefit-icon-badge benefit-icon-badge--dark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <div>
               <strong>Segurança e Legalidade</strong>
               <span>Campanhas legalizadas e autorizadas perante a SPA/MF com gestão documental completa</span>
             </div>
           </div>
         </div>
-        <div>
+
+        <div class="hero-visual-stage">
           <figure class="media-card">
     <picture>
       <source
         type="image/webp"
         srcset="/assets/images/editorial/hero-varejo-inteligencia-promocional-480w.webp 480w, /assets/images/editorial/hero-varejo-inteligencia-promocional-800w.webp 800w, /assets/images/editorial/hero-varejo-inteligencia-promocional-1200w.webp 1200w"
-        sizes="(max-width: 920px) 100vw, 50vw">
+        sizes="(max-width: 920px) 100vw, 960px">
       <img
         src="/assets/images/editorial/hero-varejo-inteligencia-promocional.jpg"
         alt="Ambiente de varejo moderno com cliente interagindo via smartphone no ponto de venda após realizar compra elegível"
@@ -516,6 +527,20 @@
         <div class="cards-grid cards-grid--3">
           
           <article class="card card--featured">
+            <div class="card-media"><figure class="media-card media-card--light">
+    <picture>
+      <source
+        type="image/webp"
+        srcset="/assets/images/editorial/servicos-coletivas-comercio-local-480w.webp 480w, /assets/images/editorial/servicos-coletivas-comercio-local-800w.webp 800w, /assets/images/editorial/servicos-coletivas-comercio-local-1200w.webp 1200w"
+        sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 33vw">
+      <img
+        src="/assets/images/editorial/servicos-coletivas-comercio-local.jpg"
+        alt="Galeria comercial com lojistas locais e clientes participando de campanha promocional coletiva"
+        width="1200"
+        height="670"
+        loading="lazy" decoding="async">
+    </picture>
+  </figure></div>
             <span class="card-num">01 · Campanhas coletivas</span>
             <h3>Campanhas Coletivas</h3>
             <p>Seu estabelecimento participa de uma promoção compartilhada legalizada. Custos legais, impostos, burocracia e premiação são rateados, com investimento menor que o próprio prêmio.</p>
@@ -524,6 +549,20 @@
             </a>
           </article>
           <article class="card ">
+            <div class="card-media"><figure class="media-card media-card--light">
+    <picture>
+      <source
+        type="image/webp"
+        srcset="/assets/images/editorial/servicos-exclusivas-flagship-store-480w.webp 480w, /assets/images/editorial/servicos-exclusivas-flagship-store-800w.webp 800w, /assets/images/editorial/servicos-exclusivas-flagship-store-1200w.webp 1200w"
+        sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 33vw">
+      <img
+        src="/assets/images/editorial/servicos-exclusivas-flagship-store.jpg"
+        alt="Loja flagship com atendimento consultivo e campanha promocional exclusiva para grande marca"
+        width="1200"
+        height="670"
+        loading="lazy" decoding="async">
+    </picture>
+  </figure></div>
             <span class="card-num">02 · Campanhas exclusivas</span>
             <h3>Campanhas Exclusivas para Marcas e Indústrias</h3>
             <p>Ações desenhadas sob medida para indústrias, redes de varejo, marcas e centros comerciais, com modelos de participação inovadores e alcance de objetivos estratégicos avançados.</p>
@@ -532,6 +571,20 @@
             </a>
           </article>
           <article class="card ">
+            <div class="card-media"><figure class="media-card media-card--light">
+    <picture>
+      <source
+        type="image/webp"
+        srcset="/assets/images/editorial/servicos-dados-analytics-varejo-480w.webp 480w, /assets/images/editorial/servicos-dados-analytics-varejo-800w.webp 800w, /assets/images/editorial/servicos-dados-analytics-varejo-1200w.webp 1200w"
+        sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 33vw">
+      <img
+        src="/assets/images/editorial/servicos-dados-analytics-varejo.jpg"
+        alt="Painel analítico com métricas de participação, cadastro de cupons e ticket médio no varejo"
+        width="1200"
+        height="670"
+        loading="lazy" decoding="async">
+    </picture>
+  </figure></div>
             <span class="card-num">03 · Inteligência aplicada</span>
             <h3>Inteligência de Dados Aplicada</h3>
             <p>Transforme registros de participação em insumos estratégicos. Indicadores de alcance, cadastro, adesão e aprendizados para orientar decisões comerciais e recompra.</p>
@@ -547,7 +600,7 @@
       </div>
     </section>
 
-    <!-- Proposta de Valor e Pilares de Execução (Posicionada após Soluções para equilíbrio de portfólio) -->
+    <!-- Proposta de Valor e Pilares de Execução -->
     <section class="section surface-warm">
       <div class="container">
         <div class="section-header">
@@ -562,24 +615,86 @@
 
         <div class="cards-grid cards-grid--4">
           <article class="card">
-            <span class="card-num">01 · Estratégia</span>
+            <div class="card-head-row">
+              <span class="benefit-icon-badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
+              <span class="card-num">01 · Estratégia</span>
+            </div>
             <h3>Estímulo real à compra</h3>
             <p>Criamos um motivo concreto para o consumidor escolher o seu estabelecimento, antecipar decisões de compra e elevar o ticket médio por comprovante fiscal.</p>
           </article>
           <article class="card">
-            <span class="card-num">02 · Identidade</span>
+            <div class="card-head-row">
+              <span class="benefit-icon-badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20 14v7"/><path d="M14 20h3"/></svg></span>
+              <span class="card-num">02 · Identidade</span>
+            </div>
             <h3>Com a cara da sua loja</h3>
             <p>Sua empresa ganha uma página exclusiva da campanha (ex.: <code>natalpremiado.promoclicks.com.br/SUALOJA</code>), materiais personalizados e QR Code próprio.</p>
           </article>
           <article class="card">
-            <span class="card-num">03 · Acessibilidade</span>
+            <div class="card-head-row">
+              <span class="benefit-icon-badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></span>
+              <span class="card-num">03 · Acessibilidade</span>
+            </div>
             <h3>Excelente relação custo-benefício e alto alcance</h3>
             <p>Custos legais, impostos e burocracia são rateados entre os participantes, com investimento menor que o valor do próprio prêmio.</p>
           </article>
           <article class="card">
-            <span class="card-num">04 · Governança</span>
+            <div class="card-head-row">
+              <span class="benefit-icon-badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+              <span class="card-num">04 · Governança</span>
+            </div>
             <h3>100% de conformidade legal</h3>
             <p>Processos homologados perante a SPA (Secretaria de Prêmios e Apostas do Ministério da Fazenda), garantindo total tranquilidade jurídica para o seu negócio.</p>
+          </article>
+        </div>
+
+        <div class="editorial-duo-grid">
+          <article class="editorial-visual-card">
+            <div class="card-media">
+              <figure class="media-card media-card--light">
+    <picture>
+      <source
+        type="image/webp"
+        srcset="/assets/images/editorial/blog-gamificacao-pdv-ticket-medio-480w.webp 480w, /assets/images/editorial/blog-gamificacao-pdv-ticket-medio-800w.webp 800w, /assets/images/editorial/blog-gamificacao-pdv-ticket-medio-1200w.webp 1200w"
+        sizes="(max-width: 768px) 100vw, 50vw">
+      <img
+        src="/assets/images/editorial/blog-gamificacao-pdv-ticket-medio.jpg"
+        alt="Consumidor realizando registro promocional via smartphone no ponto de venda com incentivo de ticket médio"
+        width="1200"
+        height="670"
+        loading="lazy" decoding="async">
+    </picture>
+  </figure>
+            </div>
+            <div class="editorial-visual-card__body">
+              <span class="card-num">No Ponto de Venda · Conversão e Recompra</span>
+              <h3>Experiência sem atrito que estimula o aumento do ticket médio</h3>
+              <p>O cliente escaneia o QR Code da sua loja no checkout, envia a foto do comprovante fiscal e passa a preferir o seu estabelecimento nas compras seguintes.</p>
+            </div>
+          </article>
+
+          <article class="editorial-visual-card">
+            <div class="card-media">
+              <figure class="media-card media-card--light">
+    <picture>
+      <source
+        type="image/webp"
+        srcset="/assets/images/editorial/blog-regulamentacao-spa-compliance-480w.webp 480w, /assets/images/editorial/blog-regulamentacao-spa-compliance-800w.webp 800w, /assets/images/editorial/blog-regulamentacao-spa-compliance-1200w.webp 1200w"
+        sizes="(max-width: 768px) 100vw, 50vw">
+      <img
+        src="/assets/images/editorial/blog-regulamentacao-spa-compliance.jpg"
+        alt="Documentação e governança regulatória de promoções comerciais autorizadas pela SPA/MF"
+        width="1200"
+        height="670"
+        loading="lazy" decoding="async">
+    </picture>
+  </figure>
+            </div>
+            <div class="editorial-visual-card__body">
+              <span class="card-num">Segurança Jurídica · SPA / Ministério da Fazenda</span>
+              <h3>Auditoria completa de cupons e respaldo legal de ponta a ponta</h3>
+              <p>Assumimos redação do regulamento, protocolo perante a SPA/MF, validação antifraude dos documentos fiscais e prestação de contas final da campanha.</p>
+            </div>
           </article>
         </div>
       </div>
@@ -728,8 +843,177 @@
           <a href="/contato/?perfil=Lojista&amp;assunto=Campanha+Coletiva" class="btn btn--primary" data-track="hiw_visual_cta">
             Planejar campanha para minha empresa <span aria-hidden="true">→</span>
           </a>
-          <a href="/calculadora-roi/" class="btn btn--outline" data-track="hiw_roi_cta">Simular ROI da minha loja →</a>
+          <a href="#roi-calculator-app" class="btn btn--outline" data-track="hiw_roi_cta">Simular ROI da minha loja ↓</a>
           <a href="/natal-premiado/" class="btn btn--outline">Ver campanha Natal Premiado 2026</a>
+        </div>
+      </div>
+    </section>
+
+    
+    <!-- Simulador Interativo de ROI -->
+    <section class="section surface-warm" id="roi-calculator-app">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Simulador de ROI · 24 Segmentos</span>
+            <h2>Simule o ROI estimado da campanha para o seu segmento</h2>
+          </div>
+          <p>Selecione um dos 24 segmentos de referência ou personalize faturamento, ticket médio e margem para projetar o impacto financeiro da campanha na sua loja.</p>
+        </div>
+
+        <script type="application/json" id="roi-segments-data">{"defaults":{"salesLiftPct":5,"contributionMarginPct":30,"planCost":400,"ticketActivationPct":10,"ticketLiftPct":5},"segments":[{"id":"minimercado","name":"Minimercado / Mercearia","monthlyRevenue":100000,"averageTicket":35},{"id":"supermercado","name":"Supermercado de bairro","monthlyRevenue":500000,"averageTicket":120},{"id":"padaria","name":"Padaria","monthlyRevenue":80000,"averageTicket":25},{"id":"acougue","name":"Açougue","monthlyRevenue":90000,"averageTicket":85},{"id":"hortifruti","name":"Hortifruti","monthlyRevenue":70000,"averageTicket":40},{"id":"farmacia","name":"Farmácia","monthlyRevenue":180000,"averageTicket":65},{"id":"loja-de-roupas","name":"Loja de roupas","monthlyRevenue":45000,"averageTicket":180},{"id":"loja-de-calcados","name":"Loja de calçados","monthlyRevenue":55000,"averageTicket":220},{"id":"loja-de-moveis","name":"Loja de móveis","monthlyRevenue":120000,"averageTicket":1200},{"id":"eletrodomesticos","name":"Eletrodomésticos","monthlyRevenue":150000,"averageTicket":900},{"id":"material-de-construcao","name":"Material de construção","monthlyRevenue":180000,"averageTicket":350},{"id":"autopecas","name":"Autopeças","monthlyRevenue":100000,"averageTicket":250},{"id":"posto-de-combustiveis","name":"Posto de combustíveis","monthlyRevenue":700000,"averageTicket":150},{"id":"pet-shop","name":"Pet shop","monthlyRevenue":50000,"averageTicket":120},{"id":"cosmeticos-perfumaria","name":"Cosméticos / Perfumaria","monthlyRevenue":50000,"averageTicket":100},{"id":"papelaria","name":"Papelaria","monthlyRevenue":40000,"averageTicket":60},{"id":"restaurante","name":"Restaurante","monthlyRevenue":90000,"averageTicket":65},{"id":"lanchonete","name":"Lanchonete","monthlyRevenue":40000,"averageTicket":35},{"id":"loja-de-conveniencia","name":"Loja de conveniência","monthlyRevenue":65000,"averageTicket":45},{"id":"otica","name":"Ótica","monthlyRevenue":65000,"averageTicket":500},{"id":"eletronicos-e-celulares","name":"Eletrônicos e celulares","monthlyRevenue":100000,"averageTicket":450},{"id":"utilidades-domesticas","name":"Utilidades domésticas","monthlyRevenue":60000,"averageTicket":100},{"id":"distribuidora-de-bebidas","name":"Distribuidora de bebidas","monthlyRevenue":150000,"averageTicket":100},{"id":"produtos-agropecuarios","name":"Produtos agropecuários","monthlyRevenue":150000,"averageTicket":250}]}</script>
+
+        <div class="roi-quick-presets" role="group" aria-label="Atalhos rápidos de segmento para simulação">
+          <span class="roi-quick-presets__label">Simulação rápida:</span>
+          <button type="button" class="roi-preset-chip is-selected" data-roi-load="minimercado" aria-pressed="true">Minimercado</button>
+                <button type="button" class="roi-preset-chip" data-roi-load="supermercado" aria-pressed="false">Supermercado</button>
+                <button type="button" class="roi-preset-chip" data-roi-load="farmacia" aria-pressed="false">Farmácia</button>
+                <button type="button" class="roi-preset-chip" data-roi-load="posto-de-combustiveis" aria-pressed="false">Posto</button>
+        </div>
+
+        <div class="roi-layout">
+          <!-- Coluna de Entradas -->
+          <div class="roi-panel">
+            <div class="roi-panel__header">
+              <h3>Premissas da simulação</h3>
+              <button type="button" class="btn btn--outline btn--sm" id="roi-reset-btn">Restaurar padrão</button>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-field form-field--full">
+                <label for="roi-segment">Segmento comercial de referência</label>
+                <select id="roi-segment" class="form-control">
+                  <option value="minimercado" selected>Minimercado / Mercearia</option>
+                <option value="supermercado">Supermercado de bairro</option>
+                <option value="padaria">Padaria</option>
+                <option value="acougue">Açougue</option>
+                <option value="hortifruti">Hortifruti</option>
+                <option value="farmacia">Farmácia</option>
+                <option value="loja-de-roupas">Loja de roupas</option>
+                <option value="loja-de-calcados">Loja de calçados</option>
+                <option value="loja-de-moveis">Loja de móveis</option>
+                <option value="eletrodomesticos">Eletrodomésticos</option>
+                <option value="material-de-construcao">Material de construção</option>
+                <option value="autopecas">Autopeças</option>
+                <option value="posto-de-combustiveis">Posto de combustíveis</option>
+                <option value="pet-shop">Pet shop</option>
+                <option value="cosmeticos-perfumaria">Cosméticos / Perfumaria</option>
+                <option value="papelaria">Papelaria</option>
+                <option value="restaurante">Restaurante</option>
+                <option value="lanchonete">Lanchonete</option>
+                <option value="loja-de-conveniencia">Loja de conveniência</option>
+                <option value="otica">Ótica</option>
+                <option value="eletronicos-e-celulares">Eletrônicos e celulares</option>
+                <option value="utilidades-domesticas">Utilidades domésticas</option>
+                <option value="distribuidora-de-bebidas">Distribuidora de bebidas</option>
+                <option value="produtos-agropecuarios">Produtos agropecuários</option>
+                  <option value="personalizado">Personalizado (valores editados manualmente)</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="roi-revenue">Faturamento mensal (R$)</label>
+                <input type="number" id="roi-revenue" class="form-control" min="0" step="1000" value="100000">
+              </div>
+
+              <div class="form-field">
+                <label for="roi-ticket">Ticket médio atual (R$)</label>
+                <input type="number" id="roi-ticket" class="form-control" min="1" step="1" value="35">
+              </div>
+
+              <div class="form-field">
+                <label for="roi-sales-lift">Aumento estimado de vendas (%)</label>
+                <input type="number" id="roi-sales-lift" class="form-control" min="0" step="0.5" value="5">
+              </div>
+
+              <div class="form-field">
+                <label for="roi-margin">Margem de contribuição estimada (%)</label>
+                <input type="number" id="roi-margin" class="form-control" min="0" max="100" step="1" value="30">
+              </div>
+
+              <div class="form-field">
+                <label for="roi-plan-cost">Valor simulado do plano / ação (R$)</label>
+                <input type="number" id="roi-plan-cost" class="form-control" min="1" step="10" value="400">
+              </div>
+
+              <div class="form-field">
+                <label for="roi-ticket-activation">Transações com aumento do ticket (%)</label>
+                <input type="number" id="roi-ticket-activation" class="form-control" min="0" max="100" step="1" value="10">
+              </div>
+
+              <div class="form-field form-field--full">
+                <label for="roi-ticket-lift">Aumento percentual no ticket médio (%)</label>
+                <input type="number" id="roi-ticket-lift" class="form-control" min="0" step="0.5" value="5">
+              </div>
+            </div>
+
+            <p class="roi-inline-disclosure">
+              Estimativa matemática editável com premissas ilustrativas (5% de aumento de vendas, 30% de margem e investimento simulado de R$ 400). Não constitui garantia de retorno financeiro.
+            </p>
+          </div>
+
+          <!-- Coluna de Resultados -->
+          <div class="roi-results-col">
+            <div class="roi-results-card roi-results-card--primary">
+              <span class="roi-card-eyebrow">Bloco 1 · Impacto Principal</span>
+              <h3>Impacto estimado em vendas e ROI</h3>
+
+              <div class="roi-highlight-box">
+                <span class="roi-highlight-label">ROI Estimado sobre o Investimento</span>
+                <strong class="roi-highlight-value" id="roi-out-roi-pct">275%</strong>
+              </div>
+
+              <div class="roi-kpi-grid">
+                <div class="roi-kpi-item">
+                  <span class="roi-kpi-label">Aumento de faturamento</span>
+                  <strong class="roi-kpi-val" id="roi-out-revenue-increase">R$ 5.000</strong>
+                </div>
+                <div class="roi-kpi-item">
+                  <span class="roi-kpi-label">Margem extra estimada</span>
+                  <strong class="roi-kpi-val" id="roi-out-extra-margin">R$ 1.500</strong>
+                </div>
+                <div class="roi-kpi-item">
+                  <span class="roi-kpi-label">Investimento simulado</span>
+                  <strong class="roi-kpi-val" id="roi-out-plan-cost">R$ 400</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="roi-results-card">
+              <span class="roi-card-eyebrow roi-card-eyebrow--dark">Bloco 2 · Alavanca no Caixa</span>
+              <h3>Impacto adicional no ticket médio</h3>
+
+              <div class="roi-kpi-grid roi-kpi-grid--2">
+                <div class="roi-kpi-item roi-kpi-item--light">
+                  <span class="roi-kpi-label roi-kpi-label--dark">Qtd média de transações</span>
+                  <strong class="roi-kpi-val roi-kpi-val--dark" id="roi-out-transactions">2.857</strong>
+                </div>
+                <div class="roi-kpi-item roi-kpi-item--light">
+                  <span class="roi-kpi-label roi-kpi-label--dark">Transações com aumento do ticket</span>
+                  <strong class="roi-kpi-val roi-kpi-val--dark" id="roi-out-ticket-activated">286</strong>
+                </div>
+                <div class="roi-kpi-item roi-kpi-item--light">
+                  <span class="roi-kpi-label roi-kpi-label--dark">Valor médio de incremento</span>
+                  <strong class="roi-kpi-val roi-kpi-val--dark" id="roi-out-ticket-increment">R$ 2</strong>
+                </div>
+                <div class="roi-kpi-item roi-kpi-item--light">
+                  <span class="roi-kpi-label roi-kpi-label--dark">Aumento extra no faturamento</span>
+                  <strong class="roi-kpi-val roi-kpi-val--dark" id="roi-out-ticket-extra-rev">R$ 500</strong>
+                </div>
+              </div>
+
+              <p class="roi-combined-note">
+                Soma ilustrativa de vendas + ticket médio: <strong id="roi-out-total-combined">R$ 5.500</strong>/mês.
+              </p>
+            </div>
+
+            <div class="cta-group">
+              <a href="/contato/?perfil=Lojista&amp;assunto=Campanha+Coletiva" class="btn btn--primary" data-track="roi_cta_contato">
+                Solicitar proposta para minha loja <span aria-hidden="true">→</span>
+              </a>
+              <a href="/calculadora-roi/" class="btn btn--outline" data-track="home_roi_table_cta">Ver tabela completa dos 24 segmentos <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -790,7 +1074,26 @@
 
         <div class="cards-grid cards-grid--2">
           <article class="card card--featured">
-            <span class="card-num">Perfil B2B · Estabelecimentos, Indústrias e Marcas</span>
+            <div class="card-media card-media--compact">
+              <figure class="media-card media-card--light">
+    <picture>
+      <source
+        type="image/webp"
+        srcset="/assets/images/editorial/blog-campanhas-coletivas-vs-exclusivas-480w.webp 480w, /assets/images/editorial/blog-campanhas-coletivas-vs-exclusivas-800w.webp 800w, /assets/images/editorial/blog-campanhas-coletivas-vs-exclusivas-1200w.webp 1200w"
+        sizes="(max-width: 768px) 100vw, 50vw">
+      <img
+        src="/assets/images/editorial/blog-campanhas-coletivas-vs-exclusivas.jpg"
+        alt="Gestores de varejo e indústria avaliando formatos de campanha promocional coletiva e exclusiva"
+        width="1200"
+        height="670"
+        loading="lazy" decoding="async">
+    </picture>
+  </figure>
+            </div>
+            <div class="card-head-row">
+              <span class="benefit-icon-badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+              <span class="card-num">Perfil B2B · Estabelecimentos, Indústrias e Marcas</span>
+            </div>
             <h3>Sou Lojista, Gestor Comercial ou Indústria</h3>
             <p>
               Quero planejar uma próxima campanha coletiva compartilhada ou estruturar uma promoção comercial exclusiva sob medida para minha loja, rede ou indústria.
@@ -804,7 +1107,26 @@
           </article>
 
           <article class="card">
-            <span class="card-num">Perfil B2C · Clientes das 14 Empresas Participantes</span>
+            <div class="card-media card-media--compact">
+              <figure class="media-card media-card--light">
+    <picture>
+      <source
+        type="image/webp"
+        srcset="/assets/images/editorial/participe-jornada-mobile-comprovante-480w.webp 480w, /assets/images/editorial/participe-jornada-mobile-comprovante-800w.webp 800w, /assets/images/editorial/participe-jornada-mobile-comprovante-1200w.webp 1200w"
+        sizes="(max-width: 768px) 100vw, 50vw">
+      <img
+        src="/assets/images/editorial/participe-jornada-mobile-comprovante.jpg"
+        alt="Consumidor fotografando cupom fiscal pelo celular para cadastrar participação em promoção"
+        width="1200"
+        height="670"
+        loading="lazy" decoding="async">
+    </picture>
+  </figure>
+            </div>
+            <div class="card-head-row">
+              <span class="benefit-icon-badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></span>
+              <span class="card-num">Perfil B2C · Clientes das 14 Empresas Participantes</span>
+            </div>
             <h3>Sou Consumidor Participante</h3>
             <p>
               Realizei uma compra a partir de R$ 50,00 em uma empresa participante e quero cadastrar meu comprovante fiscal ou consultar o regulamento (Certificado de Autorização SPA/MF nº 04.054723/2026).
@@ -900,6 +1222,7 @@
     </a>
   </aside>
   <script src="/assets/js/analytics.js" defer></script>
-  <script src="/assets/js/main.js?v=3.0" defer></script>
+  <script src="/assets/js/main.js?v=3.1" defer></script>
+  <script src="/assets/js/roi-calculator.js?v=1.1" defer></script>
 </body>
 </html>

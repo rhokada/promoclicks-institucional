@@ -150,6 +150,14 @@ function runTests() {
   assert.equal(roiHtml.includes('/assets/js/roi-calculator.js'), true, 'Script roi-calculator.js deve estar carregado na calculadora');
   assert.equal(roiHtml.includes('"WebApplication"'), true, 'JSON-LD WebApplication deve estar presente na calculadora');
 
+  const homeHtmlPath = join(DIST, 'index.html');
+  assert.equal(existsSync(homeHtmlPath), true, 'Home dist/index.html deve existir');
+  const homeHtml = readFileSync(homeHtmlPath, 'utf8');
+  assert.equal(homeHtml.includes('id="roi-calculator-app"'), true, 'Simulador de ROI deve estar integrado na Home');
+  assert.equal(homeHtml.includes('/assets/js/roi-calculator.js'), true, 'Script roi-calculator.js deve estar carregado na Home');
+  assert.equal(homeHtml.includes('hero-section--centered'), true, 'Hero da Home deve usar classe centralizada');
+  assert.equal(homeHtml.includes('benefit-icon-badge'), true, 'Benefícios devem exibir ícones padronizados');
+
   console.log('✔ Suíte scripts/test-seo.mjs concluída com sucesso (todos os assertions passaram).');
 }
 

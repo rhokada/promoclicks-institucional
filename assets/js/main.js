@@ -44,6 +44,8 @@
 
   const scrollProgress = $('#header-scroll-progress');
 
+  const floatingMobileBar = $('.floating-mobile-bar');
+
 
 
   let ticking = false;
@@ -57,6 +59,14 @@
       if (scrollY > 15) siteHeader.classList.add('is-scrolled');
 
       else siteHeader.classList.remove('is-scrolled');
+
+    }
+
+    if (floatingMobileBar) {
+
+      if (scrollY > 420) floatingMobileBar.classList.add('is-visible');
+
+      else floatingMobileBar.classList.remove('is-visible');
 
     }
 
