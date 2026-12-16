@@ -867,4 +867,231 @@
     showSlide(0);
     startAuto();
   });
+
+  /* ==========================================================================
+     Utilitário de Cópia Segura para Área de Transferência
+     ========================================================================== */
+  const copyTextSafe = async (text) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      temp.style.position = 'fixed';
+      temp.style.left = '-9999px';
+      document.body.appendChild(temp);
+      temp.select();
+      let copied = false;
+      try {
+        copied = document.execCommand('copy');
+      } catch {
+        copied = false;
+      }
+      temp.remove();
+      return copied;
+    }
+  };
+
+  /* ==========================================================================
+     Resumo com IA (Auxílio para Gemini) & Compartilhamento (Copiar Link)
+     ========================================================================== */
+  $$('[data-ai-copy-prompt]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const prompt = btn.getAttribute('data-ai-copy-prompt') || '';
+      const box = btn.closest('.article-ai-summary');
+      const statusEl = box ? $('.article-ai-status', box) : null;
+      const ok = await copyTextSafe(prompt);
+      if (statusEl) {
+        statusEl.textContent = ok
+          ? 'Prompt copiado! Cole no Gemini (Ctrl+V) na aba aberta para gerar o resumo deste artigo.'
+          : 'Aba do Gemini aberta! Caso precise, copie o link da página e peça o resumo por lá.';
+        statusEl.hidden = false;
+      }
+    });
+  });
+
+  $$('[data-share-copy]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const url = btn.getAttribute('data-share-copy') || window.location.href;
+      const box = btn.closest('.article-share-box');
+      const statusEl = box ? $('.article-share-status', box) : null;
+      const ok = await copyTextSafe(url);
+      if (statusEl) {
+        statusEl.textContent = ok
+          ? 'Link do artigo copiado para a área de transferência!'
+          : `Não foi possível copiar automaticamente. Copie o endereço: ${url}`;
+        statusEl.hidden = false;
+      }
+      track('blog_share_copy', { url, ok });
+    });
+  });
+
+  /* ==========================================================================
+     Comentários do Blog (Persistência Local Segura + Encaminhamento Editorial)
+     ========================================================================== */
+  const commentSection = $('[data-comments-slug]');
+  if (commentSection) {
+    const slug = commentSection.getAttribute('data-comments-slug') || '';
+    const articleTitle = commentSection.getAttribute('data-comments-title') || document.title;
+    const articleUrl = commentSection.getAttribute('data-comments-url') || window.location.href;
+    const storageKey = `promoclicks_blog_comments_v1_${slug}`;
+
+    const form = $('[data-comment-form]', commentSection);
+    const listEl = $('[data-comments-list]', commentSection);
+    const countEl = $('[data-comments-count]', commentSection);
+    const feedbackEl = $('[data-comments-feedback]', commentSection);
+
+    const loadComments = () => {
+      try {
+        const raw = window.localStorage.getItem(storageKey);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    };
+
+    const saveComments = (items) => {
+      try {
+        window.localStorage.setItem(storageKey, JSON.stringify(items));
+        return true;
+      } catch {
+        return false;
+      }
+    };
+
+    const getInitials = (name) => {
+      const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+      if (!parts.length) return 'PC';
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    };
+
+    const renderComments = () => {
+      const items = loadComments();
+      if (countEl) {
+        countEl.textContent = items.length === 1 ? '1 comentário' : `${items.length} comentários`;
+      }
+      if (!listEl) return;
+      listEl.textContent = '';
+
+      if (!items.length) {
+        const empty = document.createElement('p');
+        empty.className = 'article-comment-empty';
+        empty.textContent = 'Nenhum comentário registrado nesta sessão ainda. Seja o primeiro a iniciar a conversa acima.';
+        listEl.appendChild(empty);
+        return;
+      }
+
+      items.forEach((item) => {
+        const card = document.createElement('article');
+        card.className = 'article-comment-item';
+
+        const head = document.createElement('div');
+        head.className = 'article-comment-item__head';
+
+        const avatar = document.createElement('span');
+        avatar.className = 'article-comment-avatar';
+        avatar.setAttribute('aria-hidden', 'true');
+        avatar.textContent = getInitials(item.name);
+
+        const meta = document.createElement('div');
+        meta.className = 'article-comment-meta';
+
+        const strong = document.createElement('strong');
+        strong.textContent = item.name;
+
+        const sub = document.createElement('span');
+        sub.textContent = item.role ? `${item.role} · ${item.dateLabel}` : item.dateLabel;
+
+        meta.appendChild(strong);
+        meta.appendChild(sub);
+
+        const badge = document.createElement('span');
+        badge.className = 'article-comment-badge';
+        badge.textContent = 'Salvo localmente · Aguardando moderação';
+
+        head.appendChild(avatar);
+        head.appendChild(meta);
+        head.appendChild(badge);
+
+        const body = document.createElement('p');
+        body.className = 'article-comment-text';
+        body.textContent = item.message;
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'article-comment-delete';
+        delBtn.textContent = 'Remover comentário';
+        delBtn.addEventListener('click', () => {
+          const remaining = loadComments().filter((c) => c.id !== item.id);
+          saveComments(remaining);
+          renderComments();
+        });
+
+        card.appendChild(head);
+        card.appendChild(body);
+        card.appendChild(delBtn);
+        listEl.appendChild(card);
+      });
+    };
+
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!form.reportValidity()) return;
+
+        const fd = new FormData(form);
+        const name = String(fd.get('nome') || '').trim();
+        const role = String(fd.get('empresa') || '').trim();
+        const email = String(fd.get('email') || '').trim();
+        const message = String(fd.get('mensagem') || '').trim();
+        if (name.length < 2 || !email || message.length < 10) return;
+
+        const nowLabel = new Intl.DateTimeFormat('pt-BR', {
+          dateStyle: 'short',
+          timeStyle: 'short'
+        }).format(new Date());
+
+        const newItem = {
+          id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+          name,
+          role,
+          dateLabel: nowLabel,
+          message
+        };
+
+        const current = loadComments();
+        current.unshift(newItem);
+        saveComments(current);
+        renderComments();
+        form.reset();
+
+        if (feedbackEl) {
+          feedbackEl.textContent = '';
+          const p = document.createElement('p');
+          p.style.margin = '0 0 0.65rem';
+          p.textContent = 'Comentário salvo nesta sessão! Deseja encaminhá-lo por e-mail para resposta da equipe PromoClicks e publicação oficial?';
+
+          const mailSubject = encodeURIComponent(`[Comentário Blog PromoClicks] ${articleTitle}`);
+          const mailBody = encodeURIComponent(
+            `Artigo: ${articleTitle}\nURL: ${articleUrl}\n\nNome: ${name}${role ? `\nEmpresa/Cargo: ${role}` : ''}\nE-mail: ${email}\n\nComentário:\n${message}`
+          );
+          const link = document.createElement('a');
+          link.href = `mailto:contato@promoclicks.com.br?subject=${mailSubject}&body=${mailBody}`;
+          link.className = 'btn btn--outline btn--sm';
+          link.textContent = 'Enviar para moderação por e-mail →';
+
+          feedbackEl.appendChild(p);
+          feedbackEl.appendChild(link);
+          feedbackEl.hidden = false;
+        }
+
+        track('blog_comment_submit', { slug });
+      });
+    }
+
+    renderComments();
+  }
 })();

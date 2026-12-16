@@ -37,10 +37,19 @@ export function renderHead(routeKey, customRoute = null) {
   if (!route) throw new Error(`Rota não configurada: ${routeKey}`);
 
   const canonicalUrl = `${SITE_CONFIG.baseUrl}${route.path}`;
+  const blogPost = BLOG_POSTS.find((p) => p.path === routeKey);
   const ogImageRelative = route.ogImage || SITE_CONFIG.defaultOgImage;
   const ogImageUrl = `${SITE_CONFIG.baseUrl}${ogImageRelative}`;
+  const ogImageType = ogImageRelative.endsWith('.webp') ? 'image/webp' : 'image/jpeg';
   const ogImageAlt = route.ogImageAlt || 'PromoClicks — Promoções Comerciais Regulamentadas e Aceleração de Vendas';
   const jsonLdScript = generateJsonLdForRoute(routeKey, route);
+  const articleMetaTags = blogPost
+    ? `\n  <meta property="article:published_time" content="${blogPost.publishedAt}T09:00:00-03:00">
+  <meta property="article:modified_time" content="${blogPost.updatedAt}T18:00:00-03:00">
+  <meta property="article:section" content="${blogPost.category}">
+  <meta property="article:author" content="${SITE_CONFIG.baseUrl}${SITE_CONFIG.ceo.authorPath}">
+${blogPost.keywords.slice(0, 5).map((kw) => `  <meta property="article:tag" content="${kw}">`).join('\n')}`
+    : '';
 
   const lcpSlug = ROUTE_LCP_IMAGES[route.path];
   const lcpPreload = lcpSlug
@@ -66,7 +75,7 @@ export function renderHead(routeKey, customRoute = null) {
   <link rel="icon" type="image/svg+xml" href="/assets/images/brand/favicon.svg">
 
   <!-- Open Graph / Social Media Preview -->
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="${blogPost ? 'article' : 'website'}">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="${SITE_CONFIG.brandName}">
   <meta property="og:title" content="${route.title}">
@@ -74,10 +83,10 @@ export function renderHead(routeKey, customRoute = null) {
   <meta property="og:url" content="${canonicalUrl}">
   <meta property="og:image" content="${ogImageUrl}">
   <meta property="og:image:secure_url" content="${ogImageUrl}">
-  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:type" content="${ogImageType}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="${ogImageAlt}">
+  <meta property="og:image:alt" content="${ogImageAlt}">${articleMetaTags}
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image">
@@ -99,7 +108,7 @@ export function renderHead(routeKey, customRoute = null) {
 
   <link rel="preload" as="image" href="/assets/images/brand/promoclicks-logo-horizontal-light.webp" type="image/webp" fetchpriority="high">${lcpPreload}
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=3.7">
+  <link rel="stylesheet" href="/assets/css/main.css?v=3.8">
   <!-- Descoberta de Agentes de IA e Catálogos de Recursos (RFC 8288, RFC 9727, ARD & llmstxt.org) -->
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Documentation">
   <link rel="api-catalog" href="/.well-known/api-catalog" type="application/linkset+json">
@@ -440,7 +449,7 @@ export function renderFooter(currentPath = '') {
     </a>
   </aside>
   <script src="/assets/js/analytics.js" defer></script>
-  <script src="/assets/js/main.js?v=3.2" defer></script>${roiScriptTag}`;
+  <script src="/assets/js/main.js?v=3.3" defer></script>${roiScriptTag}`;
 }
 
 export function renderPageLayout(routeKey, mainContentHtml, customRoute = null) {

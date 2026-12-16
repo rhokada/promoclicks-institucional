@@ -328,6 +328,12 @@ export function generateJsonLdForRoute(routeKey, customRoute = null) {
         : `${SITE_CONFIG.baseUrl}${SITE_CONFIG.defaultOgImage}`;
       const coverWidth = post.coverImage?.width || 1200;
       const coverHeight = post.coverImage?.height || 630;
+      const plainWords = (post.contentHtml || '')
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+      const wordCount = plainWords ? plainWords.split(' ').length : 0;
+
       graph.push({
         '@type': 'BlogPosting',
         '@id': `${canonicalUrl}#article`,
@@ -341,8 +347,16 @@ export function generateJsonLdForRoute(routeKey, customRoute = null) {
         datePublished: post.publishedAt,
         dateModified: post.updatedAt,
         inLanguage: SITE_CONFIG.locale,
+        isAccessibleForFree: true,
+        timeRequired: post.timeRequired || 'PT9M',
+        wordCount,
         articleSection: post.category,
         keywords: post.keywords.join(', '),
+        speakable: {
+          '@type': 'SpeakableSpecification',
+          cssSelector: ['.blog-article-hero h1', '.blog-article-hero .lead', '.article-takeaways']
+        },
+        citation: (post.externalReferences || []).map((ref) => ref.url),
         author: {
           '@id': `${SITE_CONFIG.baseUrl}${SITE_CONFIG.ceo.authorPath}#person`
         },
@@ -356,6 +370,21 @@ export function generateJsonLdForRoute(routeKey, customRoute = null) {
           height: coverHeight
         }
       });
+
+      if (Array.isArray(post.faqs) && post.faqs.length > 0) {
+        graph.push({
+          '@type': 'FAQPage',
+          '@id': `${canonicalUrl}#faq`,
+          mainEntity: post.faqs.map((item) => ({
+            '@type': 'Question',
+            name: item.question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: item.answer
+            }
+          }))
+        });
+      }
     }
   } else {
     graph.push({

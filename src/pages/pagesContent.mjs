@@ -2479,7 +2479,7 @@ export function getBlogHubContent() {
         </div>
 
         <div class="article-cta-box" style="margin: 0 auto;">
-          <h3>Deseja desenhar uma campanha sob medida para sua marca?</h3>
+          <h2>Deseja desenhar uma campanha sob medida para sua marca?</h2>
           <p>
             Nossa equipe analisa a viabilidade técnica, o volume de compras e o enquadramento regulatório perante a SPA/MF.
           </p>
@@ -2497,15 +2497,214 @@ export function getBlogHubContent() {
   `;
 }
 
+function renderAiSummaryBar(post) {
+  const canonicalUrl = `${SITE_CONFIG.baseUrl}${post.path}`;
+  const promptText = `Resuma em tópicos objetivos este artigo da PromoClicks e destaque as recomendações práticas para gestores de varejo: "${post.h1}" (${canonicalUrl})`;
+  const encodedPrompt = encodeURIComponent(promptText);
+  const escapedAttrPrompt = promptText.replace(/"/g, '&quot;');
+
+  return `
+    <div class="article-ai-summary" role="region" aria-label="Resumir este artigo com Inteligência Artificial">
+      <div class="article-ai-summary__head">
+        <p class="article-ai-summary__title">Resumir este artigo com IA</p>
+        <p class="article-ai-summary__desc">Escolha sua IA preferida para gerar um resumo executivo ou tirar dúvidas sobre o conteúdo.</p>
+      </div>
+      <div class="article-ai-buttons">
+        <a href="https://chatgpt.com/?q=${encodedPrompt}" target="_blank" rel="noopener noreferrer" class="ai-summary-btn" aria-label="Resumir artigo no ChatGPT" data-track="blog_ai_summary" data-track-label="ChatGPT">
+          <svg class="ai-summary-btn__icon" viewBox="0 0 24 24" fill="none" stroke="#10A37F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a4.5 4.5 0 0 1 4.1 2.64A4.5 4.5 0 0 1 19.5 13a4.5 4.5 0 0 1-3.4 6.36A4.5 4.5 0 0 1 7.9 20a4.5 4.5 0 0 1-3.4-7.36A4.5 4.5 0 0 1 7.9 5.64 4.5 4.5 0 0 1 12 3z"/>
+            <circle cx="12" cy="12" r="2.2" fill="#10A37F" stroke="none"/>
+          </svg>
+          <span>ChatGPT</span>
+        </a>
+        <a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" class="ai-summary-btn" aria-label="Resumir artigo no Google Gemini" data-ai-copy-prompt="${escapedAttrPrompt}" data-track="blog_ai_summary" data-track-label="Gemini">
+          <svg class="ai-summary-btn__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2.5C12.7 7.6 16.4 11.3 21.5 12C16.4 12.7 12.7 16.4 12 21.5C11.3 16.4 7.6 12.7 2.5 12C7.6 11.3 11.3 7.6 12 2.5Z" fill="#1A73E8"/>
+          </svg>
+          <span>Gemini</span>
+        </a>
+        <a href="https://claude.ai/new?q=${encodedPrompt}" target="_blank" rel="noopener noreferrer" class="ai-summary-btn" aria-label="Resumir artigo no Claude" data-track="blog_ai_summary" data-track-label="Claude">
+          <svg class="ai-summary-btn__icon" viewBox="0 0 24 24" fill="none" stroke="#C96442" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="12" y1="3" x2="12" y2="21"/>
+            <line x1="4.2" y1="7.5" x2="19.8" y2="16.5"/>
+            <line x1="19.8" y1="7.5" x2="4.2" y2="16.5"/>
+          </svg>
+          <span>Claude</span>
+        </a>
+        <a href="https://www.perplexity.ai/search/new?q=${encodedPrompt}" target="_blank" rel="noopener noreferrer" class="ai-summary-btn" aria-label="Resumir artigo no Perplexity" data-track="blog_ai_summary" data-track-label="Perplexity">
+          <svg class="ai-summary-btn__icon" viewBox="0 0 24 24" fill="none" stroke="#1F8A9C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v18"/>
+            <path d="M5 7l7 5 7-5"/>
+            <path d="M5 17l7-5 7 5"/>
+            <rect x="6" y="4" width="12" height="16" rx="2"/>
+          </svg>
+          <span>Perplexity</span>
+        </a>
+        <a href="https://grok.com/?q=${encodedPrompt}" target="_blank" rel="noopener noreferrer" class="ai-summary-btn" aria-label="Resumir artigo no Grok" data-track="blog_ai_summary" data-track-label="Grok">
+          <svg class="ai-summary-btn__icon" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.5"/>
+            <path d="M8.5 15.5L17.5 6.5"/>
+          </svg>
+          <span>Grok</span>
+        </a>
+      </div>
+      <p class="article-ai-status" role="status" aria-live="polite" hidden></p>
+    </div>
+  `;
+}
+
+function renderArticleExternalReferences(post) {
+  const refs = post.externalReferences || [];
+  if (!refs.length) return '';
+
+  const itemsHtml = refs
+    .map(
+      (ref) => `
+      <li>
+        <a href="${ref.url}" target="_blank" rel="noopener noreferrer" class="article-references__link">${ref.label} ↗</a>
+        <span class="article-references__source">— ${ref.source}</span>
+      </li>`
+    )
+    .join('');
+
+  return `
+    <aside class="article-references" aria-labelledby="referencias-oficiais">
+      <h2 id="referencias-oficiais" class="article-references__title">Fontes oficiais e referências externas</h2>
+      <ul class="article-references__list">${itemsHtml}</ul>
+    </aside>
+  `;
+}
+
+function renderArticleShareBox(post) {
+  const canonicalUrl = `${SITE_CONFIG.baseUrl}${post.path}`;
+  const encodedUrl = encodeURIComponent(canonicalUrl);
+  const encodedTitle = encodeURIComponent(post.h1);
+  const whatsappText = encodeURIComponent(`${post.h1} — Leia o guia da PromoClicks: ${canonicalUrl}`);
+  const mailBody = encodeURIComponent(`Recomendo a leitura deste guia da PromoClicks:\n\n${post.h1}\n${canonicalUrl}`);
+
+  return `
+    <section class="article-share-box" aria-labelledby="compartilhar-artigo">
+      <div class="article-share-box__head">
+        <h2 id="compartilhar-artigo" class="article-share-box__title">Compartilhe este guia</h2>
+        <p class="article-share-box__desc">Envie para sua equipe de marketing, trade, jurídico ou lojistas parceiros.</p>
+      </div>
+      <div class="article-share-buttons">
+        <a href="https://api.whatsapp.com/send?text=${whatsappText}" target="_blank" rel="noopener noreferrer" class="share-btn share-btn--whatsapp" aria-label="Compartilhar no WhatsApp" data-track="blog_share" data-track-label="WhatsApp">
+          <svg class="share-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+          <span>WhatsApp</span>
+        </a>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}" target="_blank" rel="noopener noreferrer" class="share-btn share-btn--linkedin" aria-label="Compartilhar no LinkedIn" data-track="blog_share" data-track-label="LinkedIn">
+          <svg class="share-btn__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+          </svg>
+          <span>LinkedIn</span>
+        </a>
+        <a href="https://twitter.com/intent/tweet?text=${encodedTitle}&amp;url=${encodedUrl}" target="_blank" rel="noopener noreferrer" class="share-btn share-btn--x" aria-label="Compartilhar no X" data-track="blog_share" data-track-label="X">
+          <svg class="share-btn__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+          <span>X (Twitter)</span>
+        </a>
+        <a href="https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}" target="_blank" rel="noopener noreferrer" class="share-btn share-btn--facebook" aria-label="Compartilhar no Facebook" data-track="blog_share" data-track-label="Facebook">
+          <svg class="share-btn__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2.04c-5.5 0-10 4.49-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.53-4.5-10.02-10-10.02z"/>
+          </svg>
+          <span>Facebook</span>
+        </a>
+        <a href="mailto:?subject=${encodedTitle}&amp;body=${mailBody}" class="share-btn share-btn--email" aria-label="Compartilhar por E-mail" data-track="blog_share" data-track-label="Email">
+          <svg class="share-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+          <span>E-mail</span>
+        </a>
+        <button type="button" class="share-btn share-btn--copy" data-share-copy="${canonicalUrl}" aria-label="Copiar link do artigo">
+          <svg class="share-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span>Copiar link</span>
+        </button>
+      </div>
+      <p class="article-share-status" role="status" aria-live="polite" hidden></p>
+    </section>
+  `;
+}
+
+function renderArticlePagination(slug) {
+  const index = BLOG_POSTS.findIndex((p) => p.slug === slug);
+  if (index === -1 || BLOG_POSTS.length < 2) return '';
+  const prevPost = BLOG_POSTS[(index - 1 + BLOG_POSTS.length) % BLOG_POSTS.length];
+  const nextPost = BLOG_POSTS[(index + 1) % BLOG_POSTS.length];
+
+  return `
+    <nav class="article-pagination" aria-label="Navegação entre artigos do blog">
+      <a href="${prevPost.path}" class="article-pagination__link">
+        <span class="article-pagination__label">← Artigo anterior</span>
+        <span class="article-pagination__title">${prevPost.h1}</span>
+      </a>
+      <a href="${nextPost.path}" class="article-pagination__link">
+        <span class="article-pagination__label">Próximo artigo →</span>
+        <span class="article-pagination__title">${nextPost.h1}</span>
+      </a>
+    </nav>
+  `;
+}
+
+function renderArticleComments(post) {
+  const canonicalUrl = `${SITE_CONFIG.baseUrl}${post.path}`;
+  return `
+    <section class="article-comments" id="comentarios" aria-labelledby="comentarios-titulo" data-comments-slug="${post.slug}" data-comments-title="${post.h1.replace(/"/g, '&quot;')}" data-comments-url="${canonicalUrl}">
+      <div class="article-comments__header">
+        <h2 id="comentarios-titulo" class="article-comments__title">Comentários e dúvidas sobre este artigo</h2>
+        <span class="article-comments__count" data-comments-count>0 comentários</span>
+      </div>
+      <p class="article-comments__note">
+        Deixe sua dúvida técnica ou comentário sobre o tema. O registro fica salvo imediatamente nesta sessão do seu navegador e você pode encaminhá-lo à nossa equipe editorial para resposta e moderação.
+      </p>
+      <form class="article-comment-form" data-comment-form novalidate>
+        <div class="article-comment-form__row">
+          <div class="article-comment-field">
+            <label for="comment-name">Nome completo *</label>
+            <input type="text" id="comment-name" name="nome" required minlength="2" maxlength="80" autocomplete="name" placeholder="Seu nome">
+          </div>
+          <div class="article-comment-field">
+            <label for="comment-role">Empresa ou cargo (opcional)</label>
+            <input type="text" id="comment-role" name="empresa" maxlength="80" autocomplete="organization" placeholder="Ex.: Gerente de Marketing · Rede Varejo">
+          </div>
+        </div>
+        <div class="article-comment-field">
+          <label for="comment-email">E-mail para resposta * (não exibido publicamente — LGPD)</label>
+          <input type="email" id="comment-email" name="email" required maxlength="120" autocomplete="email" placeholder="voce@suaempresa.com.br">
+        </div>
+        <div class="article-comment-field">
+          <label for="comment-message">Seu comentário ou pergunta *</label>
+          <textarea id="comment-message" name="mensagem" rows="4" required minlength="10" maxlength="1000" placeholder="Escreva sua dúvida sobre regulamentação SPA/MF, campanha coletiva, PDV ou ROI..."></textarea>
+          <span class="article-comment-field__hint">Mínimo de 10 caracteres. Ao enviar, você concorda com nossa <a href="/politica-de-privacidade/">Política de Privacidade</a>.</span>
+        </div>
+        <div class="article-comment-actions">
+          <button type="submit" class="btn btn--primary btn--sm">Publicar comentário</button>
+        </div>
+      </form>
+      <div class="article-comment-feedback" data-comments-feedback role="status" aria-live="polite" hidden></div>
+      <div class="article-comment-list" data-comments-list>
+        <p class="article-comment-empty">Nenhum comentário registrado nesta sessão ainda. Seja o primeiro a iniciar a conversa acima.</p>
+      </div>
+    </section>
+  `;
+}
+
 export function getBlogPostContent(slug) {
   const post = getBlogPostBySlug(slug);
   if (!post) throw new Error(`Artigo de blog não encontrado para o slug: ${slug}`);
 
-  const relatedPosts = BLOG_POSTS.filter((p) => p.slug !== slug).slice(0, 2);
+  const relatedPosts = BLOG_POSTS.filter((p) => p.slug !== slug).slice(0, 3);
   const relatedCardsHtml = relatedPosts.map((rel) => `
-    <article class="blog-card" style="padding: 1.5rem 1.25rem;">
+    <article class="blog-card blog-card--compact">
       <a href="${rel.path}" class="blog-card__thumb-link" tabindex="-1" aria-hidden="true">
-        <div class="blog-card__thumb" style="margin-bottom: 1rem;">
+        <div class="blog-card__thumb">
           <picture>
             <source type="image/webp" srcset="/assets/images/editorial/${rel.coverImage.slug}-480w.webp 480w, /assets/images/editorial/${rel.coverImage.slug}-800w.webp 800w" sizes="(max-width: 768px) 100vw, 420px">
             <img src="/assets/images/editorial/${rel.coverImage.slug}.jpg" alt="${rel.coverImage.alt}" width="1376" height="768" loading="lazy" decoding="async" class="blog-card__thumb-img">
@@ -2517,10 +2716,10 @@ export function getBlogPostContent(slug) {
           <span class="blog-card__category">${rel.category}</span>
           <span class="blog-card__meta">${rel.readingTime}</span>
         </div>
-        <h3 class="blog-card__title" style="font-size: 1.25rem;">
+        <h3 class="blog-card__title">
           <a href="${rel.path}">${rel.h1}</a>
         </h3>
-        <p class="blog-card__excerpt" style="font-size: 1rem;">${rel.excerpt}</p>
+        <p class="blog-card__excerpt">${rel.excerpt}</p>
       </div>
       <div class="blog-card__footer">
         <a href="${rel.path}" class="blog-card__readmore">Ler artigo <span aria-hidden="true">→</span></a>
@@ -2564,7 +2763,10 @@ export function getBlogPostContent(slug) {
       <!-- Conteúdo do Artigo -->
       <section class="section surface-light">
         <div class="container">
+          ${renderAiSummaryBar(post)}
           ${post.contentHtml}
+          ${renderArticleExternalReferences(post)}
+          ${renderArticleShareBox(post)}
 
           <aside class="article-author-box" aria-label="Sobre o autor do artigo">
             <picture>
@@ -2580,6 +2782,9 @@ export function getBlogPostContent(slug) {
               </div>
             </div>
           </aside>
+
+          ${renderArticlePagination(slug)}
+          ${renderArticleComments(post)}
         </div>
       </section>
 

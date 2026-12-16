@@ -170,15 +170,36 @@ function runTests() {
   assert.equal(homeHtml.includes('id="campanhas-coletivas-destaque"'), true, 'Home deve destacar explicitamente campanhas coletivas regulamentadas');
   assert.equal(homeHtml.includes('collective-compare-card'), true, 'Home deve exibir comparativo direto de campanha coletiva');
 
+  const tokensCss = readFileSync(join(DIST, 'assets/css/tokens.css'), 'utf8');
+  assert.equal(tokensCss.includes('--pc-bg-dark:'), true, 'tokens.css deve definir --pc-bg-dark para o hero do blog');
+
   assert.equal(BLOG_POSTS.length, 4, 'Devem existir exatamente 4 artigos no blog');
   for (const post of BLOG_POSTS) {
     const postPath = join(DIST, post.outputFile);
     assert.equal(existsSync(postPath), true, `Artigo ${post.path} deve existir em dist/`);
     const postHtml = readFileSync(postPath, 'utf8');
     assert.equal(postHtml.includes('"BlogPosting"'), true, `Artigo ${post.slug} deve emitir JSON-LD BlogPosting`);
+    assert.equal(postHtml.includes('"FAQPage"'), true, `Artigo ${post.slug} deve emitir JSON-LD FAQPage`);
+    assert.equal(postHtml.includes('"citation"'), true, `Artigo ${post.slug} deve emitir referências citation em JSON-LD`);
+    assert.equal(postHtml.includes('property="og:type" content="article"'), true, `Artigo ${post.slug} deve usar og:type=article`);
+    assert.equal(postHtml.includes('property="article:published_time"'), true, `Artigo ${post.slug} deve incluir article:published_time`);
     assert.equal(postHtml.includes('article-takeaways'), true, `Artigo ${post.slug} deve conter quadro article-takeaways`);
     assert.equal(postHtml.includes('article-toc'), true, `Artigo ${post.slug} deve conter sumário article-toc`);
     assert.equal(postHtml.includes('article-faq'), true, `Artigo ${post.slug} deve conter FAQ article-faq`);
+    assert.equal(postHtml.includes('article-references'), true, `Artigo ${post.slug} deve conter referências externas oficiais`);
+    assert.equal(postHtml.includes('chatgpt.com'), true, `Artigo ${post.slug} deve conter botão ChatGPT`);
+    assert.equal(postHtml.includes('gemini.google.com'), true, `Artigo ${post.slug} deve conter botão Gemini`);
+    assert.equal(postHtml.includes('claude.ai'), true, `Artigo ${post.slug} deve conter botão Claude`);
+    assert.equal(postHtml.includes('perplexity.ai'), true, `Artigo ${post.slug} deve conter botão Perplexity`);
+    assert.equal(postHtml.includes('grok.com'), true, `Artigo ${post.slug} deve conter botão Grok`);
+    assert.equal(postHtml.includes('api.whatsapp.com'), true, `Artigo ${post.slug} deve conter compartilhamento WhatsApp`);
+    assert.equal(postHtml.includes('linkedin.com/sharing'), true, `Artigo ${post.slug} deve conter compartilhamento LinkedIn`);
+    assert.equal(postHtml.includes('twitter.com/intent/tweet'), true, `Artigo ${post.slug} deve conter compartilhamento X`);
+    assert.equal(postHtml.includes('facebook.com/sharer'), true, `Artigo ${post.slug} deve conter compartilhamento Facebook`);
+    assert.equal(postHtml.includes('mailto:'), true, `Artigo ${post.slug} deve conter compartilhamento por E-mail`);
+    assert.equal(postHtml.includes('data-share-copy'), true, `Artigo ${post.slug} deve conter botão Copiar link`);
+    assert.equal(postHtml.includes('id="comentarios"'), true, `Artigo ${post.slug} deve conter seção de comentários`);
+    assert.equal(postHtml.includes('data-comment-form'), true, `Artigo ${post.slug} deve conter formulário de comentários`);
   }
 
   assert.equal(CASES_CATALOG.length, 12, 'Catálogo de cases deve conter exatamente 12 marcas');

@@ -159,11 +159,48 @@ export const BLOG_POSTS = [
     publishedAt: '2026-10-15',
     updatedAt: '2026-12-16',
     readingTime: '10 min de leitura',
+    timeRequired: 'PT10M',
     author: {
       name: 'Roberto Okada',
       role: 'Fundador e CEO — PromoClicks',
       url: '/blog/autor/roberto-okada/'
     },
+    externalReferences: [
+      {
+        label: 'Lei Federal nº 5.768, de 20 de dezembro de 1971 — Distribuição gratuita de prêmios a título de propaganda',
+        source: 'Presidência da República (Planalto)',
+        url: 'https://www.planalto.gov.br/ccivil_03/leis/l5768.htm'
+      },
+      {
+        label: 'Secretaria de Prêmios e Apostas (SPA/MF) — Competência regulatória e fiscalização de promoções comerciais',
+        source: 'Ministério da Fazenda (gov.br)',
+        url: 'https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas'
+      },
+      {
+        label: 'SCPC — Sistema de Controle de Promoções Comerciais para protocolo e prestação de contas',
+        source: 'Ministério da Fazenda',
+        url: 'https://scpc.seae.fazenda.gov.br/'
+      },
+      {
+        label: 'Loteria Federal — Extrações oficiais utilizadas para apuração transparente de sorteios comerciais',
+        source: 'Caixa Econômica Federal',
+        url: 'https://loterias.caixa.gov.br/Paginas/Federal.aspx'
+      }
+    ],
+    faqs: [
+      {
+        question: 'Posso sortear dinheiro via Pix ou transferência na promoção?',
+        answer: 'O art. 15 do Decreto nº 70.951/72 proíbe a conversão de prêmios em valor monetário ou a entrega direta de dinheiro em espécie. A alternativa amplamente aprovada pela SPA/MF é utilizar Cartão Pré-Pago sem função saque ou transferência (como adotado no Natal Premiado 2026).'
+      },
+      {
+        question: 'Em uma campanha coletiva, cada loja precisa protocolar seu próprio processo na SPA?',
+        answer: 'Não. Em campanhas coletivas organizadas por empresa promotora mandatária, como a Big Data Helix Tecnologia (PromoClicks), o certificado é único para o grupo aderente e toda a documentação jurídica e prestação de contas fica centralizada.'
+      },
+      {
+        question: 'Qual a vantagem de usar a Loteria Federal na apuração?',
+        answer: 'A extração da Loteria Federal fornece um critério público, verificável e imune a suspeitas de manipulação, sendo o padrão recomendado pela SPA/MF para sorteios comerciais.'
+      }
+    ],
     coverImage: {
       slug: 'blog-regulamentacao-spa-compliance',
       src: '/assets/images/editorial/blog-regulamentacao-spa-compliance.webp',
@@ -218,15 +255,15 @@ export const BLOG_POSTS = [
         </div>
 
         <h2 id="base-legal-spa">1. Base Legal (Lei nº 5.768/71) e Competência da SPA/MF</h2>
-        <p>A distribuição gratuita de prêmios a título de propaganda no Brasil é regida pela <strong>Lei Federal nº 5.768, de 20 de dezembro de 1971</strong>, regulamentada pelo <strong>Decreto nº 70.951/1972</strong> e pelas portarias vigentes do Ministério da Fazenda.</p>
-        <p>Atualmente, o órgão responsável pela recepção, análise jurídica, auditoria financeira e fiscalização é a <strong>Secretaria de Prêmios e Apostas (SPA/MF)</strong>, operada pelo <strong>Sistema de Controle de Promoções Comerciais (SCPC)</strong>. O processo verifica a regularidade fiscal das empresas envolvidas, a clareza do regulamento ao consumidor e a integridade matemática da apuração.</p>
+        <p>A distribuição gratuita de prêmios a título de propaganda no Brasil é regida pela <a href="https://www.planalto.gov.br/ccivil_03/leis/l5768.htm" target="_blank" rel="noopener noreferrer"><strong>Lei Federal nº 5.768, de 20 de dezembro de 1971</strong></a>, regulamentada pelo <strong>Decreto nº 70.951/1972</strong> e pelas portarias vigentes do Ministério da Fazenda.</p>
+        <p>Atualmente, o órgão responsável pela recepção, análise jurídica, auditoria financeira e fiscalização é a <a href="https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas" target="_blank" rel="noopener noreferrer"><strong>Secretaria de Prêmios e Apostas (SPA/MF)</strong></a>, operada pelo <a href="https://scpc.seae.fazenda.gov.br/" target="_blank" rel="noopener noreferrer"><strong>Sistema de Controle de Promoções Comerciais (SCPC)</strong></a>. O processo verifica a regularidade fiscal das empresas envolvidas, a clareza do regulamento ao consumidor e a integridade matemática da apuração. Para entender quem conduz essa governança na prática, conheça também a história e estrutura da <a href="/quem-somos/">PromoClicks (Big Data Helix Tecnologia)</a>.</p>
 
         <h2 id="modalidades-oficiais">2. Modalidades Autorizadas e Regras Sobre Premiação</h2>
         <p>A legislação delimita quatro formatos oficiais para campanhas promocionais comerciais, além de proibir expressamente a entrega de <strong>dinheiro em espécie</strong> como prêmio (art. 15 do Decreto nº 70.951/72).</p>
 
         <h3>2.1. Assemelhada a Sorteio Vinculada à Loteria Federal</h3>
-        <p>É o formato predominante no varejo nacional. A cada faixa de compra elegível (por exemplo, R$ 50,00 ou R$ 100,00 registrados em comprovante fiscal), o consumidor recebe um <strong>número da sorte</strong> composto por série e elemento sorteável. Os contemplados são apurados diretamente com base nas extrações da <strong>Loteria Federal da Caixa Econômica Federal</strong>, garantindo transparência pública e auditoria objetiva.</p>
-        <p>Um exemplo real é o <a href="/natal-premiado/">Natal Premiado 2026</a> (Certificado SPA/MF nº 04.054723/2026), que concede 1 número da sorte a cada R$ 50,00 em compras e utiliza como prêmio principal um <strong>Cartão Pré-Pago de R$ 1.000,00 sem função saque e/ou transferência</strong>, formato plenamente aderente às normas da SPA/MF.</p>
+        <p>É o formato predominante no varejo nacional. A cada faixa de compra elegível (por exemplo, R$ 50,00 ou R$ 100,00 registrados em comprovante fiscal), o consumidor recebe um <strong>número da sorte</strong> composto por série e elemento sorteável. Os contemplados são apurados diretamente com base nas extrações da <a href="https://loterias.caixa.gov.br/Paginas/Federal.aspx" target="_blank" rel="noopener noreferrer"><strong>Loteria Federal da Caixa Econômica Federal</strong></a>, garantindo transparência pública e auditoria objetiva.</p>
+        <p>Um exemplo real é o <a href="/natal-premiado/">Natal Premiado 2026</a> (<a href="https://natalpremiado.promoclicks.com.br/regulamento" target="_blank" rel="noopener noreferrer">Certificado SPA/MF nº 04.054723/2026</a>), que concede 1 número da sorte a cada R$ 50,00 em compras e utiliza como prêmio principal um <strong>Cartão Pré-Pago de R$ 1.000,00 sem função saque e/ou transferência</strong>, formato plenamente aderente às normas da SPA/MF. Veja também como os lojistas estruturam a operação no balcão no <a href="/blog/como-lojistas-lucram-no-natal-premiado/">guia prático do Natal Premiado</a>.</p>
 
         <h3>2.2. Vale-Brinde e Dinâmicas Instantâneas Auditáveis</h3>
         <p>Permite ao consumidor saber imediatamente se foi premiado logo após cadastrar a nota fiscal. Nas operações digitais conduzidas pela PromoClicks, a mecânica segue o plano de operação protocolado, com controle criptográfico dos elementos contemplados e travas contra duplicidade de chave fiscal.</p>
@@ -272,7 +309,7 @@ export const BLOG_POSTS = [
 
         <h2 id="sozinho-vs-coletiva">5. Fazer Sozinho vs. Aderir a uma Campanha Coletiva Regulamentada</h2>
         <p>Para um varejista independente ou rede regional, conduzir todo esse fluxo de maneira isolada significa custear 100% da premiação, taxa GRU, assessoria jurídica, hotsite mobile e auditoria antifraude de cupons.</p>
-        <p>Nas <a href="/servicos/campanhas-coletivas/">Campanhas Coletivas Regulamentadas da PromoClicks</a>, a empresa compartilha a estrutura já homologada perante a SPA/MF: taxas legais, burocracia, sistema e premiação são rateados entre os participantes, resultando em investimento menor que o valor do próprio prêmio e página personalizada com QR Code exclusivo da loja. Já para grandes redes e indústrias, estruturamos <a href="/servicos/campanhas-exclusivas/">Campanhas Exclusivas</a> com gestão integral SCPC.</p>
+        <p>Nas <a href="/servicos/campanhas-coletivas/">Campanhas Coletivas Regulamentadas da PromoClicks</a>, a empresa compartilha a estrutura já homologada perante a SPA/MF: taxas legais, burocracia, sistema e premiação são rateados entre os participantes, resultando em investimento menor que o valor do próprio prêmio e página personalizada com QR Code exclusivo da loja. Já para grandes redes, cooperativas como o <a href="/cases/sicoob/">case Sicoob</a> e indústrias, estruturamos <a href="/servicos/campanhas-exclusivas/">Campanhas Exclusivas</a> com gestão integral SCPC. Se você ainda está escolhendo o formato ideal, leia o comparativo <a href="/blog/campanhas-coletivas-vs-exclusivas-qual-escolher/">Campanhas Coletivas vs. Exclusivas</a> e projete cenários na <a href="/calculadora-roi/">Calculadora de ROI</a>.</p>
 
         <h2 id="faq-spa">6. Perguntas Frequentes Sobre Legalização na SPA/MF</h2>
         <div class="article-faq">
@@ -313,11 +350,39 @@ export const BLOG_POSTS = [
     publishedAt: '2026-10-16',
     updatedAt: '2026-12-16',
     readingTime: '9 min de leitura',
+    timeRequired: 'PT9M',
     author: {
       name: 'Roberto Okada',
       role: 'Fundador e CEO — PromoClicks',
       url: '/blog/autor/roberto-okada/'
     },
+    externalReferences: [
+      {
+        label: 'Secretaria de Prêmios e Apostas (SPA/MF) — Normas para promoção comercial coletiva e individual',
+        source: 'Ministério da Fazenda (gov.br)',
+        url: 'https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas'
+      },
+      {
+        label: 'Lei Federal nº 5.768/1971 — Marco legal de distribuição gratuita de prêmios no Brasil',
+        source: 'Presidência da República (Planalto)',
+        url: 'https://www.planalto.gov.br/ccivil_03/leis/l5768.htm'
+      },
+      {
+        label: 'Regulamento Oficial Natal Premiado 2026 — Exemplo ativo de operação coletiva SPA/MF nº 04.054723/2026',
+        source: 'Portal Natal Premiado PromoClicks',
+        url: 'https://natalpremiado.promoclicks.com.br/regulamento'
+      }
+    ],
+    faqs: [
+      {
+        question: 'Uma loja pequena consegue ter a própria página em campanha coletiva?',
+        answer: 'Sim. Cada empresa participante recebe uma URL customizada e QR Code exclusivo para divulgar na loja física, WhatsApp e redes sociais, direcionando os próprios clientes ao cadastro.'
+      },
+      {
+        question: 'Os valores do simulador de ROI garantem lucro na campanha?',
+        answer: 'Não. São estimativas matemáticas editáveis baseadas nos parâmetros informados por você para apoiar o planejamento comercial, sem constituir promessa de faturamento futuro.'
+      }
+    ],
     coverImage: {
       slug: 'blog-campanhas-coletivas-vs-exclusivas',
       src: '/assets/images/editorial/blog-campanhas-coletivas-vs-exclusivas.webp',
@@ -364,17 +429,17 @@ export const BLOG_POSTS = [
         <p>Não existe formato único melhor para todos os casos: o modelo certo depende do seu orçamento disponível, do número de pontos de venda, da urgência do calendário e do nível de personalização desejado.</p>
 
         <h2 id="campanha-coletiva">1. Como Funciona a Campanha Coletiva Regulamentada</h2>
-        <p>Na <a href="/servicos/campanhas-coletivas/">campanha coletiva</a>, diversos estabelecimentos participam sob um mesmo guarda-chuva promocional e regulatório autorizado na SPA/MF. Em vez de cada lojista pagar sozinho pela premiação, parecer jurídico, plataforma e auditoria, esses custos são <strong>rateados entre as empresas aderentes</strong>.</p>
+        <p>Na <a href="/servicos/campanhas-coletivas/">campanha coletiva</a>, diversos estabelecimentos participam sob um mesmo guarda-chuva promocional e regulatório autorizado na <a href="https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas" target="_blank" rel="noopener noreferrer">SPA/MF (Lei nº 5.768/71)</a>. Em vez de cada lojista pagar sozinho pela premiação, parecer jurídico, plataforma e auditoria, esses custos são <strong>rateados entre as empresas aderentes</strong>.</p>
         <ul class="article-checklist">
           <li><strong>Investimento menor que o próprio prêmio:</strong> sua loja oferece ao cliente a chance de concorrer a uma premiação relevante pagando apenas uma fração do custo total da operação.</li>
-          <li><strong>Página personalizada da loja e QR Code próprio:</strong> mesmo sendo uma ação compartilhada, cada comércio ganha endereço dedicado (ex.: <code>natalpremiado.promoclicks.com.br/SUALOJA</code>) e materiais visuais para o balcão.</li>
-          <li><strong>Zero integração de ERP ou TI:</strong> o cliente lê o QR Code e fotografa o cupom fiscal pelo navegador do celular, sem exigir alteração no sistema de caixa da loja.</li>
-          <li><strong>Segurança jurídica centralizada:</strong> a PromoClicks coordena regulamento, aprovação perante a SPA/MF e prestação de contas pós-sorteio.</li>
+          <li><strong>Página personalizada da loja e QR Code próprio:</strong> mesmo sendo uma ação compartilhada, cada comércio ganha endereço dedicado (ex.: <code>natalpremiado.promoclicks.com.br/SUALOJA</code>) e materiais visuais para o balcão. Veja o modelo completo na página do <a href="/natal-premiado/">Natal Premiado 2026</a> (<a href="https://natalpremiado.promoclicks.com.br/regulamento" target="_blank" rel="noopener noreferrer">regulamento oficial</a>).</li>
+          <li><strong>Zero integração de ERP ou TI:</strong> o cliente lê o QR Code e fotografa o cupom fiscal pelo navegador do celular, sem exigir alteração no sistema de caixa da loja — aprofunde essa jornada no guia de <a href="/blog/gamificacao-no-pdv-aumento-ticket-medio-engajamento/">engajamento e cupons no PDV</a>.</li>
+          <li><strong>Segurança jurídica centralizada:</strong> a PromoClicks coordena regulamento, aprovação perante a SPA/MF e prestação de contas pós-sorteio, conforme detalhado no <a href="/blog/como-funciona-regulamentacao-spa-campanhas-promocionais/">manual de regulamentação SPA/MF</a>.</li>
         </ul>
 
         <h2 id="campanha-exclusiva">2. Quando Escolher uma Campanha Exclusiva Sob Medida</h2>
         <p>A <a href="/servicos/campanhas-exclusivas/">campanha exclusiva</a> é recomendada para marcas de bens de consumo, redes com dezenas de lojas, shoppings e indústrias que demandam posicionamento proprietário e regras desenhadas para metas específicas de sell-out.</p>
-        <p>No portfólio da PromoClicks, operações dedicadas incluem a campanha nacional para <a href="/cases/urbano-alimentos/">Urbano Alimentos</a> (180 mil usuários únicos e 91 mil cadastros em janela de 3 meses), a ação gamificada com roleta digital para <a href="/cases/ultrafarma/">Ultrafarma</a> (163 mil acessos e 101 mil clientes cadastrados em 3 meses) e a integração de códigos unitários da <a href="/cases/sig-combibloc/">SIG Combibloc</a>.</p>
+        <p>No portfólio de <a href="/cases/">cases da PromoClicks</a>, operações dedicadas incluem a campanha nacional para <a href="/cases/urbano-alimentos/">Urbano Alimentos</a> (180 mil usuários únicos e 91 mil cadastros em janela de 3 meses), a ação gamificada com roleta digital para <a href="/cases/ultrafarma/">Ultrafarma</a> (163 mil acessos e 101 mil clientes cadastrados em 3 meses), a integração de códigos unitários da <a href="/cases/sig-combibloc/">SIG Combibloc</a> e ações para marcas globais como a <a href="/cases/tcl/">TCL</a>.</p>
 
         <h2 id="matriz-comparativa">3. Matriz Comparativa: Custo, Prazo, Marca e SPA/MF</h2>
         <div class="table-wrapper">
@@ -478,11 +543,39 @@ export const BLOG_POSTS = [
     publishedAt: '2026-10-18',
     updatedAt: '2026-12-16',
     readingTime: '10 min de leitura',
+    timeRequired: 'PT10M',
     author: {
       name: 'Roberto Okada',
       role: 'Fundador e CEO — PromoClicks',
       url: '/blog/autor/roberto-okada/'
     },
+    externalReferences: [
+      {
+        label: 'Lei Federal nº 13.709/2018 (LGPD) — Tratamento de dados pessoais e consentimento transparente',
+        source: 'Presidência da República (Planalto)',
+        url: 'https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm'
+      },
+      {
+        label: 'ANPD — Orientações da Autoridade Nacional de Proteção de Dados para agentes de tratamento',
+        source: 'Governo Federal (gov.br)',
+        url: 'https://www.gov.br/anpd/pt-br'
+      },
+      {
+        label: 'Secretaria de Prêmios e Apostas (SPA/MF) — Fiscalização de comprovação fiscal e sorteios',
+        source: 'Ministério da Fazenda (gov.br)',
+        url: 'https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas'
+      }
+    ],
+    faqs: [
+      {
+        question: 'Preciso integrar meu sistema de PDV ou ERP para rodar a campanha?',
+        answer: 'Não para campanhas coletivas ou padrões com upload de cupom: o cliente cadastra o comprovante direto pelo celular sem qualquer alteração no seu software de frente de caixa.'
+      },
+      {
+        question: 'Como evitar que a mesma nota fiscal seja cadastrada várias vezes?',
+        answer: 'A plataforma valida identificadores únicos do comprovante fiscal (como chave de NFC-e/SAT) e aplica regras antifraude e tetos por CPF previstos no regulamento aprovado na SPA/MF.'
+      }
+    ],
     coverImage: {
       slug: 'blog-gamificacao-pdv-ticket-medio',
       src: '/assets/images/editorial/blog-gamificacao-pdv-ticket-medio.webp',
@@ -562,11 +655,11 @@ export const BLOG_POSTS = [
         <p>Na <a href="/calculadora-roi/">Calculadora de ROI</a>, ilustramos também o efeito de alavanca de ticket médio: em um estabelecimento que ativa apenas 10% das transações com incremento de 5% no ticket médio, o faturamento adicional pode gerar ganho relevante sem aumentar custo fixo de mídia.</p>
 
         <h2 id="metricas-reais">4. Case de Referência e Separação Correta de Métricas</h2>
-        <p>Um exemplo de engajamento gamificado operado pela PromoClicks foi a campanha da <a href="/cases/ultrafarma/">Ultrafarma</a>, com mecânica de roleta digital interativa que registrou <strong>163 mil acessos ao ambiente digital</strong> e <strong>101 mil clientes cadastrados em uma janela de 3 meses</strong>.</p>
-        <p>Por rigor metodológico, separamos sempre três indicadores distintos no relatório da campanha: <strong>alcance</strong> (acessos/usuários únicos), <strong>cadastros concluídos</strong> e <strong>comprovantes fiscais validados</strong>, evitando misturar visibilidade com compra efetivada.</p>
+        <p>Um exemplo de engajamento gamificado operado pela PromoClicks foi a campanha da <a href="/cases/ultrafarma/">Ultrafarma</a>, com mecânica de roleta digital interativa que registrou <strong>163 mil acessos ao ambiente digital</strong> e <strong>101 mil clientes cadastrados em uma janela de 3 meses</strong>. Em ações de grande volume alimentar, a <a href="/cases/urbano-alimentos/">Urbano Alimentos</a> alcançou 180 mil usuários únicos e 91 mil cadastros no mesmo horizonte de 3 meses.</p>
+        <p>Por rigor metodológico, separamos sempre três indicadores distintos no relatório da campanha: <strong>alcance</strong> (acessos/usuários únicos), <strong>cadastros concluídos</strong> e <strong>comprovantes fiscais validados</strong>, evitando misturar visibilidade com compra efetivada — princípio aplicado tanto em <a href="/servicos/campanhas-coletivas/">campanhas coletivas</a> quanto em projetos exclusivos e no <a href="/blog/campanhas-coletivas-vs-exclusivas-qual-escolher/">planejamento estratégico B2B</a>.</p>
 
         <h2 id="lgpd-base-clientes">5. Governança de Dados e Consentimento LGPD (Lei nº 13.709/2018)</h2>
-        <p>Todo cadastro na plataforma segue a <a href="/politica-de-privacidade/">LGPD</a>, com aviso de finalidade promocional, aceite transparente ao regulamento oficial homologado na SPA/MF e controles contra uso indevido de dados pessoais.</p>
+        <p>Todo cadastro na plataforma segue a <a href="/politica-de-privacidade/">Política de Privacidade da PromoClicks</a> e a <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener noreferrer"><strong>LGPD (Lei nº 13.709/2018)</strong></a>, alinhada às diretrizes da <a href="https://www.gov.br/anpd/pt-br" target="_blank" rel="noopener noreferrer">Autoridade Nacional de Proteção de Dados (ANPD)</a> e às exigências da <a href="https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas" target="_blank" rel="noopener noreferrer">SPA/MF</a> (saiba mais no <a href="/blog/como-funciona-regulamentacao-spa-campanhas-promocionais/">guia de homologação SPA/MF</a>).</p>
 
         <h2 id="faq-pdv">6. Perguntas Frequentes Sobre Operação no Ponto de Venda</h2>
         <div class="article-faq">
@@ -603,11 +696,39 @@ export const BLOG_POSTS = [
     publishedAt: '2026-10-19',
     updatedAt: '2026-12-16',
     readingTime: '9 min de leitura',
+    timeRequired: 'PT9M',
     author: {
       name: 'Roberto Okada',
       role: 'Fundador e CEO — PromoClicks',
       url: '/blog/autor/roberto-okada/'
     },
+    externalReferences: [
+      {
+        label: 'Regulamento Oficial Natal Premiado 2026 — Certificado de Autorização SPA/MF nº 04.054723/2026',
+        source: 'Portal Oficial Natal Premiado',
+        url: 'https://natalpremiado.promoclicks.com.br/regulamento'
+      },
+      {
+        label: 'Loteria Federal — Apuração pública oficial de sorteios comerciais',
+        source: 'Caixa Econômica Federal',
+        url: 'https://loterias.caixa.gov.br/Paginas/Federal.aspx'
+      },
+      {
+        label: 'Secretaria de Prêmios e Apostas (SPA/MF) — Supervisão federal das promoções comerciais',
+        source: 'Ministério da Fazenda (gov.br)',
+        url: 'https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas'
+      }
+    ],
+    faqs: [
+      {
+        question: 'Ainda posso inscrever minha loja na edição Natal Premiado 2026?',
+        answer: 'Não. A turma de 2026 já teve a adesão de empresas encerrada com as 14 empresas homologadas no certificado SPA/MF nº 04.054723/2026. Já estamos recebendo manifestações de interesse para os próximos ciclos coletivos e projetos exclusivos.'
+      },
+      {
+        question: 'Quem já é consumidor de uma das 14 lojas participa como?',
+        answer: 'Basta guardar o documento fiscal/POS das compras a partir de R$ 50,00 realizadas entre 01/12/2026 e 25/12/2026 e cadastrá-lo até às 23h59 de 25/12/2026 no portal oficial da campanha.'
+      }
+    ],
     coverImage: {
       slug: 'blog-natal-premiado-estrategia-lojistas',
       src: '/assets/images/editorial/blog-natal-premiado-estrategia-lojistas.webp',
@@ -653,11 +774,11 @@ export const BLOG_POSTS = [
         <p>É exatamente para resolver essa assimetria que a <a href="/servicos/campanhas-coletivas/">PromoClicks estrutura campanhas coletivas regulamentadas</a>: empresas participantes dividem premiação, taxas governamentais, regulamento e tecnologia para oferecer uma promoção oficial robusta com custo enxuto.</p>
 
         <h2 id="forca-campanha-coletiva">1. Por que a Campanha Coletiva Nivelou a Disputa para o Comércio Local</h2>
-        <p>Quando o cliente sabe que comprar no seu estabelecimento garante números da sorte oficiais vinculados à Loteria Federal, sua loja deixa de disputar apenas por desconto de preço e passa a entregar um <strong>benefício emocional concreto no fechamento da venda</strong>.</p>
-        <p>Além disso, cada estabelecimento recebe sua própria URL personalizada dentro do portal da campanha e um QR Code exclusivo de balcão — preservando o protagonismo da sua marca diante dos seus clientes.</p>
+        <p>Quando o cliente sabe que comprar no seu estabelecimento garante números da sorte oficiais vinculados à <a href="https://loterias.caixa.gov.br/Paginas/Federal.aspx" target="_blank" rel="noopener noreferrer">Loteria Federal</a>, sua loja deixa de disputar apenas por desconto de preço e passa a entregar um <strong>benefício emocional concreto no fechamento da venda</strong>.</p>
+        <p>Além disso, cada estabelecimento recebe sua própria URL personalizada dentro do portal da campanha e um QR Code exclusivo de balcão — preservando o protagonismo da sua marca diante dos seus clientes. Se quiser comparar custos com um projeto proprietário, consulte o guia <a href="/blog/campanhas-coletivas-vs-exclusivas-qual-escolher/">Campanhas Coletivas vs. Exclusivas</a> e entenda toda a base legal no <a href="/blog/como-funciona-regulamentacao-spa-campanhas-promocionais/">manual de regulamentação SPA/MF</a>.</p>
 
         <h2 id="estrutura-natal-2026">2. Raio-X Oficial do Natal Premiado 2026 (SPA/MF nº 04.054723/2026)</h2>
-        <p>A edição em andamento do <a href="/natal-premiado/">Natal Premiado 2026</a> ilustra na prática a simplicidade da mecânica coletiva para o varejo e para o consumidor final:</p>
+        <p>A edição em andamento do <a href="/natal-premiado/">Natal Premiado 2026</a> (<a href="https://natalpremiado.promoclicks.com.br/regulamento" target="_blank" rel="noopener noreferrer">consulte o regulamento oficial</a> homologado pela <a href="https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas" target="_blank" rel="noopener noreferrer">SPA/MF</a>) ilustra na prática a simplicidade da mecânica coletiva para o varejo e para o consumidor final. Você também pode visualizar o fluxo passo a passo de lojistas e clientes em <a href="/participe/#lojista">Como Participar</a>:</p>
         <div class="table-wrapper">
           <table class="data-table">
             <thead>
@@ -681,7 +802,7 @@ export const BLOG_POSTS = [
         <p>Lojistas que extraem mais retorno de uma campanha coletiva tratam o QR Code como parte da rotina de atendimento, não apenas como um cartaz colado na parede:</p>
         <ul class="article-checklist">
           <li><strong>Vitrine e entrada visíveis:</strong> comunique logo na porta que a loja participa de promoção oficial regulamentada e o valor mínimo por número da sorte.</li>
-          <li><strong>Display do QR Code ao lado da maquininha:</strong> o momento em que o cliente aguarda o comprovante do pagamento é a melhor janela para escanear o QR Code pelo celular.</li>
+          <li><strong>Display do QR Code ao lado da maquininha:</strong> o momento em que o cliente aguarda o comprovante do pagamento é a melhor janela para escanear o QR Code pelo celular — veja boas práticas de abordagem sem filas no artigo sobre <a href="/blog/gamificacao-no-pdv-aumento-ticket-medio-engajamento/">engajamento no PDV</a>.</li>
           <li><strong>Script direto do atendente:</strong> oriente toda a equipe a mencionar a chance de concorrer no fechamento do pedido e sinalizar quando faltam poucos reais para completar mais um múltiplo de R$ 50,00.</li>
           <li><strong>Disparo para base própria (WhatsApp e Instagram):</strong> avise clientes antigos que novas compras até o fim da campanha concorrem automaticamente mediante cadastro do comprovante.</li>
         </ul>
