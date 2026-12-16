@@ -414,7 +414,7 @@ Este documento define as diretrizes de descoberta e interação para agentes de 
   const apiHealth = {
     status: 'ok',
     service: 'PromoClicks Institutional & Agent Discovery',
-    timestamp: new Date().toISOString(),
+    timestamp: `${campaign.lastReviewedAt}T00:00:00.000Z`,
     version: '1.0.0',
     environment: 'production'
   };

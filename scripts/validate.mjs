@@ -241,7 +241,8 @@ const validateAgentReadiness = () => {
         if (!existsSync(skillDisk)) {
           err('agent-skills', `Arquivo de skill ausente: ${skillRel}`);
         } else {
-          const content = readFileSync(skillDisk, 'utf8');
+          // Normaliza CRLF -> LF para compatibilidade com checkout autocrlf no Windows (Git armazena LF)
+          const content = readFileSync(skillDisk, 'utf8').replace(/\r\n/g, '\n');
           const digest = `sha256:${crypto.createHash('sha256').update(content, 'utf8').digest('hex')}`;
           if (digest !== skill.digest) err('agent-skills', `Digest SHA-256 divergente para ${skill.name}`);
         }
