@@ -8,6 +8,7 @@ import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE_CONFIG } from '../src/config/siteConfig.mjs';
 import { NATAL_PREMIADO_2026, getCampaignPhase } from '../src/config/campaignConfig.mjs';
+import { ROI_DEFAULTS, ROI_SEGMENTS, calculateRoiScenario } from '../src/config/roiCalculatorConfig.mjs';
 import { validateInternalHref } from './seoValidators.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -98,6 +99,56 @@ function runTests() {
       assert.equal(rx.test(body), false, `Padrão proibido (${rx}) encontrado em ${file}`);
     }
   }
+
+  // Calculadora de ROI: 24 segmentos e fórmulas exatas da planilha
+  assert.equal(ROI_SEGMENTS.length, 24, 'Devem existir exatamente 24 segmentos na calculadora de ROI');
+  assert.equal(ROI_DEFAULTS.salesLiftPct, 5);
+  assert.equal(ROI_DEFAULTS.contributionMarginPct, 30);
+  assert.equal(ROI_DEFAULTS.planCost, 400);
+
+  const minimercado = ROI_SEGMENTS.find((s) => s.id === 'minimercado');
+  assert.ok(minimercado, 'Segmento minimercado deve existir');
+  const resMini = calculateRoiScenario(minimercado);
+  assert.equal(Math.round(resMini.avgTransactions), 2857);
+  assert.equal(resMini.revenueIncrease, 5000);
+  assert.equal(resMini.extraMargin, 1500);
+  assert.equal(resMini.roiPct, 275);
+  assert.equal(Math.round(resMini.ticketExtraRevenue), 500);
+
+  const supermercado = ROI_SEGMENTS.find((s) => s.id === 'supermercado');
+  assert.ok(supermercado, 'Segmento supermercado deve existir');
+  const resSuper = calculateRoiScenario(supermercado);
+  assert.equal(resSuper.roiPct, 1775);
+  assert.equal(Math.round(resSuper.ticketExtraRevenue), 2500);
+
+  const lojaRoupas = ROI_SEGMENTS.find((s) => s.id === 'loja-de-roupas');
+  assert.ok(lojaRoupas, 'Segmento loja-de-roupas deve existir');
+  const resRoupas = calculateRoiScenario(lojaRoupas);
+  assert.equal(resRoupas.extraMargin, 675);
+  assert.equal(Math.round(resRoupas.roiPct), 69);
+  assert.equal(Math.round(resRoupas.ticketExtraRevenue), 225);
+
+  const posto = ROI_SEGMENTS.find((s) => s.id === 'posto-de-combustiveis');
+  assert.ok(posto, 'Segmento posto-de-combustiveis deve existir');
+  const resPosto = calculateRoiScenario(posto);
+  assert.equal(resPosto.roiPct, 2525);
+  assert.equal(Math.round(resPosto.ticketExtraRevenue), 3500);
+
+  const zeroGuard = calculateRoiScenario({
+    monthlyRevenue: 100000,
+    averageTicket: 0,
+    planCost: 0
+  });
+  assert.equal(Number.isFinite(zeroGuard.avgTransactions), true);
+  assert.equal(zeroGuard.avgTransactions, 0);
+  assert.equal(Number.isFinite(zeroGuard.roiPct), true);
+  assert.equal(zeroGuard.roiPct, 0);
+
+  const roiHtmlPath = join(DIST, 'calculadora-roi', 'index.html');
+  assert.equal(existsSync(roiHtmlPath), true, 'Página /calculadora-roi/ deve existir em dist/');
+  const roiHtml = readFileSync(roiHtmlPath, 'utf8');
+  assert.equal(roiHtml.includes('/assets/js/roi-calculator.js'), true, 'Script roi-calculator.js deve estar carregado na calculadora');
+  assert.equal(roiHtml.includes('"WebApplication"'), true, 'JSON-LD WebApplication deve estar presente na calculadora');
 
   console.log('✔ Suíte scripts/test-seo.mjs concluída com sucesso (todos os assertions passaram).');
 }

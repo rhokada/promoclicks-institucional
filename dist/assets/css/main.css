@@ -17616,3 +17616,204 @@ body.nav-lock {
     margin: 0;
   }
 }
+
+/* ==========================================================================
+   Calculadora de ROI por Segmento (/calculadora-roi/)
+   ========================================================================== */
+
+.roi-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: start;
+}
+
+.roi-panel {
+  background: var(--pc-white);
+  border: 1px solid var(--pc-border-light);
+  border-radius: var(--radius-md);
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.roi-panel__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.roi-panel__header h3 {
+  margin: 0;
+  font-size: var(--text-xl);
+}
+
+.roi-results-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.roi-results-card {
+  background: var(--pc-white);
+  border: 1px solid var(--pc-border-light);
+  border-radius: var(--radius-md);
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.roi-results-card--primary {
+  background: var(--pc-surface-dark);
+  border-color: var(--pc-border-dark);
+  color: var(--pc-white);
+}
+
+.roi-results-card--primary h3 {
+  color: var(--pc-white);
+  margin: 0.35rem 0 1rem;
+}
+
+.roi-results-card h3 {
+  margin: 0.35rem 0 1rem;
+}
+
+.roi-card-eyebrow {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--pc-orange);
+}
+
+.roi-card-eyebrow--dark {
+  color: var(--pc-red);
+}
+
+.roi-highlight-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 145, 77, 0.14);
+  border: 1px solid rgba(255, 145, 77, 0.4);
+  margin-bottom: 1rem;
+}
+
+.roi-highlight-label {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--pc-text-on-dark);
+}
+
+.roi-highlight-value {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--pc-gold-spark);
+}
+
+.roi-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.roi-kpi-grid--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.roi-kpi-item {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.roi-kpi-item--light {
+  background: var(--pc-surface-cream);
+  border-color: var(--pc-border-light);
+}
+
+.roi-kpi-label {
+  font-size: 0.9rem;
+  line-height: 1.35;
+  color: var(--pc-text-on-dark-muted);
+}
+
+.roi-kpi-label--dark {
+  color: var(--pc-text-muted);
+}
+
+.roi-kpi-val {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  font-weight: 800;
+  color: var(--pc-white);
+  word-break: break-word;
+}
+
+.roi-kpi-val--dark {
+  color: var(--pc-text-primary);
+}
+
+.roi-combined-note {
+  margin: 1rem 0 0;
+  font-size: 1rem;
+  color: var(--pc-text-secondary);
+}
+
+.roi-table td,
+.roi-table th {
+  white-space: nowrap;
+}
+
+.roi-load-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 14px;
+  min-height: 38px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--pc-red);
+  background: transparent;
+  color: var(--pc-red);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
+}
+
+.roi-load-btn:hover,
+.roi-load-btn:focus-visible {
+  background: var(--pc-red);
+  color: var(--pc-white);
+}
+
+@media (max-width: 960px) {
+  .roi-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .roi-kpi-grid,
+  .roi-kpi-grid--2 {
+    grid-template-columns: 1fr;
+  }
+}

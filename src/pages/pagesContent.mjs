@@ -5,6 +5,7 @@
 
 import { SITE_CONFIG } from '../config/siteConfig.mjs';
 import { NATAL_PREMIADO_2026, getCampaignPhase } from '../config/campaignConfig.mjs';
+import { ROI_DEFAULTS, ROI_SEGMENTS, calculateRoiScenario } from '../config/roiCalculatorConfig.mjs';
 import { BLOG_CATEGORIES, BLOG_POSTS, CLIENT_LOGOS, getBlogPostBySlug } from '../config/blogConfig.mjs';
 import {
   renderResponsiveImage,
@@ -168,6 +169,7 @@ export function getHomeContent() {
           <a href="/contato/?perfil=Lojista&amp;assunto=Campanha+Coletiva" class="btn btn--primary" data-track="hiw_visual_cta">
             Planejar campanha para minha empresa <span aria-hidden="true">→</span>
           </a>
+          <a href="/calculadora-roi/" class="btn btn--outline" data-track="hiw_roi_cta">Simular ROI da minha loja →</a>
           <a href="/natal-premiado/" class="btn btn--outline">Ver campanha Natal Premiado 2026</a>
         </div>
       </div>
@@ -592,6 +594,7 @@ export function getServicosContent() {
 
         <div class="cta-group" style="margin-top: 2rem;">
           <a href="/contato/?assunto=Quero+incluir+minha+empresa+/+loja+em+uma+campanha" class="btn btn--primary">Falar com um especialista em campanhas <span aria-hidden="true">→</span></a>
+          <a href="/calculadora-roi/" class="btn btn--outline">Simular ROI por segmento comercial →</a>
           <a href="/participe/#lojista" class="btn btn--outline">Ver jornada de adesão do lojista</a>
         </div>
       </div>
@@ -683,7 +686,8 @@ export function getServicoColetivasContent() {
         </div>
 
         <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem;">
-          <a href="/natal-premiado/" class="btn btn--primary">Acessar página completa do Natal Premiado <span aria-hidden="true">→</span></a>
+          <a href="/calculadora-roi/" class="btn btn--primary">Simular ROI para o meu segmento <span aria-hidden="true">→</span></a>
+          <a href="/natal-premiado/" class="btn btn--outline">Acessar página do Natal Premiado</a>
           <a href="/servicos/" class="btn btn--outline">Voltar para todas as soluções</a>
         </div>
       </div>
@@ -2386,6 +2390,248 @@ export function getDraftServiceContent(routeKey) {
   `;
 }
 
+export function getCalculadoraRoiContent() {
+  const h1 = SITE_CONFIG.routes['/calculadora-roi/'].h1;
+  const fmtCurrency = new Intl.NumberFormat('pt-BR', {
+    style: 'currency',
+    currency: 'BRL',
+    maximumFractionDigits: 0
+  });
+  const fmtInt = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 });
+
+  const initialSeg = ROI_SEGMENTS[0];
+  const initialCalc = calculateRoiScenario({
+    monthlyRevenue: initialSeg.monthlyRevenue,
+    averageTicket: initialSeg.averageTicket,
+    ...ROI_DEFAULTS
+  });
+
+  const segmentOptions = ROI_SEGMENTS.map(
+    (seg, idx) => `<option value="${seg.id}"${idx === 0 ? ' selected' : ''}>${seg.name}</option>`
+  ).join('\n                ');
+
+  const tableRows = ROI_SEGMENTS.map((seg) => {
+    const r = calculateRoiScenario({
+      monthlyRevenue: seg.monthlyRevenue,
+      averageTicket: seg.averageTicket,
+      ...ROI_DEFAULTS
+    });
+    return `<tr>
+                  <td><strong>${seg.name}</strong></td>
+                  <td>${fmtCurrency.format(r.monthlyRevenue)}</td>
+                  <td>${fmtCurrency.format(r.averageTicket)}</td>
+                  <td>${fmtInt.format(Math.round(r.avgTransactions))}</td>
+                  <td>${fmtCurrency.format(r.revenueIncrease)}</td>
+                  <td>${fmtCurrency.format(r.extraMargin)}</td>
+                  <td>${fmtCurrency.format(r.planCost)}</td>
+                  <td><strong>${fmtInt.format(Math.round(r.roiPct))}%</strong></td>
+                  <td>${fmtInt.format(Math.round(r.ticketActivatedTransactions))}</td>
+                  <td>${fmtCurrency.format(r.ticketAvgIncrement)}</td>
+                  <td>${fmtCurrency.format(r.ticketExtraRevenue)}</td>
+                  <td>
+                    <button type="button" class="roi-load-btn" data-roi-load="${seg.id}">Simular</button>
+                  </td>
+                </tr>`;
+  }).join('\n                ');
+
+  const embeddedConfig = JSON.stringify({
+    defaults: ROI_DEFAULTS,
+    segments: ROI_SEGMENTS
+  }).replace(/</g, '\\u003c');
+
+  return `
+    <!-- Hero Calculadora de ROI -->
+    <section class="page-hero" style="padding-bottom: 3rem;">
+      <div class="container">
+        <span class="eyebrow">Simulador Financeiro · Varejo e Serviços</span>
+        <h1>${h1}</h1>
+        <p class="lead">
+          Escolha o seu segmento ou informe o faturamento mensal, ticket médio e margem do seu negócio para simular o impacto estimado de vendas, margem extra, ROI e incremento de ticket médio.
+        </p>
+        <div class="notice-banner notice-banner--dark" role="note" style="margin-top: 1.5rem;">
+          <strong>Transparência Metodológica:</strong>
+          Os valores iniciais correspondem a cenários ilustrativos por segmento com premissas editáveis (aumento de vendas padrão de ${ROI_DEFAULTS.salesLiftPct}%, margem de ${ROI_DEFAULTS.contributionMarginPct}%, valor simulado de ${fmtCurrency.format(ROI_DEFAULTS.planCost)}, ativações de ${ROI_DEFAULTS.ticketActivationPct}% e incremento no ticket de ${ROI_DEFAULTS.ticketLiftPct}%). O resultado é uma estimativa matemática que não garante faturamento futuro nem substitui proposta comercial formal.
+        </div>
+      </div>
+    </section>
+
+    <!-- Simulador Interativo -->
+    <section class="section surface-light" id="roi-calculator-app">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Simulação Interativa Editável</span>
+            <h2>Simule os resultados estimados para o seu estabelecimento</h2>
+          </div>
+          <p>
+            Altere qualquer campo para recalcular instantaneamente em seu navegador. Nenhuma informação digitada é enviada para servidores externos.
+          </p>
+        </div>
+
+        <script type="application/json" id="roi-segments-data">${embeddedConfig}</script>
+
+        <div class="roi-layout">
+          <!-- Coluna de Entradas -->
+          <div class="roi-panel">
+            <div class="roi-panel__header">
+              <h3>Premissas da simulação</h3>
+              <button type="button" class="btn btn--outline btn--sm" id="roi-reset-btn">Restaurar padrão</button>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-field form-field--full">
+                <label for="roi-segment">Segmento comercial de referência</label>
+                <select id="roi-segment" class="form-control">
+                  ${segmentOptions}
+                  <option value="personalizado">Personalizado (valores editados manualmente)</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="roi-revenue">Faturamento mensal (R$)</label>
+                <input type="number" id="roi-revenue" class="form-control" min="0" step="1000" value="${initialSeg.monthlyRevenue}">
+              </div>
+
+              <div class="form-field">
+                <label for="roi-ticket">Ticket médio atual (R$)</label>
+                <input type="number" id="roi-ticket" class="form-control" min="1" step="1" value="${initialSeg.averageTicket}">
+              </div>
+
+              <div class="form-field">
+                <label for="roi-sales-lift">Aumento estimado de vendas (%)</label>
+                <input type="number" id="roi-sales-lift" class="form-control" min="0" step="0.5" value="${ROI_DEFAULTS.salesLiftPct}">
+              </div>
+
+              <div class="form-field">
+                <label for="roi-margin">Margem de contribuição estimada (%)</label>
+                <input type="number" id="roi-margin" class="form-control" min="0" max="100" step="1" value="${ROI_DEFAULTS.contributionMarginPct}">
+              </div>
+
+              <div class="form-field">
+                <label for="roi-plan-cost">Valor simulado do plano / ação (R$)</label>
+                <input type="number" id="roi-plan-cost" class="form-control" min="1" step="10" value="${ROI_DEFAULTS.planCost}">
+              </div>
+
+              <div class="form-field">
+                <label for="roi-ticket-activation">Transações com aumento do ticket (%)</label>
+                <input type="number" id="roi-ticket-activation" class="form-control" min="0" max="100" step="1" value="${ROI_DEFAULTS.ticketActivationPct}">
+              </div>
+
+              <div class="form-field form-field--full">
+                <label for="roi-ticket-lift">Aumento percentual no ticket médio (%)</label>
+                <input type="number" id="roi-ticket-lift" class="form-control" min="0" step="0.5" value="${ROI_DEFAULTS.ticketLiftPct}">
+              </div>
+            </div>
+          </div>
+
+          <!-- Coluna de Resultados -->
+          <div class="roi-results-col">
+            <div class="roi-results-card roi-results-card--primary">
+              <span class="roi-card-eyebrow">Bloco 1 · Impacto Principal</span>
+              <h3>Impacto estimado em vendas e ROI</h3>
+
+              <div class="roi-highlight-box">
+                <span class="roi-highlight-label">ROI Estimado sobre o Investimento</span>
+                <strong class="roi-highlight-value" id="roi-out-roi-pct">${fmtInt.format(Math.round(initialCalc.roiPct))}%</strong>
+              </div>
+
+              <div class="roi-kpi-grid">
+                <div class="roi-kpi-item">
+                  <span class="roi-kpi-label">Aumento de faturamento</span>
+                  <strong class="roi-kpi-val" id="roi-out-revenue-increase">${fmtCurrency.format(initialCalc.revenueIncrease)}</strong>
+                </div>
+                <div class="roi-kpi-item">
+                  <span class="roi-kpi-label">Margem extra estimada</span>
+                  <strong class="roi-kpi-val" id="roi-out-extra-margin">${fmtCurrency.format(initialCalc.extraMargin)}</strong>
+                </div>
+                <div class="roi-kpi-item">
+                  <span class="roi-kpi-label">Investimento simulado</span>
+                  <strong class="roi-kpi-val" id="roi-out-plan-cost">${fmtCurrency.format(initialCalc.planCost)}</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="roi-results-card">
+              <span class="roi-card-eyebrow roi-card-eyebrow--dark">Bloco 2 · Alavanca no Caixa</span>
+              <h3>Impacto adicional no ticket médio</h3>
+
+              <div class="roi-kpi-grid roi-kpi-grid--2">
+                <div class="roi-kpi-item roi-kpi-item--light">
+                  <span class="roi-kpi-label roi-kpi-label--dark">Qtd média de transações</span>
+                  <strong class="roi-kpi-val roi-kpi-val--dark" id="roi-out-transactions">${fmtInt.format(Math.round(initialCalc.avgTransactions))}</strong>
+                </div>
+                <div class="roi-kpi-item roi-kpi-item--light">
+                  <span class="roi-kpi-label roi-kpi-label--dark">Transações com aumento do ticket</span>
+                  <strong class="roi-kpi-val roi-kpi-val--dark" id="roi-out-ticket-activated">${fmtInt.format(Math.round(initialCalc.ticketActivatedTransactions))}</strong>
+                </div>
+                <div class="roi-kpi-item roi-kpi-item--light">
+                  <span class="roi-kpi-label roi-kpi-label--dark">Valor médio de incremento</span>
+                  <strong class="roi-kpi-val roi-kpi-val--dark" id="roi-out-ticket-increment">${fmtCurrency.format(initialCalc.ticketAvgIncrement)}</strong>
+                </div>
+                <div class="roi-kpi-item roi-kpi-item--light">
+                  <span class="roi-kpi-label roi-kpi-label--dark">Aumento extra no faturamento</span>
+                  <strong class="roi-kpi-val roi-kpi-val--dark" id="roi-out-ticket-extra-rev">${fmtCurrency.format(initialCalc.ticketExtraRevenue)}</strong>
+                </div>
+              </div>
+
+              <p class="roi-combined-note">
+                Soma ilustrativa de vendas + ticket médio: <strong id="roi-out-total-combined">${fmtCurrency.format(initialCalc.totalCombinedRevenueIncrease)}</strong>/mês.
+              </p>
+            </div>
+
+            <div class="cta-group">
+              <a href="/contato/?perfil=Lojista&amp;assunto=Campanha+Coletiva" class="btn btn--primary" data-track="roi_cta_contato">
+                Solicitar proposta para minha loja <span aria-hidden="true">→</span>
+              </a>
+              <a href="/servicos/campanhas-coletivas/" class="btn btn--outline">Ver Campanhas Coletivas</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabela Completa dos 24 Segmentos -->
+    <section class="section surface-warm">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Parâmetros de Referência · 24 Segmentos</span>
+            <h2>Tabela de referência por segmento comercial</h2>
+          </div>
+          <p>
+            Valores calculados com as premissas padrão editáveis acima (${ROI_DEFAULTS.salesLiftPct}% aumento de vendas, ${ROI_DEFAULTS.contributionMarginPct}% margem, ${fmtCurrency.format(ROI_DEFAULTS.planCost)} plano simulado, ${ROI_DEFAULTS.ticketActivationPct}% ativações e ${ROI_DEFAULTS.ticketLiftPct}% incremento de ticket). Clique em <strong>Simular</strong> para carregar qualquer segmento.
+          </p>
+        </div>
+
+        <p class="table-scroll-hint"><span>← Deslize horizontalmente para visualizar todas as colunas da simulação →</span></p>
+        <div class="table-wrapper" role="region" aria-label="Tabela de simulação de ROI para 24 segmentos comerciais" tabindex="0">
+          <table class="comparison-table roi-table">
+            <thead>
+              <tr>
+                <th scope="col">Segmento comercial</th>
+                <th scope="col">Faturamento mensal</th>
+                <th scope="col">Ticket médio</th>
+                <th scope="col">Qtd média transações</th>
+                <th scope="col">Aumento faturamento</th>
+                <th scope="col">Margem extra</th>
+                <th scope="col">Valor do plano</th>
+                <th scope="col">ROI</th>
+                <th scope="col">Transações c/ aumento</th>
+                <th scope="col">Incremento ticket</th>
+                <th scope="col">Aumento extra ticket</th>
+                <th scope="col">Ação</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${tableRows}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
 export const PAGE_RENDERERS = {
   '/': getHomeContent,
   '/quem-somos/': getQuemSomosContent,
@@ -2394,6 +2640,7 @@ export const PAGE_RENDERERS = {
   '/servicos/campanhas-coletivas/': getServicoColetivasContent,
   '/servicos/campanhas-exclusivas/': getServicoExclusivasContent,
   '/servicos/inteligencia-de-dados/': getServicoDadosContent,
+  '/calculadora-roi/': getCalculadoraRoiContent,
   '/natal-premiado/': getNatalPremiadoContent,
   '/cases/': getCasesContent,
   '/cases/urbano-alimentos/': getCaseUrbanoContent,

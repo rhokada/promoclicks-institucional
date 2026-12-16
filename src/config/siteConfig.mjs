@@ -250,6 +250,28 @@ export const SITE_CONFIG = {
         { name: 'Inteligência de Dados', path: '/servicos/inteligencia-de-dados/' }
       ]
     },
+    '/calculadora-roi/': {
+      path: '/calculadora-roi/',
+      outputFile: 'calculadora-roi/index.html',
+      title: 'Calculadora de ROI para Campanhas Promocionais – PromoClicks',
+      description:
+        'Simule o retorno estimado (ROI) de uma campanha promocional por segmento comercial com faturamento, ticket médio, margem de contribuição e impacto no caixa.',
+      robots: 'index, follow',
+      lastModified: '2026-12-16',
+      h1: 'Calculadora de ROI para campanhas promocionais no varejo',
+      searchIntent: 'Comercial e Ferramenta B2B (Simulação de retorno estimado por segmento e premissas editáveis)',
+      primaryKeyword: 'calculadora de roi campanha promocional varejo',
+      secondaryKeywords: [
+        'simulador de retorno promoção comercial',
+        'aumento de ticket médio varejo calculadora',
+        'roi campanha coletiva PromoClicks'
+      ],
+      breadcrumbs: [
+        { name: 'Início', path: '/' },
+        { name: 'Serviços', path: '/servicos/' },
+        { name: 'Calculadora de ROI', path: '/calculadora-roi/' }
+      ]
+    },
     '/natal-premiado/': {
       path: '/natal-premiado/',
       outputFile: 'natal-premiado/index.html',

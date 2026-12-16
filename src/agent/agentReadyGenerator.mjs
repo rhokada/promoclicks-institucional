@@ -431,6 +431,7 @@ Este documento define as diretrizes de descoberta e interação para agentes de 
 - [Campanhas Coletivas](${baseUrl}/servicos/campanhas-coletivas/)
 - [Campanhas Exclusivas para Marcas e Indústrias](${baseUrl}/servicos/campanhas-exclusivas/)
 - [Inteligência de Dados e Compliance SPA](${baseUrl}/servicos/inteligencia-de-dados/)
+- [Calculadora de ROI por Segmento](${baseUrl}/calculadora-roi/)
 - [Natal Premiado 2026 (${campaign.certificateFull})](${baseUrl}/natal-premiado/)
 - [Como Participar (Consumidores e Empresas)](${baseUrl}/participe/)
 - [Cases e Resultados](${baseUrl}/cases/)
@@ -584,6 +585,17 @@ Projetos sob medida para redes, marcas e indústrias com mecânicas próprias e 
 Validação de comprovantes fiscais e leitura estruturada de funil sem confundir alcance com compras válidas.
 - Link: ${baseUrl}/servicos/inteligencia-de-dados/
 `;
+
+  // Rota Calculadora de ROI (/calculadora-roi/)
+  routeMarkdownMap['calculadora-roi/index.md'] = `# Calculadora de ROI para Campanhas Promocionais | PromoClicks
+
+> Simule o retorno estimado (ROI) por segmento comercial ajustando faturamento mensal, ticket médio, estimativa de aumento de vendas, margem de contribuição, valor do plano e ativação de ticket médio.
+
+- URL interativa: ${baseUrl}/calculadora-roi/
+- Premissas padrão da simulação: aumento de vendas de 5%, margem de contribuição de 30%, plano simulado de R$ 400, ativação de ticket de 10% e incremento do ticket médio de 5%.
+- Nota: trata-se de simulação matemática ilustrativa baseada nas premissas informadas pelo usuário; não constitui promessa de faturamento ou condição contratual fixa.
+`;
+  routeMarkdownMap['calculadora-roi.md'] = routeMarkdownMap['calculadora-roi/index.md'];
 
   // Rota Campanhas Coletivas (/servicos/campanhas-coletivas/)
   routeMarkdownMap['servicos/campanhas-coletivas/index.md'] = `# Campanhas Promocionais Coletivas | PromoClicks

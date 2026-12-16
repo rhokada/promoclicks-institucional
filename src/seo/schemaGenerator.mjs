@@ -183,6 +183,30 @@ export function generateJsonLdForRoute(routeKey, customRoute = null) {
         }
       });
     }
+  } else if (routeKey === '/calculadora-roi/') {
+    graph.push(getOrganizationSchema());
+    graph.push({
+      '@type': 'WebPage',
+      '@id': `${canonicalUrl}#webpage`,
+      url: canonicalUrl,
+      name: route.title,
+      description: route.description,
+      inLanguage: SITE_CONFIG.locale,
+      isPartOf: { '@id': `${SITE_CONFIG.baseUrl}/#website` },
+      about: { '@id': `${SITE_CONFIG.baseUrl}/#organization` }
+    });
+    graph.push({
+      '@type': 'WebApplication',
+      '@id': `${canonicalUrl}#webapp`,
+      name: 'Calculadora de ROI PromoClicks',
+      url: canonicalUrl,
+      description: route.description,
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Web',
+      browserRequirements: 'Requires JavaScript',
+      inLanguage: SITE_CONFIG.locale,
+      provider: { '@id': `${SITE_CONFIG.baseUrl}/#organization` }
+    });
   } else if (routeKey === '/natal-premiado/') {
     // Natal Premiado: WebPage (sem FAQPage visível nem Event/Offer definitivo)
     graph.push(getOrganizationSchema());

@@ -176,6 +176,13 @@ export function renderHeader(currentPath) {
                   <span class="dropdown-item-desc">Validação antifraude de cupons e relatórios SPA em tempo real.</span>
                 </div>
               </a>
+              <a class="dropdown-item${isCurrent('/calculadora-roi/') ? ' dropdown-item--active' : ''}" href="/calculadora-roi/">
+                <span class="dropdown-item-num">04</span>
+                <div class="dropdown-item-text">
+                  <strong class="dropdown-item-title">Calculadora de ROI</strong>
+                  <span class="dropdown-item-desc">Simule faturamento extra, margem e ROI por segmento comercial.</span>
+                </div>
+              </a>
               <div class="dropdown-footer">
                 <a href="/servicos/" class="dropdown-footer-link">Ver visão geral dos serviços <span aria-hidden="true">→</span></a>
               </div>
@@ -334,7 +341,10 @@ export function renderClientLogosTrustStrip({
   </section>`;
 }
 
-export function renderFooter() {
+export function renderFooter(currentPath = '') {
+  const roiScriptTag = currentPath === '/calculadora-roi/'
+    ? '\n  <script src="/assets/js/roi-calculator.js?v=1.0" defer></script>'
+    : '';
   return `<footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
@@ -372,6 +382,7 @@ export function renderFooter() {
               <li><a href="/servicos/campanhas-coletivas/">Campanhas Coletivas</a></li>
               <li><a href="/servicos/campanhas-exclusivas/">Campanhas Exclusivas</a></li>
               <li><a href="/servicos/inteligencia-de-dados/">Inteligência de Dados</a></li>
+              <li><a href="/calculadora-roi/">Calculadora de ROI</a></li>
               <li><a href="/participe/#lojista">Jornada da Empresa</a></li>
               <li><a href="/participe/#consumidor">Jornada do Consumidor</a></li>
             </ul>
@@ -413,7 +424,7 @@ export function renderFooter() {
     </a>
   </aside>
   <script src="/assets/js/analytics.js" defer></script>
-  <script src="/assets/js/main.js?v=3.0" defer></script>`;
+  <script src="/assets/js/main.js?v=3.0" defer></script>${roiScriptTag}`;
 }
 
 export function renderPageLayout(routeKey, mainContentHtml, customRoute = null) {
@@ -427,7 +438,7 @@ ${renderHead(routeKey, route)}
   <main id="conteudo-principal">
     ${mainContentHtml}
   </main>
-  ${renderFooter()}
+  ${renderFooter(route.path)}
 </body>
 </html>`;
 }
