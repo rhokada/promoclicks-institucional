@@ -944,25 +944,37 @@ export function getNatalPremiadoContent() {
             Nesta edição, 14 empresas aderiram à nossa campanha Natal Premiado. A oferta foi muito clara, simples e efetiva para seus clientes, a cada R$ 50,00 em compras concorrerem ao sorteio do <span class="badge-prize">Prêmio de R$ 1.000</span>! <br>O estímulo que faltava para aumentar as vendas e engajar seus clientes.
           </p>
           <div class="cta-group">
-            <a href="#planos" class="btn btn--primary" data-track="natal_hero_planos" data-track-label="Natal Hero: Escolher plano da loja">
-              Conhecer planos para minha loja <span aria-hidden="true">↓</span>
+            <a href="https://wa.me/5511971596496?text=Ol%C3%A1%2C%20vim%20pela%20p%C3%A1gina%20do%20Natal%20Premiado%20e%20quero%20saber%20como%20posso%20vender%20mais!" target="_blank" rel="noopener noreferrer" class="btn btn--primary" data-track="natal_hero_whatsapp" data-track-label="Natal Hero: Quero saber como posso vender mais">
+              Quero saber como posso vender mais <span aria-hidden="true">↗</span>
             </a>
-            <a href="/participe/#consumidor" class="btn btn--secondary" data-track="natal_hero_consumidor" data-track-label="Natal Hero: Sou consumidor">
-              Sou consumidor: como participar
+            <a href="${SITE_CONFIG.campaignPortalUrl}?utm=institucional" target="_blank" rel="noopener noreferrer" class="btn btn--secondary" data-track="natal_hero_consumidor" data-track-label="Natal Hero: Acessar portal Natal Premiado">
+              Quero ver o portal da campanha <span aria-hidden="true">↗</span>
             </a>
           </div>
           <div class="trust-strip" role="list" aria-label="Resumo das condições do Natal Premiado">
             <div class="trust-pill" role="listitem">
               <strong class="badge-prize" style="font-size: 0.95rem; padding: 2px 10px;">Prêmio de R$ 1.000</strong>
-              <span>Premiação oficial compartilhada entre os estabelecimentos participantes</span>
+              <span>Premiação oficial compartilhada entre os 14 estabelecimentos participantes</span>
             </div>
             <div class="trust-pill" role="listitem">
-              <strong>Adesão de Lojistas: até 22/11</strong>
-              <span>Fale conosco até 22/11 para garantir a vaga da sua loja</span>
+              <strong class="trust-pill__badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                Aumento de Receita
+              </strong>
+              <ul class="trust-pill__list">
+                <li>Aumento do ticket médio</li>
+                <li>Novas vendas</li>
+              </ul>
             </div>
-            <div class="trust-pill" role="listitem">
-              <strong>Vendas na sua Loja: 01 a 25/12</strong>
-              <span>Cadastro de compras pelo link natalpremiado.promoclicks.com.br/SUALOJA</span>
+            <div class="trust-pill trust-pill--gold" role="listitem">
+              <strong class="trust-pill__badge trust-pill__badge--gold">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                Engajamento de Clientes
+              </strong>
+              <ul class="trust-pill__list">
+                <li>Aquecimento de leads frios</li>
+                <li>Cobrança: redução de inadimplência</li>
+              </ul>
             </div>
           </div>
         </div>
@@ -973,158 +985,6 @@ export function getNatalPremiadoContent() {
             priority: true,
             lightCard: false
           })}
-        </div>
-      </div>
-    </section>
-
-    <!-- Aviso de Transparência e Conformidade Regulatória -->
-    <section class="section surface-light" style="padding-bottom: 1.5rem;">
-      <div class="container">
-        <div class="notice-banner" role="region" aria-label="Nota de transparência comercial e regulatória">
-          <strong>Nota de Transparência e Conformidade Regulatória:</strong>
-          As condições operacionais e cronograma desta campanha estão sujeitos à confirmação contratual, aprovação e publicação do regulamento oficial perante a SPA (Secretaria de Prêmios e Apostas do Ministério da Fazenda).
-        </div>
-      </div>
-    </section>
-
-    <!-- Como funciona para Lojistas e Consumidores -->
-    <section class="section surface-light" style="padding-top: 2rem;">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="eyebrow">Mecânica Operacional</span>
-            <h2>Uma campanha coletiva simples para a loja e envolvente para o cliente.</h2>
-          </div>
-          <p class="section-lede">
-            No Natal Premiado, os comércios participantes compartilham a mesma estrutura tecnológica e a premiação oficial, mantendo páginas customizadas (<code>natalpremiado.promoclicks.com.br/SUALOJA</code>) e QR Codes individuais para ativação no ponto de venda.
-          </p>
-        </div>
-
-        ${renderNatalTimeline()}
-      </div>
-    </section>
-
-    <!-- Planos de Adesão para Lojistas -->
-    <section class="section surface-warm" id="planos">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="eyebrow">Cotas de Adesão Comercial</span>
-            <h2>Escolha o plano do seu estabelecimento pelo limite de números da sorte por CPF.</h2>
-          </div>
-          <p>
-            Todos os planos garantem a participação da sua loja na campanha coletiva com sorteio do prêmio de R$ 1.000. A diferença entre eles está no <strong>limite máximo de números da sorte que um mesmo CPF pode acumular comprando no seu estabelecimento</strong>.
-          </p>
-        </div>
-
-        ${renderPlansGrid()}
-
-        <div class="notice-banner" style="margin-top: 2rem;">
-          <strong>Distinção importante sobre os números da sorte:</strong>
-          Os números <strong>03, 06, 10 e 20</strong> indicam o <strong>limite máximo de números da sorte por CPF dentro daquele estabelecimento</strong> durante a campanha, e não a quantidade automática gerada em uma única compra. A regra exata de emissão por compra constará no regulamento oficial aprovado pela SPA/MF.
-        </div>
-      </div>
-    </section>
-
-    <!-- Cronograma Operacional e Modalidade Complementar -->
-    <section class="section surface-light">
-      <div class="container split-layout">
-        <div>
-          <span class="eyebrow">Calendário Operacional</span>
-          <h2>Datas-chave do Natal Premiado 2026.</h2>
-          <p>
-            Organize a adesão do seu estabelecimento com antecedência para receber os materiais de identificação e ativar sua página antes da abertura para os consumidores.
-          </p>
-          <ol class="step-timeline">
-            <li class="step-item">
-              <span class="step-badge">1</span>
-              <div class="step-body">
-                <h3>Adesão lojistas: fale conosco até 22/11 para garantir sua vaga</h3>
-                <p>Data-limite para adesão comercial dos estabelecimentos participantes, envio das informações e ativação da página exclusiva da loja.</p>
-              </div>
-            </li>
-            <li class="step-item">
-              <span class="step-badge">2</span>
-              <div class="step-body">
-                <h3>Período de vendas na sua loja: 1º a 25 de dezembro de 2026</h3>
-                <p>Período de participação dos consumidores: realização de compras elegíveis nas lojas aderentes e cadastro de notas fiscais pelo celular.</p>
-              </div>
-            </li>
-            <li class="step-item">
-              <span class="step-badge">3</span>
-              <div class="step-body">
-                <h3>30 de dezembro de 2026</h3>
-                <p>Data do Sorteio pela extração da Loteria Federal.</p>
-              </div>
-            </li>
-            <li class="step-item">
-              <span class="step-badge">4</span>
-              <div class="step-body">
-                <h3>4 de Janeiro de 2027</h3>
-                <p>Divulgação oficial do resultado após a confirmação de conformidade dos dados e entrega do prêmio de R$ 1.000.</p>
-              </div>
-            </li>
-          </ol>
-        </div>
-
-        <div>
-          <article class="card" style="margin-bottom: 1.5rem;">
-            <span class="card-num">Modalidade Complementar (Sujeita a Confirmação)</span>
-            <h3>Aquisição de E-book sobre Inteligência Artificial</h3>
-            <p>
-              O briefing operacional prevê, em caráter complementar e <strong>sujeito à confirmação regulatória e comercial</strong>, uma modalidade alternativa de participação mediante a aquisição de um e-book sobre Inteligência Artificial pelo valor previsto de <strong>R$ 4,99</strong>.
-            </p>
-            <ul class="check-list">
-              <li>Concessão prevista de <strong>01 número da sorte</strong> (limite de 01 por CPF nesta modalidade).</li>
-              <li>Repasse previsto de <strong>R$ 1,00</strong> ao estabelecimento vinculado à indicação.</li>
-              <li><em>Status atual:</em> modalidade em avaliação técnica; consulte o <a href="/regulamento/" style="text-decoration: underline; font-weight: 600;">status do regulamento</a> antes do início da campanha.</li>
-            </ul>
-          </article>
-
-          <article class="card card--featured">
-            <span class="card-num">Página Customizada da Sua Loja</span>
-            <h3>Ambiente digital dedicado da campanha</h3>
-            <p>
-              O acesso dos consumidores para cadastro e registro de comprovantes ocorrerá por meio da URL exclusiva da sua loja: <code>natalpremiado.promoclicks.com.br/SUALOJA</code>, integrado ao QR Code individual do estabelecimento.
-            </p>
-            <div class="cta-group">
-              <a href="/contato/?perfil=Lojista&amp;assunto=Quero+incluir+minha+empresa+/+loja+em+uma+campanha" class="btn btn--primary">Quero reservar a vaga da minha loja <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Perguntas Frequentes (FAQ com Schema FAQPage correspondente) -->
-    <section class="section surface-warm" id="faq">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="eyebrow">Dúvidas Frequentes</span>
-            <h2>Perguntas e respostas sobre o Natal Premiado.</h2>
-          </div>
-          <p>
-            Esclareça os principais pontos sobre planos para lojistas, limites de números da sorte por CPF e regras de participação.
-          </p>
-        </div>
-
-        <div class="faq-list">
-          ${SITE_CONFIG.natalFaqs
-            .map(
-              (faq, i) => `
-          <details class="faq-item"${i === 0 ? ' open' : ''}>
-            <summary>${faq.question}</summary>
-            <div class="faq-answer">
-              <p>${faq.answer}</p>
-            </div>
-          </details>`
-            )
-            .join('')}
-        </div>
-
-        <div class="cta-group" style="margin-top: 2.25rem;">
-          <a href="/contato/?perfil=Lojista&amp;assunto=Quero+incluir+minha+empresa+/+loja+em+uma+campanha" class="btn btn--primary">Incluir minha loja no Natal Premiado <span aria-hidden="true">→</span></a>
-          <a href="/regulamento/" class="btn btn--outline">Consultar página de Regulamento e Status</a>
         </div>
       </div>
     </section>

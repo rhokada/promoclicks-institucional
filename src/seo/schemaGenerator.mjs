@@ -184,7 +184,7 @@ export function generateJsonLdForRoute(routeKey) {
       });
     }
   } else if (routeKey === '/natal-premiado/') {
-    // Natal Premiado: WebPage + FAQPage (sem classificar automaticamente como Event ou Offer definitivo)
+    // Natal Premiado: WebPage (sem FAQPage visível nem Event/Offer definitivo)
     graph.push(getOrganizationSchema());
     graph.push({
       '@type': 'WebPage',
@@ -194,18 +194,6 @@ export function generateJsonLdForRoute(routeKey) {
       description: route.description,
       inLanguage: SITE_CONFIG.locale,
       publisher: { '@id': `${SITE_CONFIG.baseUrl}/#organization` }
-    });
-    graph.push({
-      '@type': 'FAQPage',
-      '@id': `${canonicalUrl}#faqpage`,
-      mainEntity: SITE_CONFIG.natalFaqs.map((faq) => ({
-        '@type': 'Question',
-        name: faq.question,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: faq.answer
-        }
-      }))
     });
   } else if (routeKey === '/cases/') {
     graph.push(getOrganizationSchema());

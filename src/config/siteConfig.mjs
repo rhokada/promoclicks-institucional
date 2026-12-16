@@ -305,9 +305,9 @@ export const SITE_CONFIG = {
     '/natal-premiado/': {
       path: '/natal-premiado/',
       outputFile: 'natal-premiado/index.html',
-      title: 'Natal Premiado 2026 | Planos para Lojistas e Mecânica — PromoClicks',
+      title: 'Natal Premiado 2026 | Campanha Coletiva PromoClicks',
       description:
-        'Inclua sua loja no Natal Premiado 2026: planos previstos Bronze, Prata, Ouro e Diamante a partir de R$ 399, adesão até 22/11 e jornada do consumidor.',
+        'Conheça o Natal Premiado 2026 da PromoClicks: campanha coletiva com 14 empresas, prêmio de R$ 1.000 e mecânica simples para aumentar vendas e engajar clientes.',
       robots: 'index, follow',
       ogImage: '/assets/images/brand/og-natal-premiado.jpg',
       ogImageAlt: 'Natal Premiado 2026 — Campanha Coletiva de Vendas para Lojistas e Varejo | PromoClicks',
