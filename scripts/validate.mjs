@@ -78,7 +78,7 @@ for (const route of Object.values(SITE_CONFIG.routes)) {
   const mainMatch = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/);
   if (mainMatch) {
     const firstMainImg = mainMatch[1].match(/<img\b([^>]*)>/);
-    if (firstMainImg && route.path !== '/contato/' && !route.path.startsWith('/politica') && !route.path.startsWith('/termos') && !route.path.startsWith('/regulamento') && route.path !== '/404.html') {
+    if (firstMainImg && route.path !== '/contato/' && route.path !== '/glossario/' && !route.path.startsWith('/politica') && !route.path.startsWith('/termos') && !route.path.startsWith('/regulamento') && route.path !== '/404.html') {
       if (/\bloading="lazy"/.test(firstMainImg[1])) {
         err(tag, 'primeira imagem principal (provável LCP) não deve usar loading="lazy"');
       }

@@ -7,6 +7,7 @@ import { SITE_CONFIG } from '../config/siteConfig.mjs';
 import { NATAL_PREMIADO_2026, getCampaignPhase } from '../config/campaignConfig.mjs';
 import { ROI_DEFAULTS, ROI_SEGMENTS, calculateRoiScenario } from '../config/roiCalculatorConfig.mjs';
 import { BLOG_CATEGORIES, BLOG_POSTS, CLIENT_LOGOS, getBlogPostBySlug } from '../config/blogConfig.mjs';
+import { GLOSSARY_TERMS, GLOSSARY_FAQS } from '../config/glossaryConfig.mjs';
 import { CASES_CATALOG, getCaseBySlug } from '../config/casesConfig.mjs';
 import {
   renderResponsiveImage,
@@ -669,7 +670,7 @@ export function getHomeContent() {
         </div>
 
         <div class="home-blog-grid">
-          ${BLOG_POSTS.map((post) => `
+          ${[BLOG_POSTS[0], BLOG_POSTS[4], BLOG_POSTS[5], BLOG_POSTS[8]].map((post) => `
           <article class="home-blog-card">
             <a href="${post.path}" class="card-media card-media--compact" tabindex="-1" aria-hidden="true">
               ${renderResponsiveImage({
@@ -693,7 +694,8 @@ export function getHomeContent() {
         </div>
 
         <div class="cta-group" style="margin-top: 2rem;">
-          <a href="/blog/" class="btn btn--outline">Ver todos os artigos do blog <span aria-hidden="true">→</span></a>
+          <a href="/blog/" class="btn btn--outline">Ver todos os ${BLOG_POSTS.length} artigos do blog <span aria-hidden="true">→</span></a>
+          <a href="/glossario/" class="btn btn--secondary">Consultar Glossário SPA/MF (${GLOSSARY_TERMS.length} termos)</a>
         </div>
       </div>
     </section>
@@ -2423,7 +2425,7 @@ export function getBlogHubContent() {
     const isFeatured = idx === 0;
     const cardClass = isFeatured ? 'blog-card blog-card--featured' : 'blog-card';
     return `
-      <article class="${cardClass}">
+      <article class="${cardClass}" data-blog-category="${post.categorySlug}">
         <a href="${post.path}" class="blog-card__thumb-link" tabindex="-1" aria-hidden="true">
           <div class="blog-card__thumb">
             <picture>
@@ -2458,15 +2460,15 @@ export function getBlogHubContent() {
       <div class="container">
         <h1>${h1}</h1>
         <p class="lead" style="max-width: 840px;">
-          Artigos técnicos e análises aprofundadas sobre o mercado de promoções comerciais no Brasil: regulamentação SPA/MF, mecânicas gamificadas no PDV, cálculo de retorno e táticas de aceleração de vendas.
+          Artigos técnicos e análises aprofundadas sobre o mercado de promoções comerciais no Brasil: regulamentação SPA/MF, campanhas comunitárias e coletivas, psicologia dos jogos no varejo, adimplência premiada e aplicação por segmento.
         </p>
 
-        <div class="blog-filter-bar" role="navigation" aria-label="Filtrar artigos do blog">
-          <span class="blog-filter-pill is-active">Todos os Artigos</span>
-          <a class="blog-filter-pill" href="/blog/como-funciona-regulamentacao-spa-campanhas-promocionais/">Legislação SPA</a>
-          <a class="blog-filter-pill" href="/blog/campanhas-coletivas-vs-exclusivas-qual-escolher/">Coletivas vs. Exclusivas</a>
-          <a class="blog-filter-pill" href="/blog/gamificacao-no-pdv-aumento-ticket-medio-engajamento/">Gamificação no PDV</a>
-          <a class="blog-filter-pill" href="/blog/como-lojistas-lucram-no-natal-premiado/">Natal Premiado</a>
+        <div class="blog-filter-bar" role="group" aria-label="Filtrar artigos do blog por categoria">
+          <button type="button" class="blog-filter-pill is-active" data-blog-filter="todos" aria-pressed="true">Todos (${BLOG_POSTS.length})</button>
+          <button type="button" class="blog-filter-pill" data-blog-filter="compliance" aria-pressed="false">Legislação &amp; SPA/MF</button>
+          <button type="button" class="blog-filter-pill" data-blog-filter="estrategia" aria-pressed="false">Coletivas, Comunitárias &amp; Segmentos</button>
+          <button type="button" class="blog-filter-pill" data-blog-filter="gamificacao" aria-pressed="false">Gamificação &amp; Psicologia</button>
+          <button type="button" class="blog-filter-pill" data-blog-filter="varejo" aria-pressed="false">Adimplência &amp; Varejo</button>
         </div>
       </div>
     </section>
@@ -2474,6 +2476,19 @@ export function getBlogHubContent() {
     <!-- Grid de Artigos -->
     <section class="section surface-light">
       <div class="container">
+        <div class="blog-hub-tools">
+          <p class="blog-hub-count" data-blog-count>Exibindo ${BLOG_POSTS.length} guias editoriais completos</p>
+          <a href="/glossario/" class="btn btn--outline btn--sm">Abrir Glossário SPA/MF (${GLOSSARY_TERMS.length} termos) <span aria-hidden="true">→</span></a>
+        </div>
+
+        <aside class="blog-glossary-banner" aria-label="Glossário de termos promocionais">
+          <div class="blog-glossary-banner__content">
+            <h2>Precisa consultar definições rápidas da SPA/MF, Lei nº 5.768/71, SCPC ou GRU?</h2>
+            <p>Acesse nosso glossário com ${GLOSSARY_TERMS.length} entidades estruturadas para esclarecer dúvidas frequentes sobre legislação, bets vs. promoções e operação no PDV.</p>
+          </div>
+          <a href="/glossario/" class="btn btn--primary btn--sm">Explorar Glossário <span aria-hidden="true">→</span></a>
+        </aside>
+
         <div class="blog-grid" role="feed" aria-label="Lista de artigos de inteligência promocional">
           ${cardsHtml}
         </div>
@@ -2494,6 +2509,21 @@ export function getBlogHubContent() {
       subtitle: 'Operações conduzidas com rigor regulatório em promoções comerciais no Brasil.',
       light: true
     })}
+  `;
+}
+
+function renderArticleEntitiesStrip(post) {
+  const entities = post.definedEntities || [];
+  if (!entities.length) return '';
+
+  return `
+    <div class="article-entities" role="region" aria-label="Entidades e conceitos-chave deste guia">
+      <p class="article-entities__title">Conceitos-chave abordados neste guia</p>
+      <div class="article-entities__list">
+        ${entities.map((e) => `<a href="/glossario/#${e.id}" class="article-entity-chip">${e.label}</a>`).join('')}
+      </div>
+      <p class="article-glossary-cta">Quer ver a definição rápida de cada conceito? Confira o <a href="/glossario/">Glossário Técnico PromoClicks</a>.</p>
+    </div>
   `;
 }
 
@@ -2764,6 +2794,7 @@ export function getBlogPostContent(slug) {
       <section class="section surface-light">
         <div class="container">
           ${renderAiSummaryBar(post)}
+          ${renderArticleEntitiesStrip(post)}
           ${post.contentHtml}
           ${renderArticleExternalReferences(post)}
           ${renderArticleShareBox(post)}
@@ -2814,39 +2845,97 @@ export function getBlogPostContent(slug) {
   `;
 }
 
+export function getGlossarioContent() {
+  const h1 = SITE_CONFIG.routes['/glossario/'].h1;
+  const letters = [...new Set(GLOSSARY_TERMS.map((t) => t.letter))];
+
+  const cardsHtml = GLOSSARY_TERMS.map((item) => `
+    <article id="${item.id}" class="glossary-card" data-glossary-letter="${item.letter}" data-glossary-term="${item.term} ${item.category} ${item.shortDefinition} ${item.detailedDefinition}">
+      <div class="glossary-card__head">
+        <span class="glossary-card__cat">${item.category}</span>
+      </div>
+      <h2 class="glossary-card__term">${item.term}</h2>
+      <p class="glossary-card__short">${item.shortDefinition}</p>
+      <p class="glossary-card__detail">${item.detailedDefinition}</p>
+      <div class="glossary-card__links">
+        <a href="${item.relatedArticlePath}">${item.relatedArticleLabel} →</a>
+        <a href="${item.relatedServicePath}">${item.relatedServiceLabel} →</a>
+        ${item.externalUrl ? `<a href="${item.externalUrl}" target="_blank" rel="noopener noreferrer">Fonte oficial ↗</a>` : ''}
+      </div>
+    </article>
+  `).join('');
+
+  return `
+    <section class="glossary-hero">
+      <div class="container">
+        <h1>${h1}</h1>
+        <p class="lead">
+          Definições diretas e fundamentadas para as dúvidas mais pesquisadas sobre Secretaria de Prêmios e Apostas (SPA/MF), Lei nº 5.768/71, SCPC, campanhas coletivas, comunitárias, gamificação ética no PDV e adimplência premiada.
+        </p>
+        <div class="glossary-search-bar">
+          <label for="glossary-search" class="sr-only">Buscar conceito no glossário</label>
+          <input type="search" id="glossary-search" class="glossary-search-input" data-glossary-search placeholder="Buscar termo (ex.: SPA/MF, GRU, Comunitária, Adimplência, LGPD)...">
+        </div>
+        <div class="glossary-alpha-nav" role="group" aria-label="Filtrar termos por letra inicial">
+          <button type="button" class="glossary-alpha-link is-active" data-glossary-alpha="ALL" aria-pressed="true">Todos (${GLOSSARY_TERMS.length})</button>
+          ${letters.map((l) => `<button type="button" class="glossary-alpha-link" data-glossary-alpha="${l}" aria-pressed="false">${l}</button>`).join('')}
+        </div>
+      </div>
+    </section>
+
+    <section class="section surface-light">
+      <div class="container">
+        <div class="blog-hub-tools">
+          <p class="blog-hub-count" data-glossary-count>${GLOSSARY_TERMS.length} entidades exibidas</p>
+          <a href="/blog/" class="btn btn--outline btn--sm">Explorar os ${BLOG_POSTS.length} artigos do Blog <span aria-hidden="true">→</span></a>
+        </div>
+
+        <p class="glossary-empty" data-glossary-empty hidden>Nenhum termo corresponde ao filtro digitado. Limpe a busca ou selecione "Todos" acima.</p>
+
+        <div class="glossary-grid">
+          ${cardsHtml}
+        </div>
+
+        <div class="glossary-faq-wrap">
+          <h2>Dúvidas frequentes sobre definições da SPA/MF e promoções comerciais</h2>
+          <div class="article-faq">
+            ${GLOSSARY_FAQS.map((faq) => `
+              <div class="article-faq-item">
+                <h3>${faq.question}</h3>
+                <p>${faq.answer}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="article-cta-box" style="margin: 0 auto;">
+          <h2>Quer aplicar esses mecanismos na prática com segurança jurídica?</h2>
+          <p>Simule o retorno do seu segmento na Calculadora de ROI ou converse com os especialistas da PromoClicks.</p>
+          <div class="cta-group">
+            <a href="/calculadora-roi/" class="btn btn--primary">Simular ROI do meu segmento <span aria-hidden="true">→</span></a>
+            <a href="/contato/?assunto=Planejar+Campanha" class="btn btn--outline">Falar com Especialista</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    ${renderClientLogosTrustStrip({
+      title: 'Empresas Atendidas com Conformidade SPA/MF',
+      subtitle: 'Operações conduzidas com rigor documental e validação antifraude.',
+      light: true
+    })}
+  `;
+}
+
 export function getAuthorRobertoOkadaContent() {
   const ceo = SITE_CONFIG.ceo;
   const h1 = SITE_CONFIG.routes['/blog/autor/roberto-okada/'].h1;
-  const editorialGuides = [
-    {
-      title: 'Regulamentação SPA/MF e Lei nº 5.768/71 sem Risco Jurídico',
-      excerpt:
-        'Taxas de fiscalização (GRU), prazos no SCPC, regras para Cartão Pré-Pago e prestação de contas em sorteios vinculados à Loteria Federal.',
-      href: '/blog/como-funciona-regulamentacao-spa-campanhas-promocionais/',
-      ctaLabel: 'Ler guia completo de SPA/MF'
-    },
-    {
-      title: 'Campanhas Coletivas vs. Projetos Exclusivos sob Medida',
-      excerpt:
-        'Comparativo de rateio de custos, tempo de lançamento e simulações ilustrativas de ROI por porte para comércios locais e grandes redes.',
-      href: '/blog/campanhas-coletivas-vs-exclusivas-qual-escolher/',
-      ctaLabel: 'Ler comparativo completo'
-    },
-    {
-      title: 'Cupons Fiscais em Recompra, Ticket Médio e Base LGPD',
-      excerpt:
-        'Validação automatizada de NFC-e e SAT via QR Code sem aplicativo para transformar participação promocional em inteligência analítica e retenção.',
-      href: '/blog/gamificacao-no-pdv-aumento-ticket-medio-engajamento/',
-      ctaLabel: 'Ler guia de PDV e dados'
-    },
-    {
-      title: 'Natal Premiado 2026: Estratégias para Lojistas no Fim de Ano',
-      excerpt:
-        `Playbook prático baseado na campanha coletiva (${NATAL_PREMIADO_2026.certificateFull}) com ${NATAL_PREMIADO_2026.participatingCompaniesCount} empresas participantes e foco em ativação no balcão.`,
-      href: '/blog/como-lojistas-lucram-no-natal-premiado/',
-      ctaLabel: 'Ler playbook para lojistas'
-    }
-  ];
+  const editorialGuides = BLOG_POSTS.map((post) => ({
+    title: post.title.replace(' | PromoClicks', ''),
+    excerpt: post.excerpt,
+    href: post.path,
+    ctaLabel: 'Ler artigo completo'
+  }));
 
   return `
     <!-- Hero do Autor / Perfil Executivo -->
@@ -3222,10 +3311,8 @@ export const PAGE_RENDERERS = {
   '/participe/': getParticipeContent,
   '/contato/': getContatoContent,
   '/blog/': getBlogHubContent,
-  '/blog/como-funciona-regulamentacao-spa-campanhas-promocionais/': () => getBlogPostContent('como-funciona-regulamentacao-spa-campanhas-promocionais'),
-  '/blog/campanhas-coletivas-vs-exclusivas-qual-escolher/': () => getBlogPostContent('campanhas-coletivas-vs-exclusivas-qual-escolher'),
-  '/blog/gamificacao-no-pdv-aumento-ticket-medio-engajamento/': () => getBlogPostContent('gamificacao-no-pdv-aumento-ticket-medio-engajamento'),
-  '/blog/como-lojistas-lucram-no-natal-premiado/': () => getBlogPostContent('como-lojistas-lucram-no-natal-premiado'),
+  '/glossario/': getGlossarioContent,
+  ...Object.fromEntries(BLOG_POSTS.map((post) => [post.path, () => getBlogPostContent(post.slug)])),
   '/politica-de-privacidade/': getPoliticaPrivacidadeContent,
   '/termos-de-uso/': getTermosUsoContent,
   '/regulamento/': getRegulamentoContent,

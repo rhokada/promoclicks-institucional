@@ -108,7 +108,7 @@ ${blogPost.keywords.slice(0, 5).map((kw) => `  <meta property="article:tag" cont
 
   <link rel="preload" as="image" href="/assets/images/brand/promoclicks-logo-horizontal-light.webp" type="image/webp" fetchpriority="high">${lcpPreload}
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=3.8">
+  <link rel="stylesheet" href="/assets/css/main.css?v=3.9">
   <!-- Descoberta de Agentes de IA e Catálogos de Recursos (RFC 8288, RFC 9727, ARD & llmstxt.org) -->
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Documentation">
   <link rel="api-catalog" href="/.well-known/api-catalog" type="application/linkset+json">
@@ -396,6 +396,7 @@ export function renderFooter(currentPath = '') {
               <li><a href="/natal-premiado/">Natal Premiado 2026</a></li>
               <li><a href="/cases/">Cases e indicadores</a></li>
               <li><a href="/blog/">Blog e guias SPA/MF</a></li>
+              <li><a href="/glossario/">Glossário promocional (SPA/MF)</a></li>
               <li><a href="/participe/">Como participar</a></li>
               <li><a href="/contato/">Contato comercial</a></li>
             </ul>
@@ -449,7 +450,7 @@ export function renderFooter(currentPath = '') {
     </a>
   </aside>
   <script src="/assets/js/analytics.js" defer></script>
-  <script src="/assets/js/main.js?v=3.3" defer></script>${roiScriptTag}`;
+  <script src="/assets/js/main.js?v=3.4" defer></script>${roiScriptTag}`;
 }
 
 export function renderPageLayout(routeKey, mainContentHtml, customRoute = null) {

@@ -204,7 +204,7 @@
 
       link.addEventListener('click', () => {
 
-        if (window.innerWidth <= 920) closeMenu();
+        if (window.innerWidth <= 1040) closeMenu();
 
       });
 
@@ -1093,5 +1093,94 @@
     }
 
     renderComments();
+  }
+
+  /* ==========================================================================
+     Filtro Progressivo de Artigos no Hub (/blog/)
+     ========================================================================== */
+  const blogFilterBtns = $$('[data-blog-filter]');
+  const blogFeedCards = $$('[data-blog-category]');
+  const blogCountLabel = $('[data-blog-count]');
+  if (blogFilterBtns.length && blogFeedCards.length) {
+    blogFilterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.getAttribute('data-blog-filter') || 'todos';
+        blogFilterBtns.forEach((b) => {
+          const isMatch = b === btn;
+          b.classList.toggle('is-active', isMatch);
+          b.setAttribute('aria-pressed', String(isMatch));
+        });
+
+        let visibleCount = 0;
+        blogFeedCards.forEach((card) => {
+          const cat = card.getAttribute('data-blog-category') || '';
+          const show = selected === 'todos' || cat === selected;
+          card.hidden = !show;
+          card.style.display = show ? '' : 'none';
+          if (show) visibleCount += 1;
+        });
+
+        if (blogCountLabel) {
+          blogCountLabel.textContent = visibleCount === 1
+            ? 'Exibindo 1 guia editorial'
+            : `Exibindo ${visibleCount} guias editoriais`;
+        }
+        track('blog_filter_select', { category: selected, visibleCount });
+      });
+    });
+  }
+
+  /* ==========================================================================
+     Busca e Navegação Alfabética do Glossário (/glossario/)
+     ========================================================================== */
+  const glossarySearchInput = $('[data-glossary-search]');
+  const glossaryCards = $$('[data-glossary-term]');
+  const glossaryAlphaBtns = $$('[data-glossary-alpha]');
+  const glossaryCountEl = $('[data-glossary-count]');
+  const glossaryEmptyEl = $('[data-glossary-empty]');
+
+  if (glossaryCards.length && (glossarySearchInput || glossaryAlphaBtns.length)) {
+    let activeLetter = 'ALL';
+
+    const applyGlossaryFilter = () => {
+      const q = (glossarySearchInput ? glossarySearchInput.value : '').trim().toLowerCase();
+      let visible = 0;
+
+      glossaryCards.forEach((card) => {
+        const hay = (card.getAttribute('data-glossary-term') || '').toLowerCase();
+        const letter = (card.getAttribute('data-glossary-letter') || '').toUpperCase();
+        const matchQuery = !q || hay.includes(q);
+        const matchLetter = activeLetter === 'ALL' || letter === activeLetter;
+        const show = matchQuery && matchLetter;
+        card.hidden = !show;
+        card.style.display = show ? '' : 'none';
+        if (show) visible += 1;
+      });
+
+      if (glossaryCountEl) {
+        glossaryCountEl.textContent = visible === 1
+          ? '1 entidade encontrada'
+          : `${visible} entidades exibidas`;
+      }
+      if (glossaryEmptyEl) {
+        glossaryEmptyEl.hidden = visible > 0;
+      }
+    };
+
+    if (glossarySearchInput) {
+      glossarySearchInput.addEventListener('input', applyGlossaryFilter);
+    }
+
+    glossaryAlphaBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeLetter = (btn.getAttribute('data-glossary-alpha') || 'ALL').toUpperCase();
+        glossaryAlphaBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        applyGlossaryFilter();
+      });
+    });
   }
 })();

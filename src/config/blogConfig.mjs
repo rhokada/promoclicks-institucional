@@ -160,6 +160,16 @@ export const BLOG_POSTS = [
     updatedAt: '2026-12-16',
     readingTime: '10 min de leitura',
     timeRequired: 'PT10M',
+    breadcrumbLabel: 'Regulamentação SPA/MF',
+    searchIntent: 'Informacional e Comercial B2B (Legalização de promoções comerciais na SPA/MF)',
+    definedEntities: [
+      { id: 'spa-mf', label: 'SPA/MF' },
+      { id: 'lei-5768-71', label: 'Lei nº 5.768/71' },
+      { id: 'decreto-70951-72', label: 'Decreto nº 70.951/72' },
+      { id: 'scpc-sistema-promocoes', label: 'SCPC' },
+      { id: 'gru-taxa-fiscalizacao', label: 'Taxa GRU' },
+      { id: 'cartao-pre-pago-sem-saque', label: 'Cartão Pré-Pago sem Saque' }
+    ],
     author: {
       name: 'Roberto Okada',
       role: 'Fundador e CEO — PromoClicks',
@@ -351,6 +361,14 @@ export const BLOG_POSTS = [
     updatedAt: '2026-12-16',
     readingTime: '9 min de leitura',
     timeRequired: 'PT9M',
+    breadcrumbLabel: 'Coletivas vs. Exclusivas',
+    searchIntent: 'Comparativa e Comercial B2B (Campanhas coletivas vs. campanhas exclusivas)',
+    definedEntities: [
+      { id: 'campanha-coletiva', label: 'Campanha Coletiva' },
+      { id: 'campanha-exclusiva', label: 'Campanha Exclusiva' },
+      { id: 'certificado-de-autorizacao', label: 'Certificado SPA/MF' },
+      { id: 'assemelhada-a-sorteio', label: 'Assemelhada a Sorteio' }
+    ],
     author: {
       name: 'Roberto Okada',
       role: 'Fundador e CEO — PromoClicks',
@@ -544,6 +562,14 @@ export const BLOG_POSTS = [
     updatedAt: '2026-12-16',
     readingTime: '10 min de leitura',
     timeRequired: 'PT10M',
+    breadcrumbLabel: 'Engajamento no PDV',
+    searchIntent: 'Educacional e Tecnológica B2B (Mecânicas de engajamento no ponto de venda)',
+    definedEntities: [
+      { id: 'gamificacao-pdv', label: 'Gamificação no PDV' },
+      { id: 'lgpd-promocoes', label: 'LGPD em Promoções' },
+      { id: 'numero-da-sorte', label: 'Número da Sorte' },
+      { id: 'psicologia-da-recompensa', label: 'Psicologia da Recompensa' }
+    ],
     author: {
       name: 'Roberto Okada',
       role: 'Fundador e CEO — PromoClicks',
@@ -697,6 +723,14 @@ export const BLOG_POSTS = [
     updatedAt: '2026-12-16',
     readingTime: '9 min de leitura',
     timeRequired: 'PT9M',
+    breadcrumbLabel: 'Estratégias Natal Premiado',
+    searchIntent: 'Comercial e Tática B2B (Estratégias de vendas de Natal para lojistas)',
+    definedEntities: [
+      { id: 'campanha-coletiva', label: 'Campanha Coletiva' },
+      { id: 'campanha-comunitaria', label: 'Campanha Comunitária' },
+      { id: 'loteria-federal-apuracao', label: 'Loteria Federal' },
+      { id: 'cartao-pre-pago-sem-saque', label: 'Cartão Pré-Pago' }
+    ],
     author: {
       name: 'Roberto Okada',
       role: 'Fundador e CEO — PromoClicks',
@@ -839,9 +873,858 @@ export const BLOG_POSTS = [
         </div>
       </section>
     `
+  },
+  {
+    slug: 'o-que-e-secretaria-de-premios-e-apostas-spa-mf',
+    path: '/blog/o-que-e-secretaria-de-premios-e-apostas-spa-mf/',
+    outputFile: 'blog/o-que-e-secretaria-de-premios-e-apostas-spa-mf/index.html',
+    title: 'O que é a Secretaria de Prêmios e Apostas (SPA/MF)? | PromoClicks',
+    description:
+      'Entenda o que é a SPA/MF, como o Decreto nº 11.907/2024 regula apostas e promoções comerciais (Lei 5.768/71) e como homologar campanhas no SCPC.',
+    category: 'Legislação & Compliance SPA',
+    categorySlug: 'compliance',
+    publishedAt: '2026-11-04',
+    updatedAt: '2026-12-16',
+    readingTime: '10 min de leitura',
+    timeRequired: 'PT10M',
+    breadcrumbLabel: 'O que é a SPA/MF',
+    searchIntent: 'Definição de Entidade e Compliance B2B (SERP: O que é Secretaria de Prêmios e Apostas)',
+    definedEntities: [
+      { id: 'spa-mf', label: 'SPA/MF' },
+      { id: 'aposta-quota-fixa-vs-promocao', label: 'Bets vs. Promoção Comercial' },
+      { id: 'lei-5768-71', label: 'Lei nº 5.768/71' },
+      { id: 'scpc-sistema-promocoes', label: 'SCPC' },
+      { id: 'certificado-de-autorizacao', label: 'Certificado de Autorização' }
+    ],
+    author: {
+      name: 'Roberto Okada',
+      role: 'Fundador e CEO — PromoClicks',
+      url: '/blog/autor/roberto-okada/'
+    },
+    coverImage: {
+      slug: 'quem-somos-governanca-estrategia-dados',
+      src: '/assets/images/editorial/quem-somos-governanca-estrategia-dados.webp',
+      alt: 'Ambiente executivo de compliance e governança regulatória analisando documentos da Secretaria de Prêmios e Apostas do Ministério da Fazenda',
+      width: 1376,
+      height: 768
+    },
+    h1: 'O que é a Secretaria de Prêmios e Apostas (SPA/MF) e Como Ela Regula Promoções Comerciais no Brasil?',
+    lead: 'Criada formalmente pelo Decreto nº 11.907/2024 dentro do Ministério da Fazenda, a SPA/MF centraliza a regulamentação das apostas de quota fixa e a autorização oficial de sorteios, vales-brinde e promoções comerciais regidas pela Lei nº 5.768/71.',
+    excerpt:
+      'Explicação clara para dúvidas comuns da SERP: quem é a SPA/MF, diferença entre bets (Lei 14.790/23) e promoções de varejo (Lei 5.768/71), papel do SCPC, multas e caminho legal sem burocracia.',
+    keywords: [
+      'o que é Secretaria de Prêmios e Apostas SPA MF',
+      'Decreto 11907 2024 Ministério da Fazenda',
+      'diferença bets e promoção comercial SPA',
+      'SECAP SEAE agora é SPA MF',
+      'autorização SCPC sorteio comercial empresa',
+      'Lei 14790 vs Lei 5768 promoções'
+    ],
+    externalReferences: [
+      {
+        label: 'Decreto nº 11.907/2024 — Estrutura Regimental do Ministério da Fazenda que instituiu a SPA/MF',
+        source: 'Presidência da República (Planalto)',
+        url: 'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/decreto/d11907.htm'
+      },
+      {
+        label: 'Portal Institucional da Secretaria de Prêmios e Apostas (SPA/MF)',
+        source: 'Ministério da Fazenda (gov.br)',
+        url: 'https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas'
+      },
+      {
+        label: 'Lei Federal nº 14.790/2023 — Marco legal das apostas de quota fixa no Brasil',
+        source: 'Presidência da República (Planalto)',
+        url: 'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14790.htm'
+      },
+      {
+        label: 'Lei Federal nº 5.768/1971 — Distribuição gratuita de prêmios a título de propaganda',
+        source: 'Presidência da República (Planalto)',
+        url: 'https://www.planalto.gov.br/ccivil_03/leis/l5768.htm'
+      },
+      {
+        label: 'SCPC — Sistema de Controle de Promoções Comerciais',
+        source: 'Ministério da Fazenda',
+        url: 'https://scpc.seae.fazenda.gov.br/'
+      }
+    ],
+    faqs: [
+      {
+        question: 'A Secretaria de Prêmios e Apostas (SPA/MF) substituiu a SEAE e a SECAP nos sorteios comerciais?',
+        answer: 'Sim. Após a publicação da Lei nº 14.790/2023 e do Decreto nº 11.907/2024, as atribuições regulatórias, autorizadoras e sancionadoras sobre promoções comerciais (antes operadas por SEAE, SECAP e SRE) passaram a integrar formalmente a estrutura da SPA/MF.'
+      },
+      {
+        question: 'Para fazer sorteio de clientes na minha loja eu preciso de licença de bet?',
+        answer: 'Não. Casas de apostas operam sob a Lei nº 14.790/2023 com outorga milionária específica. Já empresas de varejo, serviços ou indústrias realizam promoções comerciais gratuitas vinculadas a compras sob a Lei nº 5.768/1971, obtendo um Certificado de Autorização da SPA/MF via SCPC (ou aderindo a uma campanha coletiva homologada).'
+      },
+      {
+        question: 'Quem fiscaliza sorteios irregulares no Instagram e no comércio físico?',
+        answer: 'A própria SPA/MF possui competência para fiscalizar e instaurar processos administrativos sancionadores contra promoções comerciais não autorizadas, aplicando multas de até 100% do valor dos prêmios prometidos e proibição de realizar promoções por até dois anos.'
+      }
+    ],
+    contentHtml: `
+      <section class="blog-article__body">
+        <div class="article-takeaways">
+          <p class="article-toc__title">Resumo direto para a SERP (o que você precisa saber)</p>
+          <ul class="article-checklist">
+            <li>A <strong>SPA/MF</strong> é a secretaria do Ministério da Fazenda instituída pelo <strong>Decreto nº 11.907/2024</strong> para regular, autorizar e fiscalizar apostas de quota fixa, loterias e promoções comerciais.</li>
+            <li>Ela sucedeu órgãos históricos como SEAE, SECAP e SRE na emissão do <a href="/glossario/#certificado-de-autorizacao">Certificado de Autorização SPA/MF</a> para sorteios e ações comerciais no varejo.</li>
+            <li>Apostas online (<strong>Lei nº 14.790/2023</strong>) e promoções comerciais (<strong>Lei nº 5.768/1971</strong>) têm legislações e objetivos distintos: uma loja não precisa de licença de aposta, mas sim de homologação promocional no <strong>SCPC</strong>.</li>
+          </ul>
+        </div>
+
+        <nav class="article-toc" aria-label="Sumário do artigo sobre a SPA/MF">
+          <p class="article-toc__title">Neste artigo</p>
+          <ol class="article-toc__list">
+            <li><a href="#o-que-e-spa">1. O que é a SPA/MF e qual sua base normativa</a></li>
+            <li><a href="#competencias-spa">2. Os quatro pilares de atuação da Secretaria</a></li>
+            <li><a href="#bets-vs-promocoes">3. Bets (Lei 14.790/23) vs. Promoção Comercial (Lei 5.768/71)</a></li>
+            <li><a href="#papel-scpc">4. O papel do SCPC para empresas e lojistas</a></li>
+            <li><a href="#como-homologar">5. Como a PromoClicks simplifica a aprovação na SPA/MF</a></li>
+            <li><a href="#faq-o-que-e-spa">6. Perguntas frequentes da SERP sobre a SPA/MF</a></li>
+          </ol>
+        </nav>
+
+        <h2 id="o-que-e-spa">1. O que é a SPA/MF e Qual Sua Base Normativa</h2>
+        <p>A <a href="https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas" target="_blank" rel="noopener noreferrer"><strong>Secretaria de Prêmios e Apostas do Ministério da Fazenda (SPA/MF)</strong></a> é o órgão federal brasileiro encarregado de regulamentar, analisar pedidos de autorização, monitorar e aplicar sanções envolvendo distribuições gratuitas de prêmios, sorteios filantrópicos e exploração de apostas esportivas e loterias.</p>
+        <p>Sua criação foi oficializada pelo <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/decreto/d11907.htm" target="_blank" rel="noopener noreferrer"><strong>Decreto nº 11.907, de 30 de janeiro de 2024</strong></a>, em decorrência da <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14790.htm" target="_blank" rel="noopener noreferrer"><strong>Lei Federal nº 14.790/2023</strong></a>. Na frente de promoções comerciais empresariais, a Secretaria herdou integralmente os fluxos da <a href="https://www.planalto.gov.br/ccivil_03/leis/l5768.htm" target="_blank" rel="noopener noreferrer"><strong>Lei nº 5.768/1971</strong></a>, antes conduzidos por siglas como SEAE, SECAP e SRE.</p>
+
+        <h2 id="competencias-spa">2. Os Quatro Pilares de Atuação da Secretaria</h2>
+        <ul class="article-checklist">
+          <li><strong>Autorização prévia e análise jurídica:</strong> verificação documental, societária e fiscal antes do início de qualquer campanha promocional.</li>
+          <li><strong>Normatização técnica:</strong> definição de parâmetros para planos de operação, regulamentos claros ao consumidor e meios legais de premiação (<a href="/glossario/#cartao-pre-pago-sem-saque">Cartão Pré-Pago sem saque</a>, mercadorias e serviços).</li>
+          <li><strong>Monitoramento e apuração:</strong> exigência de lastro auditável (como extrações da Loteria Federal) e conferência de entregas aos contemplados.</li>
+          <li><strong>Fiscalização sancionadora:</strong> atuação contra campanhas clandestinas, incluindo aplicação de multas administrativas e proibição temporária de promover ações comerciais.</li>
+        </ul>
+
+        <h2 id="bets-vs-promocoes">3. Bets (Lei 14.790/23) vs. Promoção Comercial (Lei 5.768/71)</h2>
+        <p>Uma das confusões mais comuns em buscas no Google envolve achar que a regulamentação das apostas online bloqueou ou exigiu outorga milionária para campanhas de marketing no varejo. A tabela abaixo esclarece as diferenças objetivas:</p>
+
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Critério Legal</th>
+                <th scope="col">Apostas de Quota Fixa (Bets)</th>
+                <th scope="col">Promoção Comercial de Varejo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Legislação principal</strong></td><td>Lei nº 14.790/2023 e portarias de outorga</td><td>Lei nº 5.768/1971 e Decreto nº 70.951/1972</td></tr>
+              <tr><td><strong>Participação do cliente</strong></td><td>Depósito financeiro com risco de perda</td><td>Gratuita ou atrelada à compra regular de produto/serviço</td></tr>
+              <tr><td><strong>Autorização na SPA/MF</strong></td><td>Outorga empresarial e taxa de autorização setorial</td><td>Certificado de Autorização SCPC por campanha + GRU escalonada</td></tr>
+              <tr><td><strong>Premiação permitida</strong></td><td>Prêmio líquido financeiro sujeito a IR específico</td><td>Mercadorias, serviços ou Cartão Pré-Pago sem saque/transferência</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="papel-scpc">4. O Papel do SCPC para Empresas e Lojistas</h2>
+        <p>O protocolo das campanhas empresariais é feito eletronicamente no <a href="https://scpc.seae.fazenda.gov.br/" target="_blank" rel="noopener noreferrer"><strong>Sistema de Controle de Promoções Comerciais (SCPC)</strong></a>. Conforme detalhamos em nosso <a href="/blog/como-funciona-regulamentacao-spa-campanhas-promocionais/">guia técnico de regulamentação SPA/MF</a>, a solicitação exige envio entre <strong>40 e 120 dias antes</strong> do lançamento, quitação da <a href="/glossario/#gru-taxa-fiscalizacao">Taxa GRU</a> e prestação de contas em até 30 dias após o término.</p>
+
+        <h2 id="como-homologar">5. Como a PromoClicks Simplifica a Aprovação na SPA/MF</h2>
+        <p>Desde 2016, a <a href="/quem-somos/">PromoClicks (Big Data Helix Tecnologia)</a> opera como ponte tecnológica e regulatória para indústrias, cooperativas como o <a href="/cases/sicoob/">Sicoob</a>, redes farmacêuticas como a <a href="/cases/ultrafarma/">Ultrafarma</a> e centenas de comércios locais.</p>
+        <p>Pequenos e médios estabelecimentos podem pular a curva de custo e burocracia participando de <a href="/servicos/campanhas-coletivas/">Campanhas Coletivas Regulamentadas</a> (como o <a href="/natal-premiado/">Natal Premiado 2026</a>, SPA/MF nº 04.054723/2026), enquanto grandes redes contratam <a href="/servicos/campanhas-exclusivas/">Campanhas Exclusivas</a> com gestão completa no SCPC. Quer comparar o retorno financeiro? Acesse a <a href="/calculadora-roi/">Calculadora de ROI</a> ou confira todos os termos no <a href="/glossario/">Glossário SPA/MF</a>.</p>
+
+        <h2 id="faq-o-que-e-spa">6. Perguntas Frequentes da SERP Sobre a SPA/MF</h2>
+        <div class="article-faq">
+          <div class="article-faq-item">
+            <h3>A Secretaria de Prêmios e Apostas (SPA/MF) substituiu a SEAE e a SECAP nos sorteios comerciais?</h3>
+            <p>Sim. Após a publicação da Lei nº 14.790/2023 e do Decreto nº 11.907/2024, as atribuições regulatórias, autorizadoras e sancionadoras sobre promoções comerciais (antes operadas por SEAE, SECAP e SRE) passaram a integrar formalmente a estrutura da SPA/MF.</p>
+          </div>
+          <div class="article-faq-item">
+            <h3>Para fazer sorteio de clientes na minha loja eu preciso de licença de bet?</h3>
+            <p>Não. Casas de apostas operam sob a Lei nº 14.790/2023 com outorga milionária específica. Já empresas de varejo, serviços ou indústrias realizam promoções comerciais gratuitas vinculadas a compras sob a Lei nº 5.768/1971, obtendo um Certificado de Autorização da SPA/MF via SCPC (ou aderindo a uma campanha coletiva homologada).</p>
+          </div>
+          <div class="article-faq-item">
+            <h3>Quem fiscaliza sorteios irregulares no Instagram e no comércio físico?</h3>
+            <p>A própria SPA/MF possui competência para fiscalizar e instaurar processos administrativos sancionadores contra promoções comerciais não autorizadas, aplicando multas de até 100% do valor dos prêmios prometidos e proibição de realizar promoções por até dois anos.</p>
+          </div>
+        </div>
+
+        <div class="article-cta-box">
+          <h2>Quer operar campanhas 100% legalizadas na SPA/MF sem risco jurídico?</h2>
+          <p>Converse com nossa equipe consultiva sobre campanhas coletivas com vagas programadas ou projetos exclusivos para sua marca.</p>
+          <div class="cta-group">
+            <a href="/contato/?assunto=Regulamentacao+SPA+MF" class="btn btn--primary">Falar com Especialista SPA/MF <span aria-hidden="true">→</span></a>
+            <a href="/glossario/#spa-mf" class="btn btn--outline">Ver Glossário SPA/MF</a>
+          </div>
+        </div>
+      </section>
+    `
+  },
+  {
+    slug: 'campanhas-comunitarias-e-coletivas-no-varejo',
+    path: '/blog/campanhas-comunitarias-e-coletivas-no-varejo/',
+    outputFile: 'blog/campanhas-comunitarias-e-coletivas-no-varejo/index.html',
+    title: 'Campanhas Comunitárias e Coletivas no Comércio Local | PromoClicks',
+    description:
+      'Veja como campanhas comunitárias e coletivas regulamentadas unem lojas de bairro, CDLs e galerias com custos rateados e prêmios atrativos.',
+    category: 'Estratégia Promocional B2B',
+    categorySlug: 'estrategia',
+    publishedAt: '2026-11-12',
+    updatedAt: '2026-12-16',
+    readingTime: '9 min de leitura',
+    timeRequired: 'PT9M',
+    breadcrumbLabel: 'Campanhas Comunitárias',
+    searchIntent: 'Estratégica B2B e Local (Campanhas comunitárias, associações comerciais e varejo de bairro)',
+    definedEntities: [
+      { id: 'campanha-comunitaria', label: 'Campanha Comunitária' },
+      { id: 'campanha-coletiva', label: 'Campanha Coletiva' },
+      { id: 'certificado-de-autorizacao', label: 'Certificado SPA/MF' },
+      { id: 'assemelhada-a-sorteio', label: 'Assemelhada a Sorteio' }
+    ],
+    author: {
+      name: 'Roberto Okada',
+      role: 'Fundador e CEO — PromoClicks',
+      url: '/blog/autor/roberto-okada/'
+    },
+    coverImage: {
+      slug: 'servicos-coletivas-comercio-local',
+      src: '/assets/images/editorial/servicos-coletivas-comercio-local.webp',
+      alt: 'Rua comercial movimentada com lojistas locais atendendo moradores em campanha promocional comunitária regulamentada',
+      width: 1376,
+      height: 768
+    },
+    h1: 'Campanhas Comunitárias no Varejo: Como Lojas Locais e Associações Competem com Grandes Redes.',
+    lead: 'Quando comércios de um mesmo bairro, galeria ou município se organizam em campanhas comunitárias regulamentadas na SPA/MF, o valor percebido pelos moradores cresce exponencialmente enquanto taxas jurídicas, prêmios e tecnologia são divididos.',
+    excerpt:
+      'Entenda como funcionam campanhas comunitárias e coletivas: retenção do consumo local, governança única SPA/MF, URL própria por loja e guia de aplicação prática em datas sazonais.',
+    keywords: [
+      'campanhas comunitárias comércio local',
+      'promoção associação comercial CDLs',
+      'campanha coletiva lojistas bairro',
+      'sorteio legalizado centro comercial',
+      'como atrair consumidores comércio local',
+      'campanhas coletivas regulamentadas SPA MF'
+    ],
+    externalReferences: [
+      {
+        label: 'Secretaria de Prêmios e Apostas (SPA/MF) — Diretrizes para campanhas coletivas com aderentes',
+        source: 'Ministério da Fazenda (gov.br)',
+        url: 'https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas'
+      },
+      {
+        label: 'Lei Federal nº 5.768/1971 — Regras aplicáveis à distribuição gratuita de prêmios',
+        source: 'Presidência da República (Planalto)',
+        url: 'https://www.planalto.gov.br/ccivil_03/leis/l5768.htm'
+      },
+      {
+        label: 'Regulamento Oficial Natal Premiado 2026 — Exemplo de campanha coletiva com 14 empresas',
+        source: 'Portal Natal Premiado PromoClicks',
+        url: 'https://natalpremiado.promoclicks.com.br/regulamento'
+      },
+      {
+        label: 'Loteria Federal — Extração auditável utilizada em campanhas comunitárias e coletivas',
+        source: 'Caixa Econômica Federal',
+        url: 'https://loterias.caixa.gov.br/Paginas/Federal.aspx'
+      }
+    ],
+    faqs: [
+      {
+        question: 'Qual a diferença entre uma campanha comunitária de bairro e uma promoção individual?',
+        answer: 'Na campanha comunitária ou coletiva, várias lojas complementares (padaria, farmácia, pet shop, óptica, mercado) compartilham um mesmo certificado SPA/MF, regulamento e premiação principal, reduzindo o investimento de cada empresa para menos que o valor do próprio prêmio.'
+      },
+      {
+        question: 'Se um concorrente estiver na mesma ação coletiva, perco meus clientes?',
+        answer: 'Além de normalmente contemplar segmentos complementares na mesma vizinhança, cada loja participante possui URL dedicada (ex.: portal/SUALOJA) e QR Code próprio de balcão, registrando os comprovantes de compras emitidos especificamente pelo seu CNPJ.'
+      },
+      {
+        question: 'Uma associação comercial ou grupo de lojistas pode contratar um ciclo comunitário fechado?',
+        answer: 'Sim. A PromoClicks estrutura tanto ciclos coletivos abertos em calendário anual quanto projetos comunitários dedicados para associações comerciais, galerias, feiras e redes de franquias.'
+      }
+    ],
+    contentHtml: `
+      <section class="blog-article__body">
+        <div class="article-takeaways">
+          <p class="article-toc__title">Principais pontos deste guia</p>
+          <ul class="article-checklist">
+            <li><a href="/glossario/#campanha-comunitaria">Campanhas comunitárias</a> e <a href="/glossario/#campanha-coletiva">coletivas</a> retêm o consumo no bairro ao entregar premiação forte com investimento rateado.</li>
+            <li>A governança legal via <a href="/glossario/#spa-mf">SPA/MF</a> é centralizada em uma única empresa mandatária, evitando que dezenas de lojas paguem assessoria jurídica individual.</li>
+            <li>Cada estabelecimento preserva autonomia com link dedicado, display de balcão, validação sem app e proteção integral pela <a href="/glossario/#lgpd-promocoes">LGPD</a>.</li>
+          </ul>
+        </div>
+
+        <nav class="article-toc" aria-label="Sumário do artigo Campanhas Comunitárias">
+          <p class="article-toc__title">Neste artigo</p>
+          <ol class="article-toc__list">
+            <li><a href="#conceito-comunitaria">1. O que são campanhas comunitárias e por que funcionam no Brasil</a></li>
+            <li><a href="#vantagem-associacoes">2. Efeito rede: associações, centros de rua e comércios de vizinhança</a></li>
+            <li><a href="#arquitetura-legal">3. Arquitetura jurídica SPA/MF sem burocracia para cada loja</a></li>
+            <li><a href="#calendario-datas">4. Datas e segmentos ideais para ativação comunitária</a></li>
+            <li><a href="#faq-comunitaria">5. Perguntas frequentes sobre campanhas comunitárias</a></li>
+          </ol>
+        </nav>
+
+        <h2 id="conceito-comunitaria">1. O que São Campanhas Comunitárias e Por que Funcionam no Brasil</h2>
+        <p>Nos grandes centros e cidades do interior, o comércio de proximidade enfrenta dois desafios simultâneos: grandes redes de atacarejo/e-commerce com orçamentos elevados e a fragmentação da comunicação local. Uma <strong>campanha comunitária regulamentada</strong> resolve esse desequilíbrio ao unir estabelecimentos de uma região sob uma promoção comercial conjunta.</p>
+        <p>Em vez de cada loja sortear um brinde isolado e com baixo apelo — ou pior, fazer um sorteio informal em papel ou rede social sem respaldo da <a href="https://www.planalto.gov.br/ccivil_03/leis/l5768.htm" target="_blank" rel="noopener noreferrer">Lei nº 5.768/1971</a> —, os lojistas aderentes compõem uma premiação expressiva vinculada à <a href="https://loterias.caixa.gov.br/Paginas/Federal.aspx" target="_blank" rel="noopener noreferrer">Loteria Federal</a>.</p>
+
+        <h2 id="vantagem-associacoes">2. Efeito Rede: Associações, Centros de Rua e Comércios de Vizinhança</h2>
+        <p>Quando o consumidor percebe que comprar na padaria, na loja de roupas, no posto e no mercado do seu bairro gera números da sorte dentro do mesmo evento oficial (como no <a href="/natal-premiado/">Natal Premiado 2026</a>, que reuniu 14 empresas aderentes), a campanha ganha frequência diária no imaginário local.</p>
+        <ul class="article-checklist">
+          <li><strong>Custo compartilhado abaixo do prêmio:</strong> a soma das cotas financia premiação, regulamento, taxa GRU e hotsite, tornando o valor unitário acessível mesmo para micro e pequenas empresas.</li>
+          <li><strong>Protagonismo local preservado:</strong> cada empresa divulga seu QR Code exclusivo no WhatsApp, vitrine e maquininha, conduzindo seus compradores à própria página de cadastro.</li>
+          <li><strong>Cultura de recompensa local:</strong> fortalece o comércio de rua contra a evasão de compras para fora da região ou marketplaces distantes.</li>
+        </ul>
+
+        <h2 id="arquitetura-legal">3. Arquitetura Jurídica SPA/MF Sem Burocracia para Cada Loja</h2>
+        <p>Na engenharia regulatória conduzida pela PromoClicks junto à <a href="https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas" target="_blank" rel="noopener noreferrer">SPA/MF</a>, todas as empresas aderentes constam formalmente vinculadas ao mesmo Certificado de Autorização (no <a href="/natal-premiado/">Natal Premiado 2026</a>, sob o <a href="https://natalpremiado.promoclicks.com.br/regulamento" target="_blank" rel="noopener noreferrer">Certificado SPA/MF nº 04.054723/2026</a>). Assim, regulamento, plano de operação e prestação de contas ocorrem de forma centralizada.</p>
+        <p>Para comparar em detalhe quando vale aderir a um pool coletivo ou montar um projeto proprietário para uma associação inteira, confira nosso comparativo <a href="/blog/campanhas-coletivas-vs-exclusivas-qual-escolher/">Campanhas Coletivas vs. Exclusivas</a> e explore a página de <a href="/servicos/campanhas-coletivas/">Campanhas Coletivas</a>.</p>
+
+        <h2 id="calendario-datas">4. Datas e Segmentos Ideais para Ativação Comunitária</h2>
+        <p>Embora o Natal concentre a maior busca sazonal — veja nosso <a href="/blog/como-lojistas-lucram-no-natal-premiado/">playbook para lojistas no fim de ano</a> —, ações comunitárias geram alto retorno em datas como Dia das Mães, Dia dos Namorados, Dia dos Pais, Mês do Consumidor e Aniversário da Cidade. Você pode simular o ponto de equilíbrio financeiro da sua loja em segundos na <a href="/calculadora-roi/">Calculadora de ROI</a> ou ver aplicações por nicho no <a href="/blog/promocoes-comerciais-aplicadas-por-segmento-varejo/">guia de segmentos</a>.</p>
+
+        <h2 id="faq-comunitaria">5. Perguntas Frequentes Sobre Campanhas Comunitárias</h2>
+        <div class="article-faq">
+          <div class="article-faq-item">
+            <h3>Qual a diferença entre uma campanha comunitária de bairro e uma promoção individual?</h3>
+            <p>Na campanha comunitária ou coletiva, várias lojas complementares (padaria, farmácia, pet shop, óptica, mercado) compartilham um mesmo certificado SPA/MF, regulamento e premiação principal, reduzindo o investimento de cada empresa para menos que o valor do próprio prêmio.</p>
+          </div>
+          <div class="article-faq-item">
+            <h3>Se um concorrente estiver na mesma ação coletiva, perco meus clientes?</h3>
+            <p>Além de normalmente contemplar segmentos complementares na mesma vizinhança, cada loja participante possui URL dedicada (ex.: portal/SUALOJA) e QR Code próprio de balcão, registrando os comprovantes de compras emitidos especificamente pelo seu CNPJ.</p>
+          </div>
+          <div class="article-faq-item">
+            <h3>Uma associação comercial ou grupo de lojistas pode contratar um ciclo comunitário fechado?</h3>
+            <p>Sim. A PromoClicks estrutura tanto ciclos coletivos abertos em calendário anual quanto projetos comunitários dedicados para associações comerciais, galerias, feiras e redes de franquias.</p>
+          </div>
+        </div>
+
+        <div class="article-cta-box">
+          <h2>Quer levar uma campanha coletiva ou comunitária para sua loja ou associação?</h2>
+          <p>Fale com nossa equipe para conhecer os próximos ciclos coletivos ou estruturar uma edição exclusiva para o seu polo comercial.</p>
+          <div class="cta-group">
+            <a href="/contato/?perfil=Lojista&amp;assunto=Campanha+Coletiva" class="btn btn--primary">Participar do próximo ciclo <span aria-hidden="true">→</span></a>
+            <a href="/servicos/campanhas-coletivas/" class="btn btn--outline">Explorar Campanhas Coletivas</a>
+          </div>
+        </div>
+      </section>
+    `
+  },
+  {
+    slug: 'psicologia-dos-jogos-e-recompensa-no-varejo',
+    path: '/blog/psicologia-dos-jogos-e-recompensa-no-varejo/',
+    outputFile: 'blog/psicologia-dos-jogos-e-recompensa-no-varejo/index.html',
+    title: 'Psicologia dos Jogos e Recompensas no Varejo | PromoClicks',
+    description:
+      'Entenda como a psicologia dos jogos — meta-gradiente, recompensa variável e antecipação — aumenta engajamento e ticket médio sem desconto linear.',
+    category: 'Gamificação & Tecnologia',
+    categorySlug: 'gamificacao',
+    publishedAt: '2026-11-20',
+    updatedAt: '2026-12-16',
+    readingTime: '10 min de leitura',
+    timeRequired: 'PT10M',
+    breadcrumbLabel: 'Psicologia dos Jogos',
+    searchIntent: 'Educacional e Estratégica B2B (Psicologia dos jogos, economia comportamental e promoções)',
+    definedEntities: [
+      { id: 'psicologia-da-recompensa', label: 'Psicologia da Recompensa' },
+      { id: 'gamificacao-pdv', label: 'Gamificação no PDV' },
+      { id: 'aposta-quota-fixa-vs-promocao', label: 'Promoção vs. Aposta' },
+      { id: 'numero-da-sorte', label: 'Número da Sorte' }
+    ],
+    author: {
+      name: 'Roberto Okada',
+      role: 'Fundador e CEO — PromoClicks',
+      url: '/blog/autor/roberto-okada/'
+    },
+    coverImage: {
+      slug: 'participe-jornada-mobile-comprovante',
+      src: '/assets/images/editorial/participe-jornada-mobile-comprovante.webp',
+      alt: 'Consumidora sorrindo ao usar smartphone na loja física para participar de dinâmica promocional com comprovante fiscal',
+      width: 1376,
+      height: 768
+    },
+    h1: 'Psicologia dos Jogos no Varejo: Por que Recompensas Superam Descontos Lineares no Caixa.',
+    lead: 'Descontos de 5% no preço dificilmente alteram o comportamento de compra porque se diluem no custo do produto. Já dinâmicas promocionais apoiadas na psicologia dos jogos — meta-gradiente, antecipação hedônica e recompensa tangível — mobilizam atenção e protegem a margem da loja.',
+    excerpt:
+      'Mecanismos comportamentais éticos aplicados a campanhas regulamentadas na SPA/MF: por que faixas de compra elevam o carrinho, comparação entre gamificação legal e apostas, e casos práticos.',
+    keywords: [
+      'psicologia dos jogos marketing varejo',
+      'efeito meta gradiente ticket médio',
+      'economia comportamental promoções comerciais',
+      'por que sorteio vende mais que desconto',
+      'gamificação ética varejo SPA MF',
+      'recompensa variável comportamento consumidor'
+    ],
+    externalReferences: [
+      {
+        label: 'Lei Federal nº 5.768/1971 — Marco de legalidade para promoções comerciais gratuitas no varejo',
+        source: 'Presidência da República (Planalto)',
+        url: 'https://www.planalto.gov.br/ccivil_03/leis/l5768.htm'
+      },
+      {
+        label: 'Lei Federal nº 14.790/2023 — Regime específico para apostas de quota fixa (distinto do varejo)',
+        source: 'Presidência da República (Planalto)',
+        url: 'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14790.htm'
+      },
+      {
+        label: 'Secretaria de Prêmios e Apostas (SPA/MF) — Supervisão de mecânicas assemelhadas e vales-brinde',
+        source: 'Ministério da Fazenda (gov.br)',
+        url: 'https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas'
+      },
+      {
+        label: 'Lei nº 13.709/2018 (LGPD) — Transparência e limites éticos no uso de dados comportamentais',
+        source: 'Presidência da República (Planalto)',
+        url: 'https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm'
+      }
+    ],
+    faqs: [
+      {
+        question: 'Gamificação no varejo tem relação jurídica com casas de apostas ou jogos de azar?',
+        answer: 'Não. Em promoções comerciais autorizadas pela SPA/MF (Lei nº 5.768/71), o consumidor nunca arrisca perder dinheiro em aposta: ele adquire um produto ou serviço normal pelo preço justo de mercado e ganha participação gratuita e transparente em uma mecânica promocional.'
+      },
+      {
+        question: 'Por que definir um valor mínimo por número da sorte (ex.: R$ 50,00) aumenta o ticket médio?',
+        answer: 'Pelo princípio comportamental do efeito meta-gradiente: quando o cliente está próximo de completar o múltiplo (por exemplo, R$ 42,00 no carrinho), adicionar um item complementar de R$ 8,00 a R$ 15,00 parece uma decisão racional para desbloquear o número da sorte.'
+      },
+      {
+        question: 'Como garantir aplicação ética da psicologia dos jogos sem frustrar o cliente?',
+        answer: 'Com regras simples de entender em 5 segundos no balcão, aprovação oficial da SPA/MF, critérios auditáveis pela Loteria Federal e envio instantâneo da confirmação digital dos números da sorte após cadastrar o comprovante.'
+      }
+    ],
+    contentHtml: `
+      <section class="blog-article__body">
+        <div class="article-takeaways">
+          <p class="article-toc__title">Principais pontos deste guia</p>
+          <ul class="article-checklist">
+            <li>Na economia comportamental, um <strong>prêmio aspiracional de R$ 1.000,00</strong> ou mecânica interativa gera muito mais saliência emocional que R$ 2,50 de desconto isolado em um item.</li>
+            <li>O <strong>efeito meta-gradiente</strong> estimula o consumidor a completar múltiplos de compra no caixa (ex.: a cada R$ 50,00) sem guerra de preços.</li>
+            <li>Toda mecânica gamificada ética deve respeitar a fronteira legal entre <a href="/glossario/#aposta-quota-fixa-vs-promocao">promoção comercial gratuita (Lei 5.768/71)</a> e jogos/apostas onerosas (Lei 14.790/23).</li>
+          </ul>
+        </div>
+
+        <nav class="article-toc" aria-label="Sumário do artigo Psicologia dos Jogos">
+          <p class="article-toc__title">Neste artigo</p>
+          <ol class="article-toc__list">
+            <li><a href="#psicologia-recompensa">1. Por que o cérebro responde melhor a recompensas lúdicas que a pequenos descontos</a></li>
+            <li><a href="#gatilhos-eticos">2. Quatro gatilhos da psicologia dos jogos aplicados ao PDV</a></li>
+            <li><a href="#limite-etico-legal">3. Fronteira ética e jurídica: gamificação no varejo vs. apostas</a></li>
+            <li><a href="#casos-aplicados">4. Da teoria à prática: casos reais e cálculo de impacto no ticket</a></li>
+            <li><a href="#faq-psicologia">5. Perguntas frequentes sobre psicologia dos jogos em promoções</a></li>
+          </ol>
+        </nav>
+
+        <h2 id="psicologia-recompensa">1. Por que o Cérebro Responde Melhor a Recompensas Lúdicas que a Pequenos Descontos</h2>
+        <p>Quando uma loja oferece 5% de desconto sobre uma compra de R$ 50,00, o consumidor economiza R$ 2,50 — valor rapidamente absorvido como irrelevante e que exige sacrifício direto da margem bruta de todas as vendas daquele período.</p>
+        <p>Quando essa mesma loja participa de uma <a href="/servicos/campanhas-coletivas/">campanha coletiva regulamentada</a> ou opera uma dinâmica gamificada, o comprador recebe algo diferente: a <strong>antecipação positiva</strong> de poder ganhar um prêmio expressivo sem pagar nada a mais por isso.</p>
+
+        <h2 id="gatilhos-eticos">2. Quatro Gatilhos da Psicologia dos Jogos Aplicados ao PDV</h2>
+        <ul class="article-checklist">
+          <li><strong>Efeito Meta-Gradiente (Goal-Gradient Effect):</strong> pessoas aceleram esforços conforme se aproximam de uma meta clara. Se a regra é 1 número da sorte a cada R$ 50,00, um carrinho de R$ 41,00 cria estímulo imediato para levar mais um item no caixa.</li>
+          <li><strong>Feedback Imediato e Barra de Progresso:</strong> escanear o QR Code e receber na hora a confirmação do cupom e dos números da sorte gera recompensa cognitiva imediata, combatendo a frustração das antigas urnas de papel.</li>
+          <li><strong>Antecipação Hedônica:</strong> entre o dia da compra e a apuração oficial pela Loteria Federal, o cliente mantém vínculo mental positivo com a marca promotora.</li>
+          <li><strong>Simplicidade de Regra:</strong> jogos e promoções falham quando exigem cálculos confusos. Gatilhos diretos ("comprou R$ 50, cadastrou a nota, concorreu") reduzem o atrito cognitivo a zero — veja scripts operacionais em <a href="/blog/gamificacao-no-pdv-aumento-ticket-medio-engajamento/">Engajamento no PDV</a>.</li>
+        </ul>
+
+        <h2 id="limite-etico-legal">3. Fronteira Ética e Jurídica: Gamificação no Varejo vs. Apostas</h2>
+        <p>Em tempos de debates intensos sobre apostas online, gestores sérios precisam diferenciar engenharia de engajamento ético de exploração de risco financeiro. Em promoções reguladas pela <a href="https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas" target="_blank" rel="noopener noreferrer">SPA/MF</a> sob a <a href="https://www.planalto.gov.br/ccivil_03/leis/l5768.htm" target="_blank" rel="noopener noreferrer">Lei nº 5.768/71</a>:</p>
+        <ul class="article-checklist">
+          <li><strong>Zero perda patrimonial:</strong> o consumidor recebe integralmente o produto ou serviço que foi comprar pelo preço de prateleira.</li>
+          <li><strong>Transparência e teto por CPF:</strong> o regulamento aprovado define critérios objetivos de participação e limites saudáveis por CPF, sem mecânicas de vício financeiro nem apostas sob a <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14790.htm" target="_blank" rel="noopener noreferrer">Lei nº 14.790/2023</a>.</li>
+          <li><strong>Conformidade LGPD:</strong> todo dado coletado observa a <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener noreferrer">Lei nº 13.709/2018</a> (<a href="/politica-de-privacidade/">Política de Privacidade</a>).</li>
+        </ul>
+
+        <h2 id="casos-aplicados">4. Da Teoria à Prática: Casos Reais e Cálculo de Impacto no Ticket</h2>
+        <p>Na campanha exclusiva da <a href="/cases/ultrafarma/">Ultrafarma</a> conduzida pela PromoClicks, a mecânica interativa de roleta digital alcançou <strong>163 mil acessos ao ambiente digital</strong> e converteu <strong>101 mil clientes cadastrados em 3 meses</strong> — ilustrando na prática como a experiência lúdica no pós-compra multiplica a conversão de cadastros consentidos. Em bens de consumo, a <a href="/cases/urbano-alimentos/">Urbano Alimentos</a> registrou 180 mil usuários únicos e 91 mil cadastros no mesmo trimestre.</p>
+        <p>Para mensurar quanto um ganho modesto de ticket médio e taxa de compra gera para o seu negócio sem corroer margem, faça uma simulação personalizada na <a href="/calculadora-roi/">Calculadora de ROI</a> ou aprofunde conceitos no <a href="/glossario/#psicologia-da-recompensa">Glossário PromoClicks</a>.</p>
+
+        <h2 id="faq-psicologia">5. Perguntas Frequentes Sobre Psicologia dos Jogos em Promoções</h2>
+        <div class="article-faq">
+          <div class="article-faq-item">
+            <h3>Gamificação no varejo tem relação jurídica com casas de apostas ou jogos de azar?</h3>
+            <p>Não. Em promoções comerciais autorizadas pela SPA/MF (Lei nº 5.768/71), o consumidor nunca arrisca perder dinheiro em aposta: ele adquire um produto ou serviço normal pelo preço justo de mercado e ganha participação gratuita e transparente em uma mecânica promocional.</p>
+          </div>
+          <div class="article-faq-item">
+            <h3>Por que definir um valor mínimo por número da sorte (ex.: R$ 50,00) aumenta o ticket médio?</h3>
+            <p>Pelo princípio comportamental do efeito meta-gradiente: quando o cliente está próximo de completar o múltiplo (por exemplo, R$ 42,00 no carrinho), adicionar um item complementar de R$ 8,00 a R$ 15,00 parece uma decisão racional para desbloquear o número da sorte.</p>
+          </div>
+          <div class="article-faq-item">
+            <h3>Como garantir aplicação ética da psicologia dos jogos sem frustrar o cliente?</h3>
+            <p>Com regras simples de entender em 5 segundos no balcão, aprovação oficial da SPA/MF, critérios auditáveis pela Loteria Federal e envio instantâneo da confirmação digital dos números da sorte após cadastrar o comprovante.</p>
+          </div>
+        </div>
+
+        <div class="article-cta-box">
+          <h2>Quer transformar a experiência de compra do seu cliente sem queimar margem?</h2>
+          <p>Simule o ganho de faturamento com elevação de ticket médio ou conheça nossa solução de Inteligência de Dados aplicada.</p>
+          <div class="cta-group">
+            <a href="/calculadora-roi/" class="btn btn--primary">Simular Impacto no Ticket (ROI) <span aria-hidden="true">→</span></a>
+            <a href="/servicos/inteligencia-de-dados/" class="btn btn--outline">Ver Inteligência de Dados</a>
+          </div>
+        </div>
+      </section>
+    `
+  },
+  {
+    slug: 'inadimplencia-no-brasil-campanhas-de-adimplencia-premiada',
+    path: '/blog/inadimplencia-no-brasil-campanhas-de-adimplencia-premiada/',
+    outputFile: 'blog/inadimplencia-no-brasil-campanhas-de-adimplencia-premiada/index.html',
+    title: 'Inadimplência no Brasil e Adimplência Premiada Legal | PromoClicks',
+    description:
+      'Como empresas de recorrência, cooperativas e redes reduzem atrasos no Brasil usando campanhas de adimplência premiada autorizadas na SPA/MF.',
+    category: 'Varejo & Sazonalidade',
+    categorySlug: 'varejo',
+    publishedAt: '2026-11-28',
+    updatedAt: '2026-12-16',
+    readingTime: '10 min de leitura',
+    timeRequired: 'PT10M',
+    breadcrumbLabel: 'Inadimplência e Adimplência Premiada',
+    searchIntent: 'Estratégica B2B e Financeira (Inadimplência no Brasil e campanhas de adimplência premiada)',
+    definedEntities: [
+      { id: 'adimplencia-premiada', label: 'Adimplência Premiada' },
+      { id: 'spa-mf', label: 'SPA/MF' },
+      { id: 'loteria-federal-apuracao', label: 'Loteria Federal' },
+      { id: 'cartao-pre-pago-sem-saque', label: 'Cartão Pré-Pago sem Saque' },
+      { id: 'lgpd-promocoes', label: 'LGPD' }
+    ],
+    author: {
+      name: 'Roberto Okada',
+      role: 'Fundador e CEO — PromoClicks',
+      url: '/blog/autor/roberto-okada/'
+    },
+    coverImage: {
+      slug: 'servicos-dados-analytics-varejo',
+      src: '/assets/images/editorial/servicos-dados-analytics-varejo.webp',
+      alt: 'Analistas financeiros e de inteligência de dados avaliando indicadores de adimplência e retenção de clientes recorrentes',
+      width: 1376,
+      height: 768
+    },
+    h1: 'Inadimplência no Brasil: Como Campanhas de Adimplência Premiada Incentivam o Pagamento em Dia com Respaldo SPA/MF.',
+    lead: 'Pressionado pelo endividamento das famílias, o varejo e os serviços recorrentes buscam alternativas além da cobrança punitiva. Entenda como estruturar campanhas de adimplência premiada legalizadas na SPA/MF para valorizar quem paga em dia, proteger o fluxo de caixa e evitar descontos que corroem a receita.',
+    excerpt:
+      'Análise do cenário de inadimplência no Brasil com fontes oficiais do Banco Central, limites da cobrança tradicional e arquitetura prática de Adimplência Premiada homologada na SPA/MF.',
+    keywords: [
+      'inadimplência no Brasil campanhas incentivo',
+      'adimplência premiada como funciona SPA MF',
+      'como reduzir inadimplência com sorteio legalizado',
+      'campanha para incentivar pagamento em dia',
+      'recorrência cooperativas escolas provedores promoção',
+      'crediário varejo diminuir atraso clientes'
+    ],
+    externalReferences: [
+      {
+        label: 'Banco Central do Brasil — Cidadania Financeira e indicadores sobre endividamento e crédito',
+        source: 'Banco Central do Brasil (bcb.gov.br)',
+        url: 'https://www.bcb.gov.br/cidadaniafinanceira'
+      },
+      {
+        label: 'Banco Central do Brasil — Estatísticas Monetárias e de Crédito',
+        source: 'Banco Central do Brasil (bcb.gov.br)',
+        url: 'https://www.bcb.gov.br/estatisticas'
+      },
+      {
+        label: 'Lei Federal nº 5.768/1971 — Enquadramento legal para campanhas promocionais autorizadas',
+        source: 'Presidência da República (Planalto)',
+        url: 'https://www.planalto.gov.br/ccivil_03/leis/l5768.htm'
+      },
+      {
+        label: 'Secretaria de Prêmios e Apostas (SPA/MF) — Homologação e fiscalização de promoções comerciais',
+        source: 'Ministério da Fazenda (gov.br)',
+        url: 'https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas'
+      },
+      {
+        label: 'Lei Geral de Proteção de Dados (Lei nº 13.709/2018) — Privacidade no tratamento de bases financeiras',
+        source: 'Presidência da República (Planalto)',
+        url: 'https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm'
+      }
+    ],
+    faqs: [
+      {
+        question: 'Campanha de adimplência premiada precisa de autorização da SPA/MF?',
+        answer: 'Sim. Sempre que houver distribuição gratuita de prêmios por sorteio para incentivar adimplência, uso de cartão, renovação ou pagamento pontual em empresa privada, exige-se protocolo no SCPC e emissão de Certificado de Autorização da SPA/MF nos termos da Lei nº 5.768/71.'
+      },
+      {
+        question: 'Qual a vantagem da adimplência premiada sobre dar desconto de pontualidade em todas as faturas?',
+        answer: 'O desconto de pontualidade aplicado sobre 100% da carteira adimplente reduz diretamente a margem de clientes que já pagariam em dia. Na adimplência premiada, o custo do prêmio e da operação é previsível, limitado ao orçamento da campanha e concentra visibilidade emocional em toda a régua de cobrança preventiva.'
+      },
+      {
+        question: 'Quais setores mais utilizam campanhas de adimplência premiada no Brasil?',
+        answer: 'Cooperativas de crédito e consumo, redes varejistas com crediário próprio, consórcios, provedores de internet, operadoras de saúde, escolas/faculdades e clubes de assinatura ou recorrência.'
+      }
+    ],
+    contentHtml: `
+      <section class="blog-article__body">
+        <div class="article-takeaways">
+          <p class="article-toc__title">Principais pontos deste guia</p>
+          <ul class="article-checklist">
+            <li>A inadimplência recorrente exige réguas preventivas baseadas em <strong>reforço positivo</strong>: em vez de apenas multar quem atrasa, premiar quem paga até o vencimento melhora o relacionamento e a liquidez do caixa.</li>
+            <li>Descontos lineares de pontualidade reduzem margem de toda a base; já a <a href="/glossario/#adimplencia-premiada">Adimplência Premiada</a> cria incentivo com orçamento fechado e auditável.</li>
+            <li>Operações desse porte precisam obrigatoriamente de autorização prévia na <a href="/glossario/#spa-mf">SPA/MF</a>, apuração pela Loteria Federal e rigoroso respeito à <a href="/glossario/#lgpd-promocoes">LGPD</a>.</li>
+          </ul>
+        </div>
+
+        <nav class="article-toc" aria-label="Sumário do artigo Inadimplência e Adimplência Premiada">
+          <p class="article-toc__title">Neste artigo</p>
+          <ol class="article-toc__list">
+            <li><a href="#cenario-inadimplencia">1. O desafio estrutural da inadimplência e do crédito no Brasil</a></li>
+            <li><a href="#reforco-positivo">2. Por que a cobrança puramente punitiva perdeu força na régua de vencimento</a></li>
+            <li><a href="#mecanica-adimplencia">3. Como funciona na prática uma campanha de Adimplência Premiada</a></li>
+            <li><a href="#comparativo-margem">4. Adimplência Premiada vs. Desconto de Pontualidade vs. Multa/Negativação</a></li>
+            <li><a href="#setores-aplicacao">5. Setores de maior aderência e exigências SPA/MF + LGPD</a></li>
+            <li><a href="#faq-inadimplencia">6. Perguntas frequentes sobre campanhas de adimplência</a></li>
+          </ol>
+        </nav>
+
+        <h2 id="cenario-inadimplencia">1. O Desafio Estrutural da Inadimplência e do Crédito no Brasil</h2>
+        <p>O comprometimento da renda das famílias e o custo elevado de financiamento no país — acompanhados continuamente nas séries públicas de <a href="https://www.bcb.gov.br/estatisticas" target="_blank" rel="noopener noreferrer">Estatísticas Monetárias e de Crédito</a> e iniciativas de <a href="https://www.bcb.gov.br/cidadaniafinanceira" target="_blank" rel="noopener noreferrer">Cidadania Financeira do Banco Central do Brasil</a> — colocam pressão constante sobre empresas que vendem parcelado, em carnê próprio ou via assinatura mensal.</p>
+        <p>Para redes varejistas com crediário, cooperativas financeiras, instituições de ensino e serviços recorrentes, recuperar clientes depois de 60 ou 90 dias de atraso custa caro e desgasta a marca. Por isso, líderes financeiros têm migrado parte do esforço para <strong>preventivo comportamental antes do vencimento</strong>.</p>
+
+        <h2 id="reforco-positivo">2. Por que a Cobrança Puramente Punitiva Perdeu Força na Régua de Vencimento</h2>
+        <p>Avisos padronizados de multa de 2% e juros diários já fazem parte do ruído cotidiano de boletos e notificações de aplicativo. Quando o orçamento mensal do consumidor aperta, ele tende a priorizar contas cuja pontualidade entrega algum benefício tangível ou que apresentem maior valor percebido na relação com a marca.</p>
+        <p>É nesse ponto que princípios de <a href="/blog/psicologia-dos-jogos-e-recompensa-no-varejo/">psicologia da recompensa</a> atuam: transformar o ato burocrático de pagar a fatura até o dia combinando em participação automática em sorteios oficiais cria uma âncora positiva na agenda do cliente.</p>
+
+        <h2 id="mecanica-adimplencia">3. Como Funciona na Prática uma Campanha de Adimplência Premiada</h2>
+        <p>Em projetos estruturados com a PromoClicks — seja via <a href="/servicos/campanhas-exclusivas/">Campanha Exclusiva</a> para grandes redes e cooperativas ou em ciclos específicos —, a lógica operacional é direta:</p>
+        <ul class="article-checklist">
+          <li><strong>Critério objetivo no regulamento SPA/MF:</strong> clientes pessoa física ou jurídica sem parcelas vencidas até a data de corte mensal recebem 1 ou mais <a href="/glossario/#numero-da-sorte">números da sorte</a> vinculados às extrações da Loteria Federal.</li>
+          <li><strong>Comunicação na régua preventiva (D-5 e D-1):</strong> lembretes por WhatsApp, SMS e e-mail deixam de soar apenas como cobrança e passam a destacar: *"Mantenha sua parcela em dia até amanhã para garantir seu número da sorte oficial"*.</li>
+          <li><strong>Aceleradores sem custo extra de ERP:</strong> pagamento via Pix ou débito automático e atualização cadastral voluntária podem render números adicionais previstos no regulamento.</li>
+          <li><strong>Premiação conforme o Decreto nº 70.951/72:</strong> entrega via <a href="/glossario/#cartao-pre-pago-sem-saque">Cartão Pré-Pago sem saque/transferência</a>, bens duráveis ou quitação de mercadorias/serviços compatíveis com as normas federais.</li>
+        </ul>
+
+        <h2 id="comparativo-margem">4. Adimplência Premiada vs. Desconto de Pontualidade vs. Multa/Negativação</h2>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Abordagem Financeira</th>
+                <th scope="col">Impacto no Caixa e na Margem</th>
+                <th scope="col">Percepção do Cliente</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Multa + Negativação (reativa)</strong></td><td>Custo alto de recuperação e perda de recompra futura</td><td>Relacionamento desgastado e defensivo</td></tr>
+              <tr><td><strong>Desconto linear de pontualidade</strong></td><td>Corrói margem inclusive dos clientes que já pagariam em dia</td><td>Percebido rapidamente como obrigação, não benefício</td></tr>
+              <tr><td><strong>Adimplência Premiada (SPA/MF)</strong></td><td>Orçamento fixo pré-definido por campanha sem diluir margem unitária</td><td>Reforço positivo, expectativa saudável e estímulo à pontualidade</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="setores-aplicacao">5. Setores de Maior Aderência e Exigências SPA/MF + LGPD</h2>
+        <p>Campanhas para adimplentes e incentivo ao uso recorrente aplicam-se fortemente ao sistema financeiro cooperativo (como observado no <a href="/cases/sicoob/">case Sicoob</a> no portfólio PromoClicks), consórcios, redes regionais com crediário próprio, escolas, academias, provedores regionais de fibra e planos de assistência.</p>
+        <p>Toda operação deve ser protocolada previamente junto à <a href="https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas" target="_blank" rel="noopener noreferrer">SPA/MF</a> sob a <a href="https://www.planalto.gov.br/ccivil_03/leis/l5768.htm" target="_blank" rel="noopener noreferrer">Lei nº 5.768/71</a>, separando rigorosamente dados de crédito e adimplência conforme a <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener noreferrer">LGPD (Lei nº 13.709/2018)</a> e com validação automatizada em nosso módulo de <a href="/servicos/inteligencia-de-dados/">Inteligência de Dados</a>.</p>
+
+        <h2 id="faq-inadimplencia">6. Perguntas Frequentes Sobre Campanhas de Adimplência</h2>
+        <div class="article-faq">
+          <div class="article-faq-item">
+            <h3>Campanha de adimplência premiada precisa de autorização da SPA/MF?</h3>
+            <p>Sim. Sempre que houver distribuição gratuita de prêmios por sorteio para incentivar adimplência, uso de cartão, renovação ou pagamento pontual em empresa privada, exige-se protocolo no SCPC e emissão de Certificado de Autorização da SPA/MF nos termos da Lei nº 5.768/71.</p>
+          </div>
+          <div class="article-faq-item">
+            <h3>Qual a vantagem da adimplência premiada sobre dar desconto de pontualidade em todas as faturas?</h3>
+            <p>O desconto de pontualidade aplicado sobre 100% da carteira adimplente reduz diretamente a margem de clientes que já pagariam em dia. Na adimplência premiada, o custo do prêmio e da operação é previsível, limitado ao orçamento da campanha e concentra visibilidade emocional em toda a régua de cobrança preventiva.</p>
+          </div>
+          <div class="article-faq-item">
+            <h3>Quais setores mais utilizam campanhas de adimplência premiada no Brasil?</h3>
+            <p>Cooperativas de crédito e consumo, redes varejistas com crediário próprio, consórcios, provedores de internet, operadoras de saúde, escolas/faculdades e clubes de assinatura ou recorrência.</p>
+          </div>
+        </div>
+
+        <div class="article-cta-box">
+          <h2>Quer desenhar uma campanha de adimplência ou retenção regulamentada na SPA/MF?</h2>
+          <p>Fale com nossa equipe de projetos exclusivos para dimensionar regras, orçamento e tecnologia sob medida para sua base recorrente.</p>
+          <div class="cta-group">
+            <a href="/contato/?perfil=Marca+ou+Rede&amp;assunto=Campanha+Exclusiva" class="btn btn--primary">Estruturar Adimplência Premiada <span aria-hidden="true">→</span></a>
+            <a href="/servicos/campanhas-exclusivas/" class="btn btn--outline">Ver Campanhas Exclusivas</a>
+          </div>
+        </div>
+      </section>
+    `
+  },
+  {
+    slug: 'promocoes-comerciais-aplicadas-por-segmento-varejo',
+    path: '/blog/promocoes-comerciais-aplicadas-por-segmento-varejo/',
+    outputFile: 'blog/promocoes-comerciais-aplicadas-por-segmento-varejo/index.html',
+    title: 'Promoções Comerciais por Segmento: 8 Nichos | PromoClicks',
+    description:
+      'Veja como aplicar campanhas coletivas e exclusivas em mercados, farmácias, postos, moda, eletrônicos, pet shops, cooperativas e indústrias.',
+    category: 'Estratégia Promocional B2B',
+    categorySlug: 'estrategia',
+    publishedAt: '2026-12-05',
+    updatedAt: '2026-12-16',
+    readingTime: '11 min de leitura',
+    timeRequired: 'PT11M',
+    breadcrumbLabel: 'Promoções por Segmento',
+    searchIntent: 'Aplicação Setorial B2B (Como aplicar promoção comercial em diferentes segmentos do varejo)',
+    definedEntities: [
+      { id: 'campanha-coletiva', label: 'Campanha Coletiva' },
+      { id: 'campanha-exclusiva', label: 'Campanha Exclusiva' },
+      { id: 'gamificacao-pdv', label: 'Gamificação no PDV' },
+      { id: 'spa-mf', label: 'SPA/MF' }
+    ],
+    author: {
+      name: 'Roberto Okada',
+      role: 'Fundador e CEO — PromoClicks',
+      url: '/blog/autor/roberto-okada/'
+    },
+    coverImage: {
+      slug: 'servicos-ecossistema-campanhas-varejo',
+      src: '/assets/images/editorial/servicos-ecossistema-campanhas-varejo.webp',
+      alt: 'Ecossistema integrado de lojas, farmácias, mercados e consumidores conectados a campanhas promocionais multissetoriais',
+      width: 1376,
+      height: 768
+    },
+    h1: 'Aplicação Prática por Segmento: Como Adaptar Promoções Comerciais para 8 Nichos do Varejo e Indústria.',
+    lead: 'Cada setor possui um ticket médio, frequência de recompra e perfil de cupom fiscal próprio. Descubra como mercados, farmácias, postos, lojas de moda, eletrônicos, pet shops, cooperativas e indústrias configuram mecânicas na SPA/MF para maximizar giro e ROI.',
+    excerpt:
+      'Guia prático de aplicação setorial em 8 segmentos comerciais (conectado aos 24 nichos da Calculadora de ROI): gatilho no caixa, formato coletivo vs. exclusivo e referências de cases.',
+    keywords: [
+      'promoção comercial por segmento varejo',
+      'sorteio para supermercados e minimercados',
+      'campanha promocional para farmácias e postos',
+      'promoção loja de roupas pet shop eletrônicos',
+      'trade marketing promoção indústria B2B',
+      'simulador ROI promoção por segmento'
+    ],
+    externalReferences: [
+      {
+        label: 'Secretaria de Prêmios e Apostas (SPA/MF) — Enquadramento multissetorial de promoções',
+        source: 'Ministério da Fazenda (gov.br)',
+        url: 'https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas'
+      },
+      {
+        label: 'Lei Federal nº 5.768/1971 — Regras gerais de distribuição gratuita de prêmios no Brasil',
+        source: 'Presidência da República (Planalto)',
+        url: 'https://www.planalto.gov.br/ccivil_03/leis/l5768.htm'
+      },
+      {
+        label: 'Regulamento Oficial Natal Premiado 2026 — Operação coletiva multissetorial (SPA/MF nº 04.054723/2026)',
+        source: 'Portal Natal Premiado PromoClicks',
+        url: 'https://natalpremiado.promoclicks.com.br/regulamento'
+      },
+      {
+        label: 'Loteria Federal — Apuração unificada para campanhas regionais e nacionais',
+        source: 'Caixa Econômica Federal',
+        url: 'https://loterias.caixa.gov.br/Paginas/Federal.aspx'
+      }
+    ],
+    faqs: [
+      {
+        question: 'Segmentos com ticket médio alto (como eletrônicos e automóveis) devem usar a mesma regra de R$ 50 de mercados?',
+        answer: 'Em campanhas coletivas multissetoriais, a faixa única de participação (ex.: múltiplos a partir de R$ 50,00 com teto por CPF) facilita a comunicação; quem compra mais já acumula mais números da sorte automaticamente. Em campanhas exclusivas, calibramos múltiplos e aceleradores específicos para o ticket da categoria.'
+      },
+      {
+        question: 'Posso simular o retorno financeiro específico para o meu ramo antes de contratar?',
+        answer: 'Sim. Nossa Calculadora de ROI possui parâmetros pré-carregados para 24 segmentos diferentes (incluindo minimercados, farmácias, postos, lojas de roupas, padarias, pet shops, lojas de celulares e muito mais), todos 100% editáveis.'
+      },
+      {
+        question: 'Indústrias sem loja própria conseguem fazer promoção direto para o consumidor final?',
+        answer: 'Sim. Marcas e indústrias de alimentos, bebidas, cosméticos e eletrônicos operam Campanhas Exclusivas validando cupons fiscais de qualquer supermercado ou farmácia do país, como nos cases Urbano Alimentos, Seara, L’Oréal Paris, TCL e Broto Legal.'
+      }
+    ],
+    contentHtml: `
+      <section class="blog-article__body">
+        <div class="article-takeaways">
+          <p class="article-toc__title">Principais pontos deste guia</p>
+          <ul class="article-checklist">
+            <li>Segmentos de alta recorrência (mercados, padarias, farmácias, postos) capturam retorno rápido via <a href="/servicos/campanhas-coletivas/">campanhas coletivas</a> estimulando o múltiplo de ticket no caixa.</li>
+            <li>Setores de ticket alto ou venda indireta (eletrônicos, bens de consumo B2B2C) escalam com <strong>números extras por SKU/categoria</strong> em <a href="/servicos/campanhas-exclusivas/">campanhas exclusivas</a>.</li>
+            <li>Os 24 segmentos modelados na <a href="/calculadora-roi/">Calculadora de ROI PromoClicks</a> permitem estimar matematicamente o ponto de equilíbrio antes do lançamento.</li>
+          </ul>
+        </div>
+
+        <nav class="article-toc" aria-label="Sumário do artigo Promoções por Segmento">
+          <p class="article-toc__title">Neste artigo</p>
+          <ol class="article-toc__list">
+            <li><a href="#matriz-8-nichos">1. Matriz tática para 8 nichos do varejo e indústria</a></li>
+            <li><a href="#alta-recorrencia">2. Varejo de alta frequência: mercados, farmácias, padarias e postos</a></li>
+            <li><a href="#ticket-especializado">3. Ticket médio intermediário/alto: moda, eletrônicos, pet e serviços</a></li>
+            <li><a href="#industria-sellout">4. Indústrias B2B2C: validação nacional de notas sem PDV próprio</a></li>
+            <li><a href="#faq-segmentos">5. Perguntas frequentes sobre aplicação setorial</a></li>
+          </ol>
+        </nav>
+
+        <h2 id="matriz-8-nichos">1. Matriz Tática para 8 Nichos do Varejo e Indústria</h2>
+        <p>Não basta copiar o regulamento de outra empresa: cada canal de venda tem uma alavanca dominante (volume de cupons, elevação do carrinho ou giro de marca). A matriz abaixo resume como adaptamos a mecânica na <a href="https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas" target="_blank" rel="noopener noreferrer">SPA/MF</a>:</p>
+
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Segmento</th>
+                <th scope="col">Alavanca Principal no PDV</th>
+                <th scope="col">Formato Mais Indicado</th>
+                <th scope="col">Referência / Case</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Supermercados &amp; Minimercados</strong></td><td>Completar múltiplos de compra (ex.: R$ 50) no caixa</td><td>Coletiva (1–5 lojas) ou Exclusiva (redes)</td><td><a href="/natal-premiado/">Natal Premiado 2026</a></td></tr>
+              <tr><td><strong>Farmácias &amp; Drogarias</strong></td><td>Incentivo a dermocosméticos e itens de conveniência no checkout</td><td>Coletiva (loja local) ou Roleta/Exclusiva</td><td><a href="/cases/ultrafarma/">Ultrafarma</a></td></tr>
+              <tr><td><strong>Postos de Combustíveis</strong></td><td>Converter abastecimento comum em consumo na conveniência</td><td>Coletiva com múltiplos por litro/R$</td><td><a href="/calculadora-roi/">Simular Postos</a></td></tr>
+              <tr><td><strong>Moda, Calçados &amp; Óticas</strong></td><td>Combo de peças adicionais e sazonalidade (Natal, Mães)</td><td>Coletiva com QR Code no provador/balcão</td><td><a href="/blog/como-lojistas-lucram-no-natal-premiado/">Guia Sazonal</a></td></tr>
+              <tr><td><strong>Eletrônicos &amp; Construção</strong></td><td>Estímulo a serviços agregados e linhas premium da loja</td><td>Exclusiva ou Coletiva com números múltiplos</td><td><a href="/cases/tcl/">TCL</a></td></tr>
+              <tr><td><strong>Pet Shops, Clínicas &amp; Beleza</strong></td><td>Retorno recorrente (banho, ração, pacotes mensais)</td><td>Coletiva local e base consentida LGPD</td><td><a href="/cases/loreal-paris/">L’Oréal Paris</a></td></tr>
+              <tr><td><strong>Cooperativas &amp; Recorrência</strong></td><td>Adimplência em dia e adoção de meios digitais</td><td>Exclusiva de Adimplência Premiada</td><td><a href="/cases/sicoob/">Sicoob</a></td></tr>
+              <tr><td><strong>Indústrias de Alimentos &amp; CPG</strong></td><td>Sell-out nacional e cadastro de notas de qualquer varejista</td><td>Exclusiva Nacional com auditoria NFC-e</td><td><a href="/cases/urbano-alimentos/">Urbano Alimentos</a> / <a href="/cases/seara/">Seara</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="alta-recorrencia">2. Varejo de Alta Frequência: Mercados, Farmácias, Padarias e Postos</h2>
+        <p>Negócios com milhares de transações mensais e margens mais ajustadas não precisam sacrificar preço com liquidações semanais. Ao aderir a uma <a href="/servicos/campanhas-coletivas/">campanha coletiva regulamentada</a>, um minimercado (R$ 100 mil/mês, 30% de margem) que projeta apenas 5% de aumento ilustrativo nas vendas com um plano de R$ 400 atinge <strong>275% de ROI simulado</strong> na <a href="/calculadora-roi/">Calculadora de ROI</a> — podendo testar ainda incrementos de ticket médio no caixa.</p>
+        <p>Nos postos de combustíveis e farmácias, o display do QR Code ao lado do terminal de pagamento (POS) é decisivo para capturar cupons na janela de espera do comprovante.</p>
+
+        <h2 id="ticket-especializado">3. Ticket Médio Intermediário/Alto: Moda, Eletrônicos, Pet e Serviços</h2>
+        <p>Em lojas de roupas, óticas, eletrônicos, pet shops e clínicas, cada venda unitária costuma superar facilmente o valor mínimo por número da sorte. Nesse perfil, o objetivo tático é usar a campanha como <strong>desempate na comparação de concorrentes</strong> e estimular o pagamento recorrente ou a contratação de pacotes maiores.</p>
+        <p>Nos serviços de pagamento mensal ou parcelado, vale combinar a estratégia descrita em nosso artigo sobre <a href="/blog/inadimplencia-no-brasil-campanhas-de-adimplencia-premiada/">Adimplência Premiada no Brasil</a> para proteger também o recebimento em dia.</p>
+
+        <h2 id="industria-sellout">4. Indústrias B2B2C: Validação Nacional de Notas Sem PDV Próprio</h2>
+        <p>Indústrias de bens de consumo vendem por meio de milhares de supermercados, mercearias e farmácias independentes — sem controle direto do caixa. Com as <a href="/servicos/campanhas-exclusivas/">Campanhas Exclusivas da PromoClicks</a> e nossa arquitetura de <a href="/servicos/inteligencia-de-dados/">Inteligência de Dados</a>, o consumidor fotografa o cupom fiscal de qualquer loja brasileira e a plataforma valida a presença do produto participante, bloqueando duplicidades e aplicando regras do regulamento aprovado na <a href="https://www.planalto.gov.br/ccivil_03/leis/l5768.htm" target="_blank" rel="noopener noreferrer">Lei nº 5.768/71</a>.</p>
+        <p>Esse modelo já sustentou operações nacionais de marcas como <a href="/cases/urbano-alimentos/">Urbano Alimentos</a>, <a href="/cases/seara/">Seara</a>, <a href="/cases/broto-legal/">Broto Legal</a>, <a href="/cases/quata-alimentos/">Quatá Alimentos</a>, <a href="/cases/nissin-foods/">Nissin Foods</a>, <a href="/cases/sococo/">Sococo</a> e <a href="/cases/sig-combibloc/">SIG Combibloc</a>.</p>
+
+        <h2 id="faq-segmentos">5. Perguntas Frequentes Sobre Aplicação Setorial</h2>
+        <div class="article-faq">
+          <div class="article-faq-item">
+            <h3>Segmentos com ticket médio alto (como eletrônicos e automóveis) devem usar a mesma regra de R$ 50 de mercados?</h3>
+            <p>Em campanhas coletivas multissetoriais, a faixa única de participação (ex.: múltiplos a partir de R$ 50,00 com teto por CPF) facilita a comunicação; quem compra mais já acumula mais números da sorte automaticamente. Em campanhas exclusivas, calibramos múltiplos e aceleradores específicos para o ticket da categoria.</p>
+          </div>
+          <div class="article-faq-item">
+            <h3>Posso simular o retorno financeiro específico para o meu ramo antes de contratar?</h3>
+            <p>Sim. Nossa Calculadora de ROI possui parâmetros pré-carregados para 24 segmentos diferentes (incluindo minimercados, farmácias, postos, lojas de roupas, padarias, pet shops, lojas de celulares e muito mais), todos 100% editáveis.</p>
+          </div>
+          <div class="article-faq-item">
+            <h3>Indústrias sem loja própria conseguem fazer promoção direto para o consumidor final?</h3>
+            <p>Sim. Marcas e indústrias de alimentos, bebidas, cosméticos e eletrônicos operam Campanhas Exclusivas validando cupons fiscais de qualquer supermercado ou farmácia do país, como nos cases Urbano Alimentos, Seara, L’Oréal Paris, TCL e Broto Legal.</p>
+          </div>
+        </div>
+
+        <div class="article-cta-box">
+          <h2>Quer simular os números do seu segmento agora mesmo?</h2>
+          <p>Escolha seu ramo entre os 24 segmentos da nossa Calculadora de ROI ou peça uma recomendação personalizada da nossa equipe.</p>
+          <div class="cta-group">
+            <a href="/calculadora-roi/" class="btn btn--primary">Abrir Calculadora de ROI <span aria-hidden="true">→</span></a>
+            <a href="/contato/?assunto=Planejar+Campanha+Segmento" class="btn btn--outline">Solicitar Diagnóstico B2B</a>
+          </div>
+        </div>
+      </section>
+    `
   }
 ];
 
 export function getBlogPostBySlug(slug) {
   return BLOG_POSTS.find((p) => p.slug === slug);
 }
+
+export const BLOG_ROUTES_MAP = Object.fromEntries(
+  BLOG_POSTS.map((post) => [
+    post.path,
+    {
+      path: post.path,
+      outputFile: post.outputFile,
+      title: post.title,
+      description: post.description,
+      robots: 'index, follow',
+      lastModified: post.updatedAt,
+      h1: post.h1,
+      ogImage: `/assets/images/editorial/${post.coverImage.slug}.jpg`,
+      ogImageAlt: post.coverImage.alt,
+      searchIntent: post.searchIntent,
+      primaryKeyword: post.keywords[0],
+      secondaryKeywords: post.keywords.slice(1, 4),
+      breadcrumbs: [
+        { name: 'Início', path: '/' },
+        { name: 'Blog', path: '/blog/' },
+        { name: post.breadcrumbLabel || post.category, path: post.path }
+      ]
+    }
+  ])
+);

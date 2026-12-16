@@ -9,6 +9,7 @@
 
 import { SITE_CONFIG } from '../config/siteConfig.mjs';
 import { BLOG_POSTS, CLIENT_LOGOS } from '../config/blogConfig.mjs';
+import { GLOSSARY_TERMS, GLOSSARY_FAQS } from '../config/glossaryConfig.mjs';
 import { CASES_CATALOG } from '../config/casesConfig.mjs';
 
 export function getOrganizationSchema() {
@@ -356,6 +357,12 @@ export function generateJsonLdForRoute(routeKey, customRoute = null) {
           '@type': 'SpeakableSpecification',
           cssSelector: ['.blog-article-hero h1', '.blog-article-hero .lead', '.article-takeaways']
         },
+        about: (post.definedEntities || []).map((entity) => ({
+          '@type': 'DefinedTerm',
+          '@id': `${SITE_CONFIG.baseUrl}/glossario/#${entity.id}`,
+          name: entity.label,
+          url: `${SITE_CONFIG.baseUrl}/glossario/#${entity.id}`
+        })),
         citation: (post.externalReferences || []).map((ref) => ref.url),
         author: {
           '@id': `${SITE_CONFIG.baseUrl}${SITE_CONFIG.ceo.authorPath}#person`
@@ -386,6 +393,45 @@ export function generateJsonLdForRoute(routeKey, customRoute = null) {
         });
       }
     }
+  } else if (routeKey === '/glossario/') {
+    graph.push(getOrganizationSchema());
+    graph.push({
+      '@type': 'WebPage',
+      '@id': `${canonicalUrl}#webpage`,
+      url: canonicalUrl,
+      name: route.title,
+      description: route.description,
+      inLanguage: SITE_CONFIG.locale,
+      publisher: { '@id': `${SITE_CONFIG.baseUrl}/#organization` }
+    });
+    graph.push({
+      '@type': 'DefinedTermSet',
+      '@id': `${canonicalUrl}#termset`,
+      name: 'Glossário de Promoções Comerciais, SPA/MF e Estratégia de Varejo',
+      description: route.description,
+      url: canonicalUrl,
+      inLanguage: SITE_CONFIG.locale,
+      hasDefinedTerm: GLOSSARY_TERMS.map((t) => ({
+        '@type': 'DefinedTerm',
+        '@id': `${canonicalUrl}#${t.id}`,
+        name: t.term,
+        description: `${t.shortDefinition} ${t.detailedDefinition}`,
+        url: `${canonicalUrl}#${t.id}`,
+        inDefinedTermSet: { '@id': `${canonicalUrl}#termset` }
+      }))
+    });
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${canonicalUrl}#faq`,
+      mainEntity: GLOSSARY_FAQS.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer
+        }
+      }))
+    });
   } else {
     graph.push({
       '@type': 'WebPage',

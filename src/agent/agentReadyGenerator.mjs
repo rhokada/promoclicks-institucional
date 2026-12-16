@@ -19,6 +19,7 @@ import { SITE_CONFIG } from '../config/siteConfig.mjs';
 import { NATAL_PREMIADO_2026, getCampaignPhase } from '../config/campaignConfig.mjs';
 import { CASES_CATALOG } from '../config/casesConfig.mjs';
 import { BLOG_POSTS } from '../config/blogConfig.mjs';
+import { GLOSSARY_TERMS } from '../config/glossaryConfig.mjs';
 
 export function generateAgentReadyArtifacts() {
   const baseUrl = SITE_CONFIG.baseUrl;
@@ -441,6 +442,7 @@ ${CASES_CATALOG.map((c) => `- [Case ${c.brandName}](${baseUrl}/cases/${c.slug}/)
 - [Sobre a PromoClicks e Liderança](${baseUrl}/quem-somos/)
 - [Roberto Okada — Fundador e CEO](${baseUrl}/blog/autor/roberto-okada/)
 - [Blog de Inteligência Promocional](${baseUrl}/blog/)
+- [Glossário de Promoções Comerciais e SPA/MF (${GLOSSARY_TERMS.length} entidades)](${baseUrl}/glossario/)
 ${BLOG_POSTS.map((p) => `- [Artigo: ${p.title.replace(' | PromoClicks', '')}](${baseUrl}${p.path})`).join('\n')}
 - [Contato Comercial e Suporte](${baseUrl}/contato/)
 
@@ -670,6 +672,11 @@ Artigos técnicos sobre regulamentação SPA/MF (Lei nº 5.768/71), campanhas co
 ${BLOG_POSTS.map((p) => `- [${p.h1}](${baseUrl}${p.path}): ${p.excerpt}`).join('\n')}
 `;
   routeMarkdownMap['blog.md'] = routeMarkdownMap['blog/index.md'];
+
+  routeMarkdownMap['glossario/index.md'] = `# Glossário de Promoções Comerciais, SPA/MF e Estratégia de Varejo | PromoClicks
+
+${GLOSSARY_TERMS.map((t) => `## ${t.term}\n${t.shortDefinition}\n${t.detailedDefinition}\n- Artigo relacionado: ${baseUrl}${t.relatedArticlePath}\n`).join('\n')}`;
+  routeMarkdownMap['glossario.md'] = routeMarkdownMap['glossario/index.md'];
 
   BLOG_POSTS.forEach((post) => {
     routeMarkdownMap[`blog/${post.slug}/index.md`] = `# ${post.h1}

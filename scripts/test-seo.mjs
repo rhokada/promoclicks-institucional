@@ -11,6 +11,7 @@ import { NATAL_PREMIADO_2026, getCampaignPhase } from '../src/config/campaignCon
 import { ROI_DEFAULTS, ROI_SEGMENTS, calculateRoiScenario } from '../src/config/roiCalculatorConfig.mjs';
 import { CASES_CATALOG } from '../src/config/casesConfig.mjs';
 import { BLOG_POSTS } from '../src/config/blogConfig.mjs';
+import { GLOSSARY_TERMS } from '../src/config/glossaryConfig.mjs';
 import { validateInternalHref } from './seoValidators.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -66,6 +67,7 @@ function runTests() {
   const sitemap = readFileSync(join(DIST, 'sitemap.xml'), 'utf8');
   assert.equal(sitemap.includes('/regulamento/'), false, '/regulamento/ (noindex) não pode constar no sitemap.xml');
   assert.equal(sitemap.includes('/blog/'), true, 'Hub /blog/ ativo deve constar no sitemap.xml');
+  assert.equal(sitemap.includes('/glossario/'), true, 'Glossário /glossario/ deve constar no sitemap.xml');
   for (const post of BLOG_POSTS) {
     assert.equal(sitemap.includes(post.path), true, `Artigo ${post.path} deve constar no sitemap.xml`);
   }
@@ -172,8 +174,11 @@ function runTests() {
 
   const tokensCss = readFileSync(join(DIST, 'assets/css/tokens.css'), 'utf8');
   assert.equal(tokensCss.includes('--pc-bg-dark:'), true, 'tokens.css deve definir --pc-bg-dark para o hero do blog');
+  const mainCss = readFileSync(join(DIST, 'assets/css/main.css'), 'utf8');
+  assert.equal(mainCss.includes('body.nav-lock .menu-toggle'), true, 'CSS deve ocultar hamburger quando o drawer está aberto');
+  assert.equal(mainCss.includes('.nav-link--parent .dropdown-chevron'), true, 'CSS deve ocultar chevron duplicado no drawer mobile');
 
-  assert.equal(BLOG_POSTS.length, 4, 'Devem existir exatamente 4 artigos no blog');
+  assert.equal(BLOG_POSTS.length, 9, 'Devem existir exatamente 9 artigos no blog');
   for (const post of BLOG_POSTS) {
     const postPath = join(DIST, post.outputFile);
     assert.equal(existsSync(postPath), true, `Artigo ${post.path} deve existir em dist/`);
@@ -181,9 +186,11 @@ function runTests() {
     assert.equal(postHtml.includes('"BlogPosting"'), true, `Artigo ${post.slug} deve emitir JSON-LD BlogPosting`);
     assert.equal(postHtml.includes('"FAQPage"'), true, `Artigo ${post.slug} deve emitir JSON-LD FAQPage`);
     assert.equal(postHtml.includes('"citation"'), true, `Artigo ${post.slug} deve emitir referências citation em JSON-LD`);
+    assert.equal(postHtml.includes('"about"'), true, `Artigo ${post.slug} deve ligar entidades about em JSON-LD`);
     assert.equal(postHtml.includes('property="og:type" content="article"'), true, `Artigo ${post.slug} deve usar og:type=article`);
     assert.equal(postHtml.includes('property="article:published_time"'), true, `Artigo ${post.slug} deve incluir article:published_time`);
     assert.equal(postHtml.includes('article-takeaways'), true, `Artigo ${post.slug} deve conter quadro article-takeaways`);
+    assert.equal(postHtml.includes('article-entities'), true, `Artigo ${post.slug} deve conter strip de entidades`);
     assert.equal(postHtml.includes('article-toc'), true, `Artigo ${post.slug} deve conter sumário article-toc`);
     assert.equal(postHtml.includes('article-faq'), true, `Artigo ${post.slug} deve conter FAQ article-faq`);
     assert.equal(postHtml.includes('article-references'), true, `Artigo ${post.slug} deve conter referências externas oficiais`);
@@ -200,6 +207,17 @@ function runTests() {
     assert.equal(postHtml.includes('data-share-copy'), true, `Artigo ${post.slug} deve conter botão Copiar link`);
     assert.equal(postHtml.includes('id="comentarios"'), true, `Artigo ${post.slug} deve conter seção de comentários`);
     assert.equal(postHtml.includes('data-comment-form'), true, `Artigo ${post.slug} deve conter formulário de comentários`);
+  }
+
+  assert.equal(GLOSSARY_TERMS.length, 20, 'Glossário deve conter exatamente 20 entidades');
+  const glossarioPath = join(DIST, 'glossario', 'index.html');
+  assert.equal(existsSync(glossarioPath), true, 'Página /glossario/ deve existir em dist/');
+  const glossarioHtml = readFileSync(glossarioPath, 'utf8');
+  assert.equal(glossarioHtml.includes('"DefinedTermSet"'), true, 'Glossário deve emitir JSON-LD DefinedTermSet');
+  assert.equal(glossarioHtml.includes('"DefinedTerm"'), true, 'Glossário deve emitir JSON-LD DefinedTerm');
+  assert.equal(glossarioHtml.includes('"FAQPage"'), true, 'Glossário deve emitir JSON-LD FAQPage');
+  for (const term of GLOSSARY_TERMS) {
+    assert.equal(glossarioHtml.includes(`id="${term.id}"`), true, `Glossário deve conter âncora id="${term.id}"`);
   }
 
   assert.equal(CASES_CATALOG.length, 12, 'Catálogo de cases deve conter exatamente 12 marcas');
