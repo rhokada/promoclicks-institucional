@@ -93,7 +93,7 @@ export function renderHead(routeKey, customRoute = null) {
 
   <link rel="preload" as="image" href="/assets/images/brand/promoclicks-logo-horizontal-light.webp" type="image/webp" fetchpriority="high">${lcpPreload}
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=3.5">
+  <link rel="stylesheet" href="/assets/css/main.css?v=3.6">
   <!-- Descoberta de Agentes de IA e Catálogos de Recursos (RFC 8288, RFC 9727, ARD & llmstxt.org) -->
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Documentation">
   <link rel="api-catalog" href="/.well-known/api-catalog" type="application/linkset+json">
@@ -334,7 +334,6 @@ export function renderClientLogosTrustStrip({
   return `<section class="${sectionClass}">
     <div class="container">
       <div class="clients-header text-center">
-        <span class="eyebrow">Autoridade Comprovada no Varejo</span>
         <h2>${title}</h2>
         <p class="lead">${subtitle}</p>
       </div>

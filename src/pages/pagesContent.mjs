@@ -109,7 +109,6 @@ export function renderRoiSimulatorSection({ isHome = false } = {}) {
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="eyebrow">Simulador de ROI · 24 Segmentos</span>
             <h2>${headingTitle}</h2>
           </div>
           <p>${headingDesc}</p>
@@ -183,7 +182,6 @@ export function renderRoiSimulatorSection({ isHome = false } = {}) {
           <!-- Coluna de Resultados -->
           <div class="roi-results-col">
             <div class="roi-results-card roi-results-card--primary">
-              <span class="roi-card-eyebrow">Bloco 1 · Impacto Principal</span>
               <h3>Impacto estimado em vendas e ROI</h3>
 
               <div class="roi-highlight-box">
@@ -208,7 +206,6 @@ export function renderRoiSimulatorSection({ isHome = false } = {}) {
             </div>
 
             <div class="roi-results-card">
-              <span class="roi-card-eyebrow roi-card-eyebrow--dark">Bloco 2 · Alavanca no Caixa</span>
               <h3>Impacto adicional no ticket médio</h3>
 
               <div class="roi-kpi-grid roi-kpi-grid--2">
@@ -313,7 +310,6 @@ export function getHomeContent() {
     <section class="hero-section hero-section--centered">
       <div class="container hero-centered-stack">
         <div class="hero-centered-copy">
-          <span class="eyebrow eyebrow--centered">Promoções Regulamentadas SPA/MF · Campanhas Coletivas e Exclusivas</span>
           <h1>${h1}</h1>
           <p class="lead">
             A PromoClicks planeja e opera campanhas promocionais para lojas, redes de varejo, marcas e indústrias em todo o Brasil.
@@ -378,7 +374,6 @@ export function getHomeContent() {
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="eyebrow">Soluções PromoClicks</span>
             <h2>Escolha a campanha pelo que seu negócio precisa alcançar.</h2>
           </div>
           <p>
@@ -402,7 +397,6 @@ export function getHomeContent() {
               return `
           <article class="card ${srv.featured ? 'card--featured' : ''}">
             ${mediaHtml}
-            <span class="card-num">${srv.num} · ${srv.shortTitle}</span>
             <h3>${srv.title}</h3>
             <p>${srv.summary}</p>
             <a class="card-link" href="${srv.path}" data-track="service_card_click" data-track-label="${srv.title}">
@@ -424,7 +418,6 @@ export function getHomeContent() {
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="eyebrow">Por que PromoClicks</span>
             <h2>Mais que visibilidade: incentivo direto à compra e conformidade legal.</h2>
           </div>
           <p>
@@ -434,34 +427,22 @@ export function getHomeContent() {
 
         <div class="cards-grid cards-grid--4">
           <article class="card">
-            <div class="card-head-row">
-              ${renderBenefitIcon('target')}
-              <span class="card-num">01 · Estratégia</span>
-            </div>
+            <div class="card-icon-top">${renderBenefitIcon('target')}</div>
             <h3>Estímulo real à compra</h3>
             <p>Criamos um motivo concreto para o consumidor escolher o seu estabelecimento, antecipar decisões de compra e elevar o ticket médio por comprovante fiscal.</p>
           </article>
           <article class="card">
-            <div class="card-head-row">
-              ${renderBenefitIcon('qr')}
-              <span class="card-num">02 · Identidade</span>
-            </div>
+            <div class="card-icon-top">${renderBenefitIcon('qr')}</div>
             <h3>Com a cara da sua loja</h3>
             <p>Sua empresa ganha uma página exclusiva da campanha (ex.: <code>natalpremiado.promoclicks.com.br/SUALOJA</code>), materiais personalizados e QR Code próprio.</p>
           </article>
           <article class="card">
-            <div class="card-head-row">
-              ${renderBenefitIcon('percent')}
-              <span class="card-num">03 · Acessibilidade</span>
-            </div>
+            <div class="card-icon-top">${renderBenefitIcon('percent')}</div>
             <h3>Excelente relação custo-benefício e alto alcance</h3>
             <p>Custos legais, impostos e burocracia são rateados entre os participantes, com investimento menor que o valor do próprio prêmio.</p>
           </article>
           <article class="card">
-            <div class="card-head-row">
-              ${renderBenefitIcon('shield')}
-              <span class="card-num">04 · Governança</span>
-            </div>
+            <div class="card-icon-top">${renderBenefitIcon('shield')}</div>
             <h3>100% de conformidade legal</h3>
             <p>Processos homologados perante a SPA (Secretaria de Prêmios e Apostas do Ministério da Fazenda), garantindo total tranquilidade jurídica para o seu negócio.</p>
           </article>
@@ -479,7 +460,6 @@ export function getHomeContent() {
               })}
             </div>
             <div class="editorial-visual-card__body">
-              <span class="card-num">No Ponto de Venda · Conversão e Recompra</span>
               <h3>Experiência sem atrito que estimula o aumento do ticket médio</h3>
               <p>O cliente escaneia o QR Code da sua loja no checkout, envia a foto do comprovante fiscal e passa a preferir o seu estabelecimento nas compras seguintes.</p>
             </div>
@@ -496,7 +476,6 @@ export function getHomeContent() {
               })}
             </div>
             <div class="editorial-visual-card__body">
-              <span class="card-num">Segurança Jurídica · SPA / Ministério da Fazenda</span>
               <h3>Auditoria completa de cupons e respaldo legal de ponta a ponta</h3>
               <p>Assumimos redação do regulamento, protocolo perante a SPA/MF, validação antifraude dos documentos fiscais e prestação de contas final da campanha.</p>
             </div>
@@ -508,9 +487,8 @@ export function getHomeContent() {
     <!-- Como Funciona na Prática (Fluxo Visual Intuitivo: Lojista → Cliente → Escala) -->
     <section class="section surface-light" id="como-funciona">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header section-header--centered">
           <div>
-            <span class="eyebrow">Como Funciona na Prática</span>
             <h2>Você contrata um plano, oferece um benefício real ao seu cliente e escala suas vendas.</h2>
           </div>
           <p class="section-lede">
@@ -536,7 +514,6 @@ export function getHomeContent() {
     <section class="section surface-dark">
       <div class="container split-layout">
         <div>
-          <span class="eyebrow">Edição em Andamento · ${NATAL_PREMIADO_2026.certificateFull}</span>
           <h2>Natal Premiado 2026: ${NATAL_PREMIADO_2026.participatingCompaniesCount} empresas participantes e cadastro ativo de comprovantes.</h2>
           <p class="lead">
             Consumidores realizam compras a partir de ${NATAL_PREMIADO_2026.rules.minimumPurchaseValue} em uma das ${NATAL_PREMIADO_2026.participatingCompaniesCount} empresas aderentes, cadastram o comprovante pelo celular até <strong>25/12/2026</strong> e concorrem ao prêmio principal em <span class="badge-prize">Cartão Pré-Pago de ${NATAL_PREMIADO_2026.prizes.mainPrizeValue}</span> (sem saque ou transferência), além do Prêmio Extra previsto no regulamento.
@@ -569,7 +546,6 @@ export function getHomeContent() {
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="eyebrow">Jornadas Dedicadas</span>
             <h2>Direcionamento rápido para empresas e consumidores.</h2>
           </div>
           <p>
@@ -588,10 +564,7 @@ export function getHomeContent() {
                 sizes: '(max-width: 768px) 100vw, 50vw'
               })}
             </div>
-            <div class="card-head-row">
-              ${renderBenefitIcon('store')}
-              <span class="card-num">Perfil B2B · Estabelecimentos, Indústrias e Marcas</span>
-            </div>
+            <div class="card-icon-top">${renderBenefitIcon('store')}</div>
             <h3>Sou Lojista, Gestor Comercial ou Indústria</h3>
             <p>
               Quero planejar uma próxima campanha coletiva compartilhada ou estruturar uma promoção comercial exclusiva sob medida para minha loja, rede ou indústria.
@@ -614,10 +587,7 @@ export function getHomeContent() {
                 sizes: '(max-width: 768px) 100vw, 50vw'
               })}
             </div>
-            <div class="card-head-row">
-              ${renderBenefitIcon('gift')}
-              <span class="card-num">Perfil B2C · Clientes das 14 Empresas Participantes</span>
-            </div>
+            <div class="card-icon-top">${renderBenefitIcon('gift')}</div>
             <h3>Sou Consumidor Participante</h3>
             <p>
               Realizei uma compra a partir de ${NATAL_PREMIADO_2026.rules.minimumPurchaseValue} em uma empresa participante e quero cadastrar meu comprovante fiscal ou consultar o regulamento (${NATAL_PREMIADO_2026.certificateFull}).
@@ -642,7 +612,6 @@ export function getQuemSomosContent() {
     <section class="page-hero">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow">Quem Somos · Empresa Habilitada em Promoções Comerciais</span>
           <h1>${h1}</h1>
           <p class="lead">
             A ${BRAND_HTML} não é apenas uma plataforma: é uma empresa capacitada e habilitada para estruturar promoções comerciais legalizadas completas. Nossa razão social é <strong>BIG DATA HELIX TECNOLOGIA LTDA</strong> (CNPJ: 26.702.873/0001-30). Levamos a experiência obtida na operação de grandes promoções nacionais para empresas de diversos portes e segmentos, com segurança jurídica e clareza operacional.
@@ -675,7 +644,6 @@ export function getQuemSomosContent() {
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="eyebrow">Liderança Executiva · Fundador e CEO</span>
             <h2>Quem está à frente da PromoClicks</h2>
           </div>
           <p class="section-lede">
@@ -698,8 +666,8 @@ export function getQuemSomosContent() {
             </picture>
           </div>
           <div class="ceo-profile-body">
-            <span class="ceo-role-badge">${SITE_CONFIG.ceo.jobTitle} · ${SITE_CONFIG.ceo.organization}</span>
             <h3>${SITE_CONFIG.ceo.name}</h3>
+            <p class="ceo-role-subtitle">${SITE_CONFIG.ceo.jobTitle} · ${SITE_CONFIG.ceo.organization}</p>
             <p>
               Fundador da <strong>BIG DATA HELIX TECNOLOGIA LTDA</strong> (CNPJ: 26.702.873/0001-30), constituída em dezembro de 2016 em São Paulo – SP para desenvolver sistemas de alta disponibilidade e soluções de análise de dados (Big Data) voltadas ao mercado promocional brasileiro.
             </p>
@@ -727,7 +695,6 @@ export function getQuemSomosContent() {
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="eyebrow">Nosso Manifesto</span>
             <h2>Usamos nossa expertise de grandes campanhas nacionais ao alcance de empresas de todos os portes.</h2>
           </div>
           <p class="section-lede">
@@ -744,7 +711,6 @@ export function getQuemSomosContent() {
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="eyebrow">Diretrizes Corporativas</span>
             <h2>Missão, Visão e Valores que sustentam nossa entrega.</h2>
           </div>
           <p>
@@ -754,14 +720,12 @@ export function getQuemSomosContent() {
 
         <div class="cards-grid cards-grid--2" style="margin-bottom: 2rem;">
           <article class="card card--featured">
-            <span class="card-num">Missão Institucional</span>
             <h3>Democratizar promoções legalizadas de alto impacto</h3>
             <p>
               Conectar nossa expertise na operação de grandes promoções a empresas e comércios de todos os segmentos e portes, impulsionando vendas com segurança jurídica inequívoca e excelente relação custo-benefício.
             </p>
           </article>
           <article class="card">
-            <span class="card-num">Visão de Futuro</span>
             <h3>Referência em promoções acessíveis e de alto impacto</h3>
             <p>
               Consolidar-se como a principal empresa no Brasil em soluções de promoções comerciais acessíveis e seguras para o varejo e indústrias, reconhecida pela excelência técnica, conformidade regulatória e geração de resultados.
@@ -771,17 +735,14 @@ export function getQuemSomosContent() {
 
         <div class="cards-grid cards-grid--3">
           <article class="card">
-            <span class="card-num">Valor 01 · Foco em Resultado</span>
             <h3>Obsessão pela venda</h3>
             <p>Nossas campanhas são meios para um fim comercial concreto: aumentar o fluxo de clientes, estimular o giro de estoque e favorecer a recompra.</p>
           </article>
           <article class="card">
-            <span class="card-num">Valor 02 · Segurança Jurídica</span>
             <h3>Rigor regulatório SPA</h3>
             <p>Atuamos com total respeito às normas vigentes de promoções comerciais da Secretaria de Prêmios e Apostas (SPA/MF) e à proteção de dados pessoais (LGPD).</p>
           </article>
           <article class="card">
-            <span class="card-num">Valor 03 · Democratização</span>
             <h3>Relação custo/benefício e viabilidade</h3>
             <p>Estruturamos modelos inteligentes com excelente relação custo-benefício para que empresas de diversos portes tenham acesso ao mesmo padrão promocional de grandes redes.</p>
           </article>
@@ -794,7 +755,6 @@ export function getQuemSomosContent() {
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="eyebrow">Arquitetura Operacional</span>
             <h2>O que torna uma campanha PromoClicks diferente no dia a dia da loja.</h2>
           </div>
           <p>
@@ -804,26 +764,17 @@ export function getQuemSomosContent() {
 
         <div class="cards-grid cards-grid--3">
           <article class="card">
-            <div class="card-head-row">
-              ${renderBenefitIcon('qr')}
-              <span class="card-num">Camada 01 · Ponto de Venda</span>
-            </div>
+            <div class="card-icon-top">${renderBenefitIcon('qr')}</div>
             <h3>Identificação imediata por loja</h3>
             <p>Cada estabelecimento participante conta com página customizada (ex.: <code>natalpremiado.promoclicks.com.br/SUALOJA</code>) e QR Code próprio, facilitando a divulgação no balcão e nas redes sociais.</p>
           </article>
           <article class="card">
-            <div class="card-head-row">
-              ${renderBenefitIcon('gift')}
-              <span class="card-num">Camada 02 · Ambiente Digital</span>
-            </div>
+            <div class="card-icon-top">${renderBenefitIcon('gift')}</div>
             <h3>Captação fluida via mobile</h3>
             <p>O consumidor realiza o cadastro e o envio do comprovante fiscal diretamente pelo smartphone, sem filas na loja e com regras de participação apresentadas de forma transparente.</p>
           </article>
           <article class="card">
-            <div class="card-head-row">
-              ${renderBenefitIcon('shield')}
-              <span class="card-num">Camada 03 · Gestão e Leitura</span>
-            </div>
+            <div class="card-icon-top">${renderBenefitIcon('shield')}</div>
             <h3>Acompanhamento e conformidade</h3>
             <p>Monitoramos os registros de participação, validamos os critérios previstos no regulamento e entregamos conformidade e segurança jurídica do início ao fim.</p>
           </article>
@@ -841,7 +792,6 @@ export function getQuemSomosContent() {
               })}
             </div>
             <div class="editorial-visual-card__body">
-              <span class="card-num">Histórico de Mercado · Varejo e Indústria</span>
               <h3>Escala operacional validada em grandes campanhas nacionais</h3>
               <p>Conheça as operações já conduzidas com marcas líderes em alimentos, varejo farmacêutico e bens de consumo.</p>
             </div>
@@ -858,7 +808,6 @@ export function getQuemSomosContent() {
               })}
             </div>
             <div class="editorial-visual-card__body">
-              <span class="card-num">Compliance · Lei nº 5.768/71 e SPA/MF</span>
               <h3>Governança jurídica integral em todas as frentes</h3>
               <p>Da elaboração do regulamento oficial à validação dos comprovantes fiscais e entrega dos prêmios com total transparência.</p>
             </div>
@@ -881,7 +830,6 @@ export function getServicosContent() {
     <section class="page-hero">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow">Portfólio de Soluções B2B</span>
           <h1>${h1}</h1>
           <p class="lead">
             Estruturamos soluções promocionais legalizadas para diferentes necessidades: campanhas coletivas com custos compartilhados, projetos exclusivos sob medida para marcas e indústrias, além de campanhas inovadoras desenvolvidas pela ${BRAND_HTML}.
@@ -907,7 +855,6 @@ export function getServicosContent() {
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="eyebrow">Arquitetura de Soluções</span>
             <h2>Soluções dimensionadas para diferentes portes e objetivos comerciais.</h2>
           </div>
           <p>
@@ -926,7 +873,6 @@ export function getServicosContent() {
                 sizes: '(max-width: 640px) 100vw, (max-width: 960px) 50vw, 33vw'
               })}
             </div>
-            <span class="card-num">01 · Adesão Compartilhada</span>
             <h3>Campanhas Coletivas</h3>
             <p>
               Seu estabelecimento participa de uma promoção compartilhada legalizada perante a SPA/MF. Custos legais, impostos, burocracia e premiação são rateados, permitindo que sua loja ofereça uma grande campanha com investimento menor que o próprio prêmio.
@@ -950,7 +896,6 @@ export function getServicosContent() {
                 sizes: '(max-width: 640px) 100vw, (max-width: 960px) 50vw, 33vw'
               })}
             </div>
-            <span class="card-num">02 · Projeto Sob Medida</span>
             <h3>Campanhas Exclusivas para Marcas e Indústrias</h3>
             <p>
               Projetos desenhados sob medida para indústrias, redes varejistas e marcas. Modelos de participação dos consumidores exclusivos e inovadores, voltados ao alcance de objetivos estratégicos mais amplos e avançados.
@@ -974,7 +919,6 @@ export function getServicosContent() {
                 sizes: '(max-width: 640px) 100vw, (max-width: 960px) 50vw, 33vw'
               })}
             </div>
-            <span class="card-num">03 · Inovação PromoClicks</span>
             <h3>Campanhas Inovadoras PromoClicks</h3>
             <p>
               Formatos originais e dinâmicas proprietárias desenvolvidas pela ${BRAND_HTML} que combinam tecnologia, engajamento sem atrito na sua loja e visibilidade estruturada de adesão.
@@ -995,7 +939,6 @@ export function getServicosContent() {
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="eyebrow">Comparativo Técnico e Comercial</span>
             <h2>Qual modalidade faz mais sentido para o seu momento?</h2>
           </div>
           <p>
@@ -1061,7 +1004,6 @@ export function getServicoColetivasContent() {
     <section class="page-hero">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow">Serviço 01 · Promoções Compartilhadas e Acessíveis</span>
           <h1>${h1}</h1>
           <p class="lead">
             Nosso objetivo: oferecer promoções de sorteios, com a mesma qualidade de entrega de grandes marcas, para empresas de qualquer tamanho e segmento, a um custo inferior ao valor do próprio prêmio.<br>
@@ -1087,7 +1029,6 @@ export function getServicoColetivasContent() {
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="eyebrow">Como Funciona na Prática</span>
             <h2>Por que aderir a uma campanha promocional coletiva?</h2>
           </div>
           <p>
@@ -1097,26 +1038,17 @@ export function getServicoColetivasContent() {
 
         <div class="cards-grid cards-grid--3">
           <article class="card">
-            <div class="card-head-row">
-              ${renderBenefitIcon('percent')}
-              <span class="card-num">Vantagem 01</span>
-            </div>
+            <div class="card-icon-top">${renderBenefitIcon('percent')}</div>
             <h3>Investimento menor que o prêmio</h3>
             <p>Custos legais, impostos, burocracia e premiação são rateados entre os participantes. Na edição Natal Premiado 2026, por exemplo, a estrutura atende 14 estabelecimentos participantes com premiação principal em <span class="badge-prize">Cartão Pré-Pago de ${NATAL_PREMIADO_2026.prizes.mainPrizeValue}</span> (sem saque ou transferência).</p>
           </article>
           <article class="card">
-            <div class="card-head-row">
-              ${renderBenefitIcon('qr')}
-              <span class="card-num">Vantagem 02</span>
-            </div>
+            <div class="card-icon-top">${renderBenefitIcon('qr')}</div>
             <h3>Identidade visual e QR Code exclusivo</h3>
             <p>Seu estabelecimento recebe identidade visual própria, página exclusiva dentro do portal (<code>natalpremiado.promoclicks.com.br/SUALOJA</code>) e QR Code individual para o balcão.</p>
           </article>
           <article class="card">
-            <div class="card-head-row">
-              ${renderBenefitIcon('shield')}
-              <span class="card-num">Vantagem 03</span>
-            </div>
+            <div class="card-icon-top">${renderBenefitIcon('shield')}</div>
             <h3>Total legalidade perante a SPA/MF</h3>
             <p>A ${BRAND_HTML} cuida de todo o processo regulatório junto à Secretaria de Prêmios e Apostas do Ministério da Fazenda (a exemplo do ${NATAL_PREMIADO_2026.certificateFull}), protegendo sua operação contra irregularidades.</p>
           </article>
@@ -1134,7 +1066,6 @@ export function getServicoColetivasContent() {
               })}
             </div>
             <div class="editorial-visual-card__body">
-              <span class="card-num">Calendário Varejo · Campanhas Sazonais</span>
               <h3>Atração qualificada no ponto de venda físico e digital</h3>
               <p>Campanhas sazonais coletivas elevam o fluxo de loja e estimulam compras de maior valor para acumular números da sorte.</p>
             </div>
@@ -1151,7 +1082,6 @@ export function getServicoColetivasContent() {
               })}
             </div>
             <div class="editorial-visual-card__body">
-              <span class="card-num">Ativação Mobile · Sem Atrito no Caixa</span>
               <h3>Cadastro instantâneo do comprovante direto pelo celular</h3>
               <p>Seus atendentes não perdem tempo no caixa: o cliente aponta a câmera para o QR Code da sua loja e conclui o cadastro sozinho.</p>
             </div>
@@ -1164,7 +1094,6 @@ export function getServicoColetivasContent() {
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="eyebrow">Edição em Andamento · ${NATAL_PREMIADO_2026.certificateFull}</span>
             <h2>Natal Premiado 2026: exemplo real de campanha coletiva para o comércio.</h2>
           </div>
           <p class="section-lede">
@@ -1176,7 +1105,6 @@ export function getServicoColetivasContent() {
 
         <div class="exclusive-cta-callout" role="complementary" aria-label="Campanhas Exclusivas">
           <div class="exclusive-cta-callout__content">
-            <span class="exclusive-cta-callout__tag">Sob Medida para Redes e Indústrias</span>
             <h3 class="exclusive-cta-callout__title">Deseja uma campanha exclusiva apenas para a sua rede?</h3>
             <p class="exclusive-cta-callout__desc">Caso sua empresa busque um projeto individual fora do calendário coletivo, desenhamos mecânicas inovadoras, identidade própria e inteligência de dados dedicada.</p>
           </div>
@@ -1199,7 +1127,6 @@ export function getServicoExclusivasContent() {
     <section class="page-hero">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow">Serviço 02 · Projetos Sob Medida para Marcas e Indústrias</span>
           <h1>${h1}</h1>
           <p class="lead">
             Planejamos e operamos campanhas promocionais exclusivas para indústrias, marcas, redes varejistas e centros comerciais. Desenvolvemos modelos de participação dos consumidores exclusivos e inovadores, voltados ao alcance de objetivos estratégicos mais amplos e avançados.
@@ -1224,7 +1151,6 @@ export function getServicoExclusivasContent() {
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="eyebrow">Escopo Personalizado para Indústrias e Redes</span>
             <h2>Quando optar por uma campanha exclusiva da PromoClicks?</h2>
           </div>
           <p>
@@ -1234,34 +1160,22 @@ export function getServicoExclusivasContent() {
 
         <div class="cards-grid cards-grid--4">
           <article class="card">
-            <div class="card-head-row">
-              ${renderBenefitIcon('target')}
-              <span class="card-num">Etapa 01 · Estratégia</span>
-            </div>
+            <div class="card-icon-top">${renderBenefitIcon('target')}</div>
             <h3>Modelos inovadores e exclusivos</h3>
             <p>Criamos dinâmicas de participação customizadas para produtos aceleradores, ticket médio e sell-out de indústrias e redes em múltiplos pontos de venda.</p>
           </article>
           <article class="card">
-            <div class="card-head-row">
-              ${renderBenefitIcon('shield')}
-              <span class="card-num">Etapa 02 · Governança</span>
-            </div>
+            <div class="card-icon-top">${renderBenefitIcon('shield')}</div>
             <h3>Homologação integral SPA/MF</h3>
             <p>Conduzimos todo o processo regulatório perante a Secretaria de Prêmios e Apostas do Ministério da Fazenda, da submissão inicial à prestação final de contas.</p>
           </article>
           <article class="card">
-            <div class="card-head-row">
-              ${renderBenefitIcon('layers')}
-              <span class="card-num">Etapa 03 · Tecnologia</span>
-            </div>
+            <div class="card-icon-top">${renderBenefitIcon('layers')}</div>
             <h3>Hotsite e jornada dedicados</h3>
             <p>Disponibilizamos ambiente digital responsivo com a identidade visual da sua marca ou indústria para cadastro de participantes e upload de notas fiscais.</p>
           </article>
           <article class="card">
-            <div class="card-head-row">
-              ${renderBenefitIcon('chart')}
-              <span class="card-num">Etapa 04 · Resultados</span>
-            </div>
+            <div class="card-icon-top">${renderBenefitIcon('chart')}</div>
             <h3>Apuração e metas avançadas</h3>
             <p>Validamos os ganhadores com base no sorteio oficial e consolidamos os indicadores de adesão para orientar futuras decisões de expansão e recompra.</p>
           </article>
@@ -1271,7 +1185,6 @@ export function getServicoExclusivasContent() {
         <div style="margin-top: 3rem;">
           <div class="section-header">
             <div>
-              <span class="eyebrow">Entregáveis e Planejamento</span>
               <h2>O que está incluído na operação de uma campanha exclusiva.</h2>
             </div>
             <p class="section-lede">
@@ -1281,7 +1194,6 @@ export function getServicoExclusivasContent() {
 
           <div class="cards-grid cards-grid--3">
             <article class="card">
-              <span class="card-num">Entregáveis Jurídicos</span>
               <h3>Assessoria Regulatória SPA</h3>
               <ul class="check-list">
                 <li>Redação do regulamento oficial e plano de operação</li>
@@ -1292,7 +1204,6 @@ export function getServicoExclusivasContent() {
             </article>
 
             <article class="card">
-              <span class="card-num">Entregáveis Tecnológicos</span>
               <h3>Plataforma e Motor de Validação</h3>
               <ul class="check-list">
                 <li>Hotsite mobile-first sob domínio ou subdomínio exclusivo da sua marca</li>
@@ -1303,7 +1214,6 @@ export function getServicoExclusivasContent() {
             </article>
 
             <article class="card">
-              <span class="card-num">Insumos e Dependências</span>
               <h3>O que a sua empresa fornece</h3>
               <ul class="check-list">
                 <li>Definição da premiação ou verba total destinada aos prêmios</li>
@@ -1336,7 +1246,6 @@ export function getServicoDadosContent() {
     <section class="page-hero">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow">Serviço 03 · Business Intelligence Promocional</span>
           <h1>${h1}</h1>
           <p class="lead">
             Campanhas tradicionais terminam no dia do sorteio. Na PromoClicks, cada participação registrada gera aprendizado estruturado sobre alcance, conversão de cadastro e comportamento de compra no seu negócio.
@@ -1361,7 +1270,6 @@ export function getServicoDadosContent() {
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="eyebrow">Rigor Analítico e Comercial</span>
             <h2>O que medimos — e por que não confundimos métricas diferentes.</h2>
           </div>
           <p class="section-lede">
@@ -1380,7 +1288,6 @@ export function getServicoDadosContent() {
         <div style="margin-top: 3rem;">
           <div class="section-header">
             <div>
-              <span class="eyebrow">Dicionário e Critérios Analíticos</span>
               <h2>Como estruturamos os indicadores de campanha.</h2>
             </div>
             <p class="section-lede">
@@ -1390,7 +1297,6 @@ export function getServicoDadosContent() {
 
           <div class="cards-grid cards-grid--3">
             <article class="card">
-              <span class="card-num">Nível 01 · Topo</span>
               <h3>Alcance e Visitas Únicas</h3>
               <p>Mede o volume de acessos ao hotsite ou leituras de QR Code no PDV. Indica a atratividade visual das peças e a curiosidade inicial gerada pela premiação no consumidor.</p>
               <div class="pipeline-card__footer" style="margin-top: 1rem;">
@@ -1399,7 +1305,6 @@ export function getServicoDadosContent() {
             </article>
 
             <article class="card">
-              <span class="card-num">Nível 02 · Meio</span>
               <h3>Cadastros com Consentimento LGPD</h3>
               <p>Consumidores reais que completaram seus dados de identificação e contato de forma consentida, gerando uma base proprietária e qualificada para a empresa promotora.</p>
               <div class="pipeline-card__footer" style="margin-top: 1rem;">
@@ -1408,7 +1313,6 @@ export function getServicoDadosContent() {
             </article>
 
             <article class="card">
-              <span class="card-num">Nível 03 · Fundo</span>
               <h3>Cupons e Compras Fiscais Válidas</h3>
               <p>Notas fiscais autenticadas que cumpriram todos os critérios de valor mínimo e período. Mede diretamente o engajamento comercial e a conversão em vendas na loja.</p>
               <div class="pipeline-card__footer" style="margin-top: 1rem;">
@@ -1419,7 +1323,6 @@ export function getServicoDadosContent() {
 
           <div class="cards-grid cards-grid--2" style="margin-top: 1.5rem;">
             <article class="card">
-              <span class="card-num">Entregáveis de BI</span>
               <h3>Relatórios e Painéis Executivos</h3>
               <ul class="check-list">
                 <li>Painel dinâmico para acompanhamento diário de participações</li>
@@ -1430,7 +1333,6 @@ export function getServicoDadosContent() {
             </article>
 
             <article class="card">
-              <span class="card-num">Governança dos Dados</span>
               <h3>Limites Metodológicos e Segurança LGPD</h3>
               <ul class="check-list">
                 <li>Total conformidade com a Lei nº 13.709/2018 (LGPD) e finalidade promocional específica</li>
@@ -1460,7 +1362,6 @@ export function getNatalPremiadoContent() {
     <section class="page-hero">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow">Edição 2026 em Andamento · ${NATAL_PREMIADO_2026.certificateFull}</span>
           <h1>${h1}</h1>
           <p class="lead">
             Nesta edição, 14 empresas aderiram à nossa campanha Natal Premiado. A oferta foi muito clara, simples e efetiva para seus clientes, a cada R$ 50,00 em compras concorrerem ao sorteio do <span class="badge-prize">Prêmio de R$ 1.000</span>! <br>O estímulo que faltava para aumentar as vendas e engajar seus clientes.
@@ -1521,7 +1422,6 @@ export function getNatalPremiadoContent() {
 
         <div class="cards-grid cards-grid--2">
           <article class="card card--featured">
-            <span class="card-num">Para Consumidores · Participação B2C Ativa</span>
             <h2>Cadastrar comprovante fiscal e ler o regulamento oficial.</h2>
             <ul class="check-list">
               <li><strong>Regra oficial:</strong> ${NATAL_PREMIADO_2026.rules.luckyNumberRule}, conforme limites por CPF de cada aderente definidos no regulamento.</li>
@@ -1541,7 +1441,6 @@ export function getNatalPremiadoContent() {
           </article>
 
           <article class="card">
-            <span class="card-num">Para Empresas · Próximas Edições Coletivas e Exclusivas</span>
             <h2>Quer levar uma campanha como esta para a sua empresa?</h2>
             <p>
               A turma de 2026 do Natal Premiado foi fechada com ${NATAL_PREMIADO_2026.participatingCompaniesCount} empresas aderentes sob coordenação da <strong>${NATAL_PREMIADO_2026.promoterLegalName}</strong> (CNPJ ${NATAL_PREMIADO_2026.promoterCnpj}).
@@ -1578,7 +1477,6 @@ export function getCasesContent() {
     <section class="page-hero">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow">Histórico Operacional &amp; Cases Reais · PromoClicks</span>
           <h1>${h1}</h1>
           <p class="lead">
             Conheça operações promocionais realizadas com foco em conformidade perante a SPA/MF e mensuração clara de funil: <strong>Urbano Alimentos</strong> (180 mil usuários únicos e 91 mil cadastros em 3 meses), <strong>Ultrafarma</strong> (163 mil acessos e 101 mil clientes cadastrados em 3 meses) e <strong>SIG Combibloc</strong>.
@@ -1621,7 +1519,6 @@ export function getCasesContent() {
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="eyebrow">Casos Reais do Portfólio PromoClicks</span>
             <h2>Cases Desafiadores e Indicadores Documentados</h2>
           </div>
           <p class="section-lede">
@@ -1631,7 +1528,6 @@ export function getCasesContent() {
 
         <div class="cards-grid cards-grid--3">
           <article class="card card--featured">
-            <span class="card-num">Case 01 · Janela de 3 Meses</span>
             <h3>Urbano Alimentos</h3>
             <p>
               Campanha promocional de abrangência nacional com foco em atração de visitantes para o ambiente digital e registro de participantes e cupons fiscais.
@@ -1652,7 +1548,6 @@ export function getCasesContent() {
           </article>
 
           <article class="card">
-            <span class="card-num">Case 02 · Janela de 3 Meses</span>
             <h3>Ultrafarma</h3>
             <p>
               Ação promocional orientada ao engajamento no varejo farmacêutico e integração com os canais digitais de compra.
@@ -1673,7 +1568,6 @@ export function getCasesContent() {
           </article>
 
           <article class="card">
-            <span class="card-num">Case 03 · Inovação Tecnológica</span>
             <h3>SIG (Embalagens Longa Vida)</h3>
             <p>
               Projeto pioneiro conectando inovação industrial, tecnologia de validação promocional e rastreamento unitário de produtos.
@@ -1701,7 +1595,6 @@ export function getCasesContent() {
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="eyebrow">Padrão de Execução PromoClicks</span>
             <h2>Como avaliamos uma campanha promocional no seu negócio.</h2>
           </div>
           <p>
@@ -1711,17 +1604,14 @@ export function getCasesContent() {
 
         <div class="cards-grid cards-grid--3">
           <article class="card">
-            <span class="card-num">Dimensão 01 · Alcance</span>
             <h3>A comunicação atraiu atenção dos clientes?</h3>
             <p>Medimos acessos e leituras de QR Code na página dedicada da loja (ex.: <code>natalpremiado.promoclicks.com.br/SUALOJA</code>) sem misturar tráfego bruto com clientes únicos.</p>
           </article>
           <article class="card">
-            <span class="card-num">Dimensão 02 · Participação</span>
             <h3>Quantos consumidores concluíram o cadastro?</h3>
             <p>Contabilizamos cadastros individuais concluídos com consentimento LGPD ao longo da vigência oficial da ação.</p>
           </article>
           <article class="card">
-            <span class="card-num">Dimensão 03 · Comprovantes Fiscais</span>
             <h3>Qual foi o volume de cupons fiscais validados?</h3>
             <p>Analisamos comprovantes fiscais válidos registrados e o cumprimento das regras de premiação aprovadas pela SPA/MF.</p>
           </article>
@@ -1739,7 +1629,6 @@ export function getCasesContent() {
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="eyebrow">Portfólio Completo · Páginas Individuais</span>
             <h2>Explore os 12 cases individuais por marca</h2>
           </div>
           <p class="section-lede">
@@ -1756,8 +1645,8 @@ export function getCasesContent() {
                 <img src="${item.logoImage.replace('.webp', '.png')}" alt="Logotipo ${item.brandName}" width="${item.logoWidth}" height="${item.logoHeight}" loading="lazy" decoding="async">
               </picture>
             </div>
-            <span class="card-num">${item.segment}</span>
             <h3>${item.brandName}</h3>
+            <p class="case-portfolio-segment">${item.segment}</p>
             <p>${item.markdownSummary}</p>
             <a href="/cases/${item.slug}/" class="card-link" data-track="case_portfolio_click" data-track-label="${item.brandName}">
               Abrir página do case <span aria-hidden="true">→</span>
@@ -1776,7 +1665,6 @@ export function getParticipeContent() {
     <section class="page-hero">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow">Guia Oficial · Consumidores e Empresas · ${NATAL_PREMIADO_2026.certificateFull}</span>
           <h1>${h1}</h1>
           <p class="lead">
             Para consumidores que compraram em uma das 14 empresas participantes do <strong>Natal Premiado 2026</strong>, o cadastro de comprovantes está aberto até <strong>25/12/2026</strong>. Para empresas, nossa equipe planeja as próximas campanhas coletivas e exclusivas.
@@ -1833,7 +1721,6 @@ export function getParticipeContent() {
           <div class="tab-panel" id="consumidor" role="tabpanel" aria-labelledby="tab-btn-consumidor">
             <div class="split-layout">
               <div>
-                <span class="eyebrow">Jornada B2C · ${NATAL_PREMIADO_2026.certificateFull}</span>
                 <h2>Como cadastrar seu comprovante e concorrer no Natal Premiado 2026.</h2>
                 <p>
                   Se você realizou compras a partir de <strong>${NATAL_PREMIADO_2026.rules.minimumPurchaseValue}</strong> em uma das ${NATAL_PREMIADO_2026.participatingCompaniesCount} empresas participantes entre <strong>01/12/2026 e 25/12/2026</strong>, siga as etapas oficiais abaixo:
@@ -1879,7 +1766,6 @@ export function getParticipeContent() {
 
               <div>
                 <article class="card card--featured">
-                  <span class="card-num">Regras Oficiais · ${NATAL_PREMIADO_2026.certificateFull}</span>
                   <h3>O que observar antes de cadastrar</h3>
                   <ul class="check-list">
                     <li><strong>Guarde o comprovante original:</strong> o documento fiscal ou comprovante POS original pode ser exigido na validação de entrega do prêmio.</li>
@@ -1896,7 +1782,6 @@ export function getParticipeContent() {
           <div class="tab-panel" id="lojista" role="tabpanel" aria-labelledby="tab-btn-lojista" hidden>
             <div class="split-layout">
               <div>
-                <span class="eyebrow">Jornada B2B · Empresas, Lojas e Indústrias</span>
                 <h2>Como planejar sua próxima campanha promocional com a PromoClicks.</h2>
                 <p>
                   A edição <strong>Natal Premiado 2026</strong> já teve a adesão de empresas encerrada com ${NATAL_PREMIADO_2026.participatingCompaniesCount} participantes autorizados. Para futuros ciclos coletivos ou campanhas exclusivas sob medida, veja como funciona a contratação:
@@ -1943,7 +1828,6 @@ export function getParticipeContent() {
 
               <div>
                 <article class="card card--featured">
-                  <span class="card-num">Checklist de Preparação Empresarial</span>
                   <h3>O que preparar para o briefing da sua campanha</h3>
                   <ul class="check-list">
                     <li>CNPJ ativo e Razão Social da empresa promotora ou aderente</li>
@@ -1957,7 +1841,6 @@ export function getParticipeContent() {
 
                 <div class="exclusive-cta-callout" role="complementary" aria-label="Campanhas Exclusivas" style="margin-top: 1.5rem;">
                   <div class="exclusive-cta-callout__content">
-                    <span class="exclusive-cta-callout__tag">Sob Medida para Redes e Indústrias</span>
                     <h4 class="exclusive-cta-callout__title">Deseja uma campanha exclusiva apenas para a sua rede?</h4>
                     <p class="exclusive-cta-callout__desc">Desenvolvemos mecânicas exclusivas sob medida, tecnologia dedicada e gestão integral SPA para marcas e indústrias.</p>
                   </div>
@@ -1978,7 +1861,6 @@ export function getContatoContent() {
     <!-- Hero Contato -->
     <section class="page-hero" style="padding-bottom: 3rem;">
       <div class="container">
-        <span class="eyebrow">Atendimento Comercial e Institucional</span>
         <h1>${h1}</h1>
         <p class="lead">
           Preencha os dados abaixo de acordo com o seu perfil (Lojista, Marca/Rede, Parceiro ou Consumidor). Nossa estrutura organiza automaticamente seu resumo de atendimento para agilizar o retorno da equipe PromoClicks.
@@ -1991,7 +1873,6 @@ export function getContatoContent() {
       <div class="container contact-layout">
         <!-- Coluna de Informações e Governança de Atendimento -->
         <div>
-          <span class="eyebrow">Canais e Direcionamento</span>
           <h2>Atendimento segmentado por objetivo.</h2>
           <p>
             Para garantir agilidade tanto aos estabelecimentos que desejam aderir às campanhas quanto aos consumidores que buscam informações, estruturamos nosso atendimento por frente:
@@ -1999,19 +1880,16 @@ export function getContatoContent() {
 
           <div class="cards-grid" style="margin: 1.5rem 0;">
             <article class="card">
-              <span class="card-num">Frente 01 · Propostas Comerciais B2B</span>
               <h3>Lojistas e Campanhas Coletivas</h3>
               <p>Planejamento de próximas campanhas coletivas com custos rateados e orientação sobre prazos regulatórios na SPA/MF (adesão da edição Natal Premiado 2026 encerrada).</p>
             </article>
 
             <article class="card">
-              <span class="card-num">Frente 02 · Projetos Sob Medida</span>
               <h3>Marcas, Redes e Associações</h3>
               <p>Diagnóstico estratégico para campanhas promocionais exclusivas, mecânicas dedicadas e inteligência de dados em múltiplas unidades.</p>
             </article>
 
             <article class="card">
-              <span class="card-num">Frente 03 · Suporte Oficial ao Consumidor</span>
               <h3>Participantes do Natal Premiado 2026</h3>
               <p>
                 Dúvidas sobre cupons, cadastro ou regras do <strong>${NATAL_PREMIADO_2026.certificateFull}</strong> são atendidas diretamente no <a href="${NATAL_PREMIADO_2026.consumerSupportUrl}" target="_blank" rel="noopener noreferrer" style="color: var(--color-brand-red); font-weight: 600;">Fale Conosco do portal oficial</a> ou pelo e-mail <a href="mailto:${NATAL_PREMIADO_2026.consumerSupportEmail}" style="color: var(--color-brand-red); font-weight: 600;">${NATAL_PREMIADO_2026.consumerSupportEmail}</a>.
@@ -2155,7 +2033,6 @@ export function getPoliticaPrivacidadeContent() {
   return `
     <section class="page-hero" style="padding-bottom: 2.5rem;">
       <div class="container">
-        <span class="eyebrow">Governança e Proteção de Dados · LGPD</span>
         <h1>${h1}</h1>
         <p class="lead">
           Estrutura institucional dedicada à transparência sobre o tratamento de dados pessoais no site da PromoClicks e nos ambientes de campanhas promocionais.
@@ -2214,7 +2091,6 @@ export function getTermosUsoContent() {
   return `
     <section class="page-hero" style="padding-bottom: 2.5rem;">
       <div class="container">
-        <span class="eyebrow">Governança Institucional</span>
         <h1>${h1}</h1>
         <p class="lead">
           Regras de utilização, propriedade intelectual da marca PromoClicks e limites de responsabilidade sobre informações preliminares de campanhas.
@@ -2265,7 +2141,6 @@ export function getRegulamentoContent() {
   return `
     <section class="page-hero" style="padding-bottom: 2.5rem;">
       <div class="container">
-        <span class="eyebrow">Transparência Regulatória · ${NATAL_PREMIADO_2026.certificateFull}</span>
         <h1>${h1}</h1>
         <p class="lead">
           Página de encaminhamento ao documento oficial do Natal Premiado 2026, autorizado perante a Secretaria de Prêmios e Apostas do Ministério da Fazenda (${NATAL_PREMIADO_2026.certificateFull}).
@@ -2370,7 +2245,6 @@ export function get404Content() {
   return `
     <section class="page-hero">
       <div class="container">
-        <span class="eyebrow">Erro 404 · Endereço Não Localizado</span>
         <h1>${h1}</h1>
         <p class="lead">
           O link que você acessou pode ter sido movido ou digitado incorretamente. Utilize os atalhos abaixo para continuar navegando pelas páginas oficiais da PromoClicks.
@@ -2425,7 +2299,6 @@ export function getBlogHubContent() {
     <!-- Hero do Blog -->
     <section class="blog-hero">
       <div class="container">
-        <span class="eyebrow">Inteligência &amp; Conteúdo Estratégico</span>
         <h1>${h1}</h1>
         <p class="lead" style="max-width: 840px;">
           Artigos técnicos e análises aprofundadas sobre o mercado de promoções comerciais no Brasil: regulamentação SPA/MF, mecânicas gamificadas no PDV, cálculo de retorno e táticas de aceleração de vendas.
@@ -2547,7 +2420,6 @@ export function getBlogPostContent(slug) {
         <div class="container" style="max-width: 920px;">
           <div class="section-header" style="margin-bottom: 2rem;">
             <div>
-              <span class="eyebrow">Continue Aprendendo</span>
               <h2>Artigos recomendados sobre estratégia promocional</h2>
             </div>
             <a href="/blog/" class="btn btn--secondary btn--sm">Ver todos os artigos <span aria-hidden="true">→</span></a>
@@ -2626,7 +2498,6 @@ export function getAuthorRobertoOkadaContent() {
         </div>
 
         <div>
-          <span class="eyebrow">Autor do Blog &amp; Liderança · PromoClicks</span>
           <h1>${h1}</h1>
           <p class="author-hero-role">${ceo.jobTitle} da ${BRAND_HTML} · BIG DATA HELIX TECNOLOGIA LTDA</p>
           <p class="lead">
@@ -2653,7 +2524,6 @@ export function getAuthorRobertoOkadaContent() {
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="eyebrow">Especialidades &amp; Governança</span>
             <h2>Áreas de atuação em promoções regulamentadas, Big Data e varejo.</h2>
           </div>
           <p class="section-lede">
@@ -2663,21 +2533,18 @@ export function getAuthorRobertoOkadaContent() {
 
         <div class="cards-grid cards-grid--3">
           <article class="card card--featured">
-            <span class="card-num">01 · Governança SPA/MF</span>
             <h3>Promoções Comerciais Legalizadas</h3>
             <p>
               Estruturação operacional e documental em conformidade com a Lei nº 5.768/71 e as diretrizes da Secretaria de Prêmios e Apostas do Ministério da Fazenda (SPA/MF), com apurações vinculadas à Loteria Federal.
             </p>
           </article>
           <article class="card">
-            <span class="card-num">02 · Engenharia &amp; Big Data</span>
             <h3>Plataforma Web Mobile e Dados</h3>
             <p>
               Arquitetura pela Big Data Helix Tecnologia Ltda. (fundada em 2016) para captura ágil de cupons fiscais via QR Code, validação antifraude e geração de indicadores de conversão em conformidade com a LGPD.
             </p>
           </article>
           <article class="card">
-            <span class="card-num">03 · Estratégia B2B</span>
             <h3>Aceleração de Vendas e Ticket Médio</h3>
             <p>
               Desenho de mecânicas coletivas com custos rateados para lojistas e projetos exclusivos sob medida para indústrias, redes de varejo e grandes marcas nacionais.
@@ -2692,7 +2559,6 @@ export function getAuthorRobertoOkadaContent() {
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="eyebrow">Produção Editorial &amp; Estratégia</span>
             <h2>Conteúdos estratégicos e frentes editoriais de ${ceo.name}.</h2>
           </div>
           <p class="section-lede">
@@ -2705,7 +2571,6 @@ export function getAuthorRobertoOkadaContent() {
             .map(
               (guide) => `
           <article class="card">
-            <span class="card-num">${guide.num}</span>
             <h3>${guide.title}</h3>
             <p>${guide.excerpt}</p>
             <a href="${guide.href}" class="card-link">
@@ -2757,7 +2622,6 @@ export function getCasePageContent(slug) {
                 class="case-hero-logo">
             </picture>
           </div>
-          <span class="eyebrow">${item.badgeLabel}</span>
           <h1>${item.h1}</h1>
           <p class="lead">${item.lead}</p>
           <div class="cta-group">
@@ -2780,7 +2644,6 @@ export function getCasePageContent(slug) {
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="eyebrow">Resumo da Operação · ${item.brandName}</span>
             <h2>Arquitetura promocional e pilares aplicados</h2>
           </div>
           <p class="section-lede">
@@ -2793,10 +2656,7 @@ export function getCasePageContent(slug) {
             .map(
               (m, idx) => `
           <article class="card">
-            <div class="card-head-row">
-              ${renderBenefitIcon(metricIcons[idx % metricIcons.length])}
-              <span class="card-num">${m.label}</span>
-            </div>
+            <div class="card-icon-top">${renderBenefitIcon(metricIcons[idx % metricIcons.length])}</div>
             <h3>${m.value}</h3>
             <p>${m.note}</p>
           </article>`
@@ -2810,7 +2670,6 @@ export function getCasePageContent(slug) {
       <div class="container">
         <div class="cards-grid cards-grid--2">
           <article class="card card--featured">
-            <span class="card-num">01 · Desafio e Execução</span>
             <h2>${item.challengeTitle}</h2>
             <ul class="check-list">
               ${item.challengeItems.map((li) => `<li>${li}</li>`).join('\n              ')}
@@ -2818,7 +2677,6 @@ export function getCasePageContent(slug) {
           </article>
 
           <article class="card">
-            <span class="card-num">02 · Evidências e Governança</span>
             <h2>${item.evidenceTitle}</h2>
             <ul class="check-list">
               ${item.evidenceItems.map((li) => `<li>${li}</li>`).join('\n              ')}
@@ -2838,7 +2696,6 @@ export function getCasePageContent(slug) {
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="eyebrow">Mais Cases PromoClicks</span>
             <h2>Conheça outros cases do portfólio por marca</h2>
           </div>
           <p class="section-lede">
@@ -2857,8 +2714,8 @@ export function getCasePageContent(slug) {
                 <img src="${other.logoImage.replace('.webp', '.png')}" alt="Logotipo ${other.brandName}" width="${other.logoWidth}" height="${other.logoHeight}" loading="lazy" decoding="async">
               </picture>
             </div>
-            <span class="card-num">${other.segment}</span>
             <h3>${other.brandName}</h3>
+            <p class="case-portfolio-segment">${other.segment}</p>
             <p>${other.markdownSummary}</p>
             <a href="/cases/${other.slug}/" class="card-link">Abrir case ${other.brandName} <span aria-hidden="true">→</span></a>
           </article>`
@@ -2876,7 +2733,6 @@ export function getDraftServiceContent(routeKey) {
   return `
     <section class="page-hero">
       <div class="container">
-        <span class="eyebrow">Rascunho em Homologação · Pendente de Confirmação Comercial</span>
         <h1>${draft.h1}</h1>
         <p class="lead">${draft.description}</p>
         <div class="notice-banner notice-banner--dark" role="note" style="margin-top: 1.5rem;">
@@ -2928,7 +2784,6 @@ export function getCalculadoraRoiContent() {
     <!-- Hero Calculadora de ROI -->
     <section class="page-hero" style="padding-bottom: 3rem;">
       <div class="container">
-        <span class="eyebrow">Simulador Financeiro · Varejo e Serviços</span>
         <h1>${h1}</h1>
         <p class="lead">
           Escolha o seu segmento ou informe o faturamento mensal, ticket médio e margem do seu negócio para simular o impacto estimado de vendas, margem extra, ROI e incremento de ticket médio.
@@ -2947,7 +2802,6 @@ export function getCalculadoraRoiContent() {
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="eyebrow">Parâmetros de Referência · 24 Segmentos</span>
             <h2>Tabela de referência por segmento comercial</h2>
           </div>
           <p>

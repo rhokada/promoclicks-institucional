@@ -161,6 +161,8 @@ function runTests() {
   assert.equal(homeHtml.includes('Experimente a PromoClicks de graça!'), true, 'Banner rotativo deve exibir oferta na Home');
   assert.equal(homeHtml.includes('Janeiro de 2027'), true, 'Banner rotativo deve exibir validade até Janeiro de 2027');
   assert.equal(homeHtml.includes('data-promo-rotator'), true, 'Banner rotativo deve incluir atributo data-promo-rotator');
+  assert.equal(homeHtml.includes('process-storyboard'), true, 'Home deve conter o novo bloco visual Como Funciona (process-storyboard)');
+  assert.equal(homeHtml.includes('class="eyebrow'), false, 'Home não deve conter spans eyebrow acima dos títulos');
 
   assert.equal(CASES_CATALOG.length, 12, 'Catálogo de cases deve conter exatamente 12 marcas');
   for (const item of CASES_CATALOG) {
