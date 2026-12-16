@@ -124,17 +124,18 @@ export const SITE_CONFIG = {
     '/': {
       path: '/',
       outputFile: 'index.html',
-      title: 'Promoções Comerciais Regulamentadas | PromoClicks',
+      title: 'Promoções Comerciais e Sorteios Legalizados – PromoClicks',
       description:
-        'A PromoClicks desenvolve campanhas promocionais legalizadas com relação custo/benefício imperdível para empresas de todos os portes incentivarem compras e acelerarem vendas.',
+        'Planeje uma promoção comercial com a PromoClicks. Compare campanhas coletivas e exclusivas, conheça a plataforma e solicite uma proposta.',
       robots: 'index, follow',
-      h1: 'Promoções comerciais regulamentadas para impulsionar as vendas da sua empresa',
-      searchIntent: 'Institucional e Comercial B2B (Descoberta de soluções promocionais e adesão ao Natal Premiado)',
-      primaryKeyword: 'campanhas promocionais regulamentadas',
+      lastModified: '2026-12-16',
+      h1: 'Promoções comerciais e sorteios legalizados para empresas',
+      searchIntent: 'Institucional e Comercial B2B (Descoberta de soluções promocionais e encaminhamento ao portal)',
+      primaryKeyword: 'promoções comerciais e sorteios legalizados',
       secondaryKeywords: [
-        'inteligência promocional',
-        'aceleração de vendas no varejo',
-        'promoções regulamentadas com excelente custo-benefício',
+        'campanhas promocionais coletivas',
+        'campanhas promocionais exclusivas',
+        'plataforma de promoções comerciais',
         'Natal Premiado PromoClicks'
       ],
       breadcrumbs: [{ name: 'Início', path: '/' }]
@@ -142,12 +143,13 @@ export const SITE_CONFIG = {
     '/quem-somos/': {
       path: '/quem-somos/',
       outputFile: 'quem-somos/index.html',
-      title: 'Quem Somos | PromoClicks: Expertise em Promoções Regulamentadas',
+      title: 'Empresa de Promoções Comerciais – Sobre a PromoClicks',
       description:
-        'Conheça a PromoClicks: empresa habilitada para operar promoções comerciais completas com segurança jurídica e relação custo/benefício imperdível para todos os segmentos.',
+        'Conheça a PromoClicks (Big Data Helix Tecnologia): equipe especializada, governança regulatória perante a SPA/MF e trajetória em campanhas promocionais.',
       robots: 'index, follow',
+      lastModified: '2026-12-16',
       h1: 'PromoClicks: estratégia, tecnologia e operação de campanhas promocionais',
-      searchIntent: 'Informacional e Institucional (Avaliação de autoridade, proposta de valor e método da PromoClicks)',
+      searchIntent: 'Informacional e Institucional (Avaliação de equipe, trajetória e credenciais verificadas)',
       primaryKeyword: 'empresa de promoções comerciais legalizadas',
       secondaryKeywords: [
         'quem é a PromoClicks',
@@ -163,17 +165,18 @@ export const SITE_CONFIG = {
     '/servicos/': {
       path: '/servicos/',
       outputFile: 'servicos/index.html',
-      title: 'Soluções em Campanhas Promocionais B2B | PromoClicks',
+      title: 'Gestão de Campanhas Promocionais para Empresas – PromoClicks',
       description:
-        'Escolha a arquitetura promocional ideal para sua empresa: campanhas coletivas por adesão com custo rateado e campanhas exclusivas sob medida.',
+        'Compare formatos de campanhas promocionais, entregas jurídicas e responsabilidades operacionais entre ações coletivas compartilhadas e exclusivas sob medida.',
       robots: 'index, follow',
+      lastModified: '2026-12-16',
       h1: 'Soluções em campanhas promocionais para lojas, marcas e indústrias',
       searchIntent: 'Comercial e Transacional B2B (Comparação de soluções de marketing promocional)',
-      primaryKeyword: 'soluções de campanhas promocionais para empresas',
+      primaryKeyword: 'gestão de campanhas promocionais para empresas',
       secondaryKeywords: [
         'campanhas promocionais coletivas',
         'campanhas promocionais exclusivas',
-        'promoção regulamentada com excelente custo-benefício',
+        'compliance SPA MF promoções',
         'inteligência de dados em promoções'
       ],
       breadcrumbs: [
@@ -184,17 +187,18 @@ export const SITE_CONFIG = {
     '/servicos/campanhas-coletivas/': {
       path: '/servicos/campanhas-coletivas/',
       outputFile: 'servicos/campanhas-coletivas/index.html',
-      title: 'Campanhas Promocionais Coletivas para Lojas e Varejo | PromoClicks',
+      title: 'Promoções Coletivas para Lojistas – PromoClicks',
       description:
-        'Participe de promoções comerciais compartilhadas: prêmio, impostos e burocracia SPA rateados, com investimento menor que o próprio prêmio.',
+        'Entenda o modelo de rateio em promoções coletivas para lojistas, as condições reais de operação perante a SPA/MF e o acompanhamento de novos ciclos.',
       robots: 'index, follow',
+      lastModified: '2026-12-16',
       h1: 'Campanhas promocionais coletivas: estrutura compartilhada para movimentar sua loja.',
-      searchIntent: 'Comercial B2B Específica (Adesão de lojistas e supermercados a campanhas promocionais compartilhadas)',
-      primaryKeyword: 'campanha promocional coletiva para varejo',
+      searchIntent: 'Comercial B2B Específica (Rateio, condições reais e planejamento de próximos ciclos)',
+      primaryKeyword: 'promoções coletivas para lojistas',
       secondaryKeywords: [
         'promoção compartilhada para lojistas',
         'sorteio coletivo para comércio',
-        'campanha sazonal para supermercados'
+        'campanha coletiva SPA MF'
       ],
       breadcrumbs: [
         { name: 'Início', path: '/' },
@@ -205,10 +209,11 @@ export const SITE_CONFIG = {
     '/servicos/campanhas-exclusivas/': {
       path: '/servicos/campanhas-exclusivas/',
       outputFile: 'servicos/campanhas-exclusivas/index.html',
-      title: 'Campanhas Promocionais Exclusivas | PromoClicks',
+      title: 'Campanhas Promocionais para Marcas e Indústrias – PromoClicks',
       description:
-        'Projetos promocionais sob medida para indústrias, marcas e varejo. Modelos inovadores de participação, jornada dedicada e gestão integral SPA.',
+        'Projetos promocionais sob medida para marcas, redes e indústrias. Veja mecânicas, prazos de protocolo na SPA/MF e cases para solicitar orçamento.',
       robots: 'index, follow',
+      lastModified: '2026-12-16',
       h1: 'Campanhas promocionais exclusivas: mecânica e identidade desenhadas para a sua marca.',
       searchIntent: 'Comercial B2B Enterprise (Contratação de campanha promocional customizada para marca ou rede)',
       primaryKeyword: 'campanhas promocionais exclusivas sob medida',
@@ -226,16 +231,17 @@ export const SITE_CONFIG = {
     '/servicos/inteligencia-de-dados/': {
       path: '/servicos/inteligencia-de-dados/',
       outputFile: 'servicos/inteligencia-de-dados/index.html',
-      title: 'Dados para Campanhas Promocionais | PromoClicks',
+      title: 'Validação de Cupons Fiscais e Dados Promocionais – PromoClicks',
       description:
-        'Acompanhe a jornada promocional do alcance ao cadastro e à compra vinculada. Transforme dados de participação em decisões comerciais para recompra e retenção.',
+        'Distinga visitas, cadastros consentidos (LGPD) e compras fiscais válidas. Transforme registros promocionais em leitura operacional para recompra.',
       robots: 'index, follow',
+      lastModified: '2026-12-16',
       h1: 'Inteligência de dados aplicada: transforme participação promocional em resultados e recompra.',
-      searchIntent: 'Comercial e Analítica B2B (Mensuração de resultados promocionais, comportamento de compra e LTV)',
-      primaryKeyword: 'inteligência de dados em campanhas promocionais',
+      searchIntent: 'Comercial e Analítica B2B (Validação fiscal e mensuração de funil promocional)',
+      primaryKeyword: 'validação de cupons fiscais e dados promocionais',
       secondaryKeywords: [
         'métricas de campanhas promocionais',
-        'indicadores de participação no varejo',
+        'auditoria de notas fiscais promoções',
         'análise de jornada promocional'
       ],
       breadcrumbs: [
@@ -247,19 +253,20 @@ export const SITE_CONFIG = {
     '/natal-premiado/': {
       path: '/natal-premiado/',
       outputFile: 'natal-premiado/index.html',
-      title: 'Natal Premiado 2026 | Campanha Coletiva PromoClicks',
+      title: 'Natal Premiado 2026 – Participação e Regulamento – PromoClicks',
       description:
-        'Conheça o Natal Premiado 2026 da PromoClicks: campanha coletiva com 14 empresas, prêmio de R$ 1.000 e mecânica simples para aumentar vendas e engajar clientes.',
+        'Natal Premiado 2026 (Certificado SPA/MF nº 04.054723/2026): 14 empresas aderentes, compras elegíveis até 25/12/2026 e acesso direto ao portal oficial.',
       robots: 'index, follow',
+      lastModified: '2026-12-16',
       ogImage: '/assets/images/brand/og-natal-premiado.jpg',
-      ogImageAlt: 'Natal Premiado 2026 — Campanha Coletiva de Vendas para Lojistas e Varejo | PromoClicks',
+      ogImageAlt: 'Natal Premiado 2026 — Campanha Coletiva com Certificado SPA/MF nº 04.054723/2026 | PromoClicks',
       h1: 'Natal Premiado: mais um motivo para seus clientes comprarem na sua loja.',
-      searchIntent: 'Transacional B2B e Informativa B2C (Adesão de estabelecimentos aos planos de Natal e consulta da mecânica)',
-      primaryKeyword: 'campanha Natal Premiado 2026 para lojistas',
+      searchIntent: 'Informativa B2C e Institucional B2B (Status oficial da edição 2026, regulamento e portal)',
+      primaryKeyword: 'Natal Premiado 2026 participação e regulamento',
       secondaryKeywords: [
-        'planos Natal Premiado PromoClicks',
-        'promoção de Natal para comércio e varejo',
-        'como aderir ao Natal Premiado'
+        'regulamento Natal Premiado 04.054723/2026',
+        'natalpremiado promoclicks com br',
+        'campanha coletiva de Natal PromoClicks'
       ],
       breadcrumbs: [
         { name: 'Início', path: '/' },
@@ -269,17 +276,18 @@ export const SITE_CONFIG = {
     '/cases/': {
       path: '/cases/',
       outputFile: 'cases/index.html',
-      title: 'Cases e Big Numbers de Campanhas Promocionais | PromoClicks',
+      title: 'Cases de Marketing Promocional e Resultados – PromoClicks',
       description:
-        'Confira os big numbers e cases reais da PromoClicks em campanhas de 3 meses para marcas como Urbano Alimentos, Ultrafarma e SIG Combibloc.',
+        'Conheça o método operacional e resultados documentados da PromoClicks em campanhas para Urbano Alimentos, Ultrafarma e SIG Combibloc.',
       robots: 'index, follow',
+      lastModified: '2026-12-16',
       h1: 'Cases e resultados de campanhas promocionais da PromoClicks',
-      searchIntent: 'Comercial e Investigativa B2B (Avaliação de evidências, indicadores de alcance/cadastro e método analítico)',
-      primaryKeyword: 'cases de campanhas promocionais e indicadores',
+      searchIntent: 'Comercial e Investigativa B2B (Avaliação de evidências e vínculo com os serviços)',
+      primaryKeyword: 'cases de marketing promocional e resultados',
       secondaryKeywords: [
-        'big numbers PromoClicks',
-        'métricas de alcance e cadastro promocional',
-        'cases de campanhas no varejo'
+        'case Urbano Alimentos PromoClicks',
+        'case Ultrafarma PromoClicks',
+        'case SIG Combibloc PromoClicks'
       ],
       breadcrumbs: [
         { name: 'Início', path: '/' },
@@ -289,17 +297,18 @@ export const SITE_CONFIG = {
     '/participe/': {
       path: '/participe/',
       outputFile: 'participe/index.html',
-      title: 'Como Participar | Jornada do Lojista e do Consumidor — PromoClicks',
+      title: 'Como participar das promoções da PromoClicks',
       description:
-        'Veja o passo a passo completo para incluir seu estabelecimento no Natal Premiado ou para participar como consumidor comprando nas lojas aderentes.',
+        'Passo a passo para consumidores cadastrarem cupons do Natal Premiado 2026 (SPA/MF nº 04.054723/2026) no portal oficial e guia para empresas.',
       robots: 'index, follow',
-      h1: 'Sua loja quer aderir? Você quer participar? Comece por aqui.',
-      searchIntent: 'Navegacional e Operacional B2B / B2C (Orientação passo a passo de adesão comercial e cadastro de consumidor)',
-      primaryKeyword: 'como participar das campanhas PromoClicks',
+      lastModified: '2026-12-16',
+      h1: 'Como participar do Natal Premiado 2026 ou planejar sua campanha.',
+      searchIntent: 'Navegacional e Operacional B2C / B2B (Prioridade no cadastro e regulamento do consumidor)',
+      primaryKeyword: 'como participar das promoções PromoClicks',
       secondaryKeywords: [
-        'passo a passo lojista Natal Premiado',
-        'como cadastrar cupom Natal Premiado',
-        'regras de participação PromoClicks'
+        'cadastrar cupom Natal Premiado 2026',
+        'regulamento e suporte Natal Premiado',
+        'planejar campanha comercial PromoClicks'
       ],
       breadcrumbs: [
         { name: 'Início', path: '/' },
@@ -309,17 +318,18 @@ export const SITE_CONFIG = {
     '/contato/': {
       path: '/contato/',
       outputFile: 'contato/index.html',
-      title: 'Contato Comercial e Atendimento | Fale com a PromoClicks',
+      title: 'Solicite uma Proposta de Campanha Promocional – PromoClicks',
       description:
-        'Entre em contato com a equipe da PromoClicks para aderir ao Natal Premiado, solicitar proposta de campanha exclusiva, firmar parcerias ou esclarecer dúvidas.',
+        'Solicite uma proposta de campanha promocional coletiva ou exclusiva para sua empresa ou acesse os canais oficiais de suporte ao consumidor.',
       robots: 'index, follow',
-      h1: 'Fale com a PromoClicks sobre sua campanha promocional',
-      searchIntent: 'Transacional e Atendimento (Solicitação de proposta comercial, adesão a plano ou suporte)',
-      primaryKeyword: 'contato comercial PromoClicks',
+      lastModified: '2026-12-16',
+      h1: 'Solicite uma proposta de campanha promocional ou fale com nossa equipe',
+      searchIntent: 'Transacional B2B e Direcionamento B2C (Separação clara entre proposta comercial e suporte)',
+      primaryKeyword: 'solicitar proposta campanha promocional PromoClicks',
       secondaryKeywords: [
-        'contratar campanha promocional',
-        'adesão lojista Natal Premiado',
-        'atendimento PromoClicks'
+        'contato comercial PromoClicks',
+        'orçamento campanha promocional SPA MF',
+        'suporte Natal Premiado consumidor'
       ],
       breadcrumbs: [
         { name: 'Início', path: '/' },
@@ -329,10 +339,11 @@ export const SITE_CONFIG = {
     '/blog/autor/roberto-okada/': {
       path: '/blog/autor/roberto-okada/',
       outputFile: 'blog/autor/roberto-okada/index.html',
-      title: 'Roberto Okada — Fundador, CEO e Autor | Blog PromoClicks',
+      title: 'Roberto Okada — Fundador, CEO e Autor | PromoClicks',
       description:
         'Conheça Roberto Okada, fundador e CEO da PromoClicks (Big Data Helix Tecnologia). Especialista em promoções comerciais legalizadas SPA/MF, Big Data e varejo.',
       robots: 'index, follow',
+      lastModified: '2026-12-16',
       ogImage: '/assets/images/team/roberto-okada.jpg',
       ogImageAlt: 'Roberto Okada — Fundador e CEO da PromoClicks',
       h1: 'Roberto Okada',

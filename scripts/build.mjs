@@ -31,7 +31,7 @@ mkdirSync(DIST, { recursive: true });
 cpSync(join(ROOT, 'assets'), join(DIST, 'assets'), { recursive: true });
 
 // 2. Renderização de cada rota (em /dist e espelhada na raiz do repositório)
-const indexable = [];
+const indexableRoutes = [];
 for (const [routeKey, route] of Object.entries(SITE_CONFIG.routes)) {
   const renderer = PAGE_RENDERERS[routeKey];
   if (!renderer) throw new Error(`Sem renderizador para a rota ${routeKey}`);
@@ -47,25 +47,25 @@ for (const [routeKey, route] of Object.entries(SITE_CONFIG.routes)) {
   mkdirSync(dirname(rootOutPath), { recursive: true });
   writeFileSync(rootOutPath, html, 'utf8');
 
-  if (route.robots.startsWith('index')) indexable.push(route.path);
+  if (route.robots.startsWith('index')) indexableRoutes.push(route);
   console.log(`✔ ${route.path.padEnd(36)} → dist/${route.outputFile} & ${route.outputFile}`);
 }
 
-// 3. sitemap.xml (apenas URLs canônicas indexáveis)
-const today = new Date().toISOString().slice(0, 10);
+// 3. sitemap.xml (apenas URLs canônicas indexáveis, com lastmod determinístico por rota)
 const priority = (p) => (p === '/' ? '1.0' : p === '/natal-premiado/' ? '0.9' : p.split('/').length > 3 ? '0.7' : '0.8');
 const changefreq = (p) => (p === '/' ? 'daily' : 'weekly');
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${indexable
-  .map(
-    (p) => `  <url>
-    <loc>${SITE_CONFIG.baseUrl}${p}</loc>
-    <lastmod>${today}</lastmod>
+${indexableRoutes
+  .map((route) => {
+    const p = route.path;
+    const lastmodLine = route.lastModified ? `\n    <lastmod>${route.lastModified}</lastmod>` : '';
+    return `  <url>
+    <loc>${SITE_CONFIG.baseUrl}${p}</loc>${lastmodLine}
     <changefreq>${changefreq(p)}</changefreq>
     <priority>${priority(p)}</priority>
-  </url>`
-  )
+  </url>`;
+  })
   .join('\n')}
 </urlset>
 `;
@@ -89,38 +89,23 @@ writeFileSync(join(ROOT, 'robots.txt'), robotsTxt, 'utf8');
 // 5. _redirects (Netlify/Cloudflare Pages) — barra final canônica e normalização permanente 301 de index.html
 // Nota: Cloudflare Workers Assets não permite status 404 em _redirects (apenas 200, 301, 302, 303, 307, 308).
 // O 404 é tratado nativamente via "not_found_handling": "404-page" no wrangler.jsonc.
+const dynamicRouteRedirects = Object.values(SITE_CONFIG.routes)
+  .filter((r) => r.path !== '/' && r.path.endsWith('/'))
+  .flatMap((r) => {
+    const bare = r.path.slice(0, -1);
+    return [
+      `${bare.padEnd(46)}${r.path.padEnd(39)}301`,
+      `${(bare + '/index.html').padEnd(46)}${r.path.padEnd(39)}301`
+    ];
+  });
+
 const redirectsTxt = [
   '/sitemap                                      /sitemap.xml                           301',
   '/sitemap/                                     /sitemap.xml                           301',
   '/sitemap.xml/                                 /sitemap.xml                           301',
   '/sitemap_index.xml                            /sitemap.xml                           301',
-  '/index.html                                  /                                      301',
-  '/quem-somos                                  /quem-somos/                           301',
-  '/quem-somos/index.html                       /quem-somos/                           301',
-  '/blog/autor/roberto-okada                    /blog/autor/roberto-okada/             301',
-  '/blog/autor/roberto-okada/index.html         /blog/autor/roberto-okada/             301',
-  '/servicos                                    /servicos/                             301',
-  '/servicos/index.html                         /servicos/                             301',
-  '/servicos/campanhas-coletivas                /servicos/campanhas-coletivas/         301',
-  '/servicos/campanhas-coletivas/index.html     /servicos/campanhas-coletivas/         301',
-  '/servicos/campanhas-exclusivas               /servicos/campanhas-exclusivas/        301',
-  '/servicos/campanhas-exclusivas/index.html    /servicos/campanhas-exclusivas/        301',
-  '/servicos/inteligencia-de-dados              /servicos/inteligencia-de-dados/       301',
-  '/servicos/inteligencia-de-dados/index.html   /servicos/inteligencia-de-dados/       301',
-  '/natal-premiado                              /natal-premiado/                       301',
-  '/natal-premiado/index.html                   /natal-premiado/                       301',
-  '/cases                                       /cases/                                301',
-  '/cases/index.html                            /cases/                                301',
-  '/participe                                   /participe/                            301',
-  '/participe/index.html                        /participe/                            301',
-  '/contato                                     /contato/                              301',
-  '/contato/index.html                          /contato/                              301',
-  '/politica-de-privacidade                     /politica-de-privacidade/              301',
-  '/politica-de-privacidade/index.html          /politica-de-privacidade/              301',
-  '/termos-de-uso                               /termos-de-uso/                        301',
-  '/termos-de-uso/index.html                    /termos-de-uso/                        301',
-  '/regulamento                                 /regulamento/                          301',
-  '/regulamento/index.html                      /regulamento/                          301',
+  '/index.html                                   /                                      301',
+  ...dynamicRouteRedirects,
   ''
 ].join('\n');
 writeFileSync(join(DIST, '_redirects'), redirectsTxt, 'utf8');
@@ -216,4 +201,4 @@ for (const [relPath, content] of Object.entries(artifacts)) {
 }
 console.log(`✔ Gerados ${Object.keys(artifacts).length} artefatos para IA & Agentes autônomos.`);
 
-console.log(`\nBuild concluído: ${Object.keys(SITE_CONFIG.routes).length} páginas, ${indexable.length} URLs no sitemap.`);
+console.log(`\nBuild concluído: ${Object.keys(SITE_CONFIG.routes).length} páginas, ${indexableRoutes.length} URLs no sitemap.`);

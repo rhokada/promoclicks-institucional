@@ -31,7 +31,10 @@ export function getHomeContent() {
           <span class="eyebrow">Promoções Regulamentadas SPA/MF · Campanhas Coletivas e Exclusivas</span>
           <h1>${h1}</h1>
           <p class="lead">
-            Somos especialistas em promoções e sorteios legalizados, conectando segurança jurídica, plataforma digital, inteligência de dados e estratégia comercial para estruturar campanhas com foco em vendas e ticket médio para empresas de diversos portes e segmentos.
+            A PromoClicks planeja e opera campanhas promocionais para lojas, redes de varejo, marcas e indústrias em todo o Brasil.
+          </p>
+          <p class="lead">
+            Sua empresa pode compartilhar custos em uma campanha coletiva ou criar uma ação exclusiva. A equipe cuida do regulamento, da tecnologia de participação e da validação dos comprovantes.
           </p>
           <div class="cta-group">
             <a href="/contato/?perfil=Lojista&amp;assunto=Campanha+Coletiva" class="btn btn--primary" data-track="hero_cta_primary" data-track-label="Home Hero: Planejar uma campanha">

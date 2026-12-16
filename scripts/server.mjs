@@ -96,6 +96,7 @@ createServer(async (req, res) => {
 
     const headers = {
       'Content-Type': contentType,
+      'Vary': 'Accept',
       'Content-Signal': 'ai-train=no, search=yes, ai-input=no',
       'Access-Control-Allow-Origin': '*'
     };

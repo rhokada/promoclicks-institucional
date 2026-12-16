@@ -8,6 +8,7 @@ import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
 import { SITE_CONFIG } from '../src/config/siteConfig.mjs';
+import { validateInternalHref } from './seoValidators.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
@@ -15,6 +16,7 @@ const errors = [];
 const warnings = [];
 const titles = new Map();
 const descs = new Map();
+const fileCache = new Map();
 const err = (p, m) => errors.push(`[${p}] ${m}`);
 
 const resolveTarget = (href) => {
@@ -72,7 +74,16 @@ for (const route of Object.values(SITE_CONFIG.routes)) {
     } catch (e) { err(tag, `JSON-LD inválido: ${e.message}`); }
   }
 
-  // Imagens
+  // Imagens (e verificação de não aplicar loading="lazy" na primeira imagem principal acima da dobra)
+  const mainMatch = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/);
+  if (mainMatch) {
+    const firstMainImg = mainMatch[1].match(/<img\b([^>]*)>/);
+    if (firstMainImg && route.path !== '/contato/' && !route.path.startsWith('/politica') && !route.path.startsWith('/termos') && !route.path.startsWith('/regulamento') && route.path !== '/404.html') {
+      if (/\bloading="lazy"/.test(firstMainImg[1])) {
+        err(tag, 'primeira imagem principal (provável LCP) não deve usar loading="lazy"');
+      }
+    }
+  }
   for (const m of html.matchAll(/<img\b([^>]*)>/g)) {
     const a = m[1];
     if (!/\balt="/.test(a)) err(tag, `img sem alt: ${a.slice(0, 80)}`);
@@ -87,30 +98,70 @@ for (const route of Object.values(SITE_CONFIG.routes)) {
     }
   }
 
-  // Links e assets internos
-  for (const m of html.matchAll(/\b(?:href|src)="(\/[^"]*)"/g)) {
-    const u = m[1].replace(/&amp;/g, '&');
-    if (!resolveTarget(u)) err(tag, `link interno quebrado: ${u}`);
+  // Links internos e validação cross-page de fragmentos (#id), inclusive com query string
+  fileCache.set(file, html);
+  for (const m of html.matchAll(/\bhref="([^"]*)"/g)) {
+    const res = validateInternalHref({
+      distDir: DIST,
+      sourceRoute: tag,
+      sourceHtml: html,
+      href: m[1],
+      fileCache
+    });
+    if (!res.ok) err(tag, res.reason);
   }
-  // Âncoras na mesma página
-  for (const m of html.matchAll(/href="#([^"]+)"/g)) {
-    if (m[1] !== 'conteudo-principal' && !html.includes(`id="${m[1]}"`)) err(tag, `âncora inexistente: #${m[1]}`);
+  for (const m of html.matchAll(/\bsrc="(\/[^"]*)"/g)) {
+    const u = m[1].replace(/&amp;/g, '&');
+    if (!resolveTarget(u)) err(tag, `asset interno quebrado: ${u}`);
   }
 }
 
-// Sitemap
+// Sitemap (dinâmico, sem número fixo, sem query/fragmento e com lastmod válido)
 const sitemap = readFileSync(join(DIST, 'sitemap.xml'), 'utf8');
-const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+const urlBlocks = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
+const locs = urlBlocks.map((b) => (b.match(/<loc>([^<]+)<\/loc>/) || [])[1]).filter(Boolean);
+for (const block of urlBlocks) {
+  const loc = (block.match(/<loc>([^<]+)<\/loc>/) || [])[1] || '';
+  if (loc.includes('?') || loc.includes('#')) err('sitemap', `URL inválida com query/fragmento: ${loc}`);
+  const lm = block.match(/<lastmod>([^<]*)<\/lastmod>/);
+  if (lm && !/^\d{4}-\d{2}-\d{2}$/.test(lm[1].trim())) err('sitemap', `lastmod inválido para ${loc}: "${lm[1]}"`);
+}
 const expected = Object.values(SITE_CONFIG.routes).filter((r) => r.robots.startsWith('index')).map((r) => SITE_CONFIG.baseUrl + r.path);
-if (locs.length !== expected.length || !expected.every((u) => locs.includes(u))) err('sitemap', 'URLs divergentes das rotas indexáveis');
+if (locs.length !== expected.length || !expected.every((u) => locs.includes(u))) {
+  err('sitemap', `URLs divergentes das rotas indexáveis (${locs.length} no sitemap vs ${expected.length} esperadas)`);
+}
 
-// robots.txt
+// Garante que rotas inativas e rascunhos não sejam expostos em dist/, sitemap.xml ou llms.txt
+const nonPublicRoutes = {
+  ...(SITE_CONFIG.inactiveRoutes || {}),
+  ...(SITE_CONFIG.draftRoutes || {})
+};
+const llmsContent = existsSync(join(DIST, 'llms.txt')) ? readFileSync(join(DIST, 'llms.txt'), 'utf8') : '';
+for (const nonPublic of Object.values(nonPublicRoutes)) {
+  if (existsSync(join(DIST, nonPublic.outputFile))) {
+    err('non-public', `Rota inativa/rascunho vazada em dist/: ${nonPublic.outputFile}`);
+  }
+  if (locs.includes(`${SITE_CONFIG.baseUrl}${nonPublic.path}`)) {
+    err('non-public', `Rota inativa/rascunho presente no sitemap.xml: ${nonPublic.path}`);
+  }
+  const escapedPath = nonPublic.path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  if (new RegExp(`${escapedPath}(?=[)\\s#?]|$)`).test(llmsContent)) {
+    err('non-public', `Rota inativa/rascunho presente em llms.txt: ${nonPublic.path}`);
+  }
+}
+
+// robots.txt & Content-Signal em worker.mjs / _headers
+const EXPECTED_CONTENT_SIGNAL = 'Content-Signal: ai-train=no, search=yes, ai-input=no';
 if (!existsSync(join(DIST, 'robots.txt'))) {
   err('robots.txt', 'ausente');
 } else {
   const robots = readFileSync(join(DIST, 'robots.txt'), 'utf8');
-  if (!robots.includes('Content-Signal: ai-train=no, search=yes, ai-input=no')) err('robots.txt', 'Content-Signal ausente');
+  if (!robots.includes(EXPECTED_CONTENT_SIGNAL)) err('robots.txt', 'Content-Signal ausente ou divergente');
   if (!robots.includes('Sitemap:')) err('robots.txt', 'Sitemap ausente');
+}
+const workerSrc = readFileSync(join(ROOT, 'src/worker.mjs'), 'utf8');
+if (!workerSrc.includes("ai-train=no, search=yes, ai-input=no")) {
+  err('worker.mjs', 'Content-Signal ai-input=no ausente no worker');
 }
 
 // Cobertura de classes CSS (toda classe usada no HTML precisa existir na folha de estilo)
