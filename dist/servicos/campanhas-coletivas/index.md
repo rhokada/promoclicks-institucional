@@ -1,9 +1,9 @@
-# Campanhas Coletivas por Adesão | PromoClicks
+# Campanhas Promocionais Coletivas | PromoClicks
 
-> Sua loja oferece premiações expressivas dividindo custos legais, operacionais e de tecnologia com centenas de lojistas.
+> Oferecer promoções de sorteios com a mesma qualidade de entrega de grandes marcas, para empresas de diversos portes e segmentos, a um custo inferior ao valor do próprio prêmio.
 
-### Vantagens do Modelo Coletivo
-- **Custo Rateado**: Cota de adesão menor que o valor individual do prêmio.
-- **Burocracia Zero**: A PromoClicks cuida de todas as autorizações perante a SPA/MF.
-- **Kit Completo**: Material visual digital pronto para divulgação no ponto de venda e redes sociais.
-- **QR Code Exclusivo**: Cada estabelecimento possui identificador único para os clientes concorrerem.
+### Estrutura da Modalidade Coletiva
+- **Custos Rateados**: Taxas jurídicas, regulamento, plataforma e premiação divididos entre empresas participantes.
+- **Conformidade SPA/MF**: A PromoClicks coordena toda a documentação regulatória.
+- **QR Code e URL Dedicada**: Página exclusiva vinculada ao estabelecimento.
+- **Case em Andamento**: [Natal Premiado 2026](https://promoclicks.com.br/natal-premiado/) (Certificado de Autorização SPA/MF nº 04.054723/2026).

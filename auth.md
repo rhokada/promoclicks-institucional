@@ -1,15 +1,15 @@
 # auth.md - PromoClicks Agent Authentication & Registration
 
 ## Visão Geral
-Este documento define as diretrizes de autenticação e registro para agentes autônomos de IA que interagem com os serviços e APIs da **PromoClicks** (Razão Social: BIG DATA HELIX TECNOLOGIA LTDA, CNPJ: 26.702.873/0001-30).
+Este documento define as diretrizes de descoberta e interação para agentes de IA que consultam informações e recursos da **PromoClicks** (Razão Social: BIG DATA HELIX TECNOLOGIA LTDA, CNPJ: 26.702.873/0001-30).
 
 ## Recursos Protegidos
 - **Identificador de Recurso (PRM)**: `https://promoclicks.com.br/api`
 - **Servidores de Autorização**: `https://promoclicks.com.br`
 - **Escopos Disponíveis**:
-  - `read:public`: Acesso de leitura a informações de planos, cases e diretrizes regulatórias.
-  - `write:leads`: Envio de briefings e solicitações comerciais de adesão.
-  - `agent:register`: Registro e emissão de credenciais para agentes de IA parceiros.
+  - `read:public`: Acesso de leitura a informações institucionais, campanhas oficiais e diretrizes regulatórias.
+  - `write:leads`: Preparo de briefings e solicitações comerciais B2B.
+  - `agent:register`: Registro e emissão de credenciais para integrações autorizadas.
 
 ## Métodos de Autenticação Suportados
 1. **Bearer Header**: Requisições para endpoints autenticados devem incluir o cabeçalho `Authorization: Bearer <TOKEN>`.
@@ -24,6 +24,7 @@ Este documento define as diretrizes de autenticação e registro para agentes au
 - API Catalog (RFC 9727): `/.well-known/api-catalog`
 - Agentic Resource Discovery (ARD): `/.well-known/ai-catalog.json`
 
-## Contato e Suporte de Engenharia
-- E-mail técnico: `contato@promoclicks.com.br`
+## Contato Institucional e Suporte
+- E-mail comercial (B2B): `contato@promoclicks.com.br`
+- Suporte ao consumidor (Natal Premiado 2026): `natalpremiado@promoclicks.com.br`
 - Portal institucional: `https://promoclicks.com.br`

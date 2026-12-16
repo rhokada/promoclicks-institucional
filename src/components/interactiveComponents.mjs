@@ -3,6 +3,8 @@
  * Substitui diagramas estáticos por blocos semânticos responsivos, tipografia nativa e alta conversão
  */
 
+import { NATAL_PREMIADO_2026 } from '../config/campaignConfig.mjs';
+
 /**
  * 1. Ciclo de Conversão e Inteligência Comercial (Arquitetura de Receita)
  * Usado na Home e em Campanhas Exclusivas
@@ -210,18 +212,18 @@ export function renderCaseMetricsComparison() {
  * Usado na página Natal Premiado e Campanhas Coletivas
  */
 export function renderNatalTimeline() {
-  return `<div class="timeline-widget" role="region" aria-label="Cronograma Operacional do Natal Premiado 2026">
+  return `<div class="timeline-widget" role="region" aria-label="Cronograma Oficial do Natal Premiado 2026">
     <div class="timeline-widget__header">
       <div class="metric-header-top">
-        <span class="pipeline-tag">Cronograma Previsto · Edição 2026</span>
+        <span class="pipeline-tag">Cronograma Oficial · ${NATAL_PREMIADO_2026.certificateFull}</span>
         <span class="pipeline-pill-live">
           <span class="live-dot" aria-hidden="true"></span>
-          Adesões Abertas
+          Participação B2C Ativa (01/12 a 25/12/2026)
         </span>
       </div>
-      <h3 class="timeline-widget__title">Marcos Operacionais da Campanha Natal Premiado</h3>
+      <h3 class="timeline-widget__title">Marcos Oficiais da Campanha Natal Premiado 2026</h3>
       <p class="timeline-widget__desc">
-        Planejamento com prazos estritos para garantir a preparação do material de PDV, período comercial de vendas natalinas e apuração oficial auditada.
+        Edição em andamento com ${NATAL_PREMIADO_2026.participatingCompaniesCount} empresas aderentes (adesão B2B de 2026 encerrada). Vigência de ${NATAL_PREMIADO_2026.dates.validityLabel}.
       </p>
     </div>
 
@@ -233,12 +235,12 @@ export function renderNatalTimeline() {
           <span class="timeline-line" aria-hidden="true"></span>
         </div>
         <div class="timeline-step__card">
-          <span class="timeline-date">Até 22 de Novembro de 2026</span>
-          <h4 class="timeline-step__title">Adesão de Lojistas: fale conosco até 22/11 para garantir sua vaga</h4>
+          <span class="timeline-date">Edição 2026 · ${NATAL_PREMIADO_2026.participatingCompaniesCount} Aderentes</span>
+          <h4 class="timeline-step__title">Adesão de empresas encerrada</h4>
           <p class="timeline-step__desc">
-            Escolha do plano (Bronze a Diamante), envio da foto de fachada, dados cadastrais e ativação da página exclusiva da loja no portal com QR Code.
+            Quadro de ${NATAL_PREMIADO_2026.participatingCompaniesCount} estabelecimentos homologados no ${NATAL_PREMIADO_2026.certificateFull}. Para novas campanhas, nossa equipe atende para os próximos ciclos.
           </p>
-          <span class="timeline-status timeline-status--urgent">Prazo Limite de Adesão</span>
+          <span class="timeline-status">Adesão 2026 Encerrada</span>
         </div>
       </div>
 
@@ -250,11 +252,11 @@ export function renderNatalTimeline() {
         </div>
         <div class="timeline-step__card timeline-step__card--highlight">
           <span class="timeline-date">01 a 25 de Dezembro de 2026</span>
-          <h4 class="timeline-step__title">Participação B2C (Compras)</h4>
+          <h4 class="timeline-step__title">Compras elegíveis e cadastro no portal</h4>
           <p class="timeline-step__desc">
-            Período de compras elegíveis nas lojas participantes. Consumidores cadastram cupons fiscais no ambiente web e acumulam números da sorte.
+            Compras a partir de ${NATAL_PREMIADO_2026.rules.minimumPurchaseValue} (1 número da sorte a cada R$ 50,00) com cadastro aberto das 0h00 de 01/12 até às 23h59 de 25/12/2026 (horário de Brasília).
           </p>
-          <span class="timeline-status timeline-status--active">Período de Vendas na sua Loja</span>
+          <span class="timeline-status timeline-status--active">Período de Participação Aberto</span>
         </div>
       </div>
 
@@ -266,11 +268,11 @@ export function renderNatalTimeline() {
         </div>
         <div class="timeline-step__card">
           <span class="timeline-date">30 de Dezembro de 2026</span>
-          <h4 class="timeline-step__title">Sorteio</h4>
+          <h4 class="timeline-step__title">Extração da Loteria Federal</h4>
           <p class="timeline-step__desc">
-            Data do Sorteio pela extração da Loteria Federal.
+            Extração oficial vinculada à Loteria Federal (ou extração subsequente aplicável conforme previsto no regulamento oficial).
           </p>
-          <span class="timeline-status">Sorteio</span>
+          <span class="timeline-status">Loteria Federal</span>
         </div>
       </div>
 
@@ -280,23 +282,23 @@ export function renderNatalTimeline() {
           <span class="step-dot">4</span>
         </div>
         <div class="timeline-step__card">
-          <span class="timeline-date">4 de Janeiro de 2027</span>
-          <h4 class="timeline-step__title">Divulgação Oficial</h4>
+          <span class="timeline-date">04 de Janeiro de 2027 · 18h00</span>
+          <h4 class="timeline-step__title">Apuração e divulgação no portal</h4>
           <p class="timeline-step__desc">
-            Anúncio oficial do ganhador nos canais da PromoClicks após validação dos requisitos do regulamento e entrega da premiação de R$ 1.000,00.
+            Apuração em 04/01/2027 às 18h00 e divulgação pública no portal oficial após confirmação do contemplado (prêmio principal em Cartão Pré-Pago de ${NATAL_PREMIADO_2026.prizes.mainPrizeValue} sem saque ou transferência).
           </p>
-          <span class="timeline-status">Encerramento da Campanha</span>
+          <span class="timeline-status">Encerramento da Vigência</span>
         </div>
       </div>
     </div>
 
     <div class="timeline-widget__cta">
       <div>
-        <strong>Garanta a participação da sua loja no Natal Premiado</strong>
-        <p>Adesões limitadas pela capacidade de produção gráfica de kits de ponto de venda.</p>
+        <strong>Quer estruturar a próxima campanha coletiva ou exclusiva da sua empresa?</strong>
+        <p>Solicite uma proposta para o próximo ciclo ou consulte o regulamento oficial da edição 2026.</p>
       </div>
-      <a href="/contato/?perfil=Lojista&amp;assunto=Natal+Premiado" class="btn btn--primary" data-track="cta_natal_timeline_click">
-        Garantir vaga da minha loja <span aria-hidden="true">→</span>
+      <a href="/contato/?perfil=Lojista&amp;assunto=Campanha+Coletiva" class="btn btn--primary" data-track="cta_natal_timeline_click">
+        Planejar próxima campanha <span aria-hidden="true">→</span>
       </a>
     </div>
   </div>`;
@@ -320,20 +322,20 @@ export function renderSolutionsMatrix() {
       <!-- Opção 1 -->
       <div class="matrix-card">
         <div class="matrix-card__badge-row">
-          <span class="matrix-type-tag">Adesão por Planos</span>
-          <span class="pill-badge">Custo Compartilhado</span>
+          <span class="matrix-type-tag">Adesão Compartilhada</span>
+          <span class="pill-badge">Custo Rateado</span>
         </div>
         <h4 class="matrix-card__title">Campanhas Coletivas</h4>
         <p class="matrix-card__summary">
-          Perfeito para lojistas e comércios que desejam realizar uma promoção oficial de alto impacto sem arcar sozinhos com o prêmio, impostos, custos legais e toda a burocracia regulatória.
+          Perfeito para lojistas e comércios que desejam realizar uma promoção oficial sem arcar sozinhos com o prêmio, impostos, custos legais e toda a burocracia regulatória.
         </p>
 
         <ul class="matrix-card__features">
-          <li><strong>Investimento reduzido:</strong> Cota por loja significativamente menor que o próprio prêmio</li>
-          <li><strong>Custos legais e burocracia:</strong> Taxas SPA, impostos e processos jurídicos 100% rateados</li>
-          <li><strong>Total legalidade:</strong> Operação formalmente autorizada pela SPA/MF, sem riscos de multas</li>
-          <li><strong>Página customizada:</strong> Ambiente web exclusivo e QR Code individual para a sua empresa</li>
-          <li><strong>Campanha Ativa:</strong> Natal Premiado 2026 (Sorteio oficial do prêmio de R$ 1.000)</li>
+          <li><strong>Investimento reduzido:</strong> Cota por loja menor que o valor total do prêmio</li>
+          <li><strong>Custos legais e burocracia:</strong> Taxas SPA/MF, impostos e processos jurídicos rateados</li>
+          <li><strong>Total legalidade:</strong> Operação autorizada pela SPA/MF, sem riscos regulatórios</li>
+          <li><strong>Página customizada:</strong> Ambiente web exclusivo e QR Code individual para a loja</li>
+          <li><strong>Edição 2026 em andamento:</strong> Natal Premiado 2026 (${NATAL_PREMIADO_2026.certificateFull})</li>
           <li><strong>Ideal para:</strong> Lojas de rua, comércios locais, restaurantes e pequenas redes</li>
         </ul>
 
@@ -461,7 +463,7 @@ export function renderVisualHowItWorks() {
 
         <h3 class="hiw-card__title">Recebe o Benefício ao Comprar</h3>
         <p class="hiw-card__desc">
-          A cada compra elegível na sua loja, seu cliente escaneia o QR Code no balcão e recebe <strong>números da sorte</strong> para concorrer a prêmios em dinheiro.
+          A cada compra elegível na sua loja, seu cliente escaneia o QR Code no balcão e recebe <strong>números da sorte</strong> para concorrer a prêmios regulamentados.
         </p>
 
         <div class="hiw-visual-simulation">

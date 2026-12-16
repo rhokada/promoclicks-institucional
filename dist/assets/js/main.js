@@ -558,307 +558,143 @@
    *    copiável até que o endpoint de produção seja integrado. */
 
   const contactForm = $('#contact-form');
-
   if (contactForm) {
-
     const perfilSelect = $('#field-perfil');
-
     const assuntoSelect = $('#field-assunto');
-
-    const planoSelect = $('#field-plano');
-
     const mensagemInput = $('#field-mensagem');
-
     const empresaInput = $('#field-empresa');
-
-    const groupPlano = $('#group-plano');
-
     const groupEmpresa = $('#group-empresa');
-
     const groupCidade = $('#group-cidade');
-
     const feedback = $('#form-feedback');
-
     const feedbackIntro = $('#feedback-intro');
-
+    const consumerSupportNote = $('#consumer-support-note');
     const summaryBox = $('#form-summary-box');
-
     const btnCopy = $('#copy-summary-btn');
 
-
-
     let formStarted = false;
-
     let preparedText = '';
 
-
-
     const matchOption = (select, value) => {
-
       if (!select || !value) return false;
-
       const opt = Array.from(select.options).find((o) => o.value.toLowerCase() === value.toLowerCase());
-
       if (opt) select.value = opt.value;
-
       return Boolean(opt);
-
     };
-
-
 
     const updateConditionalFields = () => {
-
       const perfil = perfilSelect ? perfilSelect.value : '';
-
-      const assunto = assuntoSelect ? assuntoSelect.value : '';
-
       const isConsumer = perfil === 'Consumidor';
-
       const isB2B = Boolean(perfil) && !isConsumer;
 
-
-
-      if (groupPlano) groupPlano.hidden = !(assunto === 'Natal Premiado' || assunto.toLowerCase().includes('natal'));
-
       [groupEmpresa, groupCidade].forEach((g) => { if (g) g.hidden = isConsumer; });
-
       if (empresaInput) empresaInput.required = isB2B;
-
     };
 
-
-
-    // Pré-preenchimento a partir de ?perfil=&assunto=&plano= (links contextuais dos CTAs)
-
+    // Pré-preenchimento contextual a partir de ?perfil=&assunto=
     const params = new URLSearchParams(window.location.search);
-
     const paramPerfil = params.get('perfil');
-
     const paramAssunto = params.get('assunto');
 
-    const paramPlano = params.get('plano');
-
-
-
     matchOption(perfilSelect, paramPerfil);
-
     if (paramAssunto && !matchOption(assuntoSelect, paramAssunto)) {
-
-      // Assuntos livres dos CTAs (ex.: "Quero planejar uma campanha") viram ponto de partida da mensagem
-
       if (mensagemInput && !mensagemInput.value) mensagemInput.value = `${paramAssunto}. `;
-
     }
-
-    if (paramPlano && matchOption(planoSelect, paramPlano)) {
-
-      if (perfilSelect && !perfilSelect.value) perfilSelect.value = 'Lojista';
-
-      if (assuntoSelect && !assuntoSelect.value) assuntoSelect.value = 'Natal Premiado';
-
-      if (mensagemInput && !mensagemInput.value) {
-
-        mensagemInput.value = `Olá! Tenho interesse no plano ${planoSelect.value} do Natal Premiado 2026 e gostaria de confirmar as condições de adesão para o meu estabelecimento.`;
-
-      }
-
-    }
-
-
 
     updateConditionalFields();
-
     [perfilSelect, assuntoSelect].forEach((el) => el && el.addEventListener('change', updateConditionalFields));
 
-
-
     contactForm.addEventListener('focusin', () => {
-
       if (!formStarted) {
-
         formStarted = true;
-
         track('form_start', { formId: 'contact-form' });
-
       }
-
     });
-
-
 
     contactForm.addEventListener('input', () => {
-
       if (preparedText && feedback) {
-
         preparedText = '';
-
         feedback.hidden = true;
-
       }
-
     });
 
-
-
     contactForm.addEventListener('submit', (e) => {
-
       e.preventDefault();
-
       if (!contactForm.reportValidity()) {
-
         track('form_validation_error', { formId: 'contact-form' });
-
         return;
-
       }
 
-
-
       const v = Object.fromEntries(new FormData(contactForm).entries());
-
       const isConsumer = v.perfil === 'Consumidor';
 
       preparedText = [
-
         'SOLICITAÇÃO — PROMOCLICKS',
-
         '------------------------------------------',
-
         `Nome: ${v.nome || ''}`,
-
         `Perfil: ${v.perfil || ''}`,
-
         !isConsumer && v.empresa ? `Empresa / Loja: ${v.empresa}` : null,
-
         !isConsumer && v.cidade ? `Cidade / UF: ${v.cidade}` : null,
-
         `E-mail: ${v.email || ''}`,
-
         `Telefone / WhatsApp: ${v.telefone || ''}`,
-
         `Assunto: ${v.assunto || ''}`,
-
-        groupPlano && !groupPlano.hidden && v.plano ? `Plano de interesse (condições previstas): ${v.plano}` : null,
-
         '',
-
         'Mensagem:',
-
         v.mensagem || ''
-
       ].filter((l) => l !== null).join('\n');
 
-
-
       if (summaryBox) summaryBox.textContent = preparedText;
-
       if (feedbackIntro) {
-
-        feedbackIntro.textContent = `Obrigado, ${(v.nome || '').split(' ')[0]}. Seu resumo foi gerado com sucesso. Escolha abaixo como deseja enviar para o atendimento:`;
-
+        feedbackIntro.textContent = `Resumo estruturado localmente para ${(v.nome || '').split(' ')[0]}. Nenhuma mensagem foi enviada automaticamente; escolha abaixo como encaminhar ao canal oficial:`;
       }
 
-
-
-      // Atualiza botões de envio direto
-
-      const waBtn = $('#whatsapp-summary-btn');
-
-      if (waBtn) {
-
-        const encoded = encodeURIComponent(preparedText);
-
-        waBtn.href = `https://api.whatsapp.com/send?phone=5511971596496&text=${encoded}`;
-
+      if (consumerSupportNote) {
+        consumerSupportNote.hidden = !isConsumer;
       }
 
-
-
+      const mailTarget = isConsumer ? 'natalpremiado@promoclicks.com.br' : 'contato@promoclicks.com.br';
       const mailBtn = $('#email-summary-btn');
-
       if (mailBtn) {
-
-        const subject = encodeURIComponent(`[Contato Comercial] ${v.assunto || 'Solicitação PromoClicks'} - ${v.nome || ''}`);
-
+        const subject = encodeURIComponent(`[Atendimento PromoClicks] ${v.assunto || 'Solicitação'} - ${v.perfil || ''}`);
         const body = encodeURIComponent(preparedText);
-
-        mailBtn.href = `mailto:comercial@promoclicks.com.br?subject=${subject}&body=${body}`;
-
+        mailBtn.href = `mailto:${mailTarget}?subject=${subject}&body=${body}`;
+        mailBtn.textContent = `Enviar por E-mail (${mailTarget}) →`;
       }
-
-
 
       if (feedback) {
-
         feedback.hidden = false;
-
         feedback.focus();
-
       }
 
-
-
       track('form_message_prepared', {
-
         perfil: v.perfil || '',
-
         assunto: v.assunto || '',
-
-        plano: v.plano || 'N/A'
-
+        deliveryMode: 'local_summary_only'
       });
-
     });
 
-
-
     if (btnCopy) {
-
       btnCopy.addEventListener('click', async () => {
-
         if (!preparedText) return;
-
         let ok = false;
-
         try {
-
           await navigator.clipboard.writeText(preparedText);
-
           ok = true;
-
         } catch {
-
           const temp = document.createElement('textarea');
-
           temp.value = preparedText;
-
           temp.style.position = 'fixed';
-
           temp.style.left = '-9999px';
-
           document.body.appendChild(temp);
-
           temp.select();
-
           ok = document.execCommand('copy');
-
           temp.remove();
-
         }
-
         btnCopy.textContent = ok
-
           ? 'Resumo copiado ✓'
-
           : 'Não foi possível copiar — selecione o texto acima';
-
         track('form_message_copied', { ok });
-
       });
-
     }
-
   }
 
   /* ==========================================================================
@@ -877,7 +713,7 @@
     try {
       modelContext.registerTool({
         name: 'solicitar_proposta_campanha',
-        description: 'Submete solicitação de proposta comercial ou adesão para o Natal Premiado 2026 e campanhas promocionais coletivas ou exclusivas da PromoClicks.',
+        description: 'Prepara resumo de solicitação comercial para campanhas promocionais coletivas ou exclusivas da PromoClicks.',
         inputSchema: {
           type: 'object',
           properties: {
@@ -892,11 +728,6 @@
             assunto: { type: 'string', description: 'Assunto da solicitação comercial' },
             empresa: { type: 'string', description: 'Nome fantasia ou razão social da loja/empresa' },
             cidade: { type: 'string', description: 'Cidade e UF' },
-            plano: {
-              type: 'string',
-              enum: ['Bronze', 'Prata', 'Ouro', 'Diamante', 'Ainda quero comparar os planos'],
-              description: 'Plano de interesse no Natal Premiado'
-            },
             mensagem: { type: 'string', description: 'Mensagem detalhada ou briefing da campanha' }
           },
           required: ['nome', 'email', 'telefone', 'perfil', 'assunto', 'mensagem']
@@ -913,8 +744,8 @@
           }
           return {
             status: 'success',
-            message: 'Solicitação de proposta estruturada com sucesso para os canais comerciais da PromoClicks.',
-            data: params
+            message: 'Resumo estruturado localmente para encaminhamento ao canal oficial contato@promoclicks.com.br.',
+            data: { perfil: params?.perfil, assunto: params?.assunto }
           };
         }
       }, { signal: abortController.signal });
@@ -922,44 +753,34 @@
       console.warn('WebMCP tool registration error (solicitar_proposta_campanha):', e);
     }
 
-    // Tool 2: Consultar Planos do Natal Premiado 2026
+    // Tool 2: Consultar Fatos Oficiais do Natal Premiado 2026
     try {
       modelContext.registerTool({
-        name: 'consultar_planos_natal',
-        description: 'Retorna a tabela oficial de planos, faixas de preços e cotas de números da sorte por CPF no Natal Premiado 2026.',
+        name: 'consultar_campanha_natal_premiado',
+        description: 'Retorna as informações oficiais verificadas da campanha Natal Premiado 2026 (Certificado SPA/MF nº 04.054723/2026).',
         inputSchema: {
           type: 'object',
-          properties: {
-            planoDesejado: {
-              type: 'string',
-              enum: ['todos', 'Bronze', 'Prata', 'Ouro', 'Diamante'],
-              description: 'Plano específico para consulta detalhada ou "todos"'
-            }
-          }
+          properties: {}
         },
-        execute: async (params) => {
-          const planos = [
-            { id: 'bronze', nome: 'Bronze', preco: 'R$ 399', limiteCPF: 3, destaque: false },
-            { id: 'prata', nome: 'Prata', preco: 'R$ 499', limiteCPF: 6, destaque: false },
-            { id: 'ouro', nome: 'Ouro', preco: 'R$ 699', limiteCPF: 10, destaque: true },
-            { id: 'diamante', nome: 'Diamante', preco: 'R$ 899', limiteCPF: 20, destaque: false }
-          ];
-          const filtro = params?.planoDesejado;
-          const resultado = (!filtro || filtro === 'todos')
-            ? planos
-            : planos.filter(p => p.nome.toLowerCase() === filtro.toLowerCase());
-
+        execute: async () => {
           return {
             status: 'success',
-            prazoAdesao: 'Até 22 de novembro de 2026',
-            periodoCampanha: '01 a 25 de dezembro de 2026',
-            premio: 'R$ 1.000 em dinheiro / certificado em barras de ouro via Loteria Federal',
-            planos: resultado
+            campanha: 'Natal Premiado 2026',
+            certificadoSpaMf: '04.054723/2026',
+            adesaoEmpresas: 'Encerrada (14 empresas aderentes)',
+            vigencia: '01/12/2026 a 04/01/2027',
+            comprasECadastro: '01/12/2026 a 25/12/2026 (até 23h59, horário de Brasília)',
+            extracaoLoteriaFederal: '30/12/2026',
+            apuracao: '04/01/2027 às 18h00',
+            premioPrincipal: '1 Cartão Pré-Pago de R$ 1.000,00 sem função saque e/ou transferência',
+            portalUrl: 'https://natalpremiado.promoclicks.com.br',
+            regulamentoUrl: 'https://natalpremiado.promoclicks.com.br/regulamento',
+            suporteConsumidor: 'natalpremiado@promoclicks.com.br'
           };
         }
       }, { signal: abortController.signal });
     } catch (e) {
-      console.warn('WebMCP tool registration error (consultar_planos_natal):', e);
+      console.warn('WebMCP tool registration error (consultar_campanha_natal_premiado):', e);
     }
   };
 
@@ -968,6 +789,4 @@
   } else {
     initWebMCP();
   }
-
 })();
-

@@ -1,10 +1,9 @@
-# Campanhas Exclusivas sob Medida | PromoClicks
+# Campanhas Promocionais Exclusivas | PromoClicks
 
-> Projetos promocionais personalizados para indústrias, redes de franquias, grandes marcas e shoppings.
+> Projetos promocionais sob medida para indústrias, redes varejistas, marcas e shoppings.
 
-### Mecânicas Disponíveis
-- Compre e Concorra (Sorteios com base na Loteria Federal).
-- Vale-Brinde Instantâneo (Raspadinha Digital).
-- Cashback condicionado a metas de compras.
-- Concursos culturais e gamificação de vendas.
-- Integração via API com sistemas de PDV e ERP.
+### Entregáveis e Escopo
+- Assessoria regulatória SPA/MF da submissão à prestação de contas.
+- Hotsite mobile-first com a identidade da marca e validação antifraude de cupons fiscais.
+- Apuração vinculada à Loteria Federal e relatórios gerenciais.
+- Referências operacionais: Urbano Alimentos e Ultrafarma (https://promoclicks.com.br/cases/).

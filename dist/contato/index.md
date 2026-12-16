@@ -1,8 +1,12 @@
-# Contato e Atendimento Comercial | PromoClicks
+# Contato Comercial e Suporte | PromoClicks
 
-Entre em contato com nossos consultores para contratar planos ou solicitar um projeto exclusivo.
+## Atendimento Comercial (B2B)
+- E-mail comercial: contato@promoclicks.com.br
+- Formulário estruturado: https://promoclicks.com.br/contato/
+- Horário: Segunda a sexta-feira, das 09h às 18h (horário de Brasília)
+- Sede: São Paulo/SP
 
-- **E-mails**: comercial@promoclicks.com.br | contato@promoclicks.com.br
-- **Telefone / WhatsApp**: (31) 98409-5406
-- **Endereço**: Belo Horizonte / MG
-- **Horário de Atendimento**: Segunda a Sexta, das 09h às 18h
+## Suporte ao Consumidor (Natal Premiado 2026)
+- E-mail de suporte: natalpremiado@promoclicks.com.br
+- Fale Conosco do portal: https://natalpremiado.promoclicks.com.br/contato
+- Regulamento oficial: https://natalpremiado.promoclicks.com.br/regulamento

@@ -1,26 +1,19 @@
-# Promoções Comerciais Regulamentadas | PromoClicks
+# Promoções Comerciais e Sorteios Legalizados — PromoClicks
 
-> A PromoClicks desenvolve campanhas promocionais legalizadas com relação custo/benefício imperdível para empresas de todos os portes incentivarem compras e acelerarem vendas.
+> A PromoClicks planeja e opera campanhas promocionais para lojas, redes de varejo, marcas e indústrias em todo o Brasil.
 
-## Sobre a PromoClicks
-A PromoClicks estrutura e opera campanhas promocionais de ponta a ponta com respaldo jurídico perante a Secretaria de Prêmios e Apostas do Ministério da Fazenda (SPA/MF), sob a Lei Federal nº 5.768/1971.
+Sua empresa pode compartilhar custos em uma campanha coletiva ou criar uma ação exclusiva. A equipe cuida do regulamento perante a SPA/MF (Lei nº 5.768/1971), da tecnologia de participação e da validação dos comprovantes.
 
-### Pilares de Atuação
-1. **Campanhas Coletivas**: Estabelecimentos comerciais dividem custos legais, taxas, prêmios e tecnologia. O lojista investe menos que o valor do próprio prêmio e atrai fluxo qualificado.
-2. **Campanhas Exclusivas**: Campanhas sob medida para indústrias, marcas, franquias e shoppings, com mecânicas como compre-e-concorra, raspadinha e cashback.
-3. **Inteligência de Dados**: Validação automática de cupons fiscais via QR Code (NFC-e / SAT / Cupom Fiscal), conformidade LGPD e relatórios de inteligência de vendas.
+## Campanhas Coletivas e Exclusivas
+1. **Campanhas Coletivas**: Estabelecimentos dividem custos legais, taxas, prêmios e tecnologia.
+2. **Campanhas Exclusivas**: Projetos sob medida para indústrias, marcas, redes varejistas e centros comerciais.
+3. **Inteligência de Dados**: Validação de cupons fiscais e organização de métricas distintas de alcance, cadastro (LGPD) e compras válidas.
 
-## Natal Premiado 2026 (Destaque)
-A maior campanha coletiva de Natal para o comércio varejista.
-- **Período da Ação**: 01 a 25 de dezembro de 2026.
-- **Prazo para Adesão de Lojas**: até 22 de novembro de 2026.
-- **Planos de Adesão**:
-  - Bronze: R$ 399 (cota única) | Até 03 números da sorte por CPF
-  - Prata: R$ 499 (cota única) | Até 06 números da sorte por CPF
-  - Ouro: R$ 699 (cota única) | Até 10 números da sorte por CPF (Recomendado)
-  - Diamante: R$ 899 (cota única) | Até 20 números da sorte por CPF
+## Natal Premiado 2026 (Certificado de Autorização SPA/MF nº 04.054723/2026)
+- **Status:** Adesão de empresas encerrada (14 empresas aderentes); cadastro de consumidores aberto de 01 a 25 de dezembro de 2026.
+- **Prêmio Principal:** Cartão Pré-Pago de R$ 1.000,00 sem função saque e/ou transferência (validade de 180 dias, sem conversão em dinheiro).
+- **Portal e Regulamento Oficial:** https://natalpremiado.promoclicks.com.br | https://natalpremiado.promoclicks.com.br/regulamento
 
-## Contato Comercial
-- Website: https://promoclicks.com.br
-- E-mail: contato@promoclicks.com.br | comercial@promoclicks.com.br
-- WhatsApp / Comercial: (31) 98409-5406
+## Contato Oficial
+- Comercial (B2B): contato@promoclicks.com.br (https://promoclicks.com.br/contato/)
+- Consumidor (Natal Premiado 2026): natalpremiado@promoclicks.com.br (https://natalpremiado.promoclicks.com.br/contato)

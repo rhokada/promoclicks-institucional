@@ -5,15 +5,31 @@
  * 2. Estrutura Visual e Textualização (Documento 2) + Briefing Natal Premiado 2026
  */
 
+import { NATAL_PREMIADO_2026 } from './campaignConfig.mjs';
+
 export const SITE_CONFIG = {
   brandName: 'PromoClicks',
   baseUrl: process.env.SITE_URL || 'https://promoclicks.com.br',
-  campaignPortalUrl: 'https://natalpremiado.promoclicks.com.br',
+  campaignPortalUrl: NATAL_PREMIADO_2026.portalUrl,
   locale: 'pt-BR',
   socialInstagram: '@promoclicks.oficial',
   socialInstagramUrl: 'https://www.instagram.com/promoclicks.oficial/',
   themeColor: '#141414',
   defaultOgImage: '/assets/images/brand/og-promoclicks-share.jpg',
+
+  channels: {
+    commercialFormPath: '/contato/',
+    commercialEmail: 'contato@promoclicks.com.br',
+    commercialHours: 'Segunda a sexta-feira, das 09h às 18h (horário de Brasília)',
+    consumerPortalUrl: NATAL_PREMIADO_2026.portalUrl,
+    consumerRegistrationUrl: NATAL_PREMIADO_2026.registrationUrl,
+    consumerRegulationUrl: NATAL_PREMIADO_2026.regulationUrl,
+    consumerRegulationPdfUrl: NATAL_PREMIADO_2026.regulationPdfUrl,
+    consumerSupportUrl: NATAL_PREMIADO_2026.consumerSupportUrl,
+    consumerSupportEmail: NATAL_PREMIADO_2026.consumerSupportEmail,
+    // Números 5511998765432 (placeholder), (31) 98409-5406 (não validado) e 5511971596496 (titularidade não confirmada) mantidos fora do fluxo ativo
+    whatsappCommercialVerified: null
+  },
 
   ceo: {
     name: 'Roberto Okada',
@@ -86,95 +102,21 @@ export const SITE_CONFIG = {
     }
   ],
 
-  natalPlans: [
-    {
-      id: 'Bronze',
-      name: 'Bronze',
-      price: 'R$ 399',
-      priceNote: 'Adesão prevista · cota única',
-      limitNumbers: '03',
-      limitDescription: 'números da sorte: limite por CPF neste estabelecimento',
-      featured: false,
-      highlights: [
-        'Participação na campanha coletiva Natal Premiado 2026',
-        'Página vinculada ao estabelecimento no ambiente da campanha',
-        'QR Code individual após confirmação e ativação',
-        'Limite de até 03 números da sorte por CPF na loja'
-      ]
-    },
-    {
-      id: 'Prata',
-      name: 'Prata',
-      price: 'R$ 499',
-      priceNote: 'Adesão prevista · cota única',
-      limitNumbers: '06',
-      limitDescription: 'números da sorte: limite por CPF neste estabelecimento',
-      featured: false,
-      highlights: [
-        'Participação na campanha coletiva Natal Premiado 2026',
-        'Página vinculada ao estabelecimento no ambiente da campanha',
-        'QR Code individual após confirmação e ativação',
-        'Limite de até 06 números da sorte por CPF na loja'
-      ]
-    },
-    {
-      id: 'Ouro',
-      name: 'Ouro',
-      price: 'R$ 699',
-      priceNote: 'Adesão prevista · cota única',
-      limitNumbers: '10',
-      limitDescription: 'números da sorte: limite por CPF neste estabelecimento',
-      featured: true,
-      badge: 'Mais Equilibrado',
-      highlights: [
-        'Participação na campanha coletiva Natal Premiado 2026',
-        'Página vinculada ao estabelecimento no ambiente da campanha',
-        'QR Code individual após confirmação e ativação',
-        'Limite ampliado de até 10 números da sorte por CPF na loja'
-      ]
-    },
-    {
-      id: 'Diamante',
-      name: 'Diamante',
-      price: 'R$ 899',
-      priceNote: 'Adesão prevista · cota única',
-      limitNumbers: '20',
-      limitDescription: 'números da sorte: limite por CPF neste estabelecimento',
-      featured: false,
-      highlights: [
-        'Participação na campanha coletiva Natal Premiado 2026',
-        'Página vinculada ao estabelecimento no ambiente da campanha',
-        'QR Code individual após confirmação e ativação',
-        'Maior teto previsto: até 20 números da sorte por CPF na loja'
-      ]
-    }
-  ],
-
   natalFaqs: [
     {
-      question: 'Como o cliente participa do Natal Premiado?',
+      question: 'Como o consumidor participa do Natal Premiado 2026?',
       answer:
-        'O consumidor realiza uma compra elegível em um estabelecimento participante durante o período previsto (1º a 25 de dezembro de 2026) e acessa o QR Code ou link específico da loja em natalpremiado.promoclicks.com.br. A partir daí, preenche seus dados pessoais e registra o comprovante fiscal conforme as condições estabelecidas no regulamento final.'
+        'As compras elegíveis (a partir de R$ 50,00 e seus múltiplos nas 14 empresas aderentes) e o cadastro no portal oficial ocorrem de 01/12/2026 a 25/12/2026 (até às 23h59, horário de Brasília) em natalpremiado.promoclicks.com.br/novo-cadastro, conforme o Certificado de Autorização SPA/MF nº 04.054723/2026.'
     },
     {
-      question: 'Os números da sorte são concedidos a cada compra?',
+      question: 'Qual é o prêmio e quando acontecem o sorteio e a apuração?',
       answer:
-        'O limite de números da sorte por CPF varia de acordo com o plano contratado pela loja (03 no Bronze, 06 no Prata, 10 no Ouro e 20 no Diamante). A forma de emissão e a relação exata entre valor de compra e números serão definidas nas regras oficiais. O limite informado na tabela refere-se ao teto por CPF no estabelecimento, e não à quantidade concedida por compra isolada.'
+        'O prêmio principal é 1 Cartão Pré-Pago de R$ 1.000,00 sem função saque e/ou transferência (além de Prêmio Extra previsto em regulamento para aderente específica). A extração da Loteria Federal está prevista para 30/12/2026 e a apuração para 04/01/2027 às 18h00, com divulgação no portal oficial após confirmação do contemplado.'
     },
     {
-      question: 'Posso acumular compras menores para atingir o valor mínimo?',
+      question: 'Empresas ainda podem contratar campanhas coletivas ou exclusivas?',
       answer:
-        'Conforme a estrutura prevista no briefing da campanha, o critério de elegibilidade considera compra única por comprovante fiscal, e eventuais saldos excedentes não se acumulam para compras seguintes. Consulte sempre as condições finais aprovadas do estabelecimento e da campanha.'
-    },
-    {
-      question: 'O consumidor pode participar comprando em mais de uma loja?',
-      answer:
-        'Sim. A estrutura prevista permite a participação em diferentes estabelecimentos integrantes do Natal Premiado, respeitando os critérios de elegibilidade e os limites por CPF aplicáveis a cada loja participante conforme o regulamento oficial.'
-    },
-    {
-      question: 'Onde encontro o regulamento oficial e a identificação de autorização?',
-      answer:
-        'O regulamento definitivo e os dados de homologação/autorização (SPA) serão publicados antes da abertura da participação dos consumidores. Até a conclusão dessa validação documental, os valores, datas e descritivos permanecem identificados como condições preliminares.'
+        'A adesão de empresas para a edição Natal Premiado 2026 já foi encerrada com 14 aderentes. Lojistas, redes e marcas podem solicitar proposta para próximas campanhas coletivas ou projetos exclusivos sob medida pelo formulário comercial.'
     }
   ],
 
@@ -429,7 +371,7 @@ export const SITE_CONFIG = {
       outputFile: 'termos-de-uso/index.html',
       title: 'Termos de Uso do Site Institucional | PromoClicks',
       description:
-        'Estrutura dos Termos de Uso do site da PromoClicks: finalidade do portal, propriedade intelectual da marca e caráter preliminar das informações de campanhas.',
+        'Consulte o resumo institucional dos Termos de Uso do site da PromoClicks: finalidade do portal, propriedade intelectual da marca e acesso aos regulamentos oficiais.',
       robots: 'noindex, follow',
       h1: 'Termos e Condições de Uso do Site Institucional.',
       searchIntent: 'Institucional / Governança Legal',
@@ -445,7 +387,7 @@ export const SITE_CONFIG = {
       outputFile: 'regulamento/index.html',
       title: 'Regulamento e Condições Oficiais — Natal Premiado 2026 | PromoClicks',
       description:
-        'Acompanhe o status de validação documental e o quadro de condições preliminares do regulamento da campanha Natal Premiado 2026.',
+        'Consulte o Certificado de Autorização SPA/MF nº 04.054723/2026, datas oficiais e acesso ao regulamento completo da campanha Natal Premiado 2026.',
       robots: 'noindex, follow',
       h1: 'Regulamento da Campanha e Transparência Documental.',
       searchIntent: 'Operacional e Regulatória (Consulta do status do regulamento da campanha)',

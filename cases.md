@@ -1,13 +1,8 @@
-# Cases de Sucesso e Resultados | PromoClicks
+# Cases e Resultados de Campanhas Promocionais | PromoClicks
 
-Grandes marcas confiam na tecnologia e na operação da PromoClicks para acelerar suas campanhas promocionais:
-- L'Oréal
-- Sococo
-- TCL
-- Sicoob
-- Drogal
-- Grupo Mateus
-- Minaspetro
-- Instituto Galo
+Operações conduzidas pela PromoClicks com métricas separadas entre alcance e cadastro:
+- **Urbano Alimentos**: 180 mil usuários únicos no ambiente digital e 91 mil cadastros em janela de 3 meses.
+- **Ultrafarma**: 163 mil acessos e 101 mil clientes cadastrados em janela de 3 meses, com roleta digital interativa.
+- **SIG Combibloc**: Rastreamento unitário ponta a ponta da cadeia de produção em ação promocional.
 
-Resultados comprovados em captação de clientes, validação de notas fiscais em segundos e crescimento expressivo de vendas.
+Outras marcas atendidas: L'Oréal Paris, Seara, Broto Legal, Quatá Alimentos, TCL, Sococo, Sicoob, Instituto Galo e Nissin Foods.

@@ -26,10 +26,10 @@ export function getOrganizationSchema() {
       height: 173
     },
     description:
-      'Empresa capacitada e habilitada para realizar promoções comerciais legalizadas completas com relação custo/benefício imperdível para empresas de diversos portes e segmentos.',
+      'Empresa especializada em promoções comerciais regulamentadas perante a SPA/MF para empresas e redes de diversos portes e segmentos.',
     knowsAbout: [
       'Marketing Promocional',
-      'Promoções Comerciais Regulamentadas com Excelente Custo-Benefício',
+      'Promoções Comerciais Regulamentadas',
       'Regulamentação SPA/MF e Lei 5.768/71',
       'Campanhas Promocionais Coletivas e Exclusivas',
       'Sorteios Eletrônicos pela Loteria Federal',
@@ -208,15 +208,24 @@ export function generateJsonLdForRoute(routeKey) {
       hasPart: [
         {
           '@type': 'CreativeWork',
-          name: 'Referência de Briefing: Promoção Urbano Alimentos (Janela de 3 meses)',
+          name: 'Case Urbano Alimentos (Janela de 3 meses)',
+          url: `${SITE_CONFIG.baseUrl}/cases/`,
           description:
-            'Registro histórico informado em briefing: 180 mil usuários únicos no site e 91 mil cadastros em três meses.'
+            'Operação promocional nacional com 180 mil usuários únicos no ambiente digital e 91 mil cadastros concluídos em janela de 3 meses.'
         },
         {
           '@type': 'CreativeWork',
-          name: 'Referência de Briefing: Promoção Ultraprêmio (Janela de 3 meses)',
+          name: 'Case Ultrafarma (Janela de 3 meses)',
+          url: `${SITE_CONFIG.baseUrl}/cases/`,
           description:
-            'Registro histórico informado em briefing: 163 mil acessos e 101 mil clientes cadastrados em três meses.'
+            'Ação promocional gamificada no varejo farmacêutico com 163 mil acessos ao ambiente da campanha e 101 mil clientes cadastrados em janela de 3 meses.'
+        },
+        {
+          '@type': 'CreativeWork',
+          name: 'Case SIG Combibloc (Rastreamento Unitário)',
+          url: `${SITE_CONFIG.baseUrl}/cases/`,
+          description:
+            'Integração promocional com rastreamento ponta a ponta de embalagens longa vida e coleta de dados de participação.'
         }
       ]
     });

@@ -1,2 +1,2 @@
 # Política de Privacidade | PromoClicks
-A PromoClicks respeita a privacidade de seus usuários e cumpre rigorosamente as normas da Lei Geral de Proteção de Dados (LGPD - Lei nº 13.709/2018). Os dados coletados são utilizados exclusivamente para operacionalização e auditoria das campanhas promocionais.
+A PromoClicks cumpre as diretrizes da Lei Geral de Proteção de Dados (LGPD - Lei nº 13.709/2018), separando o atendimento comercial B2B da coleta de dados de participantes de campanhas autorizadas.

@@ -3,7 +3,7 @@
     "name": "PromoClicks MCP Server",
     "version": "1.0.0"
   },
-  "description": "Servidor MCP oficial da PromoClicks para descoberta de ferramentas de marketing promocional, conformidade legal SPA/MF e simulação de planos comerciais.",
+  "description": "Servidor MCP oficial da PromoClicks para consulta de informações institucionais, conformidade legal SPA/MF e preparo de solicitações comerciais.",
   "url": "https://promoclicks.com.br/mcp",
   "transport": {
     "type": "streamable-http"

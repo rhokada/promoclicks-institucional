@@ -3,7 +3,7 @@
   "info": {
     "title": "PromoClicks Public API",
     "version": "1.0.0",
-    "description": "API pública e interfaces para agentes de IA da PromoClicks (Campanhas Comerciais, Natal Premiado 2026 e Briefings)."
+    "description": "Interfaces e documentação para agentes sobre campanhas regulamentadas da PromoClicks (incluindo Natal Premiado 2026, Certificado de Autorização SPA/MF nº 04.054723/2026)."
   },
   "servers": [
     {
@@ -14,10 +14,10 @@
   "paths": {
     "/api/health": {
       "get": {
-        "summary": "Verificação de integridade e status da API",
+        "summary": "Verificação de integridade e status",
         "responses": {
           "200": {
-            "description": "Status operacional da infraestrutura",
+            "description": "Status operacional",
             "content": {
               "application/json": {
                 "schema": {
@@ -42,34 +42,40 @@
         }
       }
     },
-    "/api/v1/natal-premiado/planos": {
+    "/api/v1/natal-premiado/status": {
       "get": {
-        "summary": "Lista os planos de adesão do Natal Premiado 2026",
+        "summary": "Retorna os parâmetros oficiais do Natal Premiado 2026 (SPA/MF nº 04.054723/2026)",
         "responses": {
           "200": {
-            "description": "Lista completa dos planos para lojistas",
+            "description": "Dados oficiais da campanha",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "array",
-                  "items": {
-                    "type": "object",
-                    "properties": {
-                      "id": {
-                        "type": "string"
-                      },
-                      "nome": {
-                        "type": "string"
-                      },
-                      "preco": {
-                        "type": "string"
-                      },
-                      "limiteNumerosCPF": {
-                        "type": "string"
-                      },
-                      "destaque": {
-                        "type": "boolean"
-                      }
+                  "type": "object",
+                  "properties": {
+                    "nome": {
+                      "type": "string"
+                    },
+                    "certificado": {
+                      "type": "string"
+                    },
+                    "empresasAderentes": {
+                      "type": "number"
+                    },
+                    "adesaoEmpresas": {
+                      "type": "string"
+                    },
+                    "vigencia": {
+                      "type": "string"
+                    },
+                    "comprasECadastro": {
+                      "type": "string"
+                    },
+                    "premioPrincipal": {
+                      "type": "string"
+                    },
+                    "regulamentoUrl": {
+                      "type": "string"
                     }
                   }
                 }
@@ -81,7 +87,7 @@
     },
     "/api/v1/propostas": {
       "post": {
-        "summary": "Submete briefing ou interesse em campanha promocional",
+        "summary": "Prepara briefing ou interesse em futuras campanhas promocionais",
         "requestBody": {
           "required": true,
           "content": {
@@ -124,9 +130,6 @@
                   "cidade": {
                     "type": "string"
                   },
-                  "plano": {
-                    "type": "string"
-                  },
                   "mensagem": {
                     "type": "string"
                   }
@@ -137,7 +140,7 @@
         },
         "responses": {
           "200": {
-            "description": "Briefing registrado com sucesso",
+            "description": "Briefing estruturado com sucesso",
             "content": {
               "application/json": {
                 "schema": {

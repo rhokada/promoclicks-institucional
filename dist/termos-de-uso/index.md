@@ -1,2 +1,2 @@
 # Termos de Uso | PromoClicks
-Diretrizes e termos para navegação institucional e utilização das plataformas tecnológicas de campanhas promocionais geridas pela PromoClicks.
+Regras de utilização do portal institucional da PromoClicks (BIG DATA HELIX TECNOLOGIA LTDA, CNPJ 26.702.873/0001-30) e encaminhamento aos regulamentos oficiais publicados de cada promoção.

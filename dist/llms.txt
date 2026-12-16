@@ -1,18 +1,24 @@
 # PromoClicks
 
-> Estratégia, tecnologia e operação completa de campanhas promocionais e sorteios comerciais regulamentados perante a SPA/Ministério da Fazenda (Lei Federal nº 5.768/71).
+> Estratégia, tecnologia e operação de campanhas promocionais e sorteios comerciais regulamentados perante a SPA/Ministério da Fazenda (Lei Federal nº 5.768/71).
 
-## Documentação e Recursos para Agentes
+## Páginas Institucionais e Operacionais
 - [Visão Geral e Serviços](https://promoclicks.com.br/servicos/)
 - [Campanhas Coletivas](https://promoclicks.com.br/servicos/campanhas-coletivas/)
-- [Campanhas Exclusivas para Marcas](https://promoclicks.com.br/servicos/campanhas-exclusivas/)
+- [Campanhas Exclusivas para Marcas e Indústrias](https://promoclicks.com.br/servicos/campanhas-exclusivas/)
 - [Inteligência de Dados e Compliance SPA](https://promoclicks.com.br/servicos/inteligencia-de-dados/)
-- [Natal Premiado 2026 - Guia Completo e Planos](https://promoclicks.com.br/natal-premiado/)
-- [Jornada de Participação (Lojista e Consumidor)](https://promoclicks.com.br/participe/)
-- [Cases de Sucesso e Big Numbers](https://promoclicks.com.br/cases/)
+- [Natal Premiado 2026 (Certificado de Autorização SPA/MF nº 04.054723/2026)](https://promoclicks.com.br/natal-premiado/)
+- [Como Participar (Consumidores e Empresas)](https://promoclicks.com.br/participe/)
+- [Cases e Resultados](https://promoclicks.com.br/cases/)
 - [Sobre a PromoClicks e Liderança](https://promoclicks.com.br/quem-somos/)
-- [Roberto Okada — Fundador, CEO e Autor](https://promoclicks.com.br/blog/autor/roberto-okada/)
-- [Contato Comercial e Briefing](https://promoclicks.com.br/contato/)
+- [Roberto Okada — Fundador e CEO](https://promoclicks.com.br/blog/autor/roberto-okada/)
+- [Contato Comercial e Suporte](https://promoclicks.com.br/contato/)
+
+## Portal Oficial da Campanha Natal Premiado 2026
+- [Portal Oficial](https://natalpremiado.promoclicks.com.br)
+- [Cadastro de Participantes](https://natalpremiado.promoclicks.com.br/novo-cadastro)
+- [Regulamento Oficial (04.054723/2026)](https://natalpremiado.promoclicks.com.br/regulamento)
+- [Suporte ao Consumidor](https://natalpremiado.promoclicks.com.br/contato)
 
 ## Catálogos e Descoberta de Agentes (AI Ready)
 - [API Catalog (RFC 9727)](https://promoclicks.com.br/.well-known/api-catalog)

@@ -301,7 +301,7 @@ export const BLOG_POSTS = [
         <p>A Campanha Coletiva opera sob o princípio da economia de escala compartilhada: múltiplos estabelecimentos comerciais (como lojas de rua, franquias de shopping, cafeterias, farmácias e supermercados regionais) congregam-se sob uma <strong>mesma estrutura promocional e fundo de premiação unificado</strong>.</p>
         
         <h3>1.1. Economia Compartilhada de Premiação: Atratividade de Prêmios Maiores no Varejo Local</h3>
-        <p>Um comércio de bairro dificilmente teria orçamento para sortear individualmente um automóvel zero quilômetro ou grandes somas em prêmios. No modelo coletivo da PromoClicks, cada lojista adquire uma cota de adesão acessível (com planos a partir de R$ 399 no Natal Premiado), viabilizando uma premiação robusta que desperta alto engajamento no consumidor.</p>
+        <p>Um comércio de bairro dificilmente teria orçamento para financiar sozinho premiação, taxas e auditoria regulatória. No modelo coletivo da PromoClicks, os custos legais e operacionais são rateados entre as empresas participantes com investimento inferior ao valor da premiação.</p>
 
         <h3>1.2. Ativação Ágil no PDV com QR Code de Balcão e Zero Fricção de TI</h3>
         <p>O lojista participante não precisa contratar desenvolvedores, servidores nem integrar APIs ao seu caixa. O estabelecimento recebe kits de merchandising com seu QR Code exclusivo de balcão e uma página própria no portal da campanha, permitindo início operacional imediato.</p>
@@ -341,7 +341,7 @@ export const BLOG_POSTS = [
             <tbody>
               <tr>
                 <td><strong>Investimento Inicial</strong></td>
-                <td>Acessível por cota (a partir de R$ 399)</td>
+                <td>Custo rateado entre participantes</td>
                 <td>Orçamento corporativo dedicado</td>
               </tr>
               <tr>
@@ -496,7 +496,7 @@ export const BLOG_POSTS = [
     path: '/blog/como-lojistas-lucram-no-natal-premiado/',
     outputFile: 'blog/como-lojistas-lucram-no-natal-premiado/index.html',
     title: 'Natal Premiado: Estratégias para Lojistas Lucrarem Mais | PromoClicks',
-    description: 'Aprenda como pequenos e médios varejistas utilizam os planos do Natal Premiado para competir com grandes magazines e atrair fluxo qualificado de compras.',
+    description: 'Aprenda como pequenos e médios varejistas utilizam campanhas coletivas como o Natal Premiado para atrair fluxo qualificado de compras com custos rateados.',
     category: 'Varejo & Sazonalidade',
     categorySlug: 'varejo',
     publishedAt: '2026-10-19',
@@ -516,12 +516,12 @@ export const BLOG_POSTS = [
     },
     h1: 'Natal Premiado 2026: Estratégias Táticas para Lojistas Multiplicarem Vendas no Fim de Ano.',
     lead: 'O mês de dezembro concentra o ápice do faturamento do varejo brasileiro. Saiba como pequenos e médios comércios utilizam a força de um consórcio promocional para disputar os recursos do 13º salário e atrair clientes.',
-    excerpt: 'Guia tático de ativação no ponto de venda: escolha de planos Bronze, Prata, Ouro e Diamante, engajamento da equipe de vendas e atração de fluxo concorrencial.',
+    excerpt: 'Guia tático de ativação no ponto de venda: mecânica compartilhada, engajamento da equipe de vendas e atração de fluxo com QR Code exclusivo.',
     keywords: [
       'Natal Premiado 2026 lojistas',
       'estratégia vendas fim de ano varejo',
       'campanha coletiva natal varejo',
-      'planos Natal Premiado PromoClicks',
+      'campanhas coletivas PromoClicks',
       'como vender mais no natal comércio de bairro',
       'Câmara de Dirigentes Lojistas CDL promoções',
       'atrair clientes no décimo terceiro salário'
@@ -541,91 +541,40 @@ export const BLOG_POSTS = [
         <h3>1.2. Premiação de Alto Valor Financiada Coletivamente com Investimento Acessível por Loja</h3>
         <p>A força combinada das cotas de centenas de lojistas participantes financia uma premiação relevante com custo unitário extremamente baixo para cada comércio associado.</p>
 
-        <h2>2. Análise Técnica dos Planos de Adesão para Lojistas: Bronze, Prata, Ouro e Diamante</h2>
-        <p>A adesão comercial da PromoClicks foi calibrada em quatro planos de investimento único, dimensionados pelo teto máximo de números da sorte que cada CPF de consumidor pode registrar exclusivamente no seu estabelecimento:</p>
-
-        <h3>2.1. Plano Bronze: Solução Otimizada para Lojas de Conveniência, Cafeterias e Quiosques</h3>
-        <p>Com cota acessível prevista de <strong>R$ 399</strong> e limite de até 03 números por CPF, é recomendado para estabelecimentos de giro rápido e tickets unitários menores.</p>
-
-        <h3>2.2. Plano Prata: Indicado para Boutiques de Vestuário, Calçados e Lojas de Presentes</h3>
-        <p>Com cota de <strong>R$ 549</strong> e limite de até 06 números por CPF, atende o perfil médio de lojas de moda, óticas e papelarias.</p>
-
-        <h3>2.3. Plano Ouro: Equilíbrio Perfeito para Farmácias, Supermercados e Perfumarias</h3>
-        <p>Com cota de <strong>R$ 699</strong> e limite de até 10 números por CPF, é o plano mais contratado por varejistas com alto volume de compras recorrentes.</p>
-
-        <h3>2.4. Plano Diamante: Maior Teto por CPF para Móveis, Eletros, Joalherias e Construção</h3>
-        <p>Com cota de <strong>R$ 899</strong> e teto de até 20 números por CPF, é indicado para estabelecimentos de ticket médio elevado, onde o cliente realiza compras de valor substancial e merece maior bonificação promocional.</p>
-
-        <div class="table-wrapper">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th scope="col">Plano Comercial</th>
-                <th scope="col">Investimento Previsto</th>
-                <th scope="col">Teto por CPF no Estabelecimento</th>
-                <th scope="col">Perfil de Estabelecimento</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Bronze</strong></td>
-                <td>R$ 399 (cota única)</td>
-                <td>Até 03 números da sorte</td>
-                <td>Conveniências, quiosques, lanchonetes e cafeterias.</td>
-              </tr>
-              <tr>
-                <td><strong>Prata</strong></td>
-                <td>R$ 549 (cota única)</td>
-                <td>Até 06 números da sorte</td>
-                <td>Moda, calçados, óticas, papelarias e cosméticos.</td>
-              </tr>
-              <tr>
-                <td><strong>Ouro (Destaque)</strong></td>
-                <td>R$ 699 (cota única)</td>
-                <td>Até 10 números da sorte</td>
-                <td>Supermercados, drogarias, perfumarias e bazar.</td>
-              </tr>
-              <tr>
-                <td><strong>Diamante</strong></td>
-                <td>R$ 899 (cota única)</td>
-                <td>Até 20 números da sorte</td>
-                <td>Móveis, eletrônicos, joalherias e home centers.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        <h2>2. Estrutura Compartilhada no Natal Premiado 2026 (SPA/MF nº 04.054723/2026)</h2>
+        <p>Na edição 2026 do Natal Premiado, 14 empresas aderiram à campanha coletiva com mecânica simples para o consumidor: a cada <strong>R$ 50,00 em compras</strong> nas lojas participantes, o cliente recebe 1 número da sorte (observando o teto por CPF de cada aderente definido no regulamento oficial) para concorrer ao Cartão Pré-Pago de <strong>R$ 1.000,00</strong> (sem função saque ou transferência).</p>
 
         <h2>3. Playbook de Execução no PDV: 4 Passos para Maximizar Conversões de Comprovantes Fiscais</h2>
         <p>O sucesso de uma loja no Natal Premiado depende da consistência de execução no chão de loja durante o mês de dezembro:</p>
 
         <h3>3.1. Treinamento da Equipe de Vendas e Operadores de Caixa no Momento da Compra</h3>
-        <p>O operador de caixa deve ser instruído a orientar o consumidor ativamente: <em>"Guarde seu cupom fiscal! Nossa loja participa oficialmente do Natal Premiado. Basta apontar o celular para o nosso QR Code no balcão e registrar sua compra para concorrer aos prêmios!"</em></p>
+        <p>O operador de caixa deve ser instruído a orientar o consumidor ativamente: <em>"Guarde seu cupom fiscal! Nossa loja participa oficialmente do Natal Premiado. Basta apontar o celular para o nosso QR Code no balcão e registrar sua compra para concorrer!"</em></p>
 
         <h3>3.2. Merchandising Visual: Posicionamento Estratégico do QR Code na Altura dos Olhos</h3>
         <p>O display de mesa com o QR Code individual da loja deve ficar posicionado exatamente no local onde o consumidor aguarda a transação da maquininha de cartão.</p>
 
         <h3>3.3. Ativação Multicanal no WhatsApp da Loja, Instagram e Vitrine Física</h3>
-        <p>Avisar sua base de contatos pelo WhatsApp e destacar a adesão à campanha na vitrine física converte indecisos que ainda estão cotando presentes.</p>
+        <p>Avisar sua base de contatos e destacar a adesão à campanha na vitrine física converte indecisos que ainda estão cotando presentes.</p>
 
         <h3>3.4. Monitoramento em Tempo Real de Cupons Cadastrados no Painel do Lojista</h3>
         <p>Acompanhar as métricas diárias de cadastros no painel exclusivo fornecido pela PromoClicks para motivar os atendentes e identificar picos de movimentação.</p>
 
-        <h2>4. Cronograma Oficial, Prazos de Homologação SPA/MF e Janela de Adesão 2026</h2>
-        <p>Em estrito cumprimento aos prazos regulatórios perante os órgãos de controle governamental, o cronograma operacional do Natal Premiado 2026 é rigoroso:</p>
+        <h2>4. Cronograma Oficial SPA/MF do Natal Premiado 2026</h2>
+        <p>Em cumprimento às exigências da Secretaria de Prêmios e Apostas do Ministério da Fazenda (SPA/MF), o cronograma da edição 2026 segue os marcos do regulamento oficial:</p>
 
-        <h3>4.1. Encerramento da Janela de Inscrição de Lojistas em 22 de Novembro de 2026</h3>
-        <p>Após essa data, o quadro de participantes é fechado para a geração final dos materiais digitais e impressos, não sendo permitidas novas adesões tardias.</p>
+        <h3>4.1. Vigência, Compras Elegíveis (01 a 25/12/2026) e Adesão B2B Encerrada</h3>
+        <p>A relação das 14 empresas aderentes da edição 2026 encontra-se encerrada e registrada no regulamento oficial. Compras e cadastros de consumidores acontecem de 1º a 25 de dezembro de 2026 (até às 23h59, horário de Brasília).</p>
 
-        <h3>4.2. Período de Compras Válidas de 1º a 25 de Dezembro e Extração da Loteria Federal</h3>
-        <p>As notas fiscais válidas para geração de números da sorte devem corresponder a compras efetuadas entre 1º e 25 de dezembro de 2026, com apuração baseada na extração da Loteria Federal prevista no regulamento.</p>
+        <h3>4.2. Extração da Loteria Federal (30/12/2026) e Apuração (04/01/2027)</h3>
+        <p>As notas fiscais e comprovantes válidos concorrem com base na extração da Loteria Federal de 30/12/2026, com apuração oficial marcada para 04/01/2027 às 18h00.</p>
 
-        <h2>5. Garanta a Cota Exclusiva da Sua Loja no Natal Premiado PromoClicks</h2>
-        <p>As cotas de participação por região e segmento são limitadas para garantir exclusividade competitiva aos lojistas pioneiros da praça.</p>
+        <h2>5. Planeje a Participação da Sua Empresa nos Próximos Ciclos PromoClicks</h2>
+        <p>Quer estruturar uma próxima campanha coletiva ou exclusiva sob medida para a sua empresa ou rede?</p>
 
         <div class="article-cta-box">
-          <h3>Garanta a participação da sua loja no Natal 2026</h3>
-          <p>Converse com nossos consultores para selecionar o melhor plano para o porte e fluxo da sua empresa.</p>
-          <a href="/natal-premiado/#planos" class="btn btn--primary">Conhecer Planos e Solicitar Adesão <span aria-hidden="true">→</span></a>
+          <h3>Quer levar uma campanha regulamentada para sua empresa?</h3>
+          <p>Converse com nossa equipe comercial para estruturar o próximo ciclo coletivo ou uma ação exclusiva.</p>
+          <a href="/natal-premiado/" class="btn btn--primary">Conhecer o Natal Premiado 2026 <span aria-hidden="true">→</span></a>
         </div>
       </section>
     `

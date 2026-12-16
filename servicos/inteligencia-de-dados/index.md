@@ -1,9 +1,9 @@
-# Inteligência de Dados Aplicada ao Varejo | PromoClicks
+# Inteligência de Dados e Validação de Cupons Fiscais | PromoClicks
 
-> Transforme a participação em campanhas promocionais em um ativo estratégico de inteligência de clientes e recompra.
+> Separação metodológica clara entre acessos/usuários únicos, cadastros LGPD e comprovantes fiscais válidos.
 
-### Recursos Tecnológicos
-- Leitura e validação instantânea de cupom fiscal via QR Code NFC-e / SAT.
-- Mecanismo antifraude inteligente (checagem de duplicidade e horários).
-- Tratamento e armazenamento seguro de dados pessoais conforme a LGPD.
-- Relatórios com perfil dos consumidores, ticket médio e produtos com maior giro.
+### Recursos
+- Captura e validação de NFC-e, SAT, CF-e e comprovantes elegíveis.
+- Prevenção à duplicidade e checagem antifraude.
+- Tratamento de dados em conformidade com a LGPD (Lei nº 13.709/2018).
+- Indicadores de participação para recompra e retenção.

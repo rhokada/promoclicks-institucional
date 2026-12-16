@@ -11,9 +11,9 @@
       "type": "application/json",
       "url": "https://promoclicks.com.br/api/openapi.json",
       "representativeQueries": [
-        "como autorizar sorteio promocional na SPA Ministério da Fazenda",
-        "quanto custa participar do Natal Premiado 2026 para lojistas",
-        "planejar campanha promocional coletiva ou exclusiva"
+        "como funciona o certificado SPA/MF de uma promoção comercial",
+        "quais as datas e regulamento oficial do Natal Premiado 2026",
+        "como planejar uma campanha promocional coletiva ou exclusiva"
       ]
     },
     {
@@ -23,7 +23,7 @@
       "url": "https://promoclicks.com.br/.well-known/mcp/server-card.json",
       "representativeQueries": [
         "conectar ao MCP server da PromoClicks",
-        "consultar ferramentas de marketing promocional e planos"
+        "consultar dados oficiais das campanhas da PromoClicks"
       ]
     },
     {
@@ -33,7 +33,7 @@
       "url": "https://promoclicks.com.br/.well-known/agent-skills/index.json",
       "representativeQueries": [
         "quais skills de IA estão disponíveis no site da PromoClicks",
-        "como agentes autônomos podem solicitar adesão de lojas"
+        "como estruturar solicitação de proposta comercial na PromoClicks"
       ]
     }
   ]

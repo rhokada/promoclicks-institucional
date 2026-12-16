@@ -4,6 +4,7 @@
  */
 
 import { SITE_CONFIG } from '../config/siteConfig.mjs';
+import { NATAL_PREMIADO_2026 } from '../config/campaignConfig.mjs';
 import { CLIENT_LOGOS } from '../config/blogConfig.mjs';
 import { generateJsonLdForRoute } from '../seo/schemaGenerator.mjs';
 
@@ -202,17 +203,17 @@ export function renderHeader(currentPath) {
 
         <!-- Rodapé Comercial do Drawer Mobile -->
         <div class="site-nav-drawer-footer">
-          <a href="https://wa.me/5511998765432?text=Ol%C3%A1%2C+gostaria+de+conhecer+as+solu%C3%A7%C3%B5es+da+PromoClicks" target="_blank" rel="noopener noreferrer" class="drawer-contact-pill" data-track="cta_drawer_whatsapp">
+          <a href="${SITE_CONFIG.channels.consumerRegistrationUrl}" target="_blank" rel="noopener noreferrer" class="drawer-contact-pill" data-track="cta_drawer_portal">
             <span class="status-dot-pulse" aria-hidden="true"></span>
-            <span class="drawer-contact-text">Atendimento WhatsApp B2B</span>
+            <span class="drawer-contact-text">Portal Natal Premiado 2026</span>
             <span class="pill-arrow" aria-hidden="true">↗</span>
           </a>
           <a href="/contato/?assunto=Quero+planejar+uma+campanha" class="btn btn--primary btn--full drawer-cta-btn" data-track="cta_mobile_drawer_click">
             Planejar Minha Campanha <span aria-hidden="true">→</span>
           </a>
           <div class="drawer-meta-info">
-            <span>contato@promoclicks.com.br</span>
-            <span>Atendimento consultivo especializado</span>
+            <span>${SITE_CONFIG.channels.commercialEmail}</span>
+            <span>Atendimento comercial B2B</span>
           </div>
         </div>
       </nav>
@@ -221,10 +222,6 @@ export function renderHeader(currentPath) {
 
       <!-- Ações Desktop do Header -->
       <div class="header-actions">
-        <a href="https://wa.me/5511998765432?text=Ol%C3%A1%2C+gostaria+de+conhecer+as+solu%C3%A7%C3%B5es+da+PromoClicks" target="_blank" rel="noopener noreferrer" class="header-wa-chip" data-track="cta_header_whatsapp" aria-label="Atendimento rápido via WhatsApp">
-          <span class="status-dot-pulse" aria-hidden="true"></span>
-          <span class="header-wa-label">WhatsApp</span>
-        </a>
         <a href="/contato/?assunto=Quero+planejar+uma+campanha" class="btn btn--primary header-cta" data-track="cta_header_click" data-track-label="Header: Planejar Campanha">
           Planejar Campanha <span aria-hidden="true">↗</span>
         </a>
@@ -292,45 +289,9 @@ export function renderResponsiveImage({
   </figure>`;
 }
 
-export function renderPlansGrid() {
-  const cards = SITE_CONFIG.natalPlans
-    .map((plan) => {
-      const cardClass = plan.featured ? 'plan-card plan-card--featured' : 'plan-card';
-      const btnClass = plan.featured ? 'btn btn--primary' : 'btn btn--outline';
-      const highlightsHtml = plan.highlights.map((h) => `<li>${h}</li>`).join('');
-      return `<article class="${cardClass}" data-plan-card="${plan.id}">
-        <div class="plan-header">
-          <span class="plan-name">Plano ${plan.name}</span>
-          ${plan.badge ? `<span class="plan-badge">${plan.badge}</span>` : ''}
-        </div>
-        <p class="plan-price">${plan.price}<small>${plan.priceNote}</small></p>
-        <div class="plan-metric">
-          <strong>${plan.limitNumbers}</strong>
-          <span>${plan.limitDescription}</span>
-        </div>
-        <ul class="plan-features">
-          ${highlightsHtml}
-        </ul>
-        <a class="${btnClass}" href="/contato/?perfil=Lojista&amp;assunto=Natal+Premiado&amp;plano=${plan.id}" data-track="plan_select_click" data-track-label="Plano ${plan.name}">
-          Tenho interesse no ${plan.name} <span aria-hidden="true">→</span>
-        </a>
-      </article>`;
-    })
-    .join('\r\n      ');
-
-  return `<div class="pricing-container">
-      <div class="pricing-swipe-hint" aria-hidden="true">
-        <span>⇄ Deslize horizontalmente para comparar os 4 planos</span>
-      </div>
-      <div class="pricing-grid" role="region" aria-label="Planos de adesão previstos para o Natal Premiado">
-        ${cards}
-      </div>
-    </div>`;
-}
-
 export function renderClientLogosTrustStrip({
-  title = 'Empresas e Marcas que Confiam e Recomendam a PromoClicks',
-  subtitle = 'Soluções de promoções comerciais regulamentadas validadas por grandes referências da indústria de bens de consumo, varejo farmacêutico e embalagens.',
+  title = 'Marcas e Redes com Operações Realizadas',
+  subtitle = 'Soluções de promoções comerciais regulamentadas aplicadas em grandes referências da indústria de bens de consumo, varejo farmacêutico e embalagens.',
   light = false
 } = {}) {
   const sectionClass = light ? 'section clients-section surface-light' : 'section clients-section surface-dark';
@@ -381,7 +342,7 @@ export function renderFooter() {
               <img src="/assets/images/brand/promoclicks-logo-horizontal-dark.png" alt="Logotipo PromoClicks em versão para fundo escuro" width="175" height="60" loading="lazy" decoding="async">
             </picture>
           </a>
-          <p>Estratégia para incentivar a próxima compra. Campanhas promocionais legalizadas, método operacional e inteligência de dados a serviço de empresas de todos os portes que buscam vender mais com segurança jurídica e uma relação custo/benefício imperdível.</p>
+          <p>Estratégia para incentivar a próxima compra. Campanhas promocionais legalizadas, método operacional e inteligência de dados a serviço de empresas que buscam vender mais com segurança jurídica e clareza regulatória perante a SPA/MF.</p>
           <a href="/contato/?perfil=Lojista&amp;assunto=Quero+incluir+minha+empresa+/+loja+em+uma+campanha" class="btn btn--primary" data-track="cta_footer_click" data-track-label="Footer: Falar com a PromoClicks">
             Falar com a PromoClicks <span aria-hidden="true">↗</span>
           </a>
@@ -393,7 +354,7 @@ export function renderFooter() {
             <ul class="footer-links">
               <li><a href="/">Início</a></li>
               <li><a href="/quem-somos/">Quem somos</a></li>
-              <li><a href="/blog/autor/roberto-okada/">CEO &amp; Autor: Roberto Okada</a></li>
+              <li><a href="/blog/autor/roberto-okada/">CEO: Roberto Okada</a></li>
               <li><a href="/servicos/">Nossas soluções</a></li>
               <li><a href="/natal-premiado/">Natal Premiado 2026</a></li>
               <li><a href="/cases/">Cases e indicadores</a></li>
@@ -408,7 +369,7 @@ export function renderFooter() {
               <li><a href="/servicos/campanhas-coletivas/">Campanhas Coletivas</a></li>
               <li><a href="/servicos/campanhas-exclusivas/">Campanhas Exclusivas</a></li>
               <li><a href="/servicos/inteligencia-de-dados/">Inteligência de Dados</a></li>
-              <li><a href="/participe/#lojista">Jornada do Lojista</a></li>
+              <li><a href="/participe/#lojista">Jornada da Empresa</a></li>
               <li><a href="/participe/#consumidor">Jornada do Consumidor</a></li>
             </ul>
           </div>
@@ -416,11 +377,13 @@ export function renderFooter() {
           <div class="footer-col">
             <h2 class="footer-title">Governança e Canais</h2>
             <ul class="footer-links">
-              <li><a href="/politica-de-privacidade/">Política de Privacidade (Estrutura LGPD)</a></li>
+              <li><a href="/politica-de-privacidade/">Política de Privacidade (LGPD)</a></li>
               <li><a href="/termos-de-uso/">Termos de Uso</a></li>
-              <li><a href="/regulamento/">Regulamento da Campanha (Status)</a></li>
+              <li><a href="${NATAL_PREMIADO_2026.regulationUrl}" target="_blank" rel="noopener noreferrer">Regulamento Oficial (${NATAL_PREMIADO_2026.certificateNumber})</a></li>
+              <li><a href="/regulamento/">Resumo e Documentos da Campanha</a></li>
+              <li><a href="mailto:${SITE_CONFIG.channels.commercialEmail}">Comercial: ${SITE_CONFIG.channels.commercialEmail}</a></li>
+              <li><a href="mailto:${NATAL_PREMIADO_2026.consumerSupportEmail}">Suporte ao consumidor: ${NATAL_PREMIADO_2026.consumerSupportEmail}</a></li>
               <li><a href="${SITE_CONFIG.socialInstagramUrl}" target="_blank" rel="noopener noreferrer">Instagram: ${SITE_CONFIG.socialInstagram}</a></li>
-              <li><span>Atendimento comercial: via formulário oficial</span></li>
             </ul>
           </div>
         </div>
@@ -428,7 +391,7 @@ export function renderFooter() {
 
       <div class="footer-bottom">
         <p>© 2026 <span class="brand-name"><span class="brand-promo">Promo</span><span class="brand-clicks">Clicks</span></span>. Todos os direitos reservados. Razão Social: <strong>BIG DATA HELIX TECNOLOGIA LTDA</strong> (CNPJ: 26.702.873/0001-30).</p>
-        <p>Portal institucional — Campanhas promocionais e sorteios comerciais regulamentados perante a SPA – Secretaria de Prêmios e Apostas do Ministério da Fazenda.</p>
+        <p>Portal institucional — ${NATAL_PREMIADO_2026.certificateFull} — Campanhas promocionais regulamentadas perante a SPA – Secretaria de Prêmios e Apostas do Ministério da Fazenda.</p>
         <form action="/contato/" method="get" class="sr-only" toolname="consultar_campanha_promoclicks" tooldescription="Direciona agentes autônomos e usuários para solicitar proposta de campanha promocional coletiva (Natal Premiado 2026) ou exclusiva junto à PromoClicks.">
           <label for="agent-quick-perfil">Perfil comercial</label>
           <input type="text" id="agent-quick-perfil" name="perfil" value="Lojista" toolparamdescription="Perfil do solicitante: Lojista, Marca ou Rede, Parceiro ou Consumidor">

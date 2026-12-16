@@ -1,2 +1,7 @@
-# Regulamentação e Compliance | PromoClicks
-Todas as operações promocionais da PromoClicks seguem a Lei nº 5.768/1971, o Decreto nº 70.951/1972 e as normas da Secretaria de Prêmios e Apostas do Ministério da Fazenda (SPA/MF).
+# Regulamento e Transparência Documental | PromoClicks
+
+Página institucional de encaminhamento para a documentação oficial do **Natal Premiado 2026** (Certificado de Autorização SPA/MF nº 04.054723/2026):
+- Regulamento oficial: https://natalpremiado.promoclicks.com.br/regulamento
+- PDF oficial: https://natalpremiado.promoclicks.com.br/assets/pdf-regulamento/Regulamento.pdf
+- Cadastro de participantes: https://natalpremiado.promoclicks.com.br/novo-cadastro
+- Suporte ao participante: natalpremiado@promoclicks.com.br (https://natalpremiado.promoclicks.com.br/contato)
