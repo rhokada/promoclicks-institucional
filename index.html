@@ -54,7 +54,7 @@
   <!-- Preload da Imagem LCP (PageSpeed Insights Mobile & Desktop) -->
   <link rel="preload" as="image" href="/assets/images/editorial/hero-varejo-inteligencia-promocional-480w.webp" imagesrcset="/assets/images/editorial/hero-varejo-inteligencia-promocional-480w.webp 480w, /assets/images/editorial/hero-varejo-inteligencia-promocional-800w.webp 800w, /assets/images/editorial/hero-varejo-inteligencia-promocional-1200w.webp 1200w" imagesizes="(max-width: 920px) 100vw, 50vw" fetchpriority="high">
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=3.4">
+  <link rel="stylesheet" href="/assets/css/main.css?v=3.5">
   <!-- Descoberta de Agentes de IA e Catálogos de Recursos (RFC 8288, RFC 9727, ARD & llmstxt.org) -->
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Documentation">
   <link rel="api-catalog" href="/.well-known/api-catalog" type="application/linkset+json">
@@ -205,6 +205,65 @@
   
   <main id="conteudo-principal">
     
+    <!-- Banner Rotativo de Oferta Promocional na Home -->
+    <section class="promo-banner-rotator" aria-roledescription="carousel" aria-label="Ofertas e destaques PromoClicks" data-promo-rotator>
+      <div class="container promo-rotator__shell">
+        <div class="promo-rotator__track">
+          <div class="promo-rotator__slide is-active" data-rotator-slide="0" aria-hidden="false">
+            <span class="promo-rotator__badge">Oferta Especial</span>
+            <div class="promo-rotator__content">
+              <p class="promo-rotator__title">
+                <strong>Experimente a PromoClicks de graça!</strong>
+                <span class="promo-rotator__validity">Válido até Janeiro de 2027</span>
+              </p>
+              <p class="promo-rotator__desc">Teste nossa estrutura de campanhas comerciais legalizadas perante a SPA/MF sem compromisso inicial.</p>
+            </div>
+            <a href="/contato/?perfil=Lojista&amp;assunto=Experimente+Gratis" class="promo-rotator__cta" data-track="banner_rotator_cta_free">
+              Quero experimentar grátis <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <div class="promo-rotator__slide" data-rotator-slide="1" aria-hidden="true">
+            <span class="promo-rotator__badge">Simulador de ROI</span>
+            <div class="promo-rotator__content">
+              <p class="promo-rotator__title">
+                <strong>Projete o retorno da campanha em 24 segmentos do varejo</strong>
+                <span class="promo-rotator__validity">Simulação em tempo real</span>
+              </p>
+              <p class="promo-rotator__desc">Ajuste faturamento, ticket médio e margem diretamente na Home e veja a projeção do seu negócio.</p>
+            </div>
+            <a href="#roi-calculator-app" class="promo-rotator__cta" data-track="banner_rotator_cta_roi">
+              Simular ROI agora <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+
+          <div class="promo-rotator__slide" data-rotator-slide="2" aria-hidden="true">
+            <span class="promo-rotator__badge">12 Cases Reais</span>
+            <div class="promo-rotator__content">
+              <p class="promo-rotator__title">
+                <strong>Páginas individuais dos 12 cases operados pela PromoClicks</strong>
+                <span class="promo-rotator__validity">Varejo, Indústria &amp; Cooperativas</span>
+              </p>
+              <p class="promo-rotator__desc">Explore como Urbano Alimentos, Ultrafarma, SIG, TCL, Sococo, Sicoob e outras marcas estruturam suas campanhas.</p>
+            </div>
+            <a href="/cases/" class="promo-rotator__cta" data-track="banner_rotator_cta_cases">
+              Ver todos os cases <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="promo-rotator__controls">
+          <button type="button" class="promo-rotator__nav-btn" data-rotator-prev aria-label="Oferta anterior">‹</button>
+          <div class="promo-rotator__dots" role="tablist" aria-label="Selecionar destaque do banner">
+            <button type="button" class="promo-rotator__dot is-active" data-rotator-dot="0" aria-label="Exibir oferta 1" aria-current="true"></button>
+            <button type="button" class="promo-rotator__dot" data-rotator-dot="1" aria-label="Exibir oferta 2" aria-current="false"></button>
+            <button type="button" class="promo-rotator__dot" data-rotator-dot="2" aria-label="Exibir oferta 3" aria-current="false"></button>
+          </div>
+          <button type="button" class="promo-rotator__nav-btn" data-rotator-next aria-label="Próxima oferta">›</button>
+        </div>
+      </div>
+    </section>
+
     <!-- Hero Principal Centralizado (Superfície Escura — Governança e Inteligência) -->
     <section class="hero-section hero-section--centered">
       <div class="container hero-centered-stack">
@@ -280,7 +339,7 @@
       </div>
       <div class="clients-grid" role="list" aria-label="Empresas parceiras e clientes da PromoClicks">
         
-    <div class="client-logo-card" role="listitem" data-client="urbano">
+    <a class="client-logo-card client-logo-card--link" href="/cases/urbano-alimentos/" role="listitem" data-client="urbano" aria-label="Ver case Urbano Alimentos — Bens de Consumo & Alimentação">
       <div class="client-logo-img-wrap">
         <picture>
           <source srcset="/assets/images/clients/logo-urbano-v2.webp" type="image/webp">
@@ -296,10 +355,11 @@
       <div class="client-logo-info">
         <strong class="client-logo-name">Urbano Alimentos</strong>
         <span class="client-logo-segment">Bens de Consumo & Alimentação</span>
+        <span class="client-logo-cta">Ver case <span aria-hidden="true">→</span></span>
       </div>
-    </div>
+    </a>
   
-    <div class="client-logo-card" role="listitem" data-client="loreal">
+    <a class="client-logo-card client-logo-card--link" href="/cases/loreal-paris/" role="listitem" data-client="loreal" aria-label="Ver case L'Oréal Paris — Cosméticos & Beleza Global">
       <div class="client-logo-img-wrap">
         <picture>
           <source srcset="/assets/images/clients/logo-loreal-v2.webp" type="image/webp">
@@ -315,10 +375,11 @@
       <div class="client-logo-info">
         <strong class="client-logo-name">L'Oréal Paris</strong>
         <span class="client-logo-segment">Cosméticos & Beleza Global</span>
+        <span class="client-logo-cta">Ver case <span aria-hidden="true">→</span></span>
       </div>
-    </div>
+    </a>
   
-    <div class="client-logo-card" role="listitem" data-client="ultrafarma">
+    <a class="client-logo-card client-logo-card--link" href="/cases/ultrafarma/" role="listitem" data-client="ultrafarma" aria-label="Ver case Ultrafarma — Varejo Farmacêutico & E-commerce">
       <div class="client-logo-img-wrap">
         <picture>
           <source srcset="/assets/images/clients/logo-ultrafarma-v2.webp" type="image/webp">
@@ -334,10 +395,11 @@
       <div class="client-logo-info">
         <strong class="client-logo-name">Ultrafarma</strong>
         <span class="client-logo-segment">Varejo Farmacêutico & E-commerce</span>
+        <span class="client-logo-cta">Ver case <span aria-hidden="true">→</span></span>
       </div>
-    </div>
+    </a>
   
-    <div class="client-logo-card" role="listitem" data-client="seara">
+    <a class="client-logo-card client-logo-card--link" href="/cases/seara/" role="listitem" data-client="seara" aria-label="Ver case Seara — Alimentos & Proteínas de Consumo">
       <div class="client-logo-img-wrap">
         <picture>
           <source srcset="/assets/images/clients/logo-seara-v2.webp" type="image/webp">
@@ -353,10 +415,11 @@
       <div class="client-logo-info">
         <strong class="client-logo-name">Seara</strong>
         <span class="client-logo-segment">Alimentos & Proteínas de Consumo</span>
+        <span class="client-logo-cta">Ver case <span aria-hidden="true">→</span></span>
       </div>
-    </div>
+    </a>
   
-    <div class="client-logo-card" role="listitem" data-client="sig">
+    <a class="client-logo-card client-logo-card--link" href="/cases/sig-combibloc/" role="listitem" data-client="sig" aria-label="Ver case SIG Combibloc — Embalagens Assépticas & B2B">
       <div class="client-logo-img-wrap">
         <picture>
           <source srcset="/assets/images/clients/logo-sig-v2.webp" type="image/webp">
@@ -372,10 +435,11 @@
       <div class="client-logo-info">
         <strong class="client-logo-name">SIG Combibloc</strong>
         <span class="client-logo-segment">Embalagens Assépticas & B2B</span>
+        <span class="client-logo-cta">Ver case <span aria-hidden="true">→</span></span>
       </div>
-    </div>
+    </a>
   
-    <div class="client-logo-card" role="listitem" data-client="broto-legal">
+    <a class="client-logo-card client-logo-card--link" href="/cases/broto-legal/" role="listitem" data-client="broto-legal" aria-label="Ver case Broto Legal — Alimentos & Grãos Nobres">
       <div class="client-logo-img-wrap">
         <picture>
           <source srcset="/assets/images/clients/logo-broto-legal-v2.webp" type="image/webp">
@@ -391,10 +455,11 @@
       <div class="client-logo-info">
         <strong class="client-logo-name">Broto Legal</strong>
         <span class="client-logo-segment">Alimentos & Grãos Nobres</span>
+        <span class="client-logo-cta">Ver case <span aria-hidden="true">→</span></span>
       </div>
-    </div>
+    </a>
   
-    <div class="client-logo-card" role="listitem" data-client="quata">
+    <a class="client-logo-card client-logo-card--link" href="/cases/quata-alimentos/" role="listitem" data-client="quata" aria-label="Ver case Quatá Alimentos — Laticínios & Derivados">
       <div class="client-logo-img-wrap">
         <picture>
           <source srcset="/assets/images/clients/logo-quata-v2.webp" type="image/webp">
@@ -410,10 +475,11 @@
       <div class="client-logo-info">
         <strong class="client-logo-name">Quatá Alimentos</strong>
         <span class="client-logo-segment">Laticínios & Derivados</span>
+        <span class="client-logo-cta">Ver case <span aria-hidden="true">→</span></span>
       </div>
-    </div>
+    </a>
   
-    <div class="client-logo-card" role="listitem" data-client="tcl">
+    <a class="client-logo-card client-logo-card--link" href="/cases/tcl/" role="listitem" data-client="tcl" aria-label="Ver case TCL — Eletrônicos & Tecnologia Global">
       <div class="client-logo-img-wrap">
         <picture>
           <source srcset="/assets/images/clients/logo-tcl-v2.webp" type="image/webp">
@@ -429,10 +495,11 @@
       <div class="client-logo-info">
         <strong class="client-logo-name">TCL</strong>
         <span class="client-logo-segment">Eletrônicos & Tecnologia Global</span>
+        <span class="client-logo-cta">Ver case <span aria-hidden="true">→</span></span>
       </div>
-    </div>
+    </a>
   
-    <div class="client-logo-card" role="listitem" data-client="sococo">
+    <a class="client-logo-card client-logo-card--link" href="/cases/sococo/" role="listitem" data-client="sococo" aria-label="Ver case Sococo — Alimentos & Derivados de Coco">
       <div class="client-logo-img-wrap">
         <picture>
           <source srcset="/assets/images/clients/logo-sococo-v2.webp" type="image/webp">
@@ -448,10 +515,11 @@
       <div class="client-logo-info">
         <strong class="client-logo-name">Sococo</strong>
         <span class="client-logo-segment">Alimentos & Derivados de Coco</span>
+        <span class="client-logo-cta">Ver case <span aria-hidden="true">→</span></span>
       </div>
-    </div>
+    </a>
   
-    <div class="client-logo-card" role="listitem" data-client="sicoob">
+    <a class="client-logo-card client-logo-card--link" href="/cases/sicoob/" role="listitem" data-client="sicoob" aria-label="Ver case Sicoob — Sistema Financeiro Cooperativo">
       <div class="client-logo-img-wrap">
         <picture>
           <source srcset="/assets/images/clients/logo-sicoob-v2.webp" type="image/webp">
@@ -467,10 +535,11 @@
       <div class="client-logo-info">
         <strong class="client-logo-name">Sicoob</strong>
         <span class="client-logo-segment">Sistema Financeiro Cooperativo</span>
+        <span class="client-logo-cta">Ver case <span aria-hidden="true">→</span></span>
       </div>
-    </div>
+    </a>
   
-    <div class="client-logo-card" role="listitem" data-client="instituto-galo">
+    <a class="client-logo-card client-logo-card--link" href="/cases/instituto-galo/" role="listitem" data-client="instituto-galo" aria-label="Ver case Instituto Galo — Iniciativas Sociais & Cidadania">
       <div class="client-logo-img-wrap">
         <picture>
           <source srcset="/assets/images/clients/logo-instituto-galo-v2.webp" type="image/webp">
@@ -486,10 +555,11 @@
       <div class="client-logo-info">
         <strong class="client-logo-name">Instituto Galo</strong>
         <span class="client-logo-segment">Iniciativas Sociais & Cidadania</span>
+        <span class="client-logo-cta">Ver case <span aria-hidden="true">→</span></span>
       </div>
-    </div>
+    </a>
   
-    <div class="client-logo-card" role="listitem" data-client="nissin">
+    <a class="client-logo-card client-logo-card--link" href="/cases/nissin-foods/" role="listitem" data-client="nissin" aria-label="Ver case Nissin Foods — Alimentos & Linha Instantânea">
       <div class="client-logo-img-wrap">
         <picture>
           <source srcset="/assets/images/clients/logo-nissin-v2.webp" type="image/webp">
@@ -505,8 +575,9 @@
       <div class="client-logo-info">
         <strong class="client-logo-name">Nissin Foods</strong>
         <span class="client-logo-segment">Alimentos & Linha Instantânea</span>
+        <span class="client-logo-cta">Ver case <span aria-hidden="true">→</span></span>
       </div>
-    </div>
+    </a>
   
       </div>
     </div>
@@ -1222,7 +1293,7 @@
     </a>
   </aside>
   <script src="/assets/js/analytics.js" defer></script>
-  <script src="/assets/js/main.js?v=3.1" defer></script>
+  <script src="/assets/js/main.js?v=3.2" defer></script>
   <script src="/assets/js/roi-calculator.js?v=1.1" defer></script>
 </body>
 </html>

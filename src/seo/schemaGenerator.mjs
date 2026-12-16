@@ -9,6 +9,7 @@
 
 import { SITE_CONFIG } from '../config/siteConfig.mjs';
 import { BLOG_POSTS, CLIENT_LOGOS } from '../config/blogConfig.mjs';
+import { CASES_CATALOG } from '../config/casesConfig.mjs';
 
 export function getOrganizationSchema() {
   return {
@@ -229,29 +230,12 @@ export function generateJsonLdForRoute(routeKey, customRoute = null) {
       description: route.description,
       inLanguage: SITE_CONFIG.locale,
       about: { '@id': `${SITE_CONFIG.baseUrl}/#organization` },
-      hasPart: [
-        {
-          '@type': 'CreativeWork',
-          name: 'Case Urbano Alimentos (Janela de 3 meses)',
-          url: `${SITE_CONFIG.baseUrl}/cases/urbano-alimentos/`,
-          description:
-            'Operação promocional nacional com 180 mil usuários únicos no ambiente digital e 91 mil cadastros concluídos em janela de 3 meses.'
-        },
-        {
-          '@type': 'CreativeWork',
-          name: 'Case Ultrafarma (Janela de 3 meses)',
-          url: `${SITE_CONFIG.baseUrl}/cases/ultrafarma/`,
-          description:
-            'Ação promocional gamificada no varejo farmacêutico com 163 mil acessos ao ambiente da campanha e 101 mil clientes cadastrados em janela de 3 meses.'
-        },
-        {
-          '@type': 'CreativeWork',
-          name: 'Case SIG Combibloc (Rastreamento Unitário)',
-          url: `${SITE_CONFIG.baseUrl}/cases/sig-combibloc/`,
-          description:
-            'Integração promocional com rastreamento ponta a ponta de embalagens longa vida e coleta de dados de participação.'
-        }
-      ]
+      hasPart: CASES_CATALOG.map((c) => ({
+        '@type': 'CreativeWork',
+        name: `Case ${c.brandName}`,
+        url: `${SITE_CONFIG.baseUrl}/cases/${c.slug}/`,
+        description: c.description
+      }))
     });
   } else if (routeKey.startsWith('/cases/')) {
     graph.push(getOrganizationSchema());

@@ -799,4 +799,72 @@
   } else {
     initWebMCP();
   }
+
+  /* ==========================================================================
+     Banner Rotativo de Ofertas na Home
+     ========================================================================== */
+  $$('[data-promo-rotator]').forEach((rotator) => {
+    const slides = $$('[data-rotator-slide]', rotator);
+    const dots = $$('[data-rotator-dot]', rotator);
+    const prevBtn = $('[data-rotator-prev]', rotator);
+    const nextBtn = $('[data-rotator-next]', rotator);
+    if (slides.length <= 1) return;
+
+    let current = 0;
+    let timer = null;
+
+    const showSlide = (idx) => {
+      current = ((idx % slides.length) + slides.length) % slides.length;
+      slides.forEach((s, i) => {
+        const active = i === current;
+        s.classList.toggle('is-active', active);
+        s.setAttribute('aria-hidden', String(!active));
+      });
+      dots.forEach((d, i) => {
+        const active = i === current;
+        d.classList.toggle('is-active', active);
+        d.setAttribute('aria-current', String(active));
+      });
+    };
+
+    const stopAuto = () => {
+      if (timer) {
+        window.clearInterval(timer);
+        timer = null;
+      }
+    };
+
+    const startAuto = () => {
+      if (prefersReducedMotion) return;
+      stopAuto();
+      timer = window.setInterval(() => showSlide(current + 1), 5500);
+    };
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        showSlide(current - 1);
+        startAuto();
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        showSlide(current + 1);
+        startAuto();
+      });
+    }
+    dots.forEach((dot, idx) => {
+      dot.addEventListener('click', () => {
+        showSlide(idx);
+        startAuto();
+      });
+    });
+
+    rotator.addEventListener('mouseenter', stopAuto);
+    rotator.addEventListener('mouseleave', startAuto);
+    rotator.addEventListener('focusin', stopAuto);
+    rotator.addEventListener('focusout', startAuto);
+
+    showSlide(0);
+    startAuto();
+  });
 })();

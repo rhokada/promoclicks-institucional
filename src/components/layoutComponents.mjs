@@ -6,7 +6,12 @@
 import { SITE_CONFIG } from '../config/siteConfig.mjs';
 import { NATAL_PREMIADO_2026 } from '../config/campaignConfig.mjs';
 import { CLIENT_LOGOS } from '../config/blogConfig.mjs';
+import { CASES_CATALOG } from '../config/casesConfig.mjs';
 import { generateJsonLdForRoute } from '../seo/schemaGenerator.mjs';
+
+const CASE_LCP_MAP = Object.fromEntries(
+  CASES_CATALOG.map((item) => [`/cases/${item.slug}/`, item.heroImageSlug])
+);
 
 const ROUTE_LCP_IMAGES = {
   '/': 'hero-varejo-inteligencia-promocional',
@@ -17,9 +22,7 @@ const ROUTE_LCP_IMAGES = {
   '/servicos/inteligencia-de-dados/': 'servicos-dados-analytics-varejo',
   '/natal-premiado/': 'natal-premiado-experiencia-varejo-sazonal',
   '/cases/': 'cases-sucesso-crescimento-comercial',
-  '/cases/urbano-alimentos/': 'cases-sucesso-crescimento-comercial',
-  '/cases/ultrafarma/': 'cases-sucesso-crescimento-comercial',
-  '/cases/sig-combibloc/': 'servicos-dados-analytics-varejo',
+  ...CASE_LCP_MAP,
   '/participe/': 'participe-jornada-mobile-comprovante'
 };
 
@@ -90,7 +93,7 @@ export function renderHead(routeKey, customRoute = null) {
 
   <link rel="preload" as="image" href="/assets/images/brand/promoclicks-logo-horizontal-light.webp" type="image/webp" fetchpriority="high">${lcpPreload}
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=3.4">
+  <link rel="stylesheet" href="/assets/css/main.css?v=3.5">
   <!-- Descoberta de Agentes de IA e Catálogos de Recursos (RFC 8288, RFC 9727, ARD & llmstxt.org) -->
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Documentation">
   <link rel="api-catalog" href="/.well-known/api-catalog" type="application/linkset+json">
@@ -307,7 +310,7 @@ export function renderClientLogosTrustStrip({
   const sectionClass = light ? 'section clients-section surface-light' : 'section clients-section surface-dark';
 
   const logoCards = CLIENT_LOGOS.map((client) => `
-    <div class="client-logo-card" role="listitem" data-client="${client.id}">
+    <a class="client-logo-card client-logo-card--link" href="${client.casePath}" role="listitem" data-client="${client.id}" aria-label="Ver case ${client.name} — ${client.segment}">
       <div class="client-logo-img-wrap">
         <picture>
           <source srcset="${client.image}" type="image/webp">
@@ -323,8 +326,9 @@ export function renderClientLogosTrustStrip({
       <div class="client-logo-info">
         <strong class="client-logo-name">${client.name}</strong>
         <span class="client-logo-segment">${client.segment}</span>
+        <span class="client-logo-cta">Ver case <span aria-hidden="true">→</span></span>
       </div>
-    </div>
+    </a>
   `).join('');
 
   return `<section class="${sectionClass}">
@@ -424,7 +428,7 @@ export function renderFooter(currentPath = '') {
     </a>
   </aside>
   <script src="/assets/js/analytics.js" defer></script>
-  <script src="/assets/js/main.js?v=3.1" defer></script>${roiScriptTag}`;
+  <script src="/assets/js/main.js?v=3.2" defer></script>${roiScriptTag}`;
 }
 
 export function renderPageLayout(routeKey, mainContentHtml, customRoute = null) {

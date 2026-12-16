@@ -54,7 +54,7 @@
   <!-- Preload da Imagem LCP (PageSpeed Insights Mobile & Desktop) -->
   <link rel="preload" as="image" href="/assets/images/editorial/cases-sucesso-crescimento-comercial-480w.webp" imagesrcset="/assets/images/editorial/cases-sucesso-crescimento-comercial-480w.webp 480w, /assets/images/editorial/cases-sucesso-crescimento-comercial-800w.webp 800w, /assets/images/editorial/cases-sucesso-crescimento-comercial-1200w.webp 1200w" imagesizes="(max-width: 920px) 100vw, 50vw" fetchpriority="high">
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=3.4">
+  <link rel="stylesheet" href="/assets/css/main.css?v=3.5">
   <!-- Descoberta de Agentes de IA e Catálogos de Recursos (RFC 8288, RFC 9727, ARD & llmstxt.org) -->
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Documentation">
   <link rel="api-catalog" href="/.well-known/api-catalog" type="application/linkset+json">
@@ -212,13 +212,24 @@
     <section class="page-hero">
       <div class="container hero-grid">
         <div>
+          <div class="case-hero-brand-pill">
+            <picture>
+              <source srcset="/assets/images/clients/logo-ultrafarma-v2.webp" type="image/webp">
+              <img
+                src="/assets/images/clients/logo-ultrafarma-v2.png"
+                alt="Logotipo oficial Ultrafarma"
+                width="312"
+                height="76"
+                loading="eager"
+                decoding="async"
+                class="case-hero-logo">
+            </picture>
+          </div>
           <span class="eyebrow">Case 02 · Varejo Farmacêutico · Janela de 3 Meses</span>
           <h1>Case Ultrafarma: 163 mil acessos e 101 mil clientes cadastrados com roleta digital.</h1>
-          <p class="lead">
-            Operação gamificada estruturada para a <strong>Ultrafarma</strong> conectando o fluxo digital de compras a uma mecânica de roleta digital interativa e cadastro de participantes.
-          </p>
+          <p class="lead">Operação gamificada estruturada para a <strong>Ultrafarma</strong> conectando o fluxo digital de compras a uma mecânica de roleta digital interativa e cadastro de participantes.</p>
           <div class="cta-group">
-            <a href="/contato/?perfil=Marca+ou+Rede&amp;assunto=Campanha+Exclusiva" class="btn btn--primary">Solicitar proposta para rede varejista <span aria-hidden="true">→</span></a>
+            <a href="/contato/?perfil=Marca+ou+Rede&amp;assunto=Campanha+Exclusiva" class="btn btn--primary">Solicitar proposta para minha marca <span aria-hidden="true">→</span></a>
             <a href="/servicos/campanhas-exclusivas/" class="btn btn--secondary">Conhecer Campanhas Exclusivas</a>
           </div>
         </div>
@@ -241,6 +252,48 @@
       </div>
     </section>
 
+    <section class="section surface-warm">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Resumo da Operação · Ultrafarma</span>
+            <h2>Arquitetura promocional e pilares aplicados</h2>
+          </div>
+          <p class="section-lede">
+            Operação estruturada na solução <strong>Campanhas Exclusivas</strong> para o segmento de <strong>Varejo Farmacêutico & E-commerce</strong>, com foco em aderência comercial e segurança jurídica perante a SPA/MF.
+          </p>
+        </div>
+
+        <div class="cards-grid cards-grid--3">
+          
+          <article class="card">
+            <div class="card-head-row">
+              <span class="benefit-icon-badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+              <span class="card-num">Mecânica ativa</span>
+            </div>
+            <h3>Roleta Digital</h3>
+            <p>Gamificação interativa integrada ao fluxo promocional</p>
+          </article>
+          <article class="card">
+            <div class="card-head-row">
+              <span class="benefit-icon-badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
+              <span class="card-num">Tráfego registrado</span>
+            </div>
+            <h3>163 mil</h3>
+            <p>Acessos ao ambiente digital da ação em 3 meses</p>
+          </article>
+          <article class="card">
+            <div class="card-head-row">
+              <span class="benefit-icon-badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+              <span class="card-num">Base cadastrada</span>
+            </div>
+            <h3>101 mil</h3>
+            <p>Clientes participantes cadastrados na campanha</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="section surface-light">
       <div class="container">
         <div class="cards-grid cards-grid--2">
@@ -256,7 +309,7 @@
           </article>
 
           <article class="card">
-            <span class="card-num">02 · Evidências e Limites Metodológicos</span>
+            <span class="card-num">02 · Evidências e Governança</span>
             <h2>Acessos e cadastros separados</h2>
             <ul class="check-list">
               <li><strong>Acessos registrados:</strong> 163 mil acessos ao ambiente digital da ação em 3 meses.</li>
@@ -269,6 +322,61 @@
         <div class="cta-group" style="margin-top: 2rem;">
           <a href="/cases/" class="btn btn--outline">← Voltar para todos os cases</a>
           <a href="/cases/sig-combibloc/" class="btn btn--outline">Ver próximo case: SIG Combibloc →</a>
+          <a href="/calculadora-roi/" class="btn btn--primary">Simular ROI do meu segmento →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section surface-warm">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Mais Cases PromoClicks</span>
+            <h2>Conheça outros cases do portfólio por marca</h2>
+          </div>
+          <p class="section-lede">
+            Navegue pelas operações individuais realizadas em varejo, indústria de consumo, cooperativismo e iniciativas sociais.
+          </p>
+        </div>
+
+        <div class="case-portfolio-grid">
+          
+          <article class="case-portfolio-card">
+            <div class="case-portfolio-logo">
+              <picture>
+                <source srcset="/assets/images/clients/logo-sig-v2.webp" type="image/webp">
+                <img src="/assets/images/clients/logo-sig-v2.png" alt="Logotipo SIG Combibloc" width="116" height="76" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <span class="card-num">Embalagens Assépticas & B2B</span>
+            <h3>SIG Combibloc</h3>
+            <p>Rastreamento unitário na cadeia produtiva de embalagens longa vida integrado à validação de códigos únicos na plataforma PromoClicks.</p>
+            <a href="/cases/sig-combibloc/" class="card-link">Abrir case SIG Combibloc <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="case-portfolio-card">
+            <div class="case-portfolio-logo">
+              <picture>
+                <source srcset="/assets/images/clients/logo-loreal-v2.webp" type="image/webp">
+                <img src="/assets/images/clients/logo-loreal-v2.png" alt="Logotipo L'Oréal Paris" width="283" height="76" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <span class="card-num">Cosméticos & Beleza Global</span>
+            <h3>L'Oréal Paris</h3>
+            <p>Operação promocional exclusiva para L'Oréal Paris no setor de cosméticos com jornada mobile dedicada e governança regulatória SPA/MF.</p>
+            <a href="/cases/loreal-paris/" class="card-link">Abrir case L'Oréal Paris <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="case-portfolio-card">
+            <div class="case-portfolio-logo">
+              <picture>
+                <source srcset="/assets/images/clients/logo-seara-v2.webp" type="image/webp">
+                <img src="/assets/images/clients/logo-seara-v2.png" alt="Logotipo Seara" width="123" height="76" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <span class="card-num">Alimentos & Proteínas de Consumo</span>
+            <h3>Seara</h3>
+            <p>Ativação promocional no ponto de venda para a Seara com validação digital de comprovantes fiscais e conformidade legal.</p>
+            <a href="/cases/seara/" class="card-link">Abrir case Seara <span aria-hidden="true">→</span></a>
+          </article>
         </div>
       </div>
     </section>
@@ -353,6 +461,6 @@
     </a>
   </aside>
   <script src="/assets/js/analytics.js" defer></script>
-  <script src="/assets/js/main.js?v=3.1" defer></script>
+  <script src="/assets/js/main.js?v=3.2" defer></script>
 </body>
 </html>

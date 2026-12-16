@@ -54,7 +54,7 @@
   <!-- Preload da Imagem LCP (PageSpeed Insights Mobile & Desktop) -->
   <link rel="preload" as="image" href="/assets/images/editorial/servicos-dados-analytics-varejo-480w.webp" imagesrcset="/assets/images/editorial/servicos-dados-analytics-varejo-480w.webp 480w, /assets/images/editorial/servicos-dados-analytics-varejo-800w.webp 800w, /assets/images/editorial/servicos-dados-analytics-varejo-1200w.webp 1200w" imagesizes="(max-width: 920px) 100vw, 50vw" fetchpriority="high">
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=3.4">
+  <link rel="stylesheet" href="/assets/css/main.css?v=3.5">
   <!-- Descoberta de Agentes de IA e Catálogos de Recursos (RFC 8288, RFC 9727, ARD & llmstxt.org) -->
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Documentation">
   <link rel="api-catalog" href="/.well-known/api-catalog" type="application/linkset+json">
@@ -212,14 +212,25 @@
     <section class="page-hero">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow">Case 03 · Embalagens &amp; Indústria · Inovação Tecnológica</span>
+          <div class="case-hero-brand-pill">
+            <picture>
+              <source srcset="/assets/images/clients/logo-sig-v2.webp" type="image/webp">
+              <img
+                src="/assets/images/clients/logo-sig-v2.png"
+                alt="Logotipo oficial SIG Combibloc"
+                width="116"
+                height="76"
+                loading="eager"
+                decoding="async"
+                class="case-hero-logo">
+            </picture>
+          </div>
+          <span class="eyebrow">Case 03 · Embalagens & Indústria · Inovação Tecnológica</span>
           <h1>Case SIG Combibloc: promoção conectada ao rastreamento unitário na cadeia produtiva.</h1>
-          <p class="lead">
-            Arquitetura tecnológica da PromoClicks integrada ao sistema de códigos únicos da <strong>SIG Combibloc</strong> para rastreamento unitário de embalagens longa vida em ação promocional.
-          </p>
+          <p class="lead">Arquitetura tecnológica da PromoClicks integrada ao sistema de códigos únicos da <strong>SIG Combibloc</strong> para rastreamento unitário de embalagens longa vida em ação promocional.</p>
           <div class="cta-group">
-            <a href="/contato/?perfil=Marca+ou+Rede&amp;assunto=Inteligencia+de+Dados" class="btn btn--primary">Falar sobre integração e dados <span aria-hidden="true">→</span></a>
-            <a href="/servicos/inteligencia-de-dados/" class="btn btn--secondary">Ver Inteligência de Dados</a>
+            <a href="/contato/?perfil=Marca+ou+Rede&amp;assunto=Campanha+Exclusiva" class="btn btn--primary">Solicitar proposta para minha marca <span aria-hidden="true">→</span></a>
+            <a href="/servicos/inteligencia-de-dados/" class="btn btn--secondary">Conhecer Inteligência de Dados</a>
           </div>
         </div>
         <div>
@@ -241,6 +252,48 @@
       </div>
     </section>
 
+    <section class="section surface-warm">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Resumo da Operação · SIG Combibloc</span>
+            <h2>Arquitetura promocional e pilares aplicados</h2>
+          </div>
+          <p class="section-lede">
+            Operação estruturada na solução <strong>Inteligência de Dados</strong> para o segmento de <strong>Embalagens Assépticas & B2B</strong>, com foco em aderência comercial e segurança jurídica perante a SPA/MF.
+          </p>
+        </div>
+
+        <div class="cards-grid cards-grid--3">
+          
+          <article class="card">
+            <div class="card-head-row">
+              <span class="benefit-icon-badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+              <span class="card-num">Integração</span>
+            </div>
+            <h3>Código Único</h3>
+            <p>Leitura individual de embalagens na cadeia produtiva</p>
+          </article>
+          <article class="card">
+            <div class="card-head-row">
+              <span class="benefit-icon-badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
+              <span class="card-num">Antifraude</span>
+            </div>
+            <h3>Ponta a Ponta</h3>
+            <p>Prevenção a duplicidade e validação em tempo real</p>
+          </article>
+          <article class="card">
+            <div class="card-head-row">
+              <span class="benefit-icon-badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+              <span class="card-num">Conformidade</span>
+            </div>
+            <h3>LGPD + SPA</h3>
+            <p>Captura estruturada com governança regulatória</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="section surface-light">
       <div class="container">
         <div class="cards-grid cards-grid--2">
@@ -255,7 +308,7 @@
           </article>
 
           <article class="card">
-            <span class="card-num">02 · Evidências e Limites Metodológicos</span>
+            <span class="card-num">02 · Evidências e Governança</span>
             <h2>Entregas documentadas e governança</h2>
             <ul class="check-list">
               <li><strong>Evidências observadas:</strong> validação operacional ponta a ponta de códigos unitários e captura estruturada de registros de participação ao longo da cadeia.</li>
@@ -266,7 +319,62 @@
 
         <div class="cta-group" style="margin-top: 2rem;">
           <a href="/cases/" class="btn btn--outline">← Voltar para todos os cases</a>
-          <a href="/cases/urbano-alimentos/" class="btn btn--outline">Ver case Urbano Alimentos →</a>
+          <a href="/cases/loreal-paris/" class="btn btn--outline">Ver próximo case: L'Oréal Paris →</a>
+          <a href="/calculadora-roi/" class="btn btn--primary">Simular ROI do meu segmento →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section surface-warm">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Mais Cases PromoClicks</span>
+            <h2>Conheça outros cases do portfólio por marca</h2>
+          </div>
+          <p class="section-lede">
+            Navegue pelas operações individuais realizadas em varejo, indústria de consumo, cooperativismo e iniciativas sociais.
+          </p>
+        </div>
+
+        <div class="case-portfolio-grid">
+          
+          <article class="case-portfolio-card">
+            <div class="case-portfolio-logo">
+              <picture>
+                <source srcset="/assets/images/clients/logo-loreal-v2.webp" type="image/webp">
+                <img src="/assets/images/clients/logo-loreal-v2.png" alt="Logotipo L'Oréal Paris" width="283" height="76" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <span class="card-num">Cosméticos & Beleza Global</span>
+            <h3>L'Oréal Paris</h3>
+            <p>Operação promocional exclusiva para L'Oréal Paris no setor de cosméticos com jornada mobile dedicada e governança regulatória SPA/MF.</p>
+            <a href="/cases/loreal-paris/" class="card-link">Abrir case L'Oréal Paris <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="case-portfolio-card">
+            <div class="case-portfolio-logo">
+              <picture>
+                <source srcset="/assets/images/clients/logo-seara-v2.webp" type="image/webp">
+                <img src="/assets/images/clients/logo-seara-v2.png" alt="Logotipo Seara" width="123" height="76" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <span class="card-num">Alimentos & Proteínas de Consumo</span>
+            <h3>Seara</h3>
+            <p>Ativação promocional no ponto de venda para a Seara com validação digital de comprovantes fiscais e conformidade legal.</p>
+            <a href="/cases/seara/" class="card-link">Abrir case Seara <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="case-portfolio-card">
+            <div class="case-portfolio-logo">
+              <picture>
+                <source srcset="/assets/images/clients/logo-broto-legal-v2.webp" type="image/webp">
+                <img src="/assets/images/clients/logo-broto-legal-v2.png" alt="Logotipo Broto Legal" width="108" height="76" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <span class="card-num">Alimentos & Grãos Nobres</span>
+            <h3>Broto Legal</h3>
+            <p>Campanha de aceleração e fidelização no varejo alimentar para a Broto Legal com jornada mobile simplificada e auditoria fiscal.</p>
+            <a href="/cases/broto-legal/" class="card-link">Abrir case Broto Legal <span aria-hidden="true">→</span></a>
+          </article>
         </div>
       </div>
     </section>
@@ -351,6 +459,6 @@
     </a>
   </aside>
   <script src="/assets/js/analytics.js" defer></script>
-  <script src="/assets/js/main.js?v=3.1" defer></script>
+  <script src="/assets/js/main.js?v=3.2" defer></script>
 </body>
 </html>

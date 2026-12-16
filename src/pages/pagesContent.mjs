@@ -7,6 +7,7 @@ import { SITE_CONFIG } from '../config/siteConfig.mjs';
 import { NATAL_PREMIADO_2026, getCampaignPhase } from '../config/campaignConfig.mjs';
 import { ROI_DEFAULTS, ROI_SEGMENTS, calculateRoiScenario } from '../config/roiCalculatorConfig.mjs';
 import { BLOG_CATEGORIES, BLOG_POSTS, CLIENT_LOGOS, getBlogPostBySlug } from '../config/blogConfig.mjs';
+import { CASES_CATALOG, getCaseBySlug } from '../config/casesConfig.mjs';
 import {
   renderResponsiveImage,
   renderClientLogosTrustStrip
@@ -249,6 +250,65 @@ export function renderRoiSimulatorSection({ isHome = false } = {}) {
 export function getHomeContent() {
   const h1 = SITE_CONFIG.routes['/'].h1;
   return `
+    <!-- Banner Rotativo de Oferta Promocional na Home -->
+    <section class="promo-banner-rotator" aria-roledescription="carousel" aria-label="Ofertas e destaques PromoClicks" data-promo-rotator>
+      <div class="container promo-rotator__shell">
+        <div class="promo-rotator__track">
+          <div class="promo-rotator__slide is-active" data-rotator-slide="0" aria-hidden="false">
+            <span class="promo-rotator__badge">Oferta Especial</span>
+            <div class="promo-rotator__content">
+              <p class="promo-rotator__title">
+                <strong>Experimente a PromoClicks de graça!</strong>
+                <span class="promo-rotator__validity">Válido até Janeiro de 2027</span>
+              </p>
+              <p class="promo-rotator__desc">Teste nossa estrutura de campanhas comerciais legalizadas perante a SPA/MF sem compromisso inicial.</p>
+            </div>
+            <a href="/contato/?perfil=Lojista&amp;assunto=Experimente+Gratis" class="promo-rotator__cta" data-track="banner_rotator_cta_free">
+              Quero experimentar grátis <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <div class="promo-rotator__slide" data-rotator-slide="1" aria-hidden="true">
+            <span class="promo-rotator__badge">Simulador de ROI</span>
+            <div class="promo-rotator__content">
+              <p class="promo-rotator__title">
+                <strong>Projete o retorno da campanha em 24 segmentos do varejo</strong>
+                <span class="promo-rotator__validity">Simulação em tempo real</span>
+              </p>
+              <p class="promo-rotator__desc">Ajuste faturamento, ticket médio e margem diretamente na Home e veja a projeção do seu negócio.</p>
+            </div>
+            <a href="#roi-calculator-app" class="promo-rotator__cta" data-track="banner_rotator_cta_roi">
+              Simular ROI agora <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+
+          <div class="promo-rotator__slide" data-rotator-slide="2" aria-hidden="true">
+            <span class="promo-rotator__badge">12 Cases Reais</span>
+            <div class="promo-rotator__content">
+              <p class="promo-rotator__title">
+                <strong>Páginas individuais dos 12 cases operados pela PromoClicks</strong>
+                <span class="promo-rotator__validity">Varejo, Indústria &amp; Cooperativas</span>
+              </p>
+              <p class="promo-rotator__desc">Explore como Urbano Alimentos, Ultrafarma, SIG, TCL, Sococo, Sicoob e outras marcas estruturam suas campanhas.</p>
+            </div>
+            <a href="/cases/" class="promo-rotator__cta" data-track="banner_rotator_cta_cases">
+              Ver todos os cases <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="promo-rotator__controls">
+          <button type="button" class="promo-rotator__nav-btn" data-rotator-prev aria-label="Oferta anterior">‹</button>
+          <div class="promo-rotator__dots" role="tablist" aria-label="Selecionar destaque do banner">
+            <button type="button" class="promo-rotator__dot is-active" data-rotator-dot="0" aria-label="Exibir oferta 1" aria-current="true"></button>
+            <button type="button" class="promo-rotator__dot" data-rotator-dot="1" aria-label="Exibir oferta 2" aria-current="false"></button>
+            <button type="button" class="promo-rotator__dot" data-rotator-dot="2" aria-label="Exibir oferta 3" aria-current="false"></button>
+          </div>
+          <button type="button" class="promo-rotator__nav-btn" data-rotator-next aria-label="Próxima oferta">›</button>
+        </div>
+      </div>
+    </section>
+
     <!-- Hero Principal Centralizado (Superfície Escura — Governança e Inteligência) -->
     <section class="hero-section hero-section--centered">
       <div class="container hero-centered-stack">
@@ -1673,6 +1733,39 @@ export function getCasesContent() {
         </div>
       </div>
     </section>
+
+    <!-- Índice Completo dos 12 Cases Individuais -->
+    <section class="section surface-light">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Portfólio Completo · Páginas Individuais</span>
+            <h2>Explore os 12 cases individuais por marca</h2>
+          </div>
+          <p class="section-lede">
+            Acesse a página dedicada de cada empresa para conhecer o segmento atendido, a solução PromoClicks aplicada e os critérios de governança regulatória.
+          </p>
+        </div>
+
+        <div class="case-portfolio-grid">
+          ${CASES_CATALOG.map((item) => `
+          <article class="case-portfolio-card">
+            <div class="case-portfolio-logo">
+              <picture>
+                <source srcset="${item.logoImage}" type="image/webp">
+                <img src="${item.logoImage.replace('.webp', '.png')}" alt="Logotipo ${item.brandName}" width="${item.logoWidth}" height="${item.logoHeight}" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <span class="card-num">${item.segment}</span>
+            <h3>${item.brandName}</h3>
+            <p>${item.markdownSummary}</p>
+            <a href="/cases/${item.slug}/" class="card-link" data-track="case_portfolio_click" data-track-label="${item.brandName}">
+              Abrir página do case <span aria-hidden="true">→</span>
+            </a>
+          </article>`).join('')}
+        </div>
+      </div>
+    </section>
   `;
 }
 
@@ -1986,8 +2079,9 @@ export function getContatoContent() {
 
               <div class="form-field form-field--full">
                 <label for="field-assunto">Assunto principal <span class="req" aria-hidden="true">*</span></label>
-                <select id="field-assunto" name="assunto" class="form-control" required toolparamdescription="Assunto da solicitação: Campanha Coletiva, Campanha Exclusiva, Inteligência de Dados, Parceria Comercial ou Dúvida de Consumidor">
+                <select id="field-assunto" name="assunto" class="form-control" required toolparamdescription="Assunto da solicitação: Experimente Gratis, Campanha Coletiva, Campanha Exclusiva, Inteligência de Dados, Parceria Comercial ou Dúvida de Consumidor">
                   <option value="Quero incluir minha empresa / loja em uma campanha" selected>Quero incluir minha empresa / loja em uma campanha</option>
+                  <option value="Experimente Gratis">Experimente a PromoClicks de graça (válido até Janeiro de 2027)</option>
                   <option value="Campanha Coletiva">Interesse em próximas Campanhas Coletivas</option>
                   <option value="Campanha Exclusiva">Orçamento de Campanha Exclusiva para Marca ou Indústria</option>
                   <option value="Inteligencia de Dados">Inteligência de Dados Aplicada ao Varejo</option>
@@ -2638,29 +2732,76 @@ export function getAuthorRobertoOkadaContent() {
   `;
 }
 
-export function getCaseUrbanoContent() {
-  const h1 = SITE_CONFIG.routes['/cases/urbano-alimentos/'].h1;
+export function getCasePageContent(slug) {
+  const item = getCaseBySlug(slug);
+  if (!item) return '';
+  const currentIdx = CASES_CATALOG.findIndex((c) => c.slug === slug);
+  const nextCase = CASES_CATALOG[(currentIdx + 1) % CASES_CATALOG.length];
+  const relatedCases = [1, 2, 3].map((offset) => CASES_CATALOG[(currentIdx + offset) % CASES_CATALOG.length]);
+  const metricIcons = ['layers', 'target', 'shield'];
+
   return `
     <section class="page-hero">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow">Case 01 · Bens de Consumo &amp; Alimentos · Janela de 3 Meses</span>
-          <h1>${h1}</h1>
-          <p class="lead">
-            Campanha promocional nacional estruturada para a <strong>Urbano Alimentos</strong> com foco em alcance digital, engajamento em transmissões ao vivo e captação de participantes com comprovação fiscal.
-          </p>
+          <div class="case-hero-brand-pill">
+            <picture>
+              <source srcset="${item.logoImage}" type="image/webp">
+              <img
+                src="${item.logoImage.replace('.webp', '.png')}"
+                alt="Logotipo oficial ${item.brandName}"
+                width="${item.logoWidth}"
+                height="${item.logoHeight}"
+                loading="eager"
+                decoding="async"
+                class="case-hero-logo">
+            </picture>
+          </div>
+          <span class="eyebrow">${item.badgeLabel}</span>
+          <h1>${item.h1}</h1>
+          <p class="lead">${item.lead}</p>
           <div class="cta-group">
-            <a href="/contato/?perfil=Marca+ou+Rede&amp;assunto=Campanha+Exclusiva" class="btn btn--primary">Solicitar proposta de campanha exclusiva <span aria-hidden="true">→</span></a>
-            <a href="/servicos/campanhas-exclusivas/" class="btn btn--secondary">Conhecer Campanhas Exclusivas</a>
+            <a href="/contato/?perfil=Marca+ou+Rede&amp;assunto=Campanha+Exclusiva" class="btn btn--primary">Solicitar proposta para minha marca <span aria-hidden="true">→</span></a>
+            <a href="${item.servicePath}" class="btn btn--secondary">Conhecer ${item.serviceName}</a>
           </div>
         </div>
         <div>
           ${renderResponsiveImage({
-            slug: 'cases-sucesso-crescimento-comercial',
-            alt: 'Operação promocional nacional Urbano Alimentos operada pela PromoClicks',
+            slug: item.heroImageSlug,
+            alt: item.heroImageAlt,
             priority: true,
             lightCard: false
           })}
+        </div>
+      </div>
+    </section>
+
+    <section class="section surface-warm">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Resumo da Operação · ${item.brandName}</span>
+            <h2>Arquitetura promocional e pilares aplicados</h2>
+          </div>
+          <p class="section-lede">
+            Operação estruturada na solução <strong>${item.serviceName}</strong> para o segmento de <strong>${item.segment}</strong>, com foco em aderência comercial e segurança jurídica perante a SPA/MF.
+          </p>
+        </div>
+
+        <div class="cards-grid cards-grid--3">
+          ${item.featuredMetrics
+            .map(
+              (m, idx) => `
+          <article class="card">
+            <div class="card-head-row">
+              ${renderBenefitIcon(metricIcons[idx % metricIcons.length])}
+              <span class="card-num">${m.label}</span>
+            </div>
+            <h3>${m.value}</h3>
+            <p>${m.note}</p>
+          </article>`
+            )
+            .join('')}
         </div>
       </div>
     </section>
@@ -2670,149 +2811,59 @@ export function getCaseUrbanoContent() {
         <div class="cards-grid cards-grid--2">
           <article class="card card--featured">
             <span class="card-num">01 · Desafio e Execução</span>
-            <h2>Operação remota em grande escala</h2>
+            <h2>${item.challengeTitle}</h2>
             <ul class="check-list">
-              <li><strong>Desafio:</strong> realizar uma promoção comercial de alcance nacional durante o período de restrições da pandemia de COVID-19.</li>
-              <li><strong>Período de referência:</strong> janela operacional de 3 meses.</li>
-              <li><strong>Execução:</strong> integração do ambiente digital de cadastro com ativações de mídia, lives e transmissões digitais para orientar os consumidores ao registro online.</li>
-              <li><strong>Serviço associado:</strong> <a href="/servicos/campanhas-exclusivas/" style="text-decoration: underline;">Campanhas Exclusivas para Marcas e Indústrias</a>.</li>
+              ${item.challengeItems.map((li) => `<li>${li}</li>`).join('\n              ')}
             </ul>
           </article>
 
           <article class="card">
-            <span class="card-num">02 · Evidências e Limites Metodológicos</span>
-            <h2>Totais comprovados e escopo de leitura</h2>
+            <span class="card-num">02 · Evidências e Governança</span>
+            <h2>${item.evidenceTitle}</h2>
             <ul class="check-list">
-              <li><strong>Usuários únicos registrados:</strong> 180 mil usuários únicos no ambiente digital ao longo de 3 meses.</li>
-              <li><strong>Cadastros concluídos:</strong> 91 mil cadastros de participação no período.</li>
-              <li><strong>Limites metodológicos:</strong> usuários únicos e cadastros correspondem a camadas distintas do funil; não é publicada uma taxa percentual única sem detalhamento de base e critérios de sessões por usuário.</li>
+              ${item.evidenceItems.map((li) => `<li>${li}</li>`).join('\n              ')}
             </ul>
           </article>
         </div>
 
         <div class="cta-group" style="margin-top: 2rem;">
           <a href="/cases/" class="btn btn--outline">← Voltar para todos os cases</a>
-          <a href="/cases/ultrafarma/" class="btn btn--outline">Ver próximo case: Ultrafarma →</a>
-        </div>
-      </div>
-    </section>
-  `;
-}
-
-export function getCaseUltrafarmaContent() {
-  const h1 = SITE_CONFIG.routes['/cases/ultrafarma/'].h1;
-  return `
-    <section class="page-hero">
-      <div class="container hero-grid">
-        <div>
-          <span class="eyebrow">Case 02 · Varejo Farmacêutico · Janela de 3 Meses</span>
-          <h1>${h1}</h1>
-          <p class="lead">
-            Operação gamificada estruturada para a <strong>Ultrafarma</strong> conectando o fluxo digital de compras a uma mecânica de roleta digital interativa e cadastro de participantes.
-          </p>
-          <div class="cta-group">
-            <a href="/contato/?perfil=Marca+ou+Rede&amp;assunto=Campanha+Exclusiva" class="btn btn--primary">Solicitar proposta para rede varejista <span aria-hidden="true">→</span></a>
-            <a href="/servicos/campanhas-exclusivas/" class="btn btn--secondary">Conhecer Campanhas Exclusivas</a>
-          </div>
-        </div>
-        <div>
-          ${renderResponsiveImage({
-            slug: 'cases-sucesso-crescimento-comercial',
-            alt: 'Campanha gamificada Ultrafarma com roleta digital operada pela PromoClicks',
-            priority: true,
-            lightCard: false
-          })}
+          <a href="/cases/${nextCase.slug}/" class="btn btn--outline">Ver próximo case: ${nextCase.brandName} →</a>
+          <a href="/calculadora-roi/" class="btn btn--primary">Simular ROI do meu segmento →</a>
         </div>
       </div>
     </section>
 
-    <section class="section surface-light">
+    <section class="section surface-warm">
       <div class="container">
-        <div class="cards-grid cards-grid--2">
-          <article class="card card--featured">
-            <span class="card-num">01 · Desafio e Execução</span>
-            <h2>Gamificação aplicada ao varejo digital</h2>
-            <ul class="check-list">
-              <li><strong>Desafio:</strong> ampliar a participação promocional e o engajamento dos consumidores nos canais digitais de compra.</li>
-              <li><strong>Período de referência:</strong> janela operacional de 3 meses.</li>
-              <li><strong>Execução:</strong> implementação de roleta digital interativa integrada à jornada de cadastro e verificação de participação.</li>
-              <li><strong>Serviço associado:</strong> <a href="/servicos/campanhas-exclusivas/" style="text-decoration: underline;">Campanhas Exclusivas para Marcas e Indústrias</a>.</li>
-            </ul>
-          </article>
-
-          <article class="card">
-            <span class="card-num">02 · Evidências e Limites Metodológicos</span>
-            <h2>Acessos e cadastros separados</h2>
-            <ul class="check-list">
-              <li><strong>Acessos registrados:</strong> 163 mil acessos ao ambiente digital da ação em 3 meses.</li>
-              <li><strong>Clientes cadastrados:</strong> 101 mil participantes cadastrados na mesma janela de 3 meses.</li>
-              <li><strong>Limites metodológicos:</strong> acessos refletem eventos de tráfego e não se confundem com usuários únicos ou pedidos faturados; variações percentuais de vendas dependem de conciliação interna de base, período comparativo e canal.</li>
-            </ul>
-          </article>
-        </div>
-
-        <div class="cta-group" style="margin-top: 2rem;">
-          <a href="/cases/" class="btn btn--outline">← Voltar para todos os cases</a>
-          <a href="/cases/sig-combibloc/" class="btn btn--outline">Ver próximo case: SIG Combibloc →</a>
-        </div>
-      </div>
-    </section>
-  `;
-}
-
-export function getCaseSigContent() {
-  const h1 = SITE_CONFIG.routes['/cases/sig-combibloc/'].h1;
-  return `
-    <section class="page-hero">
-      <div class="container hero-grid">
-        <div>
-          <span class="eyebrow">Case 03 · Embalagens &amp; Indústria · Inovação Tecnológica</span>
-          <h1>${h1}</h1>
-          <p class="lead">
-            Arquitetura tecnológica da PromoClicks integrada ao sistema de códigos únicos da <strong>SIG Combibloc</strong> para rastreamento unitário de embalagens longa vida em ação promocional.
-          </p>
-          <div class="cta-group">
-            <a href="/contato/?perfil=Marca+ou+Rede&amp;assunto=Inteligencia+de+Dados" class="btn btn--primary">Falar sobre integração e dados <span aria-hidden="true">→</span></a>
-            <a href="/servicos/inteligencia-de-dados/" class="btn btn--secondary">Ver Inteligência de Dados</a>
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Mais Cases PromoClicks</span>
+            <h2>Conheça outros cases do portfólio por marca</h2>
           </div>
-        </div>
-        <div>
-          ${renderResponsiveImage({
-            slug: 'servicos-dados-analytics-varejo',
-            alt: 'Integração tecnológica e rastreamento unitário SIG Combibloc e PromoClicks',
-            priority: true,
-            lightCard: false
-          })}
-        </div>
-      </div>
-    </section>
-
-    <section class="section surface-light">
-      <div class="container">
-        <div class="cards-grid cards-grid--2">
-          <article class="card card--featured">
-            <span class="card-num">01 · Desafio e Execução</span>
-            <h2>Integração promocional na cadeia produtiva</h2>
-            <ul class="check-list">
-              <li><strong>Desafio:</strong> viabilizar uma promoção conectada à tecnologia SIG de rastreamento individual de embalagens longa vida, do mercado até a casa do consumidor.</li>
-              <li><strong>Execução:</strong> adaptações na plataforma PromoClicks para recepção, validação e prevenção a duplicidade dos códigos únicos de embalagem.</li>
-              <li><strong>Serviço associado:</strong> <a href="/servicos/inteligencia-de-dados/" style="text-decoration: underline;">Inteligência de Dados e Validação</a>.</li>
-            </ul>
-          </article>
-
-          <article class="card">
-            <span class="card-num">02 · Evidências e Limites Metodológicos</span>
-            <h2>Entregas documentadas e governança</h2>
-            <ul class="check-list">
-              <li><strong>Evidências observadas:</strong> validação operacional ponta a ponta de códigos unitários e captura estruturada de registros de participação ao longo da cadeia.</li>
-              <li><strong>Limites metodológicos:</strong> por acordo industrial, não são publicados volumes absolutos de embalagens nem faturamento do cliente sem autorização documental específica.</li>
-            </ul>
-          </article>
+          <p class="section-lede">
+            Navegue pelas operações individuais realizadas em varejo, indústria de consumo, cooperativismo e iniciativas sociais.
+          </p>
         </div>
 
-        <div class="cta-group" style="margin-top: 2rem;">
-          <a href="/cases/" class="btn btn--outline">← Voltar para todos os cases</a>
-          <a href="/cases/urbano-alimentos/" class="btn btn--outline">Ver case Urbano Alimentos →</a>
+        <div class="case-portfolio-grid">
+          ${relatedCases
+            .map(
+              (other) => `
+          <article class="case-portfolio-card">
+            <div class="case-portfolio-logo">
+              <picture>
+                <source srcset="${other.logoImage}" type="image/webp">
+                <img src="${other.logoImage.replace('.webp', '.png')}" alt="Logotipo ${other.brandName}" width="${other.logoWidth}" height="${other.logoHeight}" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <span class="card-num">${other.segment}</span>
+            <h3>${other.brandName}</h3>
+            <p>${other.markdownSummary}</p>
+            <a href="/cases/${other.slug}/" class="card-link">Abrir case ${other.brandName} <span aria-hidden="true">→</span></a>
+          </article>`
+            )
+            .join('')}
         </div>
       </div>
     </section>
@@ -2944,9 +2995,7 @@ export const PAGE_RENDERERS = {
   '/calculadora-roi/': getCalculadoraRoiContent,
   '/natal-premiado/': getNatalPremiadoContent,
   '/cases/': getCasesContent,
-  '/cases/urbano-alimentos/': getCaseUrbanoContent,
-  '/cases/ultrafarma/': getCaseUltrafarmaContent,
-  '/cases/sig-combibloc/': getCaseSigContent,
+  ...Object.fromEntries(CASES_CATALOG.map((c) => [`/cases/${c.slug}/`, () => getCasePageContent(c.slug)])),
   '/participe/': getParticipeContent,
   '/contato/': getContatoContent,
   '/blog/': getBlogHubContent,

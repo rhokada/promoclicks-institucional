@@ -17,6 +17,7 @@
 import crypto from 'node:crypto';
 import { SITE_CONFIG } from '../config/siteConfig.mjs';
 import { NATAL_PREMIADO_2026, getCampaignPhase } from '../config/campaignConfig.mjs';
+import { CASES_CATALOG } from '../config/casesConfig.mjs';
 
 export function generateAgentReadyArtifacts() {
   const baseUrl = SITE_CONFIG.baseUrl;
@@ -435,9 +436,7 @@ Este documento define as diretrizes de descoberta e interação para agentes de 
 - [Natal Premiado 2026 (${campaign.certificateFull})](${baseUrl}/natal-premiado/)
 - [Como Participar (Consumidores e Empresas)](${baseUrl}/participe/)
 - [Cases e Resultados](${baseUrl}/cases/)
-- [Case Urbano Alimentos](${baseUrl}/cases/urbano-alimentos/)
-- [Case Ultrafarma](${baseUrl}/cases/ultrafarma/)
-- [Case SIG Combibloc](${baseUrl}/cases/sig-combibloc/)
+${CASES_CATALOG.map((c) => `- [Case ${c.brandName}](${baseUrl}/cases/${c.slug}/)`).join('\n')}
 - [Sobre a PromoClicks e Liderança](${baseUrl}/quem-somos/)
 - [Roberto Okada — Fundador e CEO](${baseUrl}/blog/autor/roberto-okada/)
 - [Contato Comercial e Suporte](${baseUrl}/contato/)
@@ -665,36 +664,18 @@ ${SITE_CONFIG.ceo.knowsAbout.map((k) => `- ${k}`).join('\n')}
   routeMarkdownMap['cases/index.md'] = `# Cases e Resultados de Campanhas Promocionais | PromoClicks
 
 Operações conduzidas pela PromoClicks com métricas separadas entre alcance e cadastro:
-- **Urbano Alimentos**: 180 mil usuários únicos no ambiente digital e 91 mil cadastros em janela de 3 meses (${baseUrl}/cases/urbano-alimentos/).
-- **Ultrafarma**: 163 mil acessos e 101 mil clientes cadastrados em janela de 3 meses, com roleta digital interativa (${baseUrl}/cases/ultrafarma/).
-- **SIG Combibloc**: Rastreamento unitário ponta a ponta da cadeia de produção em ação promocional (${baseUrl}/cases/sig-combibloc/).
-
-Outras marcas atendidas: L'Oréal Paris, Seara, Broto Legal, Quatá Alimentos, TCL, Sococo, Sicoob, Instituto Galo e Nissin Foods.
+${CASES_CATALOG.map((c) => `- **${c.brandName}** (${c.segment}): ${c.markdownSummary} (${baseUrl}/cases/${c.slug}/)`).join('\n')}
 `;
 
-  routeMarkdownMap['cases/urbano-alimentos/index.md'] = `# Case Urbano Alimentos | PromoClicks
+  CASES_CATALOG.forEach((c) => {
+    routeMarkdownMap[`cases/${c.slug}/index.md`] = `# Case ${c.brandName} | PromoClicks
 
-- **Janela observada:** 3 meses (durante o período da pandemia de COVID-19).
-- **Evidências:** 180 mil usuários únicos no ambiente digital e 91 mil cadastros concluídos.
-- **Serviço relacionado:** [Campanhas Exclusivas](${baseUrl}/servicos/campanhas-exclusivas/).
-- **Limites metodológicos:** Usuários únicos e cadastros medem camadas distintas; não é publicada taxa percentual única sem definição de sessões.
+- **Segmento:** ${c.segment}
+- **Serviço relacionado:** [${c.serviceName}](${baseUrl}${c.servicePath})
+- **Resumo operacional:** ${c.markdownSummary}
+- **URL oficial:** ${baseUrl}/cases/${c.slug}/
 `;
-
-  routeMarkdownMap['cases/ultrafarma/index.md'] = `# Case Ultrafarma | PromoClicks
-
-- **Janela observada:** 3 meses.
-- **Mecânica:** Roleta digital interativa integrada ao fluxo promocional.
-- **Evidências:** 163 mil acessos ao ambiente digital e 101 mil clientes cadastrados.
-- **Serviço relacionado:** [Campanhas Exclusivas](${baseUrl}/servicos/campanhas-exclusivas/).
-- **Limites metodológicos:** Acessos diferem de usuários únicos e compras faturadas; variação percentual de vendas sujeita a verificação por canal.
-`;
-
-  routeMarkdownMap['cases/sig-combibloc/index.md'] = `# Case SIG Combibloc | PromoClicks
-
-- **Escopo:** Rastreamento unitário na cadeia produtiva de embalagens longa vida conectado à validação promocional.
-- **Serviço relacionado:** [Inteligência de Dados](${baseUrl}/servicos/inteligencia-de-dados/).
-- **Limites metodológicos:** Volumes absolutos industriais e faturamento não são divulgados publicamente.
-`;
+  });
 
   // Rota Participe (/participe/)
   routeMarkdownMap['participe/index.md'] = `# Como Participar | PromoClicks

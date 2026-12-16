@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { SITE_CONFIG } from '../src/config/siteConfig.mjs';
 import { NATAL_PREMIADO_2026, getCampaignPhase } from '../src/config/campaignConfig.mjs';
 import { ROI_DEFAULTS, ROI_SEGMENTS, calculateRoiScenario } from '../src/config/roiCalculatorConfig.mjs';
+import { CASES_CATALOG } from '../src/config/casesConfig.mjs';
 import { validateInternalHref } from './seoValidators.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -157,6 +158,18 @@ function runTests() {
   assert.equal(homeHtml.includes('/assets/js/roi-calculator.js'), true, 'Script roi-calculator.js deve estar carregado na Home');
   assert.equal(homeHtml.includes('hero-section--centered'), true, 'Hero da Home deve usar classe centralizada');
   assert.equal(homeHtml.includes('benefit-icon-badge'), true, 'Benefícios devem exibir ícones padronizados');
+  assert.equal(homeHtml.includes('Experimente a PromoClicks de graça!'), true, 'Banner rotativo deve exibir oferta na Home');
+  assert.equal(homeHtml.includes('Janeiro de 2027'), true, 'Banner rotativo deve exibir validade até Janeiro de 2027');
+  assert.equal(homeHtml.includes('data-promo-rotator'), true, 'Banner rotativo deve incluir atributo data-promo-rotator');
+
+  assert.equal(CASES_CATALOG.length, 12, 'Catálogo de cases deve conter exatamente 12 marcas');
+  for (const item of CASES_CATALOG) {
+    const casePath = join(DIST, 'cases', item.slug, 'index.html');
+    assert.equal(existsSync(casePath), true, `Página do case /cases/${item.slug}/ deve existir em dist/`);
+    const caseHtml = readFileSync(casePath, 'utf8');
+    assert.equal(caseHtml.includes(item.brandName), true, `Case ${item.slug} deve conter o nome da marca`);
+    assert.equal(caseHtml.includes('"CreativeWork"'), true, `Case ${item.slug} deve emitir JSON-LD CreativeWork`);
+  }
 
   console.log('✔ Suíte scripts/test-seo.mjs concluída com sucesso (todos os assertions passaram).');
 }

@@ -26,6 +26,7 @@ export const BLOG_CATEGORIES = [
 export const CLIENT_LOGOS = [
   {
     id: 'urbano',
+    casePath: '/cases/urbano-alimentos/',
     name: 'Urbano Alimentos',
     segment: 'Bens de Consumo & Alimentação',
     image: '/assets/images/clients/logo-urbano-v2.webp',
@@ -35,6 +36,7 @@ export const CLIENT_LOGOS = [
   },
   {
     id: 'loreal',
+    casePath: '/cases/loreal-paris/',
     name: "L'Oréal Paris",
     segment: 'Cosméticos & Beleza Global',
     image: '/assets/images/clients/logo-loreal-v2.webp',
@@ -44,6 +46,7 @@ export const CLIENT_LOGOS = [
   },
   {
     id: 'ultrafarma',
+    casePath: '/cases/ultrafarma/',
     name: 'Ultrafarma',
     segment: 'Varejo Farmacêutico & E-commerce',
     image: '/assets/images/clients/logo-ultrafarma-v2.webp',
@@ -53,6 +56,7 @@ export const CLIENT_LOGOS = [
   },
   {
     id: 'seara',
+    casePath: '/cases/seara/',
     name: 'Seara',
     segment: 'Alimentos & Proteínas de Consumo',
     image: '/assets/images/clients/logo-seara-v2.webp',
@@ -62,6 +66,7 @@ export const CLIENT_LOGOS = [
   },
   {
     id: 'sig',
+    casePath: '/cases/sig-combibloc/',
     name: 'SIG Combibloc',
     segment: 'Embalagens Assépticas & B2B',
     image: '/assets/images/clients/logo-sig-v2.webp',
@@ -71,6 +76,7 @@ export const CLIENT_LOGOS = [
   },
   {
     id: 'broto-legal',
+    casePath: '/cases/broto-legal/',
     name: 'Broto Legal',
     segment: 'Alimentos & Grãos Nobres',
     image: '/assets/images/clients/logo-broto-legal-v2.webp',
@@ -80,6 +86,7 @@ export const CLIENT_LOGOS = [
   },
   {
     id: 'quata',
+    casePath: '/cases/quata-alimentos/',
     name: 'Quatá Alimentos',
     segment: 'Laticínios & Derivados',
     image: '/assets/images/clients/logo-quata-v2.webp',
@@ -89,6 +96,7 @@ export const CLIENT_LOGOS = [
   },
   {
     id: 'tcl',
+    casePath: '/cases/tcl/',
     name: 'TCL',
     segment: 'Eletrônicos & Tecnologia Global',
     image: '/assets/images/clients/logo-tcl-v2.webp',
@@ -98,6 +106,7 @@ export const CLIENT_LOGOS = [
   },
   {
     id: 'sococo',
+    casePath: '/cases/sococo/',
     name: 'Sococo',
     segment: 'Alimentos & Derivados de Coco',
     image: '/assets/images/clients/logo-sococo-v2.webp',
@@ -107,6 +116,7 @@ export const CLIENT_LOGOS = [
   },
   {
     id: 'sicoob',
+    casePath: '/cases/sicoob/',
     name: 'Sicoob',
     segment: 'Sistema Financeiro Cooperativo',
     image: '/assets/images/clients/logo-sicoob-v2.webp',
@@ -116,6 +126,7 @@ export const CLIENT_LOGOS = [
   },
   {
     id: 'instituto-galo',
+    casePath: '/cases/instituto-galo/',
     name: 'Instituto Galo',
     segment: 'Iniciativas Sociais & Cidadania',
     image: '/assets/images/clients/logo-instituto-galo-v2.webp',
@@ -125,6 +136,7 @@ export const CLIENT_LOGOS = [
   },
   {
     id: 'nissin',
+    casePath: '/cases/nissin-foods/',
     name: 'Nissin Foods',
     segment: 'Alimentos & Linha Instantânea',
     image: '/assets/images/clients/logo-nissin-v2.webp',

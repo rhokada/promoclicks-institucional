@@ -6,6 +6,7 @@
  */
 
 import { NATAL_PREMIADO_2026 } from './campaignConfig.mjs';
+import { CASE_ROUTES_MAP } from './casesConfig.mjs';
 
 export const SITE_CONFIG = {
   brandName: 'PromoClicks',
@@ -316,60 +317,7 @@ export const SITE_CONFIG = {
         { name: 'Cases de Sucesso', path: '/cases/' }
       ]
     },
-    '/cases/urbano-alimentos/': {
-      path: '/cases/urbano-alimentos/',
-      outputFile: 'cases/urbano-alimentos/index.html',
-      title: 'Case Urbano Alimentos: Campanha Nacional 3 Meses – PromoClicks',
-      description:
-        'Detalhes operacionais do case Urbano Alimentos: desafio, execução digital em 3 meses, 180 mil usuários únicos, 91 mil cadastros e metodologia.',
-      robots: 'index, follow',
-      lastModified: '2026-12-16',
-      h1: 'Case Urbano Alimentos: 180 mil usuários únicos e 91 mil cadastros em 3 meses.',
-      searchIntent: 'Investigativa B2B (Prova de capacidade operacional em campanhas nacionais)',
-      primaryKeyword: 'case Urbano Alimentos campanha promocional',
-      secondaryKeywords: ['campanha promocional nacional alimentos', 'campanhas exclusivas PromoClicks'],
-      breadcrumbs: [
-        { name: 'Início', path: '/' },
-        { name: 'Cases de Sucesso', path: '/cases/' },
-        { name: 'Urbano Alimentos', path: '/cases/urbano-alimentos/' }
-      ]
-    },
-    '/cases/ultrafarma/': {
-      path: '/cases/ultrafarma/',
-      outputFile: 'cases/ultrafarma/index.html',
-      title: 'Case Ultrafarma: Roleta Digital e Cadastros – PromoClicks',
-      description:
-        'Como a campanha gamificada para a Ultrafarma registrou 163 mil acessos e 101 mil clientes cadastrados em 3 meses, com distinção clara de métricas.',
-      robots: 'index, follow',
-      lastModified: '2026-12-16',
-      h1: 'Case Ultrafarma: 163 mil acessos e 101 mil clientes cadastrados com roleta digital.',
-      searchIntent: 'Investigativa B2B (Gamificação no varejo farmacêutico e captura de cadastros)',
-      primaryKeyword: 'case Ultrafarma campanha promocional gamificada',
-      secondaryKeywords: ['roleta digital promoção varejo', 'campanhas exclusivas varejo farmacêutico'],
-      breadcrumbs: [
-        { name: 'Início', path: '/' },
-        { name: 'Cases de Sucesso', path: '/cases/' },
-        { name: 'Ultrafarma', path: '/cases/ultrafarma/' }
-      ]
-    },
-    '/cases/sig-combibloc/': {
-      path: '/cases/sig-combibloc/',
-      outputFile: 'cases/sig-combibloc/index.html',
-      title: 'Case SIG Combibloc: Rastreamento Unitário – PromoClicks',
-      description:
-        'Case SIG Combibloc: arquitetura promocional integrada ao rastreamento da cadeia produtiva ponta a ponta e captura estruturada de dados.',
-      robots: 'index, follow',
-      lastModified: '2026-12-16',
-      h1: 'Case SIG Combibloc: promoção conectada ao rastreamento unitário na cadeia produtiva.',
-      searchIntent: 'Investigativa B2B Industrial (Validação de códigos únicos e inteligência de dados)',
-      primaryKeyword: 'case SIG Combibloc rastreamento promocional',
-      secondaryKeywords: ['rastreamento unitário embalagens promoção', 'inteligência de dados indústria'],
-      breadcrumbs: [
-        { name: 'Início', path: '/' },
-        { name: 'Cases de Sucesso', path: '/cases/' },
-        { name: 'SIG Combibloc', path: '/cases/sig-combibloc/' }
-      ]
-    },
+    ...CASE_ROUTES_MAP,
     '/participe/': {
       path: '/participe/',
       outputFile: 'participe/index.html',
