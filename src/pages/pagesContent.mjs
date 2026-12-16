@@ -605,10 +605,11 @@ export function getServicoColetivasContent() {
           <span class="eyebrow">Serviço 01 · Promoções Compartilhadas e Acessíveis</span>
           <h1>${h1}</h1>
           <p class="lead">
+            Nosso objetivo: oferecer promoções de sorteios, com a mesma qualidade de entrega de grandes marcas, para empresas de qualquer tamanho e segmento, a um custo inferior ao valor do próprio prêmio.<br>
             Participe de promoções comerciais compartilhadas e legalizadas. Custos legais, impostos, burocracia e premiação são rateados entre os participantes, permitindo que seu estabelecimento ofereça uma grande campanha com investimento menor que o próprio prêmio.
           </p>
           <div class="cta-group">
-            <a href="/natal-premiado/#planos" class="btn btn--primary">Ver planos do Natal Premiado 2026 <span aria-hidden="true">→</span></a>
+            <a href="/natal-premiado/" class="btn btn--primary">Veja nosso case de sucesso: Natal Premiado 2026 <span aria-hidden="true">→</span></a>
             <a href="/contato/?perfil=Lojista&amp;assunto=Quero+incluir+minha+empresa+/+loja+em+uma+campanha" class="btn btn--secondary">Solicitar atendimento comercial</a>
           </div>
         </div>
@@ -944,8 +945,8 @@ export function getNatalPremiadoContent() {
             Nesta edição, 14 empresas aderiram à nossa campanha Natal Premiado. A oferta foi muito clara, simples e efetiva para seus clientes, a cada R$ 50,00 em compras concorrerem ao sorteio do <span class="badge-prize">Prêmio de R$ 1.000</span>! <br>O estímulo que faltava para aumentar as vendas e engajar seus clientes.
           </p>
           <div class="cta-group">
-            <a href="https://wa.me/5511971596496?text=Ol%C3%A1%2C%20vim%20pela%20p%C3%A1gina%20do%20Natal%20Premiado%20e%20quero%20saber%20como%20posso%20vender%20mais!" target="_blank" rel="noopener noreferrer" class="btn btn--primary" data-track="natal_hero_whatsapp" data-track-label="Natal Hero: Quero saber como posso vender mais">
-              Quero saber como posso vender mais <span aria-hidden="true">↗</span>
+            <a href="https://wa.me/5511971596496?text=Ol%C3%A1%2C%20vim%20pela%20p%C3%A1gina%20do%20PromoClicks%20e%20quero%20saber%20como%20posso%20testar%20sem%20compromisso!" target="_blank" rel="noopener noreferrer" class="btn btn--primary" data-track="natal_hero_whatsapp" data-track-label="Natal Hero: Quero testar sem compromisso">
+              Quero testar sem compromisso <span aria-hidden="true">↗</span>
             </a>
             <a href="${SITE_CONFIG.campaignPortalUrl}?utm=institucional" target="_blank" rel="noopener noreferrer" class="btn btn--secondary" data-track="natal_hero_consumidor" data-track-label="Natal Hero: Acessar portal Natal Premiado">
               Quero ver o portal da campanha <span aria-hidden="true">↗</span>
