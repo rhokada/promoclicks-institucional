@@ -803,12 +803,13 @@ export function getServicoExclusivasContent() {
 
         <div class="notice-banner" role="note" style="margin-top: 2.5rem;">
           <strong>Referência de Escala em Operações Dedicadas:</strong>
-          Operações como <em>Urbano Alimentos</em> (180 mil usuários únicos e 91 mil cadastros em 3 meses) e <em>Ultrafarma</em> (163 mil acessos e 101 mil cadastros em 3 meses) ilustram estruturas dedicadas operadas pela PromoClicks. Confira a análise metodológica completa em <a href="/cases/" style="color: var(--color-brand-red); font-weight: 700;">Cases e Indicadores</a>.
+          Operações como <a href="/cases/urbano-alimentos/" style="color: var(--color-brand-red); font-weight: 700;">Urbano Alimentos</a> (180 mil usuários únicos e 91 mil cadastros em 3 meses) e <a href="/cases/ultrafarma/" style="color: var(--color-brand-red); font-weight: 700;">Ultrafarma</a> (163 mil acessos e 101 mil cadastros em 3 meses) ilustram estruturas dedicadas operadas pela PromoClicks. Confira também a visão geral em <a href="/cases/" style="color: var(--color-brand-red); font-weight: 700;">Cases e Resultados</a>.
         </div>
 
         <div class="cta-group" style="margin-top: 2.5rem;">
-          <a href="/contato/?perfil=Marca+ou+Rede&amp;assunto=Campanha+Exclusiva" class="btn btn--primary">Agendar reunião de briefing <span aria-hidden="true">→</span></a>
-          <a href="/cases/" class="btn btn--outline">Ver cases e Big Numbers da PromoClicks</a>
+          <a href="/contato/?perfil=Marca+ou+Rede&amp;assunto=Campanha+Exclusiva" class="btn btn--primary">Solicitar orçamento de campanha exclusiva <span aria-hidden="true">→</span></a>
+          <a href="/cases/urbano-alimentos/" class="btn btn--outline">Ver case Urbano Alimentos</a>
+          <a href="/cases/ultrafarma/" class="btn btn--outline">Ver case Ultrafarma</a>
         </div>
       </div>
     </section>
@@ -927,8 +928,10 @@ export function getServicoDadosContent() {
           </div>
         </div>
 
-        <div style="text-align: center; margin-top: 2.5rem;">
-          <a href="/cases/" class="btn btn--outline">Ver leitura aplicada nos cases Urbano Alimentos e Ultrafarma <span aria-hidden="true">→</span></a>
+        <div class="cta-group" style="justify-content: center; margin-top: 2.5rem;">
+          <a href="/cases/sig-combibloc/" class="btn btn--outline">Ver case SIG Combibloc (Rastreamento Unitário) <span aria-hidden="true">→</span></a>
+          <a href="/cases/urbano-alimentos/" class="btn btn--outline">Ver case Urbano Alimentos</a>
+          <a href="/cases/ultrafarma/" class="btn btn--outline">Ver case Ultrafarma</a>
         </div>
       </div>
     </section>
@@ -1131,6 +1134,7 @@ export function getCasesContent() {
               <span class="case-detail-label">Resultados registrados</span>
               <p class="case-detail-text">180 mil usuários únicos no ambiente digital e 91 mil cadastros concluídos em janela de 3 meses (serviço: <a href="/servicos/campanhas-exclusivas/" style="text-decoration: underline;">Campanhas Exclusivas</a>).</p>
             </div>
+            <a href="/cases/urbano-alimentos/" class="card-link" style="margin-top: 1rem;">Ver análise completa do case Urbano <span aria-hidden="true">→</span></a>
           </article>
 
           <article class="card">
@@ -1151,6 +1155,7 @@ export function getCasesContent() {
               <span class="case-detail-label">Resultados registrados</span>
               <p class="case-detail-text">163 mil acessos ao ambiente da campanha e 101 mil clientes cadastrados em janela de 3 meses (métricas de acesso e cadastro separadas; variação comercial de vendas sujeita a verificação por canal).</p>
             </div>
+            <a href="/cases/ultrafarma/" class="card-link" style="margin-top: 1rem;">Ver análise completa do case Ultrafarma <span aria-hidden="true">→</span></a>
           </article>
 
           <article class="card">
@@ -1171,6 +1176,7 @@ export function getCasesContent() {
               <span class="case-detail-label">Resultados registrados</span>
               <p class="case-detail-text">Rastreabilidade operacional dos códigos na cadeia produtiva e captura estruturada de dados de participação (serviço: <a href="/servicos/inteligencia-de-dados/" style="text-decoration: underline;">Inteligência de Dados</a>).</p>
             </div>
+            <a href="/cases/sig-combibloc/" class="card-link" style="margin-top: 1rem;">Ver análise completa do case SIG <span aria-hidden="true">→</span></a>
           </article>
         </div>
       </div>
@@ -1832,7 +1838,7 @@ export function get404Content() {
 }
 
 export function getBlogHubContent() {
-  const h1 = SITE_CONFIG.routes['/blog/'].h1;
+  const h1 = (SITE_CONFIG.routes['/blog/'] || SITE_CONFIG.inactiveRoutes['/blog/']).h1;
 
   const cardsHtml = BLOG_POSTS.map((post, idx) => {
     const isFeatured = idx === 0;
@@ -1904,10 +1910,10 @@ export function getBlogHubContent() {
       </div>
     </section>
 
-    <!-- Faixa de Clientes Recomendados -->
+    <!-- Faixa de Marcas (Prévia de Rascunho) -->
     ${renderClientLogosTrustStrip({
-      title: 'Marcas e Redes que Confiam na PromoClicks',
-      subtitle: 'Conheça as grandes lideranças que atestam nosso método operacional em promoções comerciais de grande escala.',
+      title: 'Marcas e Redes com Operações Realizadas',
+      subtitle: 'Operações conduzidas com rigor regulatório em promoções comerciais no Brasil.',
       light: true
     })}
   `;
@@ -2178,6 +2184,208 @@ export function getAuthorRobertoOkadaContent() {
   `;
 }
 
+export function getCaseUrbanoContent() {
+  const h1 = SITE_CONFIG.routes['/cases/urbano-alimentos/'].h1;
+  return `
+    <section class="page-hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Case 01 · Bens de Consumo &amp; Alimentos · Janela de 3 Meses</span>
+          <h1>${h1}</h1>
+          <p class="lead">
+            Campanha promocional nacional estruturada para a <strong>Urbano Alimentos</strong> com foco em alcance digital, engajamento em transmissões ao vivo e captação de participantes com comprovação fiscal.
+          </p>
+          <div class="cta-group">
+            <a href="/contato/?perfil=Marca+ou+Rede&amp;assunto=Campanha+Exclusiva" class="btn btn--primary">Solicitar proposta de campanha exclusiva <span aria-hidden="true">→</span></a>
+            <a href="/servicos/campanhas-exclusivas/" class="btn btn--secondary">Conhecer Campanhas Exclusivas</a>
+          </div>
+        </div>
+        <div>
+          ${renderResponsiveImage({
+            slug: 'cases-sucesso-crescimento-comercial',
+            alt: 'Operação promocional nacional Urbano Alimentos operada pela PromoClicks',
+            priority: true,
+            lightCard: false
+          })}
+        </div>
+      </div>
+    </section>
+
+    <section class="section surface-light">
+      <div class="container">
+        <div class="cards-grid cards-grid--2">
+          <article class="card card--featured">
+            <span class="card-num">01 · Desafio e Execução</span>
+            <h2>Operação remota em grande escala</h2>
+            <ul class="check-list">
+              <li><strong>Desafio:</strong> realizar uma promoção comercial de alcance nacional durante o período de restrições da pandemia de COVID-19.</li>
+              <li><strong>Período de referência:</strong> janela operacional de 3 meses.</li>
+              <li><strong>Execução:</strong> integração do ambiente digital de cadastro com ativações de mídia, lives e transmissões digitais para orientar os consumidores ao registro online.</li>
+              <li><strong>Serviço associado:</strong> <a href="/servicos/campanhas-exclusivas/" style="text-decoration: underline;">Campanhas Exclusivas para Marcas e Indústrias</a>.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="card-num">02 · Evidências e Limites Metodológicos</span>
+            <h2>Totais comprovados e escopo de leitura</h2>
+            <ul class="check-list">
+              <li><strong>Usuários únicos registrados:</strong> 180 mil usuários únicos no ambiente digital ao longo de 3 meses.</li>
+              <li><strong>Cadastros concluídos:</strong> 91 mil cadastros de participação no período.</li>
+              <li><strong>Limites metodológicos:</strong> usuários únicos e cadastros correspondem a camadas distintas do funil; não é publicada uma taxa percentual única sem detalhamento de base e critérios de sessões por usuário.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="cta-group" style="margin-top: 2rem;">
+          <a href="/cases/" class="btn btn--outline">← Voltar para todos os cases</a>
+          <a href="/cases/ultrafarma/" class="btn btn--outline">Ver próximo case: Ultrafarma →</a>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+export function getCaseUltrafarmaContent() {
+  const h1 = SITE_CONFIG.routes['/cases/ultrafarma/'].h1;
+  return `
+    <section class="page-hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Case 02 · Varejo Farmacêutico · Janela de 3 Meses</span>
+          <h1>${h1}</h1>
+          <p class="lead">
+            Operação gamificada estruturada para a <strong>Ultrafarma</strong> conectando o fluxo digital de compras a uma mecânica de roleta digital interativa e cadastro de participantes.
+          </p>
+          <div class="cta-group">
+            <a href="/contato/?perfil=Marca+ou+Rede&amp;assunto=Campanha+Exclusiva" class="btn btn--primary">Solicitar proposta para rede varejista <span aria-hidden="true">→</span></a>
+            <a href="/servicos/campanhas-exclusivas/" class="btn btn--secondary">Conhecer Campanhas Exclusivas</a>
+          </div>
+        </div>
+        <div>
+          ${renderResponsiveImage({
+            slug: 'cases-sucesso-crescimento-comercial',
+            alt: 'Campanha gamificada Ultrafarma com roleta digital operada pela PromoClicks',
+            priority: true,
+            lightCard: false
+          })}
+        </div>
+      </div>
+    </section>
+
+    <section class="section surface-light">
+      <div class="container">
+        <div class="cards-grid cards-grid--2">
+          <article class="card card--featured">
+            <span class="card-num">01 · Desafio e Execução</span>
+            <h2>Gamificação aplicada ao varejo digital</h2>
+            <ul class="check-list">
+              <li><strong>Desafio:</strong> ampliar a participação promocional e o engajamento dos consumidores nos canais digitais de compra.</li>
+              <li><strong>Período de referência:</strong> janela operacional de 3 meses.</li>
+              <li><strong>Execução:</strong> implementação de roleta digital interativa integrada à jornada de cadastro e verificação de participação.</li>
+              <li><strong>Serviço associado:</strong> <a href="/servicos/campanhas-exclusivas/" style="text-decoration: underline;">Campanhas Exclusivas para Marcas e Indústrias</a>.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="card-num">02 · Evidências e Limites Metodológicos</span>
+            <h2>Acessos e cadastros separados</h2>
+            <ul class="check-list">
+              <li><strong>Acessos registrados:</strong> 163 mil acessos ao ambiente digital da ação em 3 meses.</li>
+              <li><strong>Clientes cadastrados:</strong> 101 mil participantes cadastrados na mesma janela de 3 meses.</li>
+              <li><strong>Limites metodológicos:</strong> acessos refletem eventos de tráfego e não se confundem com usuários únicos ou pedidos faturados; variações percentuais de vendas dependem de conciliação interna de base, período comparativo e canal.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="cta-group" style="margin-top: 2rem;">
+          <a href="/cases/" class="btn btn--outline">← Voltar para todos os cases</a>
+          <a href="/cases/sig-combibloc/" class="btn btn--outline">Ver próximo case: SIG Combibloc →</a>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+export function getCaseSigContent() {
+  const h1 = SITE_CONFIG.routes['/cases/sig-combibloc/'].h1;
+  return `
+    <section class="page-hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Case 03 · Embalagens &amp; Indústria · Inovação Tecnológica</span>
+          <h1>${h1}</h1>
+          <p class="lead">
+            Arquitetura tecnológica da PromoClicks integrada ao sistema de códigos únicos da <strong>SIG Combibloc</strong> para rastreamento unitário de embalagens longa vida em ação promocional.
+          </p>
+          <div class="cta-group">
+            <a href="/contato/?perfil=Marca+ou+Rede&amp;assunto=Inteligencia+de+Dados" class="btn btn--primary">Falar sobre integração e dados <span aria-hidden="true">→</span></a>
+            <a href="/servicos/inteligencia-de-dados/" class="btn btn--secondary">Ver Inteligência de Dados</a>
+          </div>
+        </div>
+        <div>
+          ${renderResponsiveImage({
+            slug: 'servicos-dados-analytics-varejo',
+            alt: 'Integração tecnológica e rastreamento unitário SIG Combibloc e PromoClicks',
+            priority: true,
+            lightCard: false
+          })}
+        </div>
+      </div>
+    </section>
+
+    <section class="section surface-light">
+      <div class="container">
+        <div class="cards-grid cards-grid--2">
+          <article class="card card--featured">
+            <span class="card-num">01 · Desafio e Execução</span>
+            <h2>Integração promocional na cadeia produtiva</h2>
+            <ul class="check-list">
+              <li><strong>Desafio:</strong> viabilizar uma promoção conectada à tecnologia SIG de rastreamento individual de embalagens longa vida, do mercado até a casa do consumidor.</li>
+              <li><strong>Execução:</strong> adaptações na plataforma PromoClicks para recepção, validação e prevenção a duplicidade dos códigos únicos de embalagem.</li>
+              <li><strong>Serviço associado:</strong> <a href="/servicos/inteligencia-de-dados/" style="text-decoration: underline;">Inteligência de Dados e Validação</a>.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="card-num">02 · Evidências e Limites Metodológicos</span>
+            <h2>Entregas documentadas e governança</h2>
+            <ul class="check-list">
+              <li><strong>Evidências observadas:</strong> validação operacional ponta a ponta de códigos unitários e captura estruturada de registros de participação ao longo da cadeia.</li>
+              <li><strong>Limites metodológicos:</strong> por acordo industrial, não são publicados volumes absolutos de embalagens nem faturamento do cliente sem autorização documental específica.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="cta-group" style="margin-top: 2rem;">
+          <a href="/cases/" class="btn btn--outline">← Voltar para todos os cases</a>
+          <a href="/cases/urbano-alimentos/" class="btn btn--outline">Ver case Urbano Alimentos →</a>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+export function getDraftServiceContent(routeKey) {
+  const draft = SITE_CONFIG.draftRoutes?.[routeKey];
+  if (!draft) return '';
+  return `
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Rascunho em Homologação · Pendente de Confirmação Comercial</span>
+        <h1>${draft.h1}</h1>
+        <p class="lead">${draft.description}</p>
+        <div class="notice-banner notice-banner--dark" role="note" style="margin-top: 1.5rem;">
+          <strong>Página em rascunho (noindex):</strong> Conteúdo reservado para revisão editorial após confirmação do escopo de contratação avulsa pelo responsável da PromoClicks.
+        </div>
+        <div class="cta-group" style="margin-top: 1.5rem;">
+          <a href="/servicos/" class="btn btn--primary">Voltar para Visão Geral de Serviços →</a>
+          <a href="/contato/" class="btn btn--secondary">Solicitar atendimento comercial</a>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
 export const PAGE_RENDERERS = {
   '/': getHomeContent,
   '/quem-somos/': getQuemSomosContent,
@@ -2188,6 +2396,9 @@ export const PAGE_RENDERERS = {
   '/servicos/inteligencia-de-dados/': getServicoDadosContent,
   '/natal-premiado/': getNatalPremiadoContent,
   '/cases/': getCasesContent,
+  '/cases/urbano-alimentos/': getCaseUrbanoContent,
+  '/cases/ultrafarma/': getCaseUltrafarmaContent,
+  '/cases/sig-combibloc/': getCaseSigContent,
   '/participe/': getParticipeContent,
   '/contato/': getContatoContent,
   '/blog/': getBlogHubContent,

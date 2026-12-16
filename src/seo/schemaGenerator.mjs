@@ -106,8 +106,8 @@ export function getBreadcrumbSchema(breadcrumbs) {
   };
 }
 
-export function generateJsonLdForRoute(routeKey) {
-  const route = SITE_CONFIG.routes[routeKey];
+export function generateJsonLdForRoute(routeKey, customRoute = null) {
+  const route = customRoute || SITE_CONFIG.routes[routeKey];
   if (!route) return '';
 
   const canonicalUrl = `${SITE_CONFIG.baseUrl}${route.path}`;
@@ -209,25 +209,43 @@ export function generateJsonLdForRoute(routeKey) {
         {
           '@type': 'CreativeWork',
           name: 'Case Urbano Alimentos (Janela de 3 meses)',
-          url: `${SITE_CONFIG.baseUrl}/cases/`,
+          url: `${SITE_CONFIG.baseUrl}/cases/urbano-alimentos/`,
           description:
             'Operação promocional nacional com 180 mil usuários únicos no ambiente digital e 91 mil cadastros concluídos em janela de 3 meses.'
         },
         {
           '@type': 'CreativeWork',
           name: 'Case Ultrafarma (Janela de 3 meses)',
-          url: `${SITE_CONFIG.baseUrl}/cases/`,
+          url: `${SITE_CONFIG.baseUrl}/cases/ultrafarma/`,
           description:
             'Ação promocional gamificada no varejo farmacêutico com 163 mil acessos ao ambiente da campanha e 101 mil clientes cadastrados em janela de 3 meses.'
         },
         {
           '@type': 'CreativeWork',
           name: 'Case SIG Combibloc (Rastreamento Unitário)',
-          url: `${SITE_CONFIG.baseUrl}/cases/`,
+          url: `${SITE_CONFIG.baseUrl}/cases/sig-combibloc/`,
           description:
             'Integração promocional com rastreamento ponta a ponta de embalagens longa vida e coleta de dados de participação.'
         }
       ]
+    });
+  } else if (routeKey.startsWith('/cases/')) {
+    graph.push(getOrganizationSchema());
+    graph.push({
+      '@type': 'WebPage',
+      '@id': `${canonicalUrl}#webpage`,
+      url: canonicalUrl,
+      name: route.title,
+      description: route.description,
+      inLanguage: SITE_CONFIG.locale,
+      about: { '@id': `${SITE_CONFIG.baseUrl}/#organization` },
+      mainEntity: {
+        '@type': 'CreativeWork',
+        '@id': `${canonicalUrl}#case`,
+        name: route.h1,
+        description: route.description,
+        creator: { '@id': `${SITE_CONFIG.baseUrl}/#organization` }
+      }
     });
   } else if (routeKey === '/participe/') {
     graph.push(getOrganizationSchema());

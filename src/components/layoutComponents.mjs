@@ -17,18 +17,21 @@ const ROUTE_LCP_IMAGES = {
   '/servicos/inteligencia-de-dados/': 'servicos-dados-analytics-varejo',
   '/natal-premiado/': 'natal-premiado-experiencia-varejo-sazonal',
   '/cases/': 'cases-sucesso-crescimento-comercial',
+  '/cases/urbano-alimentos/': 'cases-sucesso-crescimento-comercial',
+  '/cases/ultrafarma/': 'cases-sucesso-crescimento-comercial',
+  '/cases/sig-combibloc/': 'servicos-dados-analytics-varejo',
   '/participe/': 'participe-jornada-mobile-comprovante'
 };
 
-export function renderHead(routeKey) {
-  const route = SITE_CONFIG.routes[routeKey];
+export function renderHead(routeKey, customRoute = null) {
+  const route = customRoute || SITE_CONFIG.routes[routeKey];
   if (!route) throw new Error(`Rota não configurada: ${routeKey}`);
 
   const canonicalUrl = `${SITE_CONFIG.baseUrl}${route.path}`;
   const ogImageRelative = route.ogImage || SITE_CONFIG.defaultOgImage;
   const ogImageUrl = `${SITE_CONFIG.baseUrl}${ogImageRelative}`;
   const ogImageAlt = route.ogImageAlt || 'PromoClicks — Promoções Comerciais Regulamentadas e Aceleração de Vendas';
-  const jsonLdScript = generateJsonLdForRoute(routeKey);
+  const jsonLdScript = generateJsonLdForRoute(routeKey, route);
 
   const lcpSlug = ROUTE_LCP_IMAGES[route.path];
   const lcpPreload = lcpSlug
@@ -235,8 +238,8 @@ export function renderHeader(currentPath) {
   </header>`;
 }
 
-export function renderBreadcrumbs(routeKey) {
-  const route = SITE_CONFIG.routes[routeKey];
+export function renderBreadcrumbs(routeKey, customRoute = null) {
+  const route = customRoute || SITE_CONFIG.routes[routeKey];
   if (!route || !route.breadcrumbs || route.breadcrumbs.length <= 1) return '';
 
   const items = route.breadcrumbs
@@ -413,14 +416,14 @@ export function renderFooter() {
   <script src="/assets/js/main.js?v=3.0" defer></script>`;
 }
 
-export function renderPageLayout(routeKey, mainContentHtml) {
-  const route = SITE_CONFIG.routes[routeKey];
+export function renderPageLayout(routeKey, mainContentHtml, customRoute = null) {
+  const route = customRoute || SITE_CONFIG.routes[routeKey];
   return `<!doctype html>
 <html lang="pt-BR">
-${renderHead(routeKey)}
+${renderHead(routeKey, route)}
 <body>
   ${renderHeader(route.path)}
-  ${renderBreadcrumbs(routeKey)}
+  ${renderBreadcrumbs(routeKey, route)}
   <main id="conteudo-principal">
     ${mainContentHtml}
   </main>
