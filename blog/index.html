@@ -4,11 +4,30 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#141414">
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-46VFZQHG6N"></script>
+  <!-- Google tag (gtag.js) + Consent Mode v2 (LGPD) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      functionality_storage: 'granted',
+      security_storage: 'granted'
+    });
+    try {
+      var savedConsent = localStorage.getItem('promoclicks_cookie_consent_v1');
+      if (savedConsent) {
+        var parsedConsent = JSON.parse(savedConsent);
+        gtag('consent', 'update', {
+          analytics_storage: parsedConsent && parsedConsent.analytics ? 'granted' : 'denied'
+        });
+      }
+    } catch (e) {}
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-46VFZQHG6N"></script>
+  <script>
     gtag('js', new Date());
     gtag('config', 'G-46VFZQHG6N');
   </script>
@@ -54,13 +73,13 @@
   <!-- Preload da Imagem LCP (PageSpeed Insights Mobile & Desktop) -->
   <link rel="preload" as="image" href="/assets/images/editorial/blog-regulamentacao-spa-compliance-480w.webp" imagesrcset="/assets/images/editorial/blog-regulamentacao-spa-compliance-480w.webp 480w, /assets/images/editorial/blog-regulamentacao-spa-compliance-800w.webp 800w, /assets/images/editorial/blog-regulamentacao-spa-compliance-1200w.webp 1200w" imagesizes="(max-width: 920px) 100vw, 50vw" fetchpriority="high">
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=3.9">
+  <link rel="stylesheet" href="/assets/css/main.css?v=4.0">
   <!-- Descoberta de Agentes de IA e Catálogos de Recursos (RFC 8288, RFC 9727, ARD & llmstxt.org) -->
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Documentation">
   <link rel="api-catalog" href="/.well-known/api-catalog" type="application/linkset+json">
   <link rel="service-desc" href="/.well-known/ai-catalog.json" type="application/json">
   <link rel="service-doc" href="/auth.md" type="text/markdown">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://promoclicks.com.br/#organization","name":"PromoClicks","legalName":"BIG DATA HELIX TECNOLOGIA LTDA","taxID":"26.702.873/0001-30","foundingDate":"2016-12-13","url":"https://promoclicks.com.br/","logo":{"@type":"ImageObject","url":"https://promoclicks.com.br/assets/images/brand/promoclicks-logo-horizontal-light.png","width":541,"height":173},"description":"Empresa especializada em promoções comerciais regulamentadas perante a SPA/MF para empresas e redes de diversos portes e segmentos.","knowsAbout":["Marketing Promocional","Promoções Comerciais Regulamentadas","Regulamentação SPA/MF e Lei 5.768/71","Campanhas Promocionais Coletivas e Exclusivas","Sorteios Eletrônicos pela Loteria Federal","Auditoria de Cupons Fiscais e Compliance"],"brand":{"@type":"Brand","name":"PromoClicks"},"founder":{"@id":"https://promoclicks.com.br/blog/autor/roberto-okada/#person"},"sameAs":["https://www.instagram.com/promoclicks.oficial/"]},{"@type":"CollectionPage","@id":"https://promoclicks.com.br/blog/#collectionpage","url":"https://promoclicks.com.br/blog/","name":"Blog de Inteligência Promocional e Estratégia de Varejo | PromoClicks","description":"Artigos estratégicos sobre SPA/MF, campanhas coletivas e comunitárias, psicologia dos jogos, adimplência premiada e aplicações por segmento.","inLanguage":"pt-BR","about":{"@id":"https://promoclicks.com.br/#organization"},"mainEntity":{"@type":"Blog","@id":"https://promoclicks.com.br/blog/#blog","name":"Blog de Inteligência Promocional PromoClicks","description":"Artigos estratégicos sobre SPA/MF, campanhas coletivas e comunitárias, psicologia dos jogos, adimplência premiada e aplicações por segmento.","blogPost":[{"@type":"BlogPosting","headline":"Regulamentação SPA/MF: Como Homologar Promoções Comerciais na Lei nº 5.768/71 sem Risco Jurídico.","url":"https://promoclicks.com.br/blog/como-funciona-regulamentacao-spa-campanhas-promocionais/","description":"Guia técnico atualizado sobre a Lei Federal nº 5.768/71, Decreto nº 70.951/72, tabela GRU da SPA/MF, checklist documental SCPC, prestação de contas e modelo coletivo com custos rateados.","datePublished":"2026-10-15","dateModified":"2026-12-16","articleSection":"Legislação & Compliance SPA","image":"https://promoclicks.com.br/assets/images/editorial/blog-regulamentacao-spa-compliance.webp"},{"@type":"BlogPosting","headline":"Campanhas Coletivas vs. Exclusivas: Qual o Modelo Ideal para a Escala Comercial do seu Varejo?","url":"https://promoclicks.com.br/blog/campanhas-coletivas-vs-exclusivas-qual-escolher/","description":"Comparativo estratégico completo entre campanhas coletivas com investimento menor que o prêmio e campanhas exclusivas sob medida, incluindo simulações ilustrativas de ROI por segmento.","datePublished":"2026-10-16","dateModified":"2026-12-16","articleSection":"Estratégia Promocional B2B","image":"https://promoclicks.com.br/assets/images/editorial/blog-campanhas-coletivas-vs-exclusivas.webp"},{"@type":"BlogPosting","headline":"Engajamento no Ponto de Venda: Como Converter Cupons Fiscais em Recompra, Ticket Médio e Dados LGPD.","url":"https://promoclicks.com.br/blog/gamificacao-no-pdv-aumento-ticket-medio-engajamento/","description":"Arquitetura prática de ativação no PDV: validação digital de NFC-e e SAT sem aplicativo, incentivos de ticket médio no caixa, leitura antifraude e governança LGPD.","datePublished":"2026-10-18","dateModified":"2026-12-16","articleSection":"Gamificação & Tecnologia","image":"https://promoclicks.com.br/assets/images/editorial/blog-gamificacao-pdv-ticket-medio.webp"},{"@type":"BlogPosting","headline":"Natal Premiado 2026: Estratégias Táticas para Lojistas Multiplicarem Vendas no Fim de Ano.","url":"https://promoclicks.com.br/blog/como-lojistas-lucram-no-natal-premiado/","description":"Playbook operacional baseado no Natal Premiado 2026 (SPA/MF nº 04.054723/2026): rateio inteligente em campanhas coletivas, rotina semanal de PDV, erros comuns e próximos ciclos.","datePublished":"2026-10-19","dateModified":"2026-12-16","articleSection":"Varejo & Sazonalidade","image":"https://promoclicks.com.br/assets/images/editorial/blog-natal-premiado-estrategia-lojistas.webp"},{"@type":"BlogPosting","headline":"O que é a Secretaria de Prêmios e Apostas (SPA/MF) e Como Ela Regula Promoções Comerciais no Brasil?","url":"https://promoclicks.com.br/blog/o-que-e-secretaria-de-premios-e-apostas-spa-mf/","description":"Explicação clara para dúvidas comuns da SERP: quem é a SPA/MF, diferença entre bets (Lei 14.790/23) e promoções de varejo (Lei 5.768/71), papel do SCPC, multas e caminho legal sem burocracia.","datePublished":"2026-11-04","dateModified":"2026-12-16","articleSection":"Legislação & Compliance SPA","image":"https://promoclicks.com.br/assets/images/editorial/quem-somos-governanca-estrategia-dados.webp"},{"@type":"BlogPosting","headline":"Campanhas Comunitárias no Varejo: Como Lojas Locais e Associações Competem com Grandes Redes.","url":"https://promoclicks.com.br/blog/campanhas-comunitarias-e-coletivas-no-varejo/","description":"Entenda como funcionam campanhas comunitárias e coletivas: retenção do consumo local, governança única SPA/MF, URL própria por loja e guia de aplicação prática em datas sazonais.","datePublished":"2026-11-12","dateModified":"2026-12-16","articleSection":"Estratégia Promocional B2B","image":"https://promoclicks.com.br/assets/images/editorial/servicos-coletivas-comercio-local.webp"},{"@type":"BlogPosting","headline":"Psicologia dos Jogos no Varejo: Por que Recompensas Superam Descontos Lineares no Caixa.","url":"https://promoclicks.com.br/blog/psicologia-dos-jogos-e-recompensa-no-varejo/","description":"Mecanismos comportamentais éticos aplicados a campanhas regulamentadas na SPA/MF: por que faixas de compra elevam o carrinho, comparação entre gamificação legal e apostas, e casos práticos.","datePublished":"2026-11-20","dateModified":"2026-12-16","articleSection":"Gamificação & Tecnologia","image":"https://promoclicks.com.br/assets/images/editorial/participe-jornada-mobile-comprovante.webp"},{"@type":"BlogPosting","headline":"Inadimplência no Brasil: Como Campanhas de Adimplência Premiada Incentivam o Pagamento em Dia com Respaldo SPA/MF.","url":"https://promoclicks.com.br/blog/inadimplencia-no-brasil-campanhas-de-adimplencia-premiada/","description":"Análise do cenário de inadimplência no Brasil com fontes oficiais do Banco Central, limites da cobrança tradicional e arquitetura prática de Adimplência Premiada homologada na SPA/MF.","datePublished":"2026-11-28","dateModified":"2026-12-16","articleSection":"Varejo & Sazonalidade","image":"https://promoclicks.com.br/assets/images/editorial/servicos-dados-analytics-varejo.webp"},{"@type":"BlogPosting","headline":"Aplicação Prática por Segmento: Como Adaptar Promoções Comerciais para 8 Nichos do Varejo e Indústria.","url":"https://promoclicks.com.br/blog/promocoes-comerciais-aplicadas-por-segmento-varejo/","description":"Guia prático de aplicação setorial em 8 segmentos comerciais (conectado aos 24 nichos da Calculadora de ROI): gatilho no caixa, formato coletivo vs. exclusivo e referências de cases.","datePublished":"2026-12-05","dateModified":"2026-12-16","articleSection":"Estratégia Promocional B2B","image":"https://promoclicks.com.br/assets/images/editorial/servicos-ecossistema-campanhas-varejo.webp"}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://promoclicks.com.br/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://promoclicks.com.br/blog/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://promoclicks.com.br/#organization","name":"PromoClicks","legalName":"BIG DATA HELIX TECNOLOGIA LTDA","taxID":"26.702.873/0001-30","foundingDate":"2016-12-13","url":"https://promoclicks.com.br/","logo":{"@type":"ImageObject","url":"https://promoclicks.com.br/assets/images/brand/promoclicks-logo-horizontal-light.png","width":541,"height":173},"description":"Empresa especializada em promoções comerciais regulamentadas perante a SPA/MF para empresas e redes de diversos portes e segmentos.","knowsAbout":["Marketing Promocional","Promoções Comerciais Regulamentadas","Regulamentação SPA/MF e Lei 5.768/71","Campanhas Promocionais Coletivas e Exclusivas","Sorteios Eletrônicos pela Loteria Federal","Auditoria de Cupons Fiscais e Compliance"],"brand":{"@type":"Brand","name":"PromoClicks"},"founder":{"@id":"https://promoclicks.com.br/blog/autor/roberto-okada/#person"},"sameAs":["https://www.instagram.com/promoclicks.oficial/"]},{"@type":"CollectionPage","@id":"https://promoclicks.com.br/blog/#collectionpage","url":"https://promoclicks.com.br/blog/","name":"Blog de Inteligência Promocional e Estratégia de Varejo | PromoClicks","description":"Artigos estratégicos sobre SPA/MF, campanhas coletivas e comunitárias, psicologia dos jogos, adimplência premiada e aplicações por segmento.","inLanguage":"pt-BR","about":{"@id":"https://promoclicks.com.br/#organization"},"mainEntity":{"@type":"Blog","@id":"https://promoclicks.com.br/blog/#blog","name":"Blog de Inteligência Promocional PromoClicks","description":"Artigos estratégicos sobre SPA/MF, campanhas coletivas e comunitárias, psicologia dos jogos, adimplência premiada e aplicações por segmento.","blogPost":[{"@type":"BlogPosting","headline":"Regulamentação SPA/MF: Como Homologar Promoções Comerciais na Lei nº 5.768/71 sem Risco Jurídico.","url":"https://promoclicks.com.br/blog/como-funciona-regulamentacao-spa-campanhas-promocionais/","description":"Guia técnico atualizado sobre a Lei Federal nº 5.768/71, Decreto nº 70.951/72, tabela GRU da SPA/MF, checklist documental SCPC, prestação de contas e modelo coletivo com custos rateados.","datePublished":"2026-10-15","dateModified":"2026-12-16","articleSection":"Legislação & Compliance SPA","image":"https://promoclicks.com.br/assets/images/editorial/blog-regulamentacao-spa-compliance.webp"},{"@type":"BlogPosting","headline":"Campanhas Coletivas vs. Exclusivas: Qual o Modelo Ideal para a Escala Comercial do seu Varejo?","url":"https://promoclicks.com.br/blog/campanhas-coletivas-vs-exclusivas-qual-escolher/","description":"Comparativo estratégico completo entre campanhas coletivas com investimento menor que o prêmio e campanhas exclusivas sob medida, incluindo simulações ilustrativas de ROI por segmento.","datePublished":"2026-10-16","dateModified":"2026-12-16","articleSection":"Estratégia Promocional B2B","image":"https://promoclicks.com.br/assets/images/editorial/blog-campanhas-coletivas-vs-exclusivas.webp"},{"@type":"BlogPosting","headline":"Engajamento no Ponto de Venda: Como Converter Cupons Fiscais em Recompra, Ticket Médio e Dados LGPD.","url":"https://promoclicks.com.br/blog/gamificacao-no-pdv-aumento-ticket-medio-engajamento/","description":"Arquitetura prática de ativação no PDV: validação digital de NFC-e e SAT sem aplicativo, incentivos de ticket médio no caixa, leitura antifraude e governança LGPD.","datePublished":"2026-10-18","dateModified":"2026-12-16","articleSection":"Gamificação & Tecnologia","image":"https://promoclicks.com.br/assets/images/editorial/blog-gamificacao-pdv-ticket-medio.webp"},{"@type":"BlogPosting","headline":"Natal Premiado 2026: Estratégias Táticas para Lojistas Multiplicarem Vendas no Fim de Ano.","url":"https://promoclicks.com.br/blog/como-lojistas-lucram-no-natal-premiado/","description":"Playbook operacional baseado no Natal Premiado 2026 (SPA/MF nº 04.054723/2026): rateio inteligente em campanhas coletivas, rotina semanal de PDV, erros comuns e próximos ciclos.","datePublished":"2026-10-19","dateModified":"2026-12-16","articleSection":"Varejo & Sazonalidade","image":"https://promoclicks.com.br/assets/images/editorial/blog-natal-premiado-estrategia-lojistas.webp"},{"@type":"BlogPosting","headline":"O que é a Secretaria de Prêmios e Apostas (SPA/MF) e Como Ela Regula Promoções Comerciais no Brasil?","url":"https://promoclicks.com.br/blog/o-que-e-secretaria-de-premios-e-apostas-spa-mf/","description":"Explicação clara para dúvidas comuns da SERP: quem é a SPA/MF, diferença entre bets (Lei 14.790/23) e promoções de varejo (Lei 5.768/71), papel do SCPC, multas e caminho legal sem burocracia.","datePublished":"2026-11-04","dateModified":"2026-12-16","articleSection":"Legislação & Compliance SPA","image":"https://promoclicks.com.br/assets/images/editorial/quem-somos-governanca-estrategia-dados.webp"},{"@type":"BlogPosting","headline":"Campanhas Comunitárias no Varejo: Como Lojas Locais e Associações Competem com Grandes Redes.","url":"https://promoclicks.com.br/blog/campanhas-comunitarias-e-coletivas-no-varejo/","description":"Entenda como funcionam campanhas comunitárias e coletivas: retenção do consumo local, governança única SPA/MF, URL própria por loja e guia de aplicação prática em datas sazonais.","datePublished":"2026-11-12","dateModified":"2026-12-16","articleSection":"Estratégia Promocional B2B","image":"https://promoclicks.com.br/assets/images/editorial/servicos-coletivas-comercio-local.webp"},{"@type":"BlogPosting","headline":"Psicologia dos Jogos no Varejo: Por que Recompensas Superam Descontos Lineares no Caixa.","url":"https://promoclicks.com.br/blog/psicologia-dos-jogos-e-recompensa-no-varejo/","description":"Mecanismos comportamentais éticos aplicados a campanhas regulamentadas na SPA/MF: por que faixas de compra elevam o carrinho, comparação entre gamificação legal e apostas, e casos práticos.","datePublished":"2026-11-20","dateModified":"2026-12-16","articleSection":"Gamificação & Tecnologia","image":"https://promoclicks.com.br/assets/images/editorial/participe-jornada-mobile-comprovante.webp"},{"@type":"BlogPosting","headline":"Inadimplência no Brasil: Como Campanhas de Adimplência Premiada Incentivam o Pagamento em Dia com Respaldo SPA/MF.","url":"https://promoclicks.com.br/blog/inadimplencia-no-brasil-campanhas-de-adimplencia-premiada/","description":"Análise do cenário de inadimplência no Brasil com fontes oficiais do Banco Central, limites da cobrança tradicional e arquitetura prática de Adimplência Premiada homologada na SPA/MF.","datePublished":"2026-11-28","dateModified":"2026-12-16","articleSection":"Varejo & Sazonalidade","image":"https://promoclicks.com.br/assets/images/editorial/servicos-dados-analytics-varejo.webp"},{"@type":"BlogPosting","headline":"Aplicação Prática por Segmento: Como Adaptar Promoções Comerciais para 8 Nichos do Varejo e Indústria.","url":"https://promoclicks.com.br/blog/promocoes-comerciais-aplicadas-por-segmento-varejo/","description":"Guia prático de aplicação setorial em 8 segmentos comerciais (conectado aos 24 nichos da Calculadora de ROI): gatilho no caixa, formato coletivo vs. exclusivo e referências de cases.","datePublished":"2026-12-05","dateModified":"2026-12-16","articleSection":"Aplicação por Segmento","image":"https://promoclicks.com.br/assets/images/editorial/servicos-ecossistema-campanhas-varejo.webp"},{"@type":"BlogPosting","headline":"Promoções para Supermercados e Minimercados: Como Defender Margem em Vez de Queimar Preço.","url":"https://promoclicks.com.br/blog/promocoes-para-supermercados-e-minimercados/","description":"Respostas práticas para as principais dores do varejo alimentar: giro de perecíveis sem liquidação desesperada, incentivo de múltiplos no caixa e captura LGPD de compradores.","datePublished":"2026-12-08","dateModified":"2026-12-16","articleSection":"Aplicação por Segmento","image":"https://promoclicks.com.br/assets/images/editorial/blog-campanhas-coletivas-vs-exclusivas.webp"},{"@type":"BlogPosting","headline":"Promoções para Farmácias e Drogarias: Como Elevar a Cesta de Higiene e Beleza Sem Brigar Só por Preço.","url":"https://promoclicks.com.br/blog/promocoes-para-farmacias-e-drogarias/","description":"Como transformar o tráfego da receita médica em venda de não-medicamentos de maior margem, respeitar vedações regulatórias a tarjados e gerar recompra local.","datePublished":"2026-12-09","dateModified":"2026-12-16","articleSection":"Aplicação por Segmento","image":"https://promoclicks.com.br/assets/images/editorial/blog-gamificacao-pdv-ticket-medio.webp"},{"@type":"BlogPosting","headline":"Promoções para Postos de Combustíveis: Como Converter o Abastecimento em Margem na Conveniência e Troca de Óleo.","url":"https://promoclicks.com.br/blog/promocoes-para-postos-de-combustiveis/","description":"Estratégia promocional para postos de combustíveis: QR Code nas ilhas e maquininhas POS, aceleradores para loja de conveniência, troca de óleo e gestão segura na SPA/MF.","datePublished":"2026-12-10","dateModified":"2026-12-16","articleSection":"Aplicação por Segmento","image":"https://promoclicks.com.br/assets/images/editorial/servicos-dados-analytics-varejo.webp"},{"@type":"BlogPosting","headline":"Promoções para Lojas de Roupas: Como Vender Mais Peças na Coleção Sem Destruir Margem em Liquidação.","url":"https://promoclicks.com.br/blog/promocoes-para-lojas-de-roupas-e-moda/","description":"Soluções práticas para as dores de lojas de vestuário e calçados: combo no provador para completar múltiplos, substituição de descontos precoces e base de clientes para troca de coleção.","datePublished":"2026-12-11","dateModified":"2026-12-16","articleSection":"Aplicação por Segmento","image":"https://promoclicks.com.br/assets/images/editorial/blog-natal-premiado-estrategia-lojistas.webp"},{"@type":"BlogPosting","headline":"Promoções para Pet Shops: Como Fidelizar Tutores Contra E-Commerces e Preencher a Agenda do Banho & Tosa.","url":"https://promoclicks.com.br/blog/promocoes-para-pet-shops-e-clinicas-veterinarias/","description":"Aplicação promocional para o setor pet: incentivo para o tutor comprar petiscos/acessórios durante o banho & tosa, combate à evasão de ração para marketplaces e base LGPD.","datePublished":"2026-12-12","dateModified":"2026-12-16","articleSection":"Aplicação por Segmento","image":"https://promoclicks.com.br/assets/images/editorial/servicos-coletivas-comercio-local.webp"},{"@type":"BlogPosting","headline":"Promoções para Material de Construção: Como Vencer Orçamentos por Preço e Aumentar Venda de Acabamentos.","url":"https://promoclicks.com.br/blog/promocoes-para-lojas-de-material-de-construcao/","description":"Soluções práticas para depósitos e home centers: recompra nas fases da obra sem depender de chuva/sol, conversão de básicos em acabamentos de margem maior e proteção SPA/MF.","datePublished":"2026-12-13","dateModified":"2026-12-16","articleSection":"Aplicação por Segmento","image":"https://promoclicks.com.br/assets/images/editorial/servicos-exclusivas-flagship-store.webp"}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://promoclicks.com.br/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://promoclicks.com.br/blog/"}]}]}</script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
@@ -223,9 +242,10 @@
         </p>
 
         <div class="blog-filter-bar" role="group" aria-label="Filtrar artigos do blog por categoria">
-          <button type="button" class="blog-filter-pill is-active" data-blog-filter="todos" aria-pressed="true">Todos (9)</button>
+          <button type="button" class="blog-filter-pill is-active" data-blog-filter="todos" aria-pressed="true">Todos (15)</button>
+          <button type="button" class="blog-filter-pill" data-blog-filter="segmentos" aria-pressed="false">Por Segmento (7)</button>
           <button type="button" class="blog-filter-pill" data-blog-filter="compliance" aria-pressed="false">Legislação &amp; SPA/MF</button>
-          <button type="button" class="blog-filter-pill" data-blog-filter="estrategia" aria-pressed="false">Coletivas, Comunitárias &amp; Segmentos</button>
+          <button type="button" class="blog-filter-pill" data-blog-filter="estrategia" aria-pressed="false">Coletivas &amp; Comunitárias</button>
           <button type="button" class="blog-filter-pill" data-blog-filter="gamificacao" aria-pressed="false">Gamificação &amp; Psicologia</button>
           <button type="button" class="blog-filter-pill" data-blog-filter="varejo" aria-pressed="false">Adimplência &amp; Varejo</button>
         </div>
@@ -236,7 +256,7 @@
     <section class="section surface-light">
       <div class="container">
         <div class="blog-hub-tools">
-          <p class="blog-hub-count" data-blog-count>Exibindo 9 guias editoriais completos</p>
+          <p class="blog-hub-count" data-blog-count>Exibindo 15 guias editoriais completos</p>
           <a href="/glossario/" class="btn btn--outline btn--sm">Abrir Glossário SPA/MF (20 termos) <span aria-hidden="true">→</span></a>
         </div>
 
@@ -466,7 +486,7 @@
         </div>
       </article>
     
-      <article class="blog-card" data-blog-category="estrategia">
+      <article class="blog-card" data-blog-category="segmentos">
         <a href="/blog/promocoes-comerciais-aplicadas-por-segmento-varejo/" class="blog-card__thumb-link" tabindex="-1" aria-hidden="true">
           <div class="blog-card__thumb">
             <picture>
@@ -477,7 +497,7 @@
         </a>
         <div class="blog-card__content">
           <div class="blog-card__header">
-            <span class="blog-card__category">Estratégia Promocional B2B</span>
+            <span class="blog-card__category">Aplicação por Segmento</span>
             <span class="blog-card__meta">11 min de leitura · Atualizado em 16/12/2026</span>
           </div>
           <h2 class="blog-card__title">
@@ -488,6 +508,168 @@
         <div class="blog-card__footer">
           <a href="/blog/autor/roberto-okada/" class="blog-card__author">Por Roberto Okada</a>
           <a href="/blog/promocoes-comerciais-aplicadas-por-segmento-varejo/" class="blog-card__readmore" aria-label="Ler artigo: Promoções Comerciais por Segmento: 8 Nichos | PromoClicks">
+            Ler artigo completo <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </article>
+    
+      <article class="blog-card" data-blog-category="segmentos">
+        <a href="/blog/promocoes-para-supermercados-e-minimercados/" class="blog-card__thumb-link" tabindex="-1" aria-hidden="true">
+          <div class="blog-card__thumb">
+            <picture>
+              <source type="image/webp" srcset="/assets/images/editorial/blog-campanhas-coletivas-vs-exclusivas-480w.webp 480w, /assets/images/editorial/blog-campanhas-coletivas-vs-exclusivas-800w.webp 800w, /assets/images/editorial/blog-campanhas-coletivas-vs-exclusivas-1200w.webp 1200w" sizes="(max-width: 820px) 100vw, 560px">
+              <img src="/assets/images/editorial/blog-campanhas-coletivas-vs-exclusivas.jpg" alt="Corredor comercial e clientes com sacolas de compras em campanha promocional para mercados e varejo alimentar" width="1376" height="768" loading="lazy" decoding="async" class="blog-card__thumb-img">
+            </picture>
+          </div>
+        </a>
+        <div class="blog-card__content">
+          <div class="blog-card__header">
+            <span class="blog-card__category">Aplicação por Segmento</span>
+            <span class="blog-card__meta">9 min de leitura · Atualizado em 16/12/2026</span>
+          </div>
+          <h2 class="blog-card__title">
+            <a href="/blog/promocoes-para-supermercados-e-minimercados/">Promoções para Supermercados e Minimercados: Como Defender Margem em Vez de Queimar Preço.</a>
+          </h2>
+          <p class="blog-card__excerpt">Respostas práticas para as principais dores do varejo alimentar: giro de perecíveis sem liquidação desesperada, incentivo de múltiplos no caixa e captura LGPD de compradores.</p>
+        </div>
+        <div class="blog-card__footer">
+          <a href="/blog/autor/roberto-okada/" class="blog-card__author">Por Roberto Okada</a>
+          <a href="/blog/promocoes-para-supermercados-e-minimercados/" class="blog-card__readmore" aria-label="Ler artigo: Promoções para Supermercados e Minimercados | PromoClicks">
+            Ler artigo completo <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </article>
+    
+      <article class="blog-card" data-blog-category="segmentos">
+        <a href="/blog/promocoes-para-farmacias-e-drogarias/" class="blog-card__thumb-link" tabindex="-1" aria-hidden="true">
+          <div class="blog-card__thumb">
+            <picture>
+              <source type="image/webp" srcset="/assets/images/editorial/blog-gamificacao-pdv-ticket-medio-480w.webp 480w, /assets/images/editorial/blog-gamificacao-pdv-ticket-medio-800w.webp 800w, /assets/images/editorial/blog-gamificacao-pdv-ticket-medio-1200w.webp 1200w" sizes="(max-width: 820px) 100vw, 560px">
+              <img src="/assets/images/editorial/blog-gamificacao-pdv-ticket-medio.jpg" alt="Atendimento em loja contemporânea com cliente escaneando cupom pelo celular no balcão do PDV" width="1376" height="768" loading="lazy" decoding="async" class="blog-card__thumb-img">
+            </picture>
+          </div>
+        </a>
+        <div class="blog-card__content">
+          <div class="blog-card__header">
+            <span class="blog-card__category">Aplicação por Segmento</span>
+            <span class="blog-card__meta">9 min de leitura · Atualizado em 16/12/2026</span>
+          </div>
+          <h2 class="blog-card__title">
+            <a href="/blog/promocoes-para-farmacias-e-drogarias/">Promoções para Farmácias e Drogarias: Como Elevar a Cesta de Higiene e Beleza Sem Brigar Só por Preço.</a>
+          </h2>
+          <p class="blog-card__excerpt">Como transformar o tráfego da receita médica em venda de não-medicamentos de maior margem, respeitar vedações regulatórias a tarjados e gerar recompra local.</p>
+        </div>
+        <div class="blog-card__footer">
+          <a href="/blog/autor/roberto-okada/" class="blog-card__author">Por Roberto Okada</a>
+          <a href="/blog/promocoes-para-farmacias-e-drogarias/" class="blog-card__readmore" aria-label="Ler artigo: Promoções para Farmácias e Drogarias na SPA/MF | PromoClicks">
+            Ler artigo completo <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </article>
+    
+      <article class="blog-card" data-blog-category="segmentos">
+        <a href="/blog/promocoes-para-postos-de-combustiveis/" class="blog-card__thumb-link" tabindex="-1" aria-hidden="true">
+          <div class="blog-card__thumb">
+            <picture>
+              <source type="image/webp" srcset="/assets/images/editorial/servicos-dados-analytics-varejo-480w.webp 480w, /assets/images/editorial/servicos-dados-analytics-varejo-800w.webp 800w, /assets/images/editorial/servicos-dados-analytics-varejo-1200w.webp 1200w" sizes="(max-width: 820px) 100vw, 560px">
+              <img src="/assets/images/editorial/servicos-dados-analytics-varejo.jpg" alt="Gestores de varejo e redes analisando indicadores de conversão da pista para loja de conveniência" width="1376" height="768" loading="lazy" decoding="async" class="blog-card__thumb-img">
+            </picture>
+          </div>
+        </a>
+        <div class="blog-card__content">
+          <div class="blog-card__header">
+            <span class="blog-card__category">Aplicação por Segmento</span>
+            <span class="blog-card__meta">9 min de leitura · Atualizado em 16/12/2026</span>
+          </div>
+          <h2 class="blog-card__title">
+            <a href="/blog/promocoes-para-postos-de-combustiveis/">Promoções para Postos de Combustíveis: Como Converter o Abastecimento em Margem na Conveniência e Troca de Óleo.</a>
+          </h2>
+          <p class="blog-card__excerpt">Estratégia promocional para postos de combustíveis: QR Code nas ilhas e maquininhas POS, aceleradores para loja de conveniência, troca de óleo e gestão segura na SPA/MF.</p>
+        </div>
+        <div class="blog-card__footer">
+          <a href="/blog/autor/roberto-okada/" class="blog-card__author">Por Roberto Okada</a>
+          <a href="/blog/promocoes-para-postos-de-combustiveis/" class="blog-card__readmore" aria-label="Ler artigo: Promoções para Postos de Combustíveis e Conveniência | PromoClicks">
+            Ler artigo completo <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </article>
+    
+      <article class="blog-card" data-blog-category="segmentos">
+        <a href="/blog/promocoes-para-lojas-de-roupas-e-moda/" class="blog-card__thumb-link" tabindex="-1" aria-hidden="true">
+          <div class="blog-card__thumb">
+            <picture>
+              <source type="image/webp" srcset="/assets/images/editorial/blog-natal-premiado-estrategia-lojistas-480w.webp 480w, /assets/images/editorial/blog-natal-premiado-estrategia-lojistas-800w.webp 800w, /assets/images/editorial/blog-natal-premiado-estrategia-lojistas-1200w.webp 1200w" sizes="(max-width: 820px) 100vw, 560px">
+              <img src="/assets/images/editorial/blog-natal-premiado-estrategia-lojistas.jpg" alt="Vitrine de loja de moda brasileira com iluminação festiva e pacotes elegantes para campanha sazonal" width="1376" height="768" loading="lazy" decoding="async" class="blog-card__thumb-img">
+            </picture>
+          </div>
+        </a>
+        <div class="blog-card__content">
+          <div class="blog-card__header">
+            <span class="blog-card__category">Aplicação por Segmento</span>
+            <span class="blog-card__meta">9 min de leitura · Atualizado em 16/12/2026</span>
+          </div>
+          <h2 class="blog-card__title">
+            <a href="/blog/promocoes-para-lojas-de-roupas-e-moda/">Promoções para Lojas de Roupas: Como Vender Mais Peças na Coleção Sem Destruir Margem em Liquidação.</a>
+          </h2>
+          <p class="blog-card__excerpt">Soluções práticas para as dores de lojas de vestuário e calçados: combo no provador para completar múltiplos, substituição de descontos precoces e base de clientes para troca de coleção.</p>
+        </div>
+        <div class="blog-card__footer">
+          <a href="/blog/autor/roberto-okada/" class="blog-card__author">Por Roberto Okada</a>
+          <a href="/blog/promocoes-para-lojas-de-roupas-e-moda/" class="blog-card__readmore" aria-label="Ler artigo: Promoções para Lojas de Roupas e Moda sem Liquidação | PromoClicks">
+            Ler artigo completo <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </article>
+    
+      <article class="blog-card" data-blog-category="segmentos">
+        <a href="/blog/promocoes-para-pet-shops-e-clinicas-veterinarias/" class="blog-card__thumb-link" tabindex="-1" aria-hidden="true">
+          <div class="blog-card__thumb">
+            <picture>
+              <source type="image/webp" srcset="/assets/images/editorial/servicos-coletivas-comercio-local-480w.webp 480w, /assets/images/editorial/servicos-coletivas-comercio-local-800w.webp 800w, /assets/images/editorial/servicos-coletivas-comercio-local-1200w.webp 1200w" sizes="(max-width: 820px) 100vw, 560px">
+              <img src="/assets/images/editorial/servicos-coletivas-comercio-local.jpg" alt="Comércio de bairro com pet shop e consumidores participando de campanha promocional comunitária" width="1376" height="768" loading="lazy" decoding="async" class="blog-card__thumb-img">
+            </picture>
+          </div>
+        </a>
+        <div class="blog-card__content">
+          <div class="blog-card__header">
+            <span class="blog-card__category">Aplicação por Segmento</span>
+            <span class="blog-card__meta">9 min de leitura · Atualizado em 16/12/2026</span>
+          </div>
+          <h2 class="blog-card__title">
+            <a href="/blog/promocoes-para-pet-shops-e-clinicas-veterinarias/">Promoções para Pet Shops: Como Fidelizar Tutores Contra E-Commerces e Preencher a Agenda do Banho & Tosa.</a>
+          </h2>
+          <p class="blog-card__excerpt">Aplicação promocional para o setor pet: incentivo para o tutor comprar petiscos/acessórios durante o banho & tosa, combate à evasão de ração para marketplaces e base LGPD.</p>
+        </div>
+        <div class="blog-card__footer">
+          <a href="/blog/autor/roberto-okada/" class="blog-card__author">Por Roberto Okada</a>
+          <a href="/blog/promocoes-para-pet-shops-e-clinicas-veterinarias/" class="blog-card__readmore" aria-label="Ler artigo: Promoções para Pet Shops e Clínicas Veterinárias | PromoClicks">
+            Ler artigo completo <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </article>
+    
+      <article class="blog-card" data-blog-category="segmentos">
+        <a href="/blog/promocoes-para-lojas-de-material-de-construcao/" class="blog-card__thumb-link" tabindex="-1" aria-hidden="true">
+          <div class="blog-card__thumb">
+            <picture>
+              <source type="image/webp" srcset="/assets/images/editorial/servicos-exclusivas-flagship-store-480w.webp 480w, /assets/images/editorial/servicos-exclusivas-flagship-store-800w.webp 800w, /assets/images/editorial/servicos-exclusivas-flagship-store-1200w.webp 1200w" sizes="(max-width: 820px) 100vw, 560px">
+              <img src="/assets/images/editorial/servicos-exclusivas-flagship-store.jpg" alt="Loja ampla com atendimento consultivo apresentando soluções de acabamento e equipamentos com campanha promocional" width="1376" height="768" loading="lazy" decoding="async" class="blog-card__thumb-img">
+            </picture>
+          </div>
+        </a>
+        <div class="blog-card__content">
+          <div class="blog-card__header">
+            <span class="blog-card__category">Aplicação por Segmento</span>
+            <span class="blog-card__meta">9 min de leitura · Atualizado em 16/12/2026</span>
+          </div>
+          <h2 class="blog-card__title">
+            <a href="/blog/promocoes-para-lojas-de-material-de-construcao/">Promoções para Material de Construção: Como Vencer Orçamentos por Preço e Aumentar Venda de Acabamentos.</a>
+          </h2>
+          <p class="blog-card__excerpt">Soluções práticas para depósitos e home centers: recompra nas fases da obra sem depender de chuva/sol, conversão de básicos em acabamentos de margem maior e proteção SPA/MF.</p>
+        </div>
+        <div class="blog-card__footer">
+          <a href="/blog/autor/roberto-okada/" class="blog-card__author">Por Roberto Okada</a>
+          <a href="/blog/promocoes-para-lojas-de-material-de-construcao/" class="blog-card__readmore" aria-label="Ler artigo: Promoções para Material de Construção | PromoClicks">
             Ler artigo completo <span aria-hidden="true">→</span>
           </a>
         </div>
@@ -809,6 +991,7 @@
             <ul class="footer-links">
               <li><a href="/politica-de-privacidade/">Política de Privacidade (LGPD)</a></li>
               <li><a href="/termos-de-uso/">Termos de Uso</a></li>
+              <li><button type="button" class="footer-cookie-btn" data-open-cookie-prefs>Gerenciar preferências de cookies</button></li>
               <li><a href="https://natalpremiado.promoclicks.com.br/regulamento" target="_blank" rel="noopener noreferrer">Regulamento Oficial (04.054723/2026)</a></li>
               <li><a href="/regulamento/">Resumo e Documentos da Campanha</a></li>
               <li><a href="mailto:contato@promoclicks.com.br">Comercial: contato@promoclicks.com.br</a></li>
@@ -839,7 +1022,75 @@
       <span class="floating-cta-arrow" aria-hidden="true">→</span>
     </a>
   </aside>
+  <aside class="cookie-banner" id="cookie-consent-banner" role="dialog" aria-modal="false" aria-labelledby="cookie-banner-title" hidden>
+    <div class="cookie-banner__inner">
+      <div class="cookie-banner__head">
+        <span class="cookie-banner__icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        </span>
+        <div>
+          <p class="cookie-banner__title" id="cookie-banner-title">Privacidade e Política de Cookies (LGPD)</p>
+          <p class="cookie-banner__desc">Utilizamos cookies essenciais para o funcionamento do site e cookies analíticos opcionais (GA4) para melhorar sua navegação. Consulte nossa <a href="/politica-de-privacidade/">Política de Privacidade</a>.</p>
+        </div>
+      </div>
+
+      <div class="cookie-prefs" id="cookie-pref-panel" hidden>
+        <div class="cookie-pref-row">
+          <div class="cookie-pref-info">
+            <strong>Cookies essenciais</strong>
+            <span>Necessários para navegação, acessibilidade e segurança do portal. Sempre ativos.</span>
+          </div>
+          <label class="cookie-toggle">
+            <input type="checkbox" class="cookie-toggle__input" checked disabled aria-label="Cookies essenciais sempre ativos">
+            <span class="cookie-toggle__slider" aria-hidden="true"></span>
+          </label>
+        </div>
+        <div class="cookie-pref-row">
+          <div class="cookie-pref-info">
+            <strong>Cookies analíticos (Google Analytics)</strong>
+            <span>Ajudam a entender métricas agregadas de navegação sem identificação individual.</span>
+          </div>
+          <label class="cookie-toggle" for="cookie-analytics-toggle">
+            <input type="checkbox" id="cookie-analytics-toggle" class="cookie-toggle__input" checked aria-label="Permitir cookies analíticos">
+            <span class="cookie-toggle__slider" aria-hidden="true"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="cookie-banner__actions">
+        <button type="button" class="btn btn--primary btn--sm" id="cookie-accept-all">Aceitar todos</button>
+        <button type="button" class="btn btn--outline btn--sm" id="cookie-reject-optional">Apenas essenciais</button>
+        <button type="button" class="btn btn--outline btn--sm" id="cookie-toggle-prefs" aria-expanded="false" aria-controls="cookie-pref-panel">Personalizar</button>
+        <button type="button" class="btn btn--secondary btn--sm" id="cookie-save-prefs" hidden>Salvar preferências</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="exit-modal" id="exit-intent-modal" role="dialog" aria-modal="true" aria-labelledby="exit-modal-title" hidden>
+    <div class="exit-modal__backdrop" data-exit-dismiss></div>
+    <div class="exit-modal__card">
+      <button type="button" class="exit-modal__close" id="exit-modal-close" aria-label="Fechar oferta especial">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <span class="exit-modal__badge">Oferta Especial de Janeiro · Expira em Fevereiro de 2027</span>
+      <p class="exit-modal__title" id="exit-modal-title">Antes de sair: experimente a PromoClicks de graça em Janeiro!</p>
+      <p class="exit-modal__desc">
+        Garanta a condição gratuita de experimentação para validar sua próxima campanha promocional regulamentada sem compromisso inicial. Promoção válida em Janeiro e que expira em Fevereiro de 2027.
+      </p>
+      <ul class="exit-modal__list">
+        <li>Conformidade jurídica completa na SPA/MF (Lei nº 5.768/71)</li>
+        <li>Página exclusiva da sua loja e QR Code pronto para o balcão</li>
+        <li>Zero integração com ERP ou frente de caixa (PDV)</li>
+      </ul>
+      <div class="exit-modal__actions">
+        <a href="/contato/?perfil=Lojista&amp;assunto=Teste+Gratuito+Janeiro" class="btn btn--primary" data-track="exit_modal_cta_free">Quero testar grátis em Janeiro <span aria-hidden="true">→</span></a>
+        <a href="/calculadora-roi/" class="btn btn--outline" data-track="exit_modal_cta_roi">Simular ROI da minha loja</a>
+      </div>
+      <button type="button" class="exit-modal__dismiss" data-exit-dismiss>Agora não, continuar navegando</button>
+    </div>
+  </div>
+
   <script src="/assets/js/analytics.js" defer></script>
-  <script src="/assets/js/main.js?v=3.4" defer></script>
+  <script src="/assets/js/main.js?v=3.5" defer></script>
 </body>
 </html>

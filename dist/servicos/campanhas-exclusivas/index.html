@@ -4,11 +4,30 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#141414">
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-46VFZQHG6N"></script>
+  <!-- Google tag (gtag.js) + Consent Mode v2 (LGPD) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      functionality_storage: 'granted',
+      security_storage: 'granted'
+    });
+    try {
+      var savedConsent = localStorage.getItem('promoclicks_cookie_consent_v1');
+      if (savedConsent) {
+        var parsedConsent = JSON.parse(savedConsent);
+        gtag('consent', 'update', {
+          analytics_storage: parsedConsent && parsedConsent.analytics ? 'granted' : 'denied'
+        });
+      }
+    } catch (e) {}
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-46VFZQHG6N"></script>
+  <script>
     gtag('js', new Date());
     gtag('config', 'G-46VFZQHG6N');
   </script>
@@ -54,7 +73,7 @@
   <!-- Preload da Imagem LCP (PageSpeed Insights Mobile & Desktop) -->
   <link rel="preload" as="image" href="/assets/images/editorial/servicos-exclusivas-flagship-store-480w.webp" imagesrcset="/assets/images/editorial/servicos-exclusivas-flagship-store-480w.webp 480w, /assets/images/editorial/servicos-exclusivas-flagship-store-800w.webp 800w, /assets/images/editorial/servicos-exclusivas-flagship-store-1200w.webp 1200w" imagesizes="(max-width: 920px) 100vw, 50vw" fetchpriority="high">
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=3.9">
+  <link rel="stylesheet" href="/assets/css/main.css?v=4.0">
   <!-- Descoberta de Agentes de IA e Catálogos de Recursos (RFC 8288, RFC 9727, ARD & llmstxt.org) -->
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Documentation">
   <link rel="api-catalog" href="/.well-known/api-catalog" type="application/linkset+json">
@@ -387,6 +406,7 @@
             <ul class="footer-links">
               <li><a href="/politica-de-privacidade/">Política de Privacidade (LGPD)</a></li>
               <li><a href="/termos-de-uso/">Termos de Uso</a></li>
+              <li><button type="button" class="footer-cookie-btn" data-open-cookie-prefs>Gerenciar preferências de cookies</button></li>
               <li><a href="https://natalpremiado.promoclicks.com.br/regulamento" target="_blank" rel="noopener noreferrer">Regulamento Oficial (04.054723/2026)</a></li>
               <li><a href="/regulamento/">Resumo e Documentos da Campanha</a></li>
               <li><a href="mailto:contato@promoclicks.com.br">Comercial: contato@promoclicks.com.br</a></li>
@@ -417,7 +437,75 @@
       <span class="floating-cta-arrow" aria-hidden="true">→</span>
     </a>
   </aside>
+  <aside class="cookie-banner" id="cookie-consent-banner" role="dialog" aria-modal="false" aria-labelledby="cookie-banner-title" hidden>
+    <div class="cookie-banner__inner">
+      <div class="cookie-banner__head">
+        <span class="cookie-banner__icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        </span>
+        <div>
+          <p class="cookie-banner__title" id="cookie-banner-title">Privacidade e Política de Cookies (LGPD)</p>
+          <p class="cookie-banner__desc">Utilizamos cookies essenciais para o funcionamento do site e cookies analíticos opcionais (GA4) para melhorar sua navegação. Consulte nossa <a href="/politica-de-privacidade/">Política de Privacidade</a>.</p>
+        </div>
+      </div>
+
+      <div class="cookie-prefs" id="cookie-pref-panel" hidden>
+        <div class="cookie-pref-row">
+          <div class="cookie-pref-info">
+            <strong>Cookies essenciais</strong>
+            <span>Necessários para navegação, acessibilidade e segurança do portal. Sempre ativos.</span>
+          </div>
+          <label class="cookie-toggle">
+            <input type="checkbox" class="cookie-toggle__input" checked disabled aria-label="Cookies essenciais sempre ativos">
+            <span class="cookie-toggle__slider" aria-hidden="true"></span>
+          </label>
+        </div>
+        <div class="cookie-pref-row">
+          <div class="cookie-pref-info">
+            <strong>Cookies analíticos (Google Analytics)</strong>
+            <span>Ajudam a entender métricas agregadas de navegação sem identificação individual.</span>
+          </div>
+          <label class="cookie-toggle" for="cookie-analytics-toggle">
+            <input type="checkbox" id="cookie-analytics-toggle" class="cookie-toggle__input" checked aria-label="Permitir cookies analíticos">
+            <span class="cookie-toggle__slider" aria-hidden="true"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="cookie-banner__actions">
+        <button type="button" class="btn btn--primary btn--sm" id="cookie-accept-all">Aceitar todos</button>
+        <button type="button" class="btn btn--outline btn--sm" id="cookie-reject-optional">Apenas essenciais</button>
+        <button type="button" class="btn btn--outline btn--sm" id="cookie-toggle-prefs" aria-expanded="false" aria-controls="cookie-pref-panel">Personalizar</button>
+        <button type="button" class="btn btn--secondary btn--sm" id="cookie-save-prefs" hidden>Salvar preferências</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="exit-modal" id="exit-intent-modal" role="dialog" aria-modal="true" aria-labelledby="exit-modal-title" hidden>
+    <div class="exit-modal__backdrop" data-exit-dismiss></div>
+    <div class="exit-modal__card">
+      <button type="button" class="exit-modal__close" id="exit-modal-close" aria-label="Fechar oferta especial">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <span class="exit-modal__badge">Oferta Especial de Janeiro · Expira em Fevereiro de 2027</span>
+      <p class="exit-modal__title" id="exit-modal-title">Antes de sair: experimente a PromoClicks de graça em Janeiro!</p>
+      <p class="exit-modal__desc">
+        Garanta a condição gratuita de experimentação para validar sua próxima campanha promocional regulamentada sem compromisso inicial. Promoção válida em Janeiro e que expira em Fevereiro de 2027.
+      </p>
+      <ul class="exit-modal__list">
+        <li>Conformidade jurídica completa na SPA/MF (Lei nº 5.768/71)</li>
+        <li>Página exclusiva da sua loja e QR Code pronto para o balcão</li>
+        <li>Zero integração com ERP ou frente de caixa (PDV)</li>
+      </ul>
+      <div class="exit-modal__actions">
+        <a href="/contato/?perfil=Lojista&amp;assunto=Teste+Gratuito+Janeiro" class="btn btn--primary" data-track="exit_modal_cta_free">Quero testar grátis em Janeiro <span aria-hidden="true">→</span></a>
+        <a href="/calculadora-roi/" class="btn btn--outline" data-track="exit_modal_cta_roi">Simular ROI da minha loja</a>
+      </div>
+      <button type="button" class="exit-modal__dismiss" data-exit-dismiss>Agora não, continuar navegando</button>
+    </div>
+  </div>
+
   <script src="/assets/js/analytics.js" defer></script>
-  <script src="/assets/js/main.js?v=3.4" defer></script>
+  <script src="/assets/js/main.js?v=3.5" defer></script>
 </body>
 </html>

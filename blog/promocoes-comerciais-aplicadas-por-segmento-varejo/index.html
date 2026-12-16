@@ -4,11 +4,30 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#141414">
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-46VFZQHG6N"></script>
+  <!-- Google tag (gtag.js) + Consent Mode v2 (LGPD) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      functionality_storage: 'granted',
+      security_storage: 'granted'
+    });
+    try {
+      var savedConsent = localStorage.getItem('promoclicks_cookie_consent_v1');
+      if (savedConsent) {
+        var parsedConsent = JSON.parse(savedConsent);
+        gtag('consent', 'update', {
+          analytics_storage: parsedConsent && parsedConsent.analytics ? 'granted' : 'denied'
+        });
+      }
+    } catch (e) {}
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-46VFZQHG6N"></script>
+  <script>
     gtag('js', new Date());
     gtag('config', 'G-46VFZQHG6N');
   </script>
@@ -33,7 +52,7 @@
   <meta property="og:image:alt" content="Ecossistema integrado de lojas, farmácias, mercados e consumidores conectados a campanhas promocionais multissetoriais">
   <meta property="article:published_time" content="2026-12-05T09:00:00-03:00">
   <meta property="article:modified_time" content="2026-12-16T18:00:00-03:00">
-  <meta property="article:section" content="Estratégia Promocional B2B">
+  <meta property="article:section" content="Aplicação por Segmento">
   <meta property="article:author" content="https://promoclicks.com.br/blog/autor/roberto-okada/">
   <meta property="article:tag" content="promoção comercial por segmento varejo">
   <meta property="article:tag" content="sorteio para supermercados e minimercados">
@@ -63,13 +82,13 @@
   <!-- Preload da Imagem LCP (PageSpeed Insights Mobile & Desktop) -->
   <link rel="preload" as="image" href="/assets/images/editorial/servicos-ecossistema-campanhas-varejo-480w.webp" imagesrcset="/assets/images/editorial/servicos-ecossistema-campanhas-varejo-480w.webp 480w, /assets/images/editorial/servicos-ecossistema-campanhas-varejo-800w.webp 800w, /assets/images/editorial/servicos-ecossistema-campanhas-varejo-1200w.webp 1200w" imagesizes="(max-width: 920px) 100vw, 50vw" fetchpriority="high">
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=3.9">
+  <link rel="stylesheet" href="/assets/css/main.css?v=4.0">
   <!-- Descoberta de Agentes de IA e Catálogos de Recursos (RFC 8288, RFC 9727, ARD & llmstxt.org) -->
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Documentation">
   <link rel="api-catalog" href="/.well-known/api-catalog" type="application/linkset+json">
   <link rel="service-desc" href="/.well-known/ai-catalog.json" type="application/json">
   <link rel="service-doc" href="/auth.md" type="text/markdown">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://promoclicks.com.br/#organization","name":"PromoClicks","legalName":"BIG DATA HELIX TECNOLOGIA LTDA","taxID":"26.702.873/0001-30","foundingDate":"2016-12-13","url":"https://promoclicks.com.br/","logo":{"@type":"ImageObject","url":"https://promoclicks.com.br/assets/images/brand/promoclicks-logo-horizontal-light.png","width":541,"height":173},"description":"Empresa especializada em promoções comerciais regulamentadas perante a SPA/MF para empresas e redes de diversos portes e segmentos.","knowsAbout":["Marketing Promocional","Promoções Comerciais Regulamentadas","Regulamentação SPA/MF e Lei 5.768/71","Campanhas Promocionais Coletivas e Exclusivas","Sorteios Eletrônicos pela Loteria Federal","Auditoria de Cupons Fiscais e Compliance"],"brand":{"@type":"Brand","name":"PromoClicks"},"founder":{"@id":"https://promoclicks.com.br/blog/autor/roberto-okada/#person"},"sameAs":["https://www.instagram.com/promoclicks.oficial/"]},{"@type":"Person","@id":"https://promoclicks.com.br/blog/autor/roberto-okada/#person","name":"Roberto Okada","alternateName":"Roberto H. Okada","jobTitle":"Fundador e CEO","description":"Fundador e CEO da PromoClicks e da Big Data Helix Tecnologia Ltda. (fundada em 2016 em São Paulo). Especialista em tecnologia aplicada a promoções comerciais legalizadas (SPA/MF), arquitetura de dados (Big Data) e soluções para aceleração de vendas no varejo e na indústria.","url":"https://promoclicks.com.br/blog/autor/roberto-okada/","image":{"@type":"ImageObject","url":"https://promoclicks.com.br/assets/images/team/roberto-okada.jpg","width":400,"height":400},"worksFor":{"@id":"https://promoclicks.com.br/#organization"},"affiliation":{"@id":"https://promoclicks.com.br/#organization"},"address":{"@type":"PostalAddress","addressLocality":"São Paulo","addressRegion":"SP","addressCountry":"BR"},"knowsAbout":["Promoções Comerciais Regulamentadas (Lei nº 5.768/71 e SPA/MF)","Marketing Promocional e Aceleração de Vendas no Varejo","Big Data, Engenharia de Dados e Desenvolvimento de Sistemas","Campanhas Promocionais Coletivas e Exclusivas","Sorteios Eletrônicos pela Loteria Federal e Auditoria de Cupons Fiscais","Governança Regulatória e Conformidade LGPD"],"sameAs":["https://www.linkedin.com/in/robertookada"]},{"@type":"BlogPosting","@id":"https://promoclicks.com.br/blog/promocoes-comerciais-aplicadas-por-segmento-varejo/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://promoclicks.com.br/blog/promocoes-comerciais-aplicadas-por-segmento-varejo/"},"headline":"Aplicação Prática por Segmento: Como Adaptar Promoções Comerciais para 8 Nichos do Varejo e Indústria.","name":"Promoções Comerciais por Segmento: 8 Nichos | PromoClicks","description":"Veja como aplicar campanhas coletivas e exclusivas em mercados, farmácias, postos, moda, eletrônicos, pet shops, cooperativas e indústrias.","datePublished":"2026-12-05","dateModified":"2026-12-16","inLanguage":"pt-BR","isAccessibleForFree":true,"timeRequired":"PT11M","wordCount":820,"articleSection":"Estratégia Promocional B2B","keywords":"promoção comercial por segmento varejo, sorteio para supermercados e minimercados, campanha promocional para farmácias e postos, promoção loja de roupas pet shop eletrônicos, trade marketing promoção indústria B2B, simulador ROI promoção por segmento","speakable":{"@type":"SpeakableSpecification","cssSelector":[".blog-article-hero h1",".blog-article-hero .lead",".article-takeaways"]},"about":[{"@type":"DefinedTerm","@id":"https://promoclicks.com.br/glossario/#campanha-coletiva","name":"Campanha Coletiva","url":"https://promoclicks.com.br/glossario/#campanha-coletiva"},{"@type":"DefinedTerm","@id":"https://promoclicks.com.br/glossario/#campanha-exclusiva","name":"Campanha Exclusiva","url":"https://promoclicks.com.br/glossario/#campanha-exclusiva"},{"@type":"DefinedTerm","@id":"https://promoclicks.com.br/glossario/#gamificacao-pdv","name":"Gamificação no PDV","url":"https://promoclicks.com.br/glossario/#gamificacao-pdv"},{"@type":"DefinedTerm","@id":"https://promoclicks.com.br/glossario/#spa-mf","name":"SPA/MF","url":"https://promoclicks.com.br/glossario/#spa-mf"}],"citation":["https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas","https://www.planalto.gov.br/ccivil_03/leis/l5768.htm","https://natalpremiado.promoclicks.com.br/regulamento","https://loterias.caixa.gov.br/Paginas/Federal.aspx"],"author":{"@id":"https://promoclicks.com.br/blog/autor/roberto-okada/#person"},"publisher":{"@id":"https://promoclicks.com.br/#organization"},"image":{"@type":"ImageObject","url":"https://promoclicks.com.br/assets/images/editorial/servicos-ecossistema-campanhas-varejo.webp","width":1376,"height":768}},{"@type":"FAQPage","@id":"https://promoclicks.com.br/blog/promocoes-comerciais-aplicadas-por-segmento-varejo/#faq","mainEntity":[{"@type":"Question","name":"Segmentos com ticket médio alto (como eletrônicos e automóveis) devem usar a mesma regra de R$ 50 de mercados?","acceptedAnswer":{"@type":"Answer","text":"Em campanhas coletivas multissetoriais, a faixa única de participação (ex.: múltiplos a partir de R$ 50,00 com teto por CPF) facilita a comunicação; quem compra mais já acumula mais números da sorte automaticamente. Em campanhas exclusivas, calibramos múltiplos e aceleradores específicos para o ticket da categoria."}},{"@type":"Question","name":"Posso simular o retorno financeiro específico para o meu ramo antes de contratar?","acceptedAnswer":{"@type":"Answer","text":"Sim. Nossa Calculadora de ROI possui parâmetros pré-carregados para 24 segmentos diferentes (incluindo minimercados, farmácias, postos, lojas de roupas, padarias, pet shops, lojas de celulares e muito mais), todos 100% editáveis."}},{"@type":"Question","name":"Indústrias sem loja própria conseguem fazer promoção direto para o consumidor final?","acceptedAnswer":{"@type":"Answer","text":"Sim. Marcas e indústrias de alimentos, bebidas, cosméticos e eletrônicos operam Campanhas Exclusivas validando cupons fiscais de qualquer supermercado ou farmácia do país, como nos cases Urbano Alimentos, Seara, L’Oréal Paris, TCL e Broto Legal."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://promoclicks.com.br/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://promoclicks.com.br/blog/"},{"@type":"ListItem","position":3,"name":"Promoções por Segmento","item":"https://promoclicks.com.br/blog/promocoes-comerciais-aplicadas-por-segmento-varejo/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://promoclicks.com.br/#organization","name":"PromoClicks","legalName":"BIG DATA HELIX TECNOLOGIA LTDA","taxID":"26.702.873/0001-30","foundingDate":"2016-12-13","url":"https://promoclicks.com.br/","logo":{"@type":"ImageObject","url":"https://promoclicks.com.br/assets/images/brand/promoclicks-logo-horizontal-light.png","width":541,"height":173},"description":"Empresa especializada em promoções comerciais regulamentadas perante a SPA/MF para empresas e redes de diversos portes e segmentos.","knowsAbout":["Marketing Promocional","Promoções Comerciais Regulamentadas","Regulamentação SPA/MF e Lei 5.768/71","Campanhas Promocionais Coletivas e Exclusivas","Sorteios Eletrônicos pela Loteria Federal","Auditoria de Cupons Fiscais e Compliance"],"brand":{"@type":"Brand","name":"PromoClicks"},"founder":{"@id":"https://promoclicks.com.br/blog/autor/roberto-okada/#person"},"sameAs":["https://www.instagram.com/promoclicks.oficial/"]},{"@type":"Person","@id":"https://promoclicks.com.br/blog/autor/roberto-okada/#person","name":"Roberto Okada","alternateName":"Roberto H. Okada","jobTitle":"Fundador e CEO","description":"Fundador e CEO da PromoClicks e da Big Data Helix Tecnologia Ltda. (fundada em 2016 em São Paulo). Especialista em tecnologia aplicada a promoções comerciais legalizadas (SPA/MF), arquitetura de dados (Big Data) e soluções para aceleração de vendas no varejo e na indústria.","url":"https://promoclicks.com.br/blog/autor/roberto-okada/","image":{"@type":"ImageObject","url":"https://promoclicks.com.br/assets/images/team/roberto-okada.jpg","width":400,"height":400},"worksFor":{"@id":"https://promoclicks.com.br/#organization"},"affiliation":{"@id":"https://promoclicks.com.br/#organization"},"address":{"@type":"PostalAddress","addressLocality":"São Paulo","addressRegion":"SP","addressCountry":"BR"},"knowsAbout":["Promoções Comerciais Regulamentadas (Lei nº 5.768/71 e SPA/MF)","Marketing Promocional e Aceleração de Vendas no Varejo","Big Data, Engenharia de Dados e Desenvolvimento de Sistemas","Campanhas Promocionais Coletivas e Exclusivas","Sorteios Eletrônicos pela Loteria Federal e Auditoria de Cupons Fiscais","Governança Regulatória e Conformidade LGPD"],"sameAs":["https://www.linkedin.com/in/robertookada"]},{"@type":"BlogPosting","@id":"https://promoclicks.com.br/blog/promocoes-comerciais-aplicadas-por-segmento-varejo/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://promoclicks.com.br/blog/promocoes-comerciais-aplicadas-por-segmento-varejo/"},"headline":"Aplicação Prática por Segmento: Como Adaptar Promoções Comerciais para 8 Nichos do Varejo e Indústria.","name":"Promoções Comerciais por Segmento: 8 Nichos | PromoClicks","description":"Veja como aplicar campanhas coletivas e exclusivas em mercados, farmácias, postos, moda, eletrônicos, pet shops, cooperativas e indústrias.","datePublished":"2026-12-05","dateModified":"2026-12-16","inLanguage":"pt-BR","isAccessibleForFree":true,"timeRequired":"PT11M","wordCount":820,"articleSection":"Aplicação por Segmento","keywords":"promoção comercial por segmento varejo, sorteio para supermercados e minimercados, campanha promocional para farmácias e postos, promoção loja de roupas pet shop eletrônicos, trade marketing promoção indústria B2B, simulador ROI promoção por segmento","speakable":{"@type":"SpeakableSpecification","cssSelector":[".blog-article-hero h1",".blog-article-hero .lead",".article-takeaways"]},"about":[{"@type":"DefinedTerm","@id":"https://promoclicks.com.br/glossario/#campanha-coletiva","name":"Campanha Coletiva","url":"https://promoclicks.com.br/glossario/#campanha-coletiva"},{"@type":"DefinedTerm","@id":"https://promoclicks.com.br/glossario/#campanha-exclusiva","name":"Campanha Exclusiva","url":"https://promoclicks.com.br/glossario/#campanha-exclusiva"},{"@type":"DefinedTerm","@id":"https://promoclicks.com.br/glossario/#gamificacao-pdv","name":"Gamificação no PDV","url":"https://promoclicks.com.br/glossario/#gamificacao-pdv"},{"@type":"DefinedTerm","@id":"https://promoclicks.com.br/glossario/#spa-mf","name":"SPA/MF","url":"https://promoclicks.com.br/glossario/#spa-mf"}],"citation":["https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas","https://www.planalto.gov.br/ccivil_03/leis/l5768.htm","https://natalpremiado.promoclicks.com.br/regulamento","https://loterias.caixa.gov.br/Paginas/Federal.aspx"],"author":{"@id":"https://promoclicks.com.br/blog/autor/roberto-okada/#person"},"publisher":{"@id":"https://promoclicks.com.br/#organization"},"image":{"@type":"ImageObject","url":"https://promoclicks.com.br/assets/images/editorial/servicos-ecossistema-campanhas-varejo.webp","width":1376,"height":768}},{"@type":"FAQPage","@id":"https://promoclicks.com.br/blog/promocoes-comerciais-aplicadas-por-segmento-varejo/#faq","mainEntity":[{"@type":"Question","name":"Segmentos com ticket médio alto (como eletrônicos e automóveis) devem usar a mesma regra de R$ 50 de mercados?","acceptedAnswer":{"@type":"Answer","text":"Em campanhas coletivas multissetoriais, a faixa única de participação (ex.: múltiplos a partir de R$ 50,00 com teto por CPF) facilita a comunicação; quem compra mais já acumula mais números da sorte automaticamente. Em campanhas exclusivas, calibramos múltiplos e aceleradores específicos para o ticket da categoria."}},{"@type":"Question","name":"Posso simular o retorno financeiro específico para o meu ramo antes de contratar?","acceptedAnswer":{"@type":"Answer","text":"Sim. Nossa Calculadora de ROI possui parâmetros pré-carregados para 24 segmentos diferentes (incluindo minimercados, farmácias, postos, lojas de roupas, padarias, pet shops, lojas de celulares e muito mais), todos 100% editáveis."}},{"@type":"Question","name":"Indústrias sem loja própria conseguem fazer promoção direto para o consumidor final?","acceptedAnswer":{"@type":"Answer","text":"Sim. Marcas e indústrias de alimentos, bebidas, cosméticos e eletrônicos operam Campanhas Exclusivas validando cupons fiscais de qualquer supermercado ou farmácia do país, como nos cases Urbano Alimentos, Seara, L’Oréal Paris, TCL e Broto Legal."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://promoclicks.com.br/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://promoclicks.com.br/blog/"},{"@type":"ListItem","position":3,"name":"Promoções por Segmento","item":"https://promoclicks.com.br/blog/promocoes-comerciais-aplicadas-por-segmento-varejo/"}]}]}</script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
@@ -237,7 +256,7 @@
             </div>
             <div>
               <span>Tema: </span>
-              <span>Estratégia Promocional B2B</span>
+              <span>Aplicação por Segmento</span>
             </div>
             <div>
               <span>Leitura e atualização: </span>
@@ -494,9 +513,9 @@
         <span class="article-pagination__label">← Artigo anterior</span>
         <span class="article-pagination__title">Inadimplência no Brasil: Como Campanhas de Adimplência Premiada Incentivam o Pagamento em Dia com Respaldo SPA/MF.</span>
       </a>
-      <a href="/blog/como-funciona-regulamentacao-spa-campanhas-promocionais/" class="article-pagination__link">
+      <a href="/blog/promocoes-para-supermercados-e-minimercados/" class="article-pagination__link">
         <span class="article-pagination__label">Próximo artigo →</span>
-        <span class="article-pagination__title">Regulamentação SPA/MF: Como Homologar Promoções Comerciais na Lei nº 5.768/71 sem Risco Jurídico.</span>
+        <span class="article-pagination__title">Promoções para Supermercados e Minimercados: Como Defender Margem em Vez de Queimar Preço.</span>
       </a>
     </nav>
   
@@ -935,6 +954,7 @@
             <ul class="footer-links">
               <li><a href="/politica-de-privacidade/">Política de Privacidade (LGPD)</a></li>
               <li><a href="/termos-de-uso/">Termos de Uso</a></li>
+              <li><button type="button" class="footer-cookie-btn" data-open-cookie-prefs>Gerenciar preferências de cookies</button></li>
               <li><a href="https://natalpremiado.promoclicks.com.br/regulamento" target="_blank" rel="noopener noreferrer">Regulamento Oficial (04.054723/2026)</a></li>
               <li><a href="/regulamento/">Resumo e Documentos da Campanha</a></li>
               <li><a href="mailto:contato@promoclicks.com.br">Comercial: contato@promoclicks.com.br</a></li>
@@ -965,7 +985,75 @@
       <span class="floating-cta-arrow" aria-hidden="true">→</span>
     </a>
   </aside>
+  <aside class="cookie-banner" id="cookie-consent-banner" role="dialog" aria-modal="false" aria-labelledby="cookie-banner-title" hidden>
+    <div class="cookie-banner__inner">
+      <div class="cookie-banner__head">
+        <span class="cookie-banner__icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        </span>
+        <div>
+          <p class="cookie-banner__title" id="cookie-banner-title">Privacidade e Política de Cookies (LGPD)</p>
+          <p class="cookie-banner__desc">Utilizamos cookies essenciais para o funcionamento do site e cookies analíticos opcionais (GA4) para melhorar sua navegação. Consulte nossa <a href="/politica-de-privacidade/">Política de Privacidade</a>.</p>
+        </div>
+      </div>
+
+      <div class="cookie-prefs" id="cookie-pref-panel" hidden>
+        <div class="cookie-pref-row">
+          <div class="cookie-pref-info">
+            <strong>Cookies essenciais</strong>
+            <span>Necessários para navegação, acessibilidade e segurança do portal. Sempre ativos.</span>
+          </div>
+          <label class="cookie-toggle">
+            <input type="checkbox" class="cookie-toggle__input" checked disabled aria-label="Cookies essenciais sempre ativos">
+            <span class="cookie-toggle__slider" aria-hidden="true"></span>
+          </label>
+        </div>
+        <div class="cookie-pref-row">
+          <div class="cookie-pref-info">
+            <strong>Cookies analíticos (Google Analytics)</strong>
+            <span>Ajudam a entender métricas agregadas de navegação sem identificação individual.</span>
+          </div>
+          <label class="cookie-toggle" for="cookie-analytics-toggle">
+            <input type="checkbox" id="cookie-analytics-toggle" class="cookie-toggle__input" checked aria-label="Permitir cookies analíticos">
+            <span class="cookie-toggle__slider" aria-hidden="true"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="cookie-banner__actions">
+        <button type="button" class="btn btn--primary btn--sm" id="cookie-accept-all">Aceitar todos</button>
+        <button type="button" class="btn btn--outline btn--sm" id="cookie-reject-optional">Apenas essenciais</button>
+        <button type="button" class="btn btn--outline btn--sm" id="cookie-toggle-prefs" aria-expanded="false" aria-controls="cookie-pref-panel">Personalizar</button>
+        <button type="button" class="btn btn--secondary btn--sm" id="cookie-save-prefs" hidden>Salvar preferências</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="exit-modal" id="exit-intent-modal" role="dialog" aria-modal="true" aria-labelledby="exit-modal-title" hidden>
+    <div class="exit-modal__backdrop" data-exit-dismiss></div>
+    <div class="exit-modal__card">
+      <button type="button" class="exit-modal__close" id="exit-modal-close" aria-label="Fechar oferta especial">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <span class="exit-modal__badge">Oferta Especial de Janeiro · Expira em Fevereiro de 2027</span>
+      <p class="exit-modal__title" id="exit-modal-title">Antes de sair: experimente a PromoClicks de graça em Janeiro!</p>
+      <p class="exit-modal__desc">
+        Garanta a condição gratuita de experimentação para validar sua próxima campanha promocional regulamentada sem compromisso inicial. Promoção válida em Janeiro e que expira em Fevereiro de 2027.
+      </p>
+      <ul class="exit-modal__list">
+        <li>Conformidade jurídica completa na SPA/MF (Lei nº 5.768/71)</li>
+        <li>Página exclusiva da sua loja e QR Code pronto para o balcão</li>
+        <li>Zero integração com ERP ou frente de caixa (PDV)</li>
+      </ul>
+      <div class="exit-modal__actions">
+        <a href="/contato/?perfil=Lojista&amp;assunto=Teste+Gratuito+Janeiro" class="btn btn--primary" data-track="exit_modal_cta_free">Quero testar grátis em Janeiro <span aria-hidden="true">→</span></a>
+        <a href="/calculadora-roi/" class="btn btn--outline" data-track="exit_modal_cta_roi">Simular ROI da minha loja</a>
+      </div>
+      <button type="button" class="exit-modal__dismiss" data-exit-dismiss>Agora não, continuar navegando</button>
+    </div>
+  </div>
+
   <script src="/assets/js/analytics.js" defer></script>
-  <script src="/assets/js/main.js?v=3.4" defer></script>
+  <script src="/assets/js/main.js?v=3.5" defer></script>
 </body>
 </html>

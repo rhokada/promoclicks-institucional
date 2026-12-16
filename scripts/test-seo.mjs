@@ -162,6 +162,9 @@ function runTests() {
   const homeHtml = readFileSync(homeHtmlPath, 'utf8');
   assert.equal(homeHtml.includes('id="roi-calculator-app"'), true, 'Simulador de ROI deve estar integrado na Home');
   assert.equal(homeHtml.includes('/assets/js/roi-calculator.js'), true, 'Script roi-calculator.js deve estar carregado na Home');
+  assert.equal(homeHtml.includes('roi-visual-bars'), true, 'Simulador de ROI deve exibir barras visuais comparativas');
+  assert.equal(homeHtml.includes('roi-out-multiple'), true, 'Simulador de ROI deve exibir multiplicador de retorno');
+  assert.equal(homeHtml.includes('roi-sales-lift-range'), true, 'Simulador de ROI deve exibir controle deslizante de vendas');
   assert.equal(homeHtml.includes('hero-section--centered'), true, 'Hero da Home deve usar classe centralizada');
   assert.equal(homeHtml.includes('benefit-icon-badge'), true, 'Benefícios devem exibir ícones padronizados');
   assert.equal(homeHtml.includes('Experimente a PromoClicks de graça!'), true, 'Banner rotativo deve exibir oferta na Home');
@@ -171,6 +174,10 @@ function runTests() {
   assert.equal(homeHtml.includes('class="eyebrow'), false, 'Home não deve conter spans eyebrow acima dos títulos');
   assert.equal(homeHtml.includes('id="campanhas-coletivas-destaque"'), true, 'Home deve destacar explicitamente campanhas coletivas regulamentadas');
   assert.equal(homeHtml.includes('collective-compare-card'), true, 'Home deve exibir comparativo direto de campanha coletiva');
+  assert.equal(homeHtml.includes('id="cookie-consent-banner"'), true, 'Site deve conter pop-up de política de cookies LGPD');
+  assert.equal(homeHtml.includes("gtag('consent', 'default'"), true, 'Head deve inicializar Consent Mode v2');
+  assert.equal(homeHtml.includes('id="exit-intent-modal"'), true, 'Site deve conter pop-up de saída com oferta');
+  assert.equal(homeHtml.includes('Expira em Fevereiro de 2027'), true, 'Pop-up de saída deve informar expiração em Fevereiro de 2027');
 
   const tokensCss = readFileSync(join(DIST, 'assets/css/tokens.css'), 'utf8');
   assert.equal(tokensCss.includes('--pc-bg-dark:'), true, 'tokens.css deve definir --pc-bg-dark para o hero do blog');
@@ -178,7 +185,7 @@ function runTests() {
   assert.equal(mainCss.includes('body.nav-lock .menu-toggle'), true, 'CSS deve ocultar hamburger quando o drawer está aberto');
   assert.equal(mainCss.includes('.nav-link--parent .dropdown-chevron'), true, 'CSS deve ocultar chevron duplicado no drawer mobile');
 
-  assert.equal(BLOG_POSTS.length, 9, 'Devem existir exatamente 9 artigos no blog');
+  assert.equal(BLOG_POSTS.length, 15, 'Devem existir exatamente 15 artigos no blog');
   for (const post of BLOG_POSTS) {
     const postPath = join(DIST, post.outputFile);
     assert.equal(existsSync(postPath), true, `Artigo ${post.path} deve existir em dist/`);

@@ -20,7 +20,8 @@ export const BLOG_CATEGORIES = [
   { id: 'compliance', name: 'Legislação & Compliance SPA', slug: 'compliance' },
   { id: 'estrategia', name: 'Estratégia Promocional B2B', slug: 'estrategia' },
   { id: 'gamificacao', name: 'Gamificação & Tecnologia', slug: 'gamificacao' },
-  { id: 'varejo', name: 'Varejo & Sazonalidade', slug: 'varejo' }
+  { id: 'varejo', name: 'Varejo & Sazonalidade', slug: 'varejo' },
+  { id: 'segmentos', name: 'Aplicação por Segmento', slug: 'segmentos' }
 ];
 
 export const CLIENT_LOGOS = [
@@ -1537,8 +1538,8 @@ export const BLOG_POSTS = [
     title: 'Promoções Comerciais por Segmento: 8 Nichos | PromoClicks',
     description:
       'Veja como aplicar campanhas coletivas e exclusivas em mercados, farmácias, postos, moda, eletrônicos, pet shops, cooperativas e indústrias.',
-    category: 'Estratégia Promocional B2B',
-    categorySlug: 'estrategia',
+    category: 'Aplicação por Segmento',
+    categorySlug: 'segmentos',
     publishedAt: '2026-12-05',
     updatedAt: '2026-12-16',
     readingTime: '11 min de leitura',
@@ -1693,6 +1694,864 @@ export const BLOG_POSTS = [
           <div class="cta-group">
             <a href="/calculadora-roi/" class="btn btn--primary">Abrir Calculadora de ROI <span aria-hidden="true">→</span></a>
             <a href="/contato/?assunto=Planejar+Campanha+Segmento" class="btn btn--outline">Solicitar Diagnóstico B2B</a>
+          </div>
+        </div>
+      </section>
+    `
+  },
+  {
+    slug: 'promocoes-para-supermercados-e-minimercados',
+    path: '/blog/promocoes-para-supermercados-e-minimercados/',
+    outputFile: 'blog/promocoes-para-supermercados-e-minimercados/index.html',
+    title: 'Promoções para Supermercados e Minimercados | PromoClicks',
+    description:
+      'Resolva margens de 1% a 3%, guerra de preços na cesta básica e falta de CRM em mercados com campanhas coletivas ou exclusivas na SPA/MF.',
+    category: 'Aplicação por Segmento',
+    categorySlug: 'segmentos',
+    publishedAt: '2026-12-08',
+    updatedAt: '2026-12-16',
+    readingTime: '9 min de leitura',
+    timeRequired: 'PT9M',
+    breadcrumbLabel: 'Supermercados e Minimercados',
+    searchIntent: 'Aplicação Setorial B2B (Dores de vendas, margem e giro em supermercados e minimercados)',
+    definedEntities: [
+      { id: 'campanha-coletiva', label: 'Campanha Coletiva' },
+      { id: 'gamificacao-pdv', label: 'Gamificação no PDV' },
+      { id: 'numero-da-sorte', label: 'Número da Sorte' },
+      { id: 'lgpd-promocoes', label: 'LGPD' }
+    ],
+    author: {
+      name: 'Roberto Okada',
+      role: 'Fundador e CEO — PromoClicks',
+      url: '/blog/autor/roberto-okada/'
+    },
+    coverImage: {
+      slug: 'blog-campanhas-coletivas-vs-exclusivas',
+      src: '/assets/images/editorial/blog-campanhas-coletivas-vs-exclusivas.webp',
+      alt: 'Corredor comercial e clientes com sacolas de compras em campanha promocional para mercados e varejo alimentar',
+      width: 1376,
+      height: 768
+    },
+    h1: 'Promoções para Supermercados e Minimercados: Como Defender Margem em Vez de Queimar Preço.',
+    lead: 'Com margens líquidas estreitas e clientes comparando cada folheto de oferta do bairro, supermercados e mercearias sofrem com guerra de preços na cesta básica, perdas em perecíveis (FLV/açougue) e ausência de base própria. Veja como campanhas legalizadas na SPA/MF elevam o carrinho sem destruir a margem.',
+    excerpt:
+      'Respostas práticas para as principais dores do varejo alimentar: giro de perecíveis sem liquidação desesperada, incentivo de múltiplos no caixa e captura LGPD de compradores.',
+    keywords: [
+      'promoção para supermercado e minimercado',
+      'como aumentar ticket médio supermercado de bairro',
+      'como sair guerra de preços cesta básica varejo',
+      'campanha coletiva mercado regulamentada SPA MF',
+      'simulador ROI minimercado supermercado'
+    ],
+    externalReferences: [
+      {
+        label: 'Secretaria de Prêmios e Apostas (SPA/MF) — Autorização de promoções no varejo alimentar',
+        source: 'Ministério da Fazenda (gov.br)',
+        url: 'https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas'
+      },
+      {
+        label: 'Lei Federal nº 5.768/1971 — Enquadramento jurídico de sorteios para clientes de mercados',
+        source: 'Presidência da República (Planalto)',
+        url: 'https://www.planalto.gov.br/ccivil_03/leis/l5768.htm'
+      },
+      {
+        label: 'Regulamento Oficial Natal Premiado 2026 — Exemplo coletivo multissetorial',
+        source: 'Portal Natal Premiado PromoClicks',
+        url: 'https://natalpremiado.promoclicks.com.br/regulamento'
+      }
+    ],
+    faqs: [
+      {
+        question: 'Um minimercado de bairro consegue pagar uma campanha regulamentada na SPA/MF sem sacrificar o caixa?',
+        answer: 'Sim. Em uma campanha coletiva regulamentada, o investimento unitário da loja costuma ser inferior ao próprio prêmio principal (R$ 400 simulados na calculadora geram ROI estimado de 275% com apenas 5% de aumento de vendas em um mercado de R$ 100 mil/mês), com regulamento e taxa GRU rateados.'
+      },
+      {
+        question: 'Como usar a promoção para girar padaria, açougue e hortifrúti antes do vencimento?',
+        answer: 'Quando o caixa avisa quanto falta para completar o múltiplo do cupom (ex.: R$ 50,00 ou R$ 100,00), a loja direciona itens complementares de margem melhor — como pães, frios e cortes selecionados — sem precisar cortar o preço pela metade.'
+      },
+      {
+        question: 'Preciso integrar meu sistema de frente de caixa (PDV) do mercado?',
+        answer: 'Não. O comprador lê o QR Code no balcão pelo celular, fotografa o cupom NFC-e/SAT e nossa plataforma valida a chave fiscal automaticamente sem mexer no seu ERP.'
+      }
+    ],
+    contentHtml: `
+      <section class="blog-article__body">
+        <div class="article-takeaways">
+          <p class="article-toc__title">Principais pontos para mercados e mercearias</p>
+          <ul class="article-checklist">
+            <li>Troque parte dos cortes semanais de margem na cesta básica por <strong>números da sorte vinculados à faixa do cupom</strong> (efeito meta-gradiente no caixa).</li>
+            <li>Use a regra de múltiplo de compra (ex.: a cada R$ 50,00) para estimular a inclusão de itens de maior margem (padaria, hortifrúti embalado e bazar).</li>
+            <li>Capture base digital auditada via QR Code de NFC-e/SAT sem instalar aplicativo e respeitando a <a href="/glossario/#lgpd-promocoes">LGPD</a>.</li>
+          </ul>
+        </div>
+
+        <nav class="article-toc" aria-label="Sumário do artigo para Supermercados e Minimercados">
+          <p class="article-toc__title">Neste artigo</p>
+          <ol class="article-toc__list">
+            <li><a href="#dores-mercados">1. As 4 dores reais do varejo alimentar brasileiro</a></li>
+            <li><a href="#matriz-dor-solucao-mercado">2. Como campanhas regulamentadas respondem a cada dor</a></li>
+            <li><a href="#simulacao-mercado">3. Simulação matemática ilustrativa: Minimercado vs. Supermercado de bairro</a></li>
+            <li><a href="#cases-alimentos">4. Exemplos reais e próximos ciclos</a></li>
+            <li><a href="#faq-mercados">5. Perguntas frequentes de supermercadistas</a></li>
+          </ol>
+        </nav>
+
+        <h2 id="dores-mercados">1. As 4 Dores Reais do Varejo Alimentar Brasileiro</h2>
+        <p>Supermercados e minimercados vivem diariamente entre a pressão de atacarejos e a necessidade de girar estoque rapidamente antes que produtos perecíveis vençam na prateleira:</p>
+        <ul class="article-checklist">
+          <li><strong>Guerra de preços na cesta básica:</strong> itens essenciais atraem tráfego, mas operam com margem próxima de zero.</li>
+          <li><strong>Quebras e validade curta em FLV e açougue:</strong> descontos tardios de "queima" ensinam o cliente a adiar compras ou corroem o lucro líquido do dia.</li>
+          <li><strong>Comprador infiel por folheto:</strong> o consumidor compra apenas os itens em oferta e vai ao concorrente na rua ao lado fechar o resto da lista.</li>
+          <li><strong>Zero inteligência sobre quem compra:</strong> sem cadastro, o mercado não sabe quem frequenta a loja toda semana nem consegue reativar clientes no WhatsApp.</li>
+        </ul>
+
+        <h2 id="matriz-dor-solucao-mercado">2. Como Campanhas Regulamentadas Respondem a Cada Dor</h2>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Dor Comum do Mercado</th>
+                <th scope="col">Mecânica Promocional SPA/MF Aplicada</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Cliente leva só item de oferta sem margem</strong></td><td>Exigência de valor total do cupom (ex.: R$ 50,00 ou R$ 100,00) estimula completar a cesta na mesma loja</td></tr>
+              <tr><td><strong>Quebra de estoque em perecíveis/padaria</strong></td><td>Script de caixa direciona complementos de alto giro ("faltam R$ 9 para ganhar mais 1 número da sorte")</td></tr>
+              <tr><td><strong>Orçamento curto para mídia própria</strong></td><td>Adesão à <a href="/servicos/campanhas-coletivas/">Campanha Coletiva</a> rateia prêmio, taxa GRU e hotsite entre lojistas</td></tr>
+              <tr><td><strong>Sem CRM nem histórico de compradores</strong></td><td>Leitura via QR Code da NFC-e gera cadastro consentido LGPD por unidade/CNPJ</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="simulacao-mercado">3. Simulação Matemática Ilustrativa: Minimercado vs. Supermercado de Bairro</h2>
+        <p>Na <a href="/calculadora-roi/?segmento=minimercado">Calculadora de ROI PromoClicks</a>, utilizando apenas 5% de aumento ilustrativo de vendas, 30% de margem de contribuição e um investimento simulado de R$ 400:</p>
+        <ul class="article-checklist">
+          <li><strong>Minimercado (R$ 100 mil/mês, ticket R$ 35):</strong> +R$ 5.000 em vendas, +R$ 1.500 em margem extra e <strong>275% de ROI simulado</strong> (<a href="/calculadora-roi/?segmento=minimercado">simular este segmento</a>).</li>
+          <li><strong>Supermercado de bairro (R$ 500 mil/mês, ticket R$ 120):</strong> +R$ 25.000 em vendas, +R$ 7.500 em margem extra e <strong>1.775% de ROI simulado</strong> (<a href="/calculadora-roi/?segmento=supermercado">carregar no simulador</a>).</li>
+        </ul>
+
+        <h2 id="cases-alimentos">4. Exemplos Reais e Próximos Ciclos</h2>
+        <p>No setor alimentar, a PromoClicks já operou campanhas em larga escala para marcas como <a href="/cases/urbano-alimentos/">Urbano Alimentos</a> (180 mil usuários únicos e 91 mil cadastros em 3 meses), <a href="/cases/seara/">Seara</a>, <a href="/cases/broto-legal/">Broto Legal</a>, <a href="/cases/quata-alimentos/">Quatá Alimentos</a>, <a href="/cases/sococo/">Sococo</a> e <a href="/cases/nissin-foods/">Nissin Foods</a>. Para lojas independentes ou pequenas redes, o caminho ágil é ingressar nos próximos ciclos de <a href="/servicos/campanhas-coletivas/">Campanhas Coletivas</a> homologadas na <a href="https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas" target="_blank" rel="noopener noreferrer">SPA/MF</a>.</p>
+
+        <h2 id="faq-mercados">5. Perguntas Frequentes de Supermercadistas</h2>
+        <div class="article-faq">
+          <div class="article-faq-item">
+            <h3>Um minimercado de bairro consegue pagar uma campanha regulamentada na SPA/MF sem sacrificar o caixa?</h3>
+            <p>Sim. Em uma campanha coletiva regulamentada, o investimento unitário da loja costuma ser inferior ao próprio prêmio principal (R$ 400 simulados na calculadora geram ROI estimado de 275% com apenas 5% de aumento de vendas em um mercado de R$ 100 mil/mês), com regulamento e taxa GRU rateados.</p>
+          </div>
+          <div class="article-faq-item">
+            <h3>Como usar a promoção para girar padaria, açougue e hortifrúti antes do vencimento?</h3>
+            <p>Quando o caixa avisa quanto falta para completar o múltiplo do cupom (ex.: R$ 50,00 ou R$ 100,00), a loja direciona itens complementares de margem melhor — como pães, frios e cortes selecionados — sem precisar cortar o preço pela metade.</p>
+          </div>
+          <div class="article-faq-item">
+            <h3>Preciso integrar meu sistema de frente de caixa (PDV) do mercado?</h3>
+            <p>Não. O comprador lê o QR Code no balcão pelo celular, fotografa o cupom NFC-e/SAT e nossa plataforma valida a chave fiscal automaticamente sem mexer no seu ERP.</p>
+          </div>
+        </div>
+
+        <div class="article-cta-box">
+          <h2>Quer proteger a margem do seu mercado e ativar seus clientes no caixa?</h2>
+          <p>Carregue os números reais do seu supermercado ou mercearia na calculadora ou fale com nossa equipe para os próximos ciclos coletivos.</p>
+          <div class="cta-group">
+            <a href="/calculadora-roi/?segmento=minimercado" class="btn btn--primary">Simular ROI para Mercados <span aria-hidden="true">→</span></a>
+            <a href="/contato/?perfil=Lojista&amp;assunto=Campanha+Supermercado" class="btn btn--outline">Solicitar Proposta B2B</a>
+          </div>
+        </div>
+      </section>
+    `
+  },
+  {
+    slug: 'promocoes-para-farmacias-e-drogarias',
+    path: '/blog/promocoes-para-farmacias-e-drogarias/',
+    outputFile: 'blog/promocoes-para-farmacias-e-drogarias/index.html',
+    title: 'Promoções para Farmácias e Drogarias na SPA/MF | PromoClicks',
+    description:
+      'Veja como farmácias combatem redes e marketplaces ampliando venda de HPC e dermocosméticos com promoções legalizadas na SPA/MF e foco em margens.',
+    category: 'Aplicação por Segmento',
+    categorySlug: 'segmentos',
+    publishedAt: '2026-12-09',
+    updatedAt: '2026-12-16',
+    readingTime: '9 min de leitura',
+    timeRequired: 'PT9M',
+    breadcrumbLabel: 'Farmácias e Drogarias',
+    searchIntent: 'Aplicação Setorial B2B (Dores de vendas, HPC e fidelização em farmácias e drogarias)',
+    definedEntities: [
+      { id: 'spa-mf', label: 'SPA/MF' },
+      { id: 'gamificacao-pdv', label: 'Gamificação no PDV' },
+      { id: 'campanha-coletiva', label: 'Campanha Coletiva' },
+      { id: 'lgpd-promocoes', label: 'LGPD' }
+    ],
+    author: {
+      name: 'Roberto Okada',
+      role: 'Fundador e CEO — PromoClicks',
+      url: '/blog/autor/roberto-okada/'
+    },
+    coverImage: {
+      slug: 'blog-gamificacao-pdv-ticket-medio',
+      src: '/assets/images/editorial/blog-gamificacao-pdv-ticket-medio.webp',
+      alt: 'Atendimento em loja contemporânea com cliente escaneando cupom pelo celular no balcão do PDV',
+      width: 1376,
+      height: 768
+    },
+    h1: 'Promoções para Farmácias e Drogarias: Como Elevar a Cesta de Higiene e Beleza Sem Brigar Só por Preço.',
+    lead: 'Pressionadas por marketplaces digitais e grandes redes, farmácias independentes e redes regionais dependem cada vez mais das linhas de higiene pessoal, perfumaria e dermocosméticos (HPC) para sustentar a rentabilidade. Descubra como estruturar promoções em estrita conformidade sanitária e com a SPA/MF.',
+    excerpt:
+      'Como transformar o tráfego da receita médica em venda de não-medicamentos de maior margem, respeitar vedações regulatórias a tarjados e gerar recompra local.',
+    keywords: [
+      'promoção para farmácia e drogaria SPA MF',
+      'como aumentar venda de perfumaria e dermocosméticos',
+      'sorteio para farmácia de bairro regulamentado',
+      'concorrência grandes redes farmácias estratégia',
+      'simulador ROI farmácia'
+    ],
+    externalReferences: [
+      {
+        label: 'Secretaria de Prêmios e Apostas (SPA/MF) — Autorização de campanhas para o varejo farmacêutico',
+        source: 'Ministério da Fazenda (gov.br)',
+        url: 'https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas'
+      },
+      {
+        label: 'Lei Federal nº 5.768/1971 — Marco legal de sorteios e promoções no Brasil',
+        source: 'Presidência da República (Planalto)',
+        url: 'https://www.planalto.gov.br/ccivil_03/leis/l5768.htm'
+      },
+      {
+        label: 'Lei Geral de Proteção de Dados (Lei nº 13.709/2018) — Cuidado especial com dados no varejo de saúde',
+        source: 'Presidência da República (Planalto)',
+        url: 'https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm'
+      }
+    ],
+    faqs: [
+      {
+        question: 'Farmácias podem incluir medicamentos controlados ou sujeitos a prescrição médica em sorteios?',
+        answer: 'Não. Promoções comerciais no varejo farmacêutico devem respeitar rigorosamente a legislação sanitária vigente (vedando o estímulo promocional à compra de medicamentos sob prescrição ou restritos pela ANVISA), concentrando a mecânica promocional nas categorias de conveniência, higiene pessoal, perfumaria e dermocosméticos (HPC).'
+      },
+      {
+        question: 'Como uma drogaria independente compete com campanhas milionárias de grandes redes?',
+        answer: 'Integrando uma campanha coletiva regulamentada: a farmácia oferece prêmios reais vinculados à Loteria Federal e experiência gamificada mobile pagando apenas uma fração compartilhada do orçamento.'
+      },
+      {
+        question: 'Qual o ROI ilustrativo para uma farmácia de bairro na Calculadora PromoClicks?',
+        answer: 'Tomando o cenário de referência de R$ 180 mil/mês com 30% de margem e apenas 5% de incremento simulado nas vendas sobre plano de R$ 400, a margem extra estimada é de R$ 2.700 (ROI ilustrativo de 575%).'
+      }
+    ],
+    contentHtml: `
+      <section class="blog-article__body">
+        <div class="article-takeaways">
+          <p class="article-toc__title">Principais pontos para farmácias e drogarias</p>
+          <ul class="article-checklist">
+            <li>O lucro real da farmácia está em aumentar o <strong>mix de não-medicamentos (HPC, perfumaria e conveniência)</strong> no mesmo cupom da ida à loja.</li>
+            <li>Toda campanha deve segregar categorias elegíveis conforme as regras sanitárias e da <a href="/glossario/#spa-mf">SPA/MF</a>, excluindo itens vedados por norma sanitária.</li>
+            <li>Experiências digitais no balcão (como a ação exclusiva da <a href="/cases/ultrafarma/">Ultrafarma</a>) engajam clientes no checkout sem criar filas.</li>
+          </ul>
+        </div>
+
+        <nav class="article-toc" aria-label="Sumário do artigo para Farmácias">
+          <p class="article-toc__title">Neste artigo</p>
+          <ol class="article-toc__list">
+            <li><a href="#dores-farmacia">1. Dores reais das farmácias diante de redes e marketplaces</a></li>
+            <li><a href="#compliance-farmacia">2. Enquadramento correto: SPA/MF + respeito às normas sanitárias</a></li>
+            <li><a href="#alavanca-hpc">3. Como elevar a cesta de perfumaria e dermocosméticos no balcão</a></li>
+            <li><a href="#roi-farmacia">4. Referência real e simulação para farmácias</a></li>
+            <li><a href="#faq-farmacia">5. Perguntas frequentes do setor farmacêutico</a></li>
+          </ol>
+        </nav>
+
+        <h2 id="dores-farmacia">1. Dores Reais das Farmácias Diante de Redes e Marketplaces</h2>
+        <p>Quem gere uma farmácia no Brasil convive com pressão dupla: plataformas digitais e grandes redes praticando descontos agressivos em genéricos e medicamentos de uso contínuo, ao mesmo tempo em que linhas de alto capital de giro consomem fluxo de caixa.</p>
+        <p>Para preservar a saúde financeira da loja física, a saída estratégica é converter o cliente que já entrou para retirar um item básico em comprador de itens de beleza, cuidados diários, protetores solares e infantis (HPC) com margem saudável.</p>
+
+        <h2 id="compliance-farmacia">2. Enquadramento Correto: SPA/MF + Respeito às Normas Sanitárias</h2>
+        <p>Ao desenhar o regulamento protocolado no <a href="/glossario/#scpc-sistema-promocoes">SCPC da SPA/MF</a> (sob a <a href="https://www.planalto.gov.br/ccivil_03/leis/l5768.htm" target="_blank" rel="noopener noreferrer">Lei nº 5.768/71</a>), o departamento jurídico delimita exatamente os produtos elegíveis de higiene, perfumaria e conveniência, evitando qualquer vinculação promocional indevida a medicamentos sujeitos a prescrição.</p>
+        <p>Além disso, os dados cadastrais dos consumidores seguem estritamente a <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener noreferrer">LGPD (Lei nº 13.709/2018)</a>, coletando apenas dados necessários à identificação da nota fiscal e ao sorteio sem expor dados sensíveis de saúde.</p>
+
+        <h2 id="alavanca-hpc">3. Como Elevar a Cesta de Perfumaria e Dermocosméticos no Balcão</h2>
+        <ul class="article-checklist">
+          <li><strong>Display no balcão de conveniência/perfumaria:</strong> sinalize quais linhas de cuidados pessoais garantem participação em <a href="/servicos/campanhas-coletivas/">campanhas coletivas</a> ou números da sorte em dobro em <a href="/servicos/campanhas-exclusivas/">campanhas exclusivas</a>.</li>
+          <li><strong>Abordagem consultiva no caixa:</strong> "Completando R$ 50,00 em itens de perfumaria e higiene hoje, você cadastra sua nota pelo QR Code e concorre na promoção oficial".</li>
+          <li><strong>Base local para datas sazonais:</strong> use os contatos consentidos para divulgar lançamentos de dermocosméticos e presentes de Dia das Mães ou Natal.</li>
+        </ul>
+
+        <h2 id="roi-farmacia">4. Referência Real e Simulação para Farmácias</h2>
+        <p>No portfólio da PromoClicks, o <a href="/cases/ultrafarma/">case Ultrafarma</a> mostrou a força do engajamento lúdico com roleta digital: foram <strong>163 mil acessos</strong> e <strong>101 mil clientes cadastrados em 3 meses</strong>. Para farmácias independentes, nossa <a href="/calculadora-roi/?segmento=farmacia">Calculadora de ROI (segmento Farmácia pré-carregado)</a> mostra que, sobre R$ 180 mil/mês (ticket R$ 65), um ganho ilustrativo de 5% com margem de 30% representa R$ 2.700 de margem extra estimada frente a R$ 400 simulados (<strong>575% de ROI ilustrativo</strong>).</p>
+
+        <h2 id="faq-farmacia">5. Perguntas Frequentes do Setor Farmacêutico</h2>
+        <div class="article-faq">
+          <div class="article-faq-item">
+            <h3>Farmácias podem incluir medicamentos controlados ou sujeitos a prescrição médica em sorteios?</h3>
+            <p>Não. Promoções comerciais no varejo farmacêutico devem respeitar rigorosamente a legislação sanitária vigente (vedando o estímulo promocional à compra de medicamentos sob prescrição ou restritos pela ANVISA), concentrando a mecânica promocional nas categorias de conveniência, higiene pessoal, perfumaria e dermocosméticos (HPC).</p>
+          </div>
+          <div class="article-faq-item">
+            <h3>Como uma drogaria independente compete com campanhas milionárias de grandes redes?</h3>
+            <p>Integrando uma campanha coletiva regulamentada: a farmácia oferece prêmios reais vinculados à Loteria Federal e experiência gamificada mobile pagando apenas uma fração compartilhada do orçamento.</p>
+          </div>
+          <div class="article-faq-item">
+            <h3>Qual o ROI ilustrativo para uma farmácia de bairro na Calculadora PromoClicks?</h3>
+            <p>Tomando o cenário de referência de R$ 180 mil/mês com 30% de margem e apenas 5% de incremento simulado nas vendas sobre plano de R$ 400, a margem extra estimada é de R$ 2.700 (ROI ilustrativo de 575%).</p>
+          </div>
+        </div>
+
+        <div class="article-cta-box">
+          <h2>Quer acelerar a rentabilidade de perfumaria e conveniência na sua farmácia?</h2>
+          <p>Simule os números específicos da sua drogaria na calculadora ou conheça as próximas campanhas coletivas e projetos exclusivos.</p>
+          <div class="cta-group">
+            <a href="/calculadora-roi/?segmento=farmacia" class="btn btn--primary">Simular ROI para Farmácia <span aria-hidden="true">→</span></a>
+            <a href="/contato/?perfil=Lojista&amp;assunto=Campanha+Farmacia" class="btn btn--outline">Falar com Especialista</a>
+          </div>
+        </div>
+      </section>
+    `
+  },
+  {
+    slug: 'promocoes-para-postos-de-combustiveis',
+    path: '/blog/promocoes-para-postos-de-combustiveis/',
+    outputFile: 'blog/promocoes-para-postos-de-combustiveis/index.html',
+    title: 'Promoções para Postos de Combustíveis e Conveniência | PromoClicks',
+    description:
+      'Como postos superam margens apertadas na pista convertendo motoristas na loja de conveniência e troca de óleo com campanhas na SPA/MF.',
+    category: 'Aplicação por Segmento',
+    categorySlug: 'segmentos',
+    publishedAt: '2026-12-10',
+    updatedAt: '2026-12-16',
+    readingTime: '9 min de leitura',
+    timeRequired: 'PT9M',
+    breadcrumbLabel: 'Postos de Combustíveis',
+    searchIntent: 'Aplicação Setorial B2B (Aumentar conveniência, troca de óleo e fidelização em postos)',
+    definedEntities: [
+      { id: 'campanha-coletiva', label: 'Campanha Coletiva' },
+      { id: 'gamificacao-pdv', label: 'Gamificação no PDV' },
+      { id: 'adimplencia-premiada', label: 'Adimplência Premiada' },
+      { id: 'loteria-federal-apuracao', label: 'Loteria Federal' }
+    ],
+    author: {
+      name: 'Roberto Okada',
+      role: 'Fundador e CEO — PromoClicks',
+      url: '/blog/autor/roberto-okada/'
+    },
+    coverImage: {
+      slug: 'servicos-dados-analytics-varejo',
+      src: '/assets/images/editorial/servicos-dados-analytics-varejo.webp',
+      alt: 'Gestores de varejo e redes analisando indicadores de conversão da pista para loja de conveniência',
+      width: 1376,
+      height: 768
+    },
+    h1: 'Promoções para Postos de Combustíveis: Como Converter o Abastecimento em Margem na Conveniência e Troca de Óleo.',
+    lead: 'Na pista de abastecimento, o combustível é altamente comparado por centavos no letreiro. A sustentabilidade do lucro de um posto brasileiro vem cada vez mais da fidelidade recorrente e da compra cruzada na loja de conveniência e na troca de óleo — exatamente onde campanhas na SPA/MF atuam como catalisadores.',
+    excerpt:
+      'Estratégia promocional para postos de combustíveis: QR Code nas ilhas e maquininhas POS, aceleradores para loja de conveniência, troca de óleo e gestão segura na SPA/MF.',
+    keywords: [
+      'promoção para posto de combustíveis',
+      'como aumentar vendas loja de conveniência posto',
+      'fidelizar motoristas posto combustível sorteio legalizado',
+      'troca de óleo campanha promocional SPA MF',
+      'simulador ROI posto combustiveis'
+    ],
+    externalReferences: [
+      {
+        label: 'Secretaria de Prêmios e Apostas (SPA/MF) — Normas para campanhas em postos e redes',
+        source: 'Ministério da Fazenda (gov.br)',
+        url: 'https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas'
+      },
+      {
+        label: 'Lei Federal nº 5.768/1971 — Regras para sorteios promocionais comerciais',
+        source: 'Presidência da República (Planalto)',
+        url: 'https://www.planalto.gov.br/ccivil_03/leis/l5768.htm'
+      },
+      {
+        label: 'Loteria Federal — Apuração transparente das campanhas do varejo automotivo',
+        source: 'Caixa Econômica Federal',
+        url: 'https://loterias.caixa.gov.br/Paginas/Federal.aspx'
+      }
+    ],
+    faqs: [
+      {
+        question: 'Um posto com conveniência terceirizada ou integrada pode participar de uma campanha coletiva?',
+        answer: 'Sim. É possível aderir considerando o CNPJ do posto (combustíveis + serviços) ou estruturar regras claras contemplando compras elegíveis na conveniência e pista conforme discriminado no regulamento aprovado na SPA/MF.'
+      },
+      {
+        question: 'Funciona sem que o frentista tenha que anotar dados do motorista na pista?',
+        answer: 'Sim. Basta entregar o comprovante fiscal/POS normalmente e apontar o adesivo de QR Code na bomba ou ao lado da maquininha. O cliente escaneia no celular sem atrasar o atendimento da pista.'
+      },
+      {
+        question: 'Como evitar que promoções atraiam apenas caçadores de prêmio sem lucro na conveniência?',
+        answer: 'Utilizando gatilhos de múltiplos de compra na pista e oferecendo números da sorte extras quando o cliente adquire itens de conveniência, aditivados ou troca de óleo.'
+      }
+    ],
+    contentHtml: `
+      <section class="blog-article__body">
+        <div class="article-takeaways">
+          <p class="article-toc__title">Principais pontos para postos e lojas de conveniência</p>
+          <ul class="article-checklist">
+            <li>Combustível comum tem margem comprimida; o lucro cresce quando o motorista atravessa a porta da <strong>conveniência</strong> ou realiza <strong>troca de óleo</strong>.</li>
+            <li>QR Codes impressos nos displays de bomba e ao lado das maquininhas POS capturam cadastros em segundos sem atrasar o frentista.</li>
+            <li>Redes de postos podem usar ainda réguas de <a href="/blog/inadimplencia-no-brasil-campanhas-de-adimplencia-premiada/">adimplência premiada</a> para frotistas conveniados adimplentes.</li>
+          </ul>
+        </div>
+
+        <nav class="article-toc" aria-label="Sumário do artigo para Postos de Combustíveis">
+          <p class="article-toc__title">Neste artigo</p>
+          <ol class="article-toc__list">
+            <li><a href="#dores-postos">1. Dores críticas na gestão e vendas de postos no Brasil</a></li>
+            <li><a href="#pista-conveniencia">2. Ponte promocional da bomba para conveniência e lubrificantes</a></li>
+            <li><a href="#simulacao-postos">3. Simulação ilustrativa de ROI para posto e conveniência</a></li>
+            <li><a href="#faq-postos">4. Perguntas frequentes de revendedores de combustíveis</a></li>
+          </ol>
+        </nav>
+
+        <h2 id="dores-postos">1. Dores Críticas na Gestão e Vendas de Postos no Brasil</h2>
+        <p>Revendedores enfrentam margens apertadas na gasolina e no etanol devido à comparação imediata de preços na avenida, concorrência desleal, custos altos com equipe de pista e risco de inadimplência em faturas de frotistas.</p>
+        <p>Como consequência, a sustentabilidade financeira desloca-se para dois objetivos práticos: <strong>fazer o motorista de passagem retornar sempre ao mesmo posto</strong> e aumentar a taxa de conversão para serviços de maior margem (lubrificantes, aditivos e conveniência).</p>
+
+        <h2 id="pista-conveniencia">2. Ponte Promocional da Bomba para Conveniência e Lubrificantes</h2>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Dor Operacional do Posto</th>
+                <th scope="col">Como a Promoção SPA/MF Resolve</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Motorista abastece por R$ 0,05 mais barato no concorrente</strong></td><td>Campanha legalizada entrega benefício adicional tangível ("abastecer aqui concorre a prêmios pela Loteria Federal")</td></tr>
+              <tr><td><strong>Baixa entrada na loja de conveniência</strong></td><td>Consumo combinado na pista + conveniência (ou na troca de óleo) amplia números da sorte no mesmo ciclo</td></tr>
+              <tr><td><strong>Frentista sem tempo para cadastros longos</strong></td><td>Entrega rápida do comprovante + QR Code à vista na bomba para o próprio cliente registrar pelo celular</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="simulacao-postos">3. Simulação Ilustrativa de ROI para Posto e Conveniência</h2>
+        <p>No cenário de referência pré-carregado da <a href="/calculadora-roi/?segmento=posto-de-combustiveis">Calculadora de ROI (Posto de Combustíveis)</a> — faturamento mensal de R$ 700 mil e ticket médio de R$ 150 — e considerando segmento separado para <a href="/calculadora-roi/?segmento=loja-de-conveniencia">Loja de Conveniência (R$ 65 mil/mês, ticket R$ 45)</a>, você pode ajustar exatamente a margem líquida real da sua operação (pista vs. loja) para identificar quanto de giro extra paga com folga uma <a href="/servicos/campanhas-coletivas/">campanha coletiva</a> ou <a href="/servicos/campanhas-exclusivas/">exclusiva da rede</a>.</p>
+
+        <h2 id="faq-postos">4. Perguntas Frequentes de Revendedores de Combustíveis</h2>
+        <div class="article-faq">
+          <div class="article-faq-item">
+            <h3>Um posto com conveniência terceirizada ou integrada pode participar de uma campanha coletiva?</h3>
+            <p>Sim. É possível aderir considerando o CNPJ do posto (combustíveis + serviços) ou estruturar regras claras contemplando compras elegíveis na conveniência e pista conforme discriminado no regulamento aprovado na SPA/MF.</p>
+          </div>
+          <div class="article-faq-item">
+            <h3>Funciona sem que o frentista tenha que anotar dados do motorista na pista?</h3>
+            <p>Sim. Basta entregar o comprovante fiscal/POS normalmente e apontar o adesivo de QR Code na bomba ou ao lado da maquininha. O cliente escaneia no celular sem atrasar o atendimento da pista.</p>
+          </div>
+          <div class="article-faq-item">
+            <h3>Como evitar que promoções atraiam apenas caçadores de prêmio sem lucro na conveniência?</h3>
+            <p>Utilizando gatilhos de múltiplos de compra na pista e oferecendo números da sorte extras quando o cliente adquire itens de conveniência, aditivados ou troca de óleo.</p>
+          </div>
+        </div>
+
+        <div class="article-cta-box">
+          <h2>Quer transformar abastecimentos em fluxo na conveniência e recorrência na pista?</h2>
+          <p>Ajuste faturamento, margem real e ticket do seu posto na Calculadora de ROI ou solicite uma arquitetura sob medida para sua rede.</p>
+          <div class="cta-group">
+            <a href="/calculadora-roi/?segmento=posto-de-combustiveis" class="btn btn--primary">Simular ROI para Postos <span aria-hidden="true">→</span></a>
+            <a href="/contato/?perfil=Lojista&amp;assunto=Campanha+Posto" class="btn btn--outline">Solicitar Proposta B2B</a>
+          </div>
+        </div>
+      </section>
+    `
+  },
+  {
+    slug: 'promocoes-para-lojas-de-roupas-e-moda',
+    path: '/blog/promocoes-para-lojas-de-roupas-e-moda/',
+    outputFile: 'blog/promocoes-para-lojas-de-roupas-e-moda/index.html',
+    title: 'Promoções para Lojas de Roupas e Moda sem Liquidação | PromoClicks',
+    description:
+      'Como lojas de vestuário superam estoque parado, erro de grade e fast-fashion aumentando peças por atendimento sem queimar margem com descontos precoces.',
+    category: 'Aplicação por Segmento',
+    categorySlug: 'segmentos',
+    publishedAt: '2026-12-11',
+    updatedAt: '2026-12-16',
+    readingTime: '9 min de leitura',
+    timeRequired: 'PT9M',
+    breadcrumbLabel: 'Lojas de Roupas e Moda',
+    searchIntent: 'Aplicação Setorial B2B (Dores de estoque, grade e fidelização em lojas de vestuário)',
+    definedEntities: [
+      { id: 'psicologia-da-recompensa', label: 'Psicologia da Recompensa' },
+      { id: 'campanha-coletiva', label: 'Campanha Coletiva' },
+      { id: 'cartao-pre-pago-sem-saque', label: 'Cartão Pré-Pago sem Saque' },
+      { id: 'lgpd-promocoes', label: 'LGPD' }
+    ],
+    author: {
+      name: 'Roberto Okada',
+      role: 'Fundador e CEO — PromoClicks',
+      url: '/blog/autor/roberto-okada/'
+    },
+    coverImage: {
+      slug: 'blog-natal-premiado-estrategia-lojistas',
+      src: '/assets/images/editorial/blog-natal-premiado-estrategia-lojistas.webp',
+      alt: 'Vitrine de loja de moda brasileira com iluminação festiva e pacotes elegantes para campanha sazonal',
+      width: 1376,
+      height: 768
+    },
+    h1: 'Promoções para Lojas de Roupas: Como Vender Mais Peças na Coleção Sem Destruir Margem em Liquidação.',
+    lead: 'O varejo de moda enfrenta sazonalidade intensa, sobras de grade (tamanhos extremos), concorrência agressiva de fast-fashion online e baixa fidelidade entre estações. Saiba como campanhas comerciais na SPA/MF elevam peças por atendimento e protegem o preço cheio.',
+    excerpt:
+      'Soluções práticas para as dores de lojas de vestuário e calçados: combo no provador para completar múltiplos, substituição de descontos precoces e base de clientes para troca de coleção.',
+    keywords: [
+      'promoção para loja de roupas sem liquidação',
+      'como vender estoque parado loja de moda',
+      'aumentar peças por atendimento vestuário sorteio',
+      'campanha promocional varejo moda SPA MF',
+      'simulador ROI loja de roupas'
+    ],
+    externalReferences: [
+      {
+        label: 'Secretaria de Prêmios e Apostas (SPA/MF) — Enquadramento legal para campanhas do comércio de moda',
+        source: 'Ministério da Fazenda (gov.br)',
+        url: 'https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas'
+      },
+      {
+        label: 'Lei Federal nº 5.768/1971 — Regras oficiais de sorteios e promoções comerciais',
+        source: 'Presidência da República (Planalto)',
+        url: 'https://www.planalto.gov.br/ccivil_03/leis/l5768.htm'
+      },
+      {
+        label: 'Regulamento Oficial Natal Premiado 2026 — Operação sazonal SPA/MF nº 04.054723/2026',
+        source: 'Portal Natal Premiado PromoClicks',
+        url: 'https://natalpremiado.promoclicks.com.br/regulamento'
+      }
+    ],
+    faqs: [
+      {
+        question: 'Como uma campanha com números da sorte ajuda a girar peças de grade parada sem dar 50% de desconto?',
+        answer: 'Em vez de rebaixar o preço da etiqueta no meio da estação, a loja pode promover combos de coleção ou ressaltar que cada múltiplo no ticket garante mais chances oficiais em sorteio regulamentado, incentivando o acréscimo de acessórios, meias ou segunda peça no caixa.'
+      },
+      {
+        question: 'O investimento cabe no orçamento de uma boutique ou loja de roupas de bairro?',
+        answer: 'Sim. No modelo coletivo, pequenas lojas compartilham a estrutura completa homologada na SPA/MF e recebem URL própria e display de balcão, permitindo simular facilmente o retorno para o segmento na Calculadora de ROI.'
+      },
+      {
+        question: 'Posso usar os contatos captados para divulgar a coleção seguinte pelo WhatsApp?',
+        answer: 'Sim, desde que o formulário contemple aceite transparente e opcional de relacionamento em conformidade com a LGPD (Lei nº 13.709/2018).'
+      }
+    ],
+    contentHtml: `
+      <section class="blog-article__body">
+        <div class="article-takeaways">
+          <p class="article-toc__title">Principais pontos para moda, vestuário e calçados</p>
+          <ul class="article-checklist">
+            <li>Liquidar antes da hora corrói o markup e treina a cliente a esperar saldão; premiações regulamentadas mantêm o <strong>preço cheio da vitrine</strong>.</li>
+            <li>Usar múltiplos de participação incentiva subir de 1 para <strong>2 ou 3 peças por atendimento</strong> (acessórios e peças de grade complementar).</li>
+            <li>Campanhas sazonais estruturam base qualificada no WhatsApp para disparar pré-venda exclusiva quando chegar a próxima estação.</li>
+          </ul>
+        </div>
+
+        <nav class="article-toc" aria-label="Sumário do artigo para Lojas de Roupas">
+          <p class="article-toc__title">Neste artigo</p>
+          <ol class="article-toc__list">
+            <li><a href="#dores-moda">1. As dores críticas do vestuário: grade encalhada, clima e fast-fashion</a></li>
+            <li><a href="#mecanica-moda">2. Como aplicar campanhas SPA/MF do provador ao pós-venda</a></li>
+            <li><a href="#simulacao-moda">3. Simulação para Lojas de Roupas e Calçados</a></li>
+            <li><a href="#faq-moda">4. Perguntas frequentes de lojistas de moda</a></li>
+          </ol>
+        </nav>
+
+        <h2 id="dores-moda">1. As Dores Críticas do Vestuário: Grade Encalhada, Clima e Fast-Fashion</h2>
+        <p>Quem opera loja de roupas ou calçados sabe o peso financeiro de um inverno mais quente que o previsto ou de grades desbalanceadas que deixam peças encalhadas no estoque. Pressionados por aplicativos internacionais de *fast fashion*, muitos lojistas recorrem cedo demais às etiquetas vermelhas de liquidação — entregando toda a rentabilidade de capital de giro.</p>
+
+        <h2 id="mecanica-moda">2. Como Aplicar Campanhas SPA/MF do Provador ao Pós-Venda</h2>
+        <ul class="article-checklist">
+          <li><strong>Experiência de provador e vitrine:</strong> placas discretas comunicam que compras a partir do valor mínimo geram números da sorte oficiais pela Loteria Federal (ex.: no <a href="/natal-premiado/">Natal Premiado 2026</a>, cada R$ 50,00 gera 1 número da sorte).</li>
+          <li><strong>Estímulo a combos no caixa:</strong> "Sua blusa fechou em R$ 135,00. Levando este cinto/acessório de R$ 25,00, sua compra passa de R$ 150,00 e garante 3 números da sorte!".</li>
+          <li><strong>Retenção ativa entre coleções:</strong> cada compra validada constrói histórico consentido conforme a <a href="/glossario/#lgpd-promocoes">LGPD</a> para convidar a cliente na chegada das novas araras.</li>
+        </ul>
+
+        <h2 id="simulacao-moda">3. Simulação para Lojas de Roupas e Calçados</h2>
+        <p>Você pode ajustar seu faturamento, margem real de confecção (frequentemente superior aos 30% padrão) e ticket na calculadora específica para <a href="/calculadora-roi/?segmento=loja-de-roupas">Loja de Roupas</a> e <a href="/calculadora-roi/?segmento=loja-de-calcados">Loja de Calçados</a>, comparando o efeito de peças adicionais no caixa ao aderir às próximas <a href="/servicos/campanhas-coletivas/">campanhas coletivas</a>.</p>
+
+        <h2 id="faq-moda">4. Perguntas Frequentes de Lojistas de Moda</h2>
+        <div class="article-faq">
+          <div class="article-faq-item">
+            <h3>Como uma campanha com números da sorte ajuda a girar peças de grade parada sem dar 50% de desconto?</h3>
+            <p>Em vez de rebaixar o preço da etiqueta no meio da estação, a loja pode promover combos de coleção ou ressaltar que cada múltiplo no ticket garante mais chances oficiais em sorteio regulamentado, incentivando o acréscimo de acessórios, meias ou segunda peça no caixa.</p>
+          </div>
+          <div class="article-faq-item">
+            <h3>O investimento cabe no orçamento de uma boutique ou loja de roupas de bairro?</h3>
+            <p>Sim. No modelo coletivo, pequenas lojas compartilham a estrutura completa homologada na SPA/MF e recebem URL própria e display de balcão, permitindo simular facilmente o retorno para o segmento na Calculadora de ROI.</p>
+          </div>
+          <div class="article-faq-item">
+            <h3>Posso usar os contatos captados para divulgar a coleção seguinte pelo WhatsApp?</h3>
+            <p>Sim, desde que o formulário contemple aceite transparente e opcional de relacionamento em conformidade com a LGPD (Lei nº 13.709/2018).</p>
+          </div>
+        </div>
+
+        <div class="article-cta-box">
+          <h2>Quer vender mais peças por atendimento preservando sua margem de coleção?</h2>
+          <p>Simule agora o cenário do seu vestuário na Calculadora de ROI ou converse sobre os próximos ciclos promocionais.</p>
+          <div class="cta-group">
+            <a href="/calculadora-roi/?segmento=loja-de-roupas" class="btn btn--primary">Simular ROI para Moda <span aria-hidden="true">→</span></a>
+            <a href="/contato/?perfil=Lojista&amp;assunto=Campanha+Moda" class="btn btn--outline">Solicitar Proposta</a>
+          </div>
+        </div>
+      </section>
+    `
+  },
+  {
+    slug: 'promocoes-para-pet-shops-e-clinicas-veterinarias',
+    path: '/blog/promocoes-para-pet-shops-e-clinicas-veterinarias/',
+    outputFile: 'blog/promocoes-para-pet-shops-e-clinicas-veterinarias/index.html',
+    title: 'Promoções para Pet Shops e Clínicas Veterinárias | PromoClicks',
+    description:
+      'Combatendo e-commerces de ração, faltas no banho & tosa e validade de estoque: como pet shops fidelizam tutores com campanhas na SPA/MF.',
+    category: 'Aplicação por Segmento',
+    categorySlug: 'segmentos',
+    publishedAt: '2026-12-12',
+    updatedAt: '2026-12-16',
+    readingTime: '9 min de leitura',
+    timeRequired: 'PT9M',
+    breadcrumbLabel: 'Pet Shops e Veterinárias',
+    searchIntent: 'Aplicação Setorial B2B (Dores de gestão, serviços e recompra em pet shops no Brasil)',
+    definedEntities: [
+      { id: 'campanha-coletiva', label: 'Campanha Coletiva' },
+      { id: 'campanha-comunitaria', label: 'Campanha Comunitária' },
+      { id: 'psicologia-da-recompensa', label: 'Psicologia da Recompensa' },
+      { id: 'lgpd-promocoes', label: 'LGPD' }
+    ],
+    author: {
+      name: 'Roberto Okada',
+      role: 'Fundador e CEO — PromoClicks',
+      url: '/blog/autor/roberto-okada/'
+    },
+    coverImage: {
+      slug: 'servicos-coletivas-comercio-local',
+      src: '/assets/images/editorial/servicos-coletivas-comercio-local.webp',
+      alt: 'Comércio de bairro com pet shop e consumidores participando de campanha promocional comunitária',
+      width: 1376,
+      height: 768
+    },
+    h1: 'Promoções para Pet Shops: Como Fidelizar Tutores Contra E-Commerces e Preencher a Agenda do Banho & Tosa.',
+    lead: 'Pet shops e clínicas veterinárias lidam simultaneamente com logística de serviços (banho & tosa com no-shows no meio da semana) e concorrência agressiva dos grandes e-commerces na saca de ração. Veja como promoções legalizadas na SPA/MF transformam o cuidado recorrente do pet em retenção.',
+    excerpt:
+      'Aplicação promocional para o setor pet: incentivo para o tutor comprar petiscos/acessórios durante o banho & tosa, combate à evasão de ração para marketplaces e base LGPD.',
+    keywords: [
+      'promoção para pet shop e clínica veterinária',
+      'como fidelizar clientes pet shop contra internet',
+      'aumentar movimento banho e tosa terça a quinta',
+      'sorteio legalizado pet shop SPA MF',
+      'simulador ROI pet shop'
+    ],
+    externalReferences: [
+      {
+        label: 'Secretaria de Prêmios e Apostas (SPA/MF) — Autorização de promoções para comércio e serviços pet',
+        source: 'Ministério da Fazenda (gov.br)',
+        url: 'https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas'
+      },
+      {
+        label: 'Lei Federal nº 5.768/1971 — Marco jurídico de campanhas promocionais vinculadas a serviços e produtos',
+        source: 'Presidência da República (Planalto)',
+        url: 'https://www.planalto.gov.br/ccivil_03/leis/l5768.htm'
+      },
+      {
+        label: 'Lei nº 13.709/2018 (LGPD) — Proteção e consentimento de dados de tutores e clientes',
+        source: 'Presidência da República (Planalto)',
+        url: 'https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm'
+      }
+    ],
+    faqs: [
+      {
+        question: 'Serviços de banho & tosa e pacotes mensais também podem gerar números da sorte em campanha SPA/MF?',
+        answer: 'Sim. A prestação de serviços regulares com emissão de comprovante fiscal/POS elegível participa normalmente de campanhas comerciais autorizadas pela SPA/MF, permitindo unir o ticket do banho & tosa com a compra de petiscos, brinquedos e acessórios.'
+      },
+      {
+        question: 'Como usar uma promoção para reduzir ociosidade do banho & tosa de terça a quinta-feira?',
+        answer: 'Em campanhas exclusivas personalizadas, é possível estruturar regras de números em dobro para agendamentos realizados e quitados em dias úteis de menor movimento, sempre dentro do regulamento aprovado.'
+      },
+      {
+        question: 'Para um pet shop de bairro com faturamento enxuto, o custo compensa?',
+        answer: 'Sim. Em uma campanha coletiva regulamentada, o investimento unitário fica abaixo do valor do prêmio principal, permitindo disputar a atenção do tutor do bairro com os grandes players.'
+      }
+    ],
+    contentHtml: `
+      <section class="blog-article__body">
+        <div class="article-takeaways">
+          <p class="article-toc__title">Principais pontos para pet shops e clínicas</p>
+          <ul class="article-checklist">
+            <li>O tutor já vai presencialmente buscar o pet no banho & tosa: esse momento no balcão é a melhor janela para agregar <strong>petiscos, brinquedos e higiene</strong> (margem superior à ração seca).</li>
+            <li>Com <a href="/servicos/campanhas-coletivas/">campanhas coletivas regulamentadas</a>, um pet shop local compete pela fidelidade do bairro sem custo jurídico próprio.</li>
+            <li>Agendamentos recorrentes e assinaturas mensais de banho também podem ser incentivados via mecânicas compatíveis com <a href="/blog/inadimplencia-no-brasil-campanhas-de-adimplencia-premiada/">adimplência premiada</a>.</li>
+          </ul>
+        </div>
+
+        <nav class="article-toc" aria-label="Sumário do artigo para Pet Shops">
+          <p class="article-toc__title">Neste artigo</p>
+          <ol class="article-toc__list">
+            <li><a href="#dores-pet">1. Dores reais de pet shops: margem na ração, no-shows e validade</a></li>
+            <li><a href="#balcao-pet">2. Estratégia prática de balcão: conectando serviços ao varejo de prateleira</a></li>
+            <li><a href="#roi-pet">3. Simulação ilustrativa para Pet Shop</a></li>
+            <li><a href="#faq-pet">4. Perguntas frequentes do setor pet</a></li>
+          </ol>
+        </nav>
+
+        <h2 id="dores-pet">1. Dores Reais de Pet Shops: Margem na Ração, No-Shows e Validade</h2>
+        <p>Embora o mercado pet brasileiro seja altamente resiliente, empreendedores do ramo enfrentam três pressões operacionais diárias: grandes e-commerces usando ração seca como isca com frete grátis, prazos de validade curtos em petiscos naturais/medicamentos e faltas (*no-shows*) que criam janelas ociosas no banho & tosa durante a semana.</p>
+
+        <h2 id="balcao-pet">2. Estratégia Prática de Balcão: Conectando Serviços ao Varejo de Prateleira</h2>
+        <ul class="article-checklist">
+          <li><strong>Retirada do banho & tosa:</strong> coloque o display de QR Code na bancada de entrega. Ao pagar o banho, incentive o tutor a incluir um petisco ou shampoo para alcançar mais um múltiplo e cadastrar a notinha.</li>
+          <li><strong>Força comunitária do bairro:</strong> participando de uma <a href="/blog/campanhas-comunitarias-e-coletivas-no-varejo/">campanha coletiva comunitária</a>, o pet shop passa a ser lembrado junto com outros comércios essenciais da vizinhança.</li>
+          <li><strong>Lembrete automatizado de recompra:</strong> com o cadastro consentido segundo a <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener noreferrer">LGPD</a>, a loja lembra o tutor no ciclo certo da ração ou vacina com comunicação de campanha ativa.</li>
+        </ul>
+
+        <h2 id="roi-pet">3. Simulação Ilustrativa para Pet Shop</h2>
+        <p>Acesse a <a href="/calculadora-roi/?segmento=pet-shop">Calculadora de ROI pré-configurada para Pet Shop</a> (faturamento mensal de referência R$ 50 mil e ticket médio R$ 120) para ajustar o número de banhos semanais, sua margem média entre serviços/acessórios e estimar quantos atendimentos adicionais amortizam o plano.</p>
+
+        <h2 id="faq-pet">4. Perguntas Frequentes do Setor Pet</h2>
+        <div class="article-faq">
+          <div class="article-faq-item">
+            <h3>Serviços de banho & tosa e pacotes mensais também podem gerar números da sorte em campanha SPA/MF?</h3>
+            <p>Sim. A prestação de serviços regulares com emissão de comprovante fiscal/POS elegível participa normalmente de campanhas comerciais autorizadas pela SPA/MF, permitindo unir o ticket do banho & tosa com a compra de petiscos, brinquedos e acessórios.</p>
+          </div>
+          <div class="article-faq-item">
+            <h3>Como usar uma promoção para reduzir ociosidade do banho & tosa de terça a quinta-feira?</h3>
+            <p>Em campanhas exclusivas personalizadas, é possível estruturar regras de números em dobro para agendamentos realizados e quitados em dias úteis de menor movimento, sempre dentro do regulamento aprovado.</p>
+          </div>
+          <div class="article-faq-item">
+            <h3>Para um pet shop de bairro com faturamento enxuto, o custo compensa?</h3>
+            <p>Sim. Em uma campanha coletiva regulamentada, o investimento unitário fica abaixo do valor do prêmio principal, permitindo disputar a atenção do tutor do bairro com os grandes players.</p>
+          </div>
+        </div>
+
+        <div class="article-cta-box">
+          <h2>Quer fidelizar os tutores do seu bairro no balcão e nos serviços?</h2>
+          <p>Teste sua projeção financeira no simulador de ROI para Pet Shops ou solicite participação nos próximos ciclos coletivos.</p>
+          <div class="cta-group">
+            <a href="/calculadora-roi/?segmento=pet-shop" class="btn btn--primary">Simular ROI para Pet Shop <span aria-hidden="true">→</span></a>
+            <a href="/contato/?perfil=Lojista&amp;assunto=Campanha+Pet+Shop" class="btn btn--outline">Falar com Especialista</a>
+          </div>
+        </div>
+      </section>
+    `
+  },
+  {
+    slug: 'promocoes-para-lojas-de-material-de-construcao',
+    path: '/blog/promocoes-para-lojas-de-material-de-construcao/',
+    outputFile: 'blog/promocoes-para-lojas-de-material-de-construcao/index.html',
+    title: 'Promoções para Material de Construção | PromoClicks',
+    description:
+      'Como depósitos e lojas de materiais de construção vencem a comparação cega de orçamento, atraem recompra na reforma e elevam acabamentos na SPA/MF.',
+    category: 'Aplicação por Segmento',
+    categorySlug: 'segmentos',
+    publishedAt: '2026-12-13',
+    updatedAt: '2026-12-16',
+    readingTime: '9 min de leitura',
+    timeRequired: 'PT9M',
+    breadcrumbLabel: 'Material de Construção',
+    searchIntent: 'Aplicação Setorial B2B (Dores de orçamento, básicos vs. acabamento em material de construção)',
+    definedEntities: [
+      { id: 'campanha-coletiva', label: 'Campanha Coletiva' },
+      { id: 'campanha-exclusiva', label: 'Campanha Exclusiva' },
+      { id: 'numero-da-sorte', label: 'Número da Sorte' },
+      { id: 'spa-mf', label: 'SPA/MF' }
+    ],
+    author: {
+      name: 'Roberto Okada',
+      role: 'Fundador e CEO — PromoClicks',
+      url: '/blog/autor/roberto-okada/'
+    },
+    coverImage: {
+      slug: 'servicos-exclusivas-flagship-store',
+      src: '/assets/images/editorial/servicos-exclusivas-flagship-store.webp',
+      alt: 'Loja ampla com atendimento consultivo apresentando soluções de acabamento e equipamentos com campanha promocional',
+      width: 1376,
+      height: 768
+    },
+    h1: 'Promoções para Material de Construção: Como Vencer Orçamentos por Preço e Aumentar Venda de Acabamentos.',
+    lead: 'No varejo da construção civil, cimento, areia e vergalhão costumam ser comparados centavo a centavo em múltiplos orçamentos, enquanto a rentabilidade real mora nas etapas seguintes: elétrica, hidráulica, tintas, iluminação e acabamentos. Veja como campanhas legalizadas na SPA/MF trazem o cliente de volta para cada fase da obra.',
+    excerpt:
+      'Soluções práticas para depósitos e home centers: recompra nas fases da obra sem depender de chuva/sol, conversão de básicos em acabamentos de margem maior e proteção SPA/MF.',
+    keywords: [
+      'promoção para loja de material de construção',
+      'como aumentar vendas depósito construção acabamento',
+      'campanha promocional clientes reforma e obra',
+      'sorteio legalizado home center SPA MF',
+      'simulador ROI material de construção'
+    ],
+    externalReferences: [
+      {
+        label: 'Secretaria de Prêmios e Apostas (SPA/MF) — Autorização de campanhas para home centers e construção',
+        source: 'Ministério da Fazenda (gov.br)',
+        url: 'https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas'
+      },
+      {
+        label: 'Lei Federal nº 5.768/1971 — Marco jurídico de distribuição de prêmios no comércio brasileiro',
+        source: 'Presidência da República (Planalto)',
+        url: 'https://www.planalto.gov.br/ccivil_03/leis/l5768.htm'
+      },
+      {
+        label: 'Loteria Federal — Apuração pública para campanhas regionais e nacionais',
+        source: 'Caixa Econômica Federal',
+        url: 'https://loterias.caixa.gov.br/Paginas/Federal.aspx'
+      }
+    ],
+    faqs: [
+      {
+        question: 'Como uma campanha promocional ajuda a vencer a disputa cega de orçamento de obra?',
+        answer: 'Quando dois depósitos cotam valores quase idênticos para cimento, tijolo ou argamassa, o cliente decide por conveniência e benefício adicional. Estar numa campanha oficial com prêmios pela Loteria Federal funciona como critério prático de desempate.'
+      },
+      {
+        question: 'Compras de alto valor no depósito recebem apenas 1 número da sorte?',
+        answer: 'Não. Como a regra trabalha por múltiplos da faixa mínima (ex.: a cada R$ 50,00 ou R$ 100,00, respeitando os tetos por CPF do regulamento), uma compra de acabamentos gera dezenas de números da sorte automaticamente — valorizando o orçamento completo na sua loja.'
+      },
+      {
+        question: 'É possível focar a campanha apenas em tintas, ferramentas ou iluminação em vez do cimento?',
+        answer: 'Sim. Em Campanhas Exclusivas, marcas ou home centers definem exatamente quais categorias ou marcas parceiras concedem números em dobro ou participam do regulamento aprovado pela SPA/MF.'
+      }
+    ],
+    contentHtml: `
+      <section class="blog-article__body">
+        <div class="article-takeaways">
+          <p class="article-toc__title">Principais pontos para material de construção</p>
+          <ul class="article-checklist">
+            <li>Orçamentos de obra pesada têm margem comprimida; a campanha protege o lucro ao transformar a compra inicial em <strong>retorno nas fases de acabamento, tintas e ferramentas</strong>.</li>
+            <li>Como os tickets são altos (ex.: R$ 350+ de média), a regra de múltiplos acumula grande volume de <a href="/glossario/#numero-da-sorte">números da sorte</a> no fechamento na mesma loja.</li>
+            <li>Em períodos chuvosos de menor giro de obra bruta, ações focadas em reforma interna e eletros/iluminação sustentam o fluxo de caixa.</li>
+          </ul>
+        </div>
+
+        <nav class="article-toc" aria-label="Sumário do artigo para Material de Construção">
+          <p class="article-toc__title">Neste artigo</p>
+          <ol class="article-toc__list">
+            <li><a href="#dores-construcao">1. As dores reais dos depósitos: comparação de orçamento e sazonalidade</a></li>
+            <li><a href="#fases-da-obra">2. Retenção nas fases da obra: da alvenaria ao acabamento e eletros</a></li>
+            <li><a href="#roi-construcao">3. Simulação ilustrativa para Material de Construção</a></li>
+            <li><a href="#faq-construcao">4. Perguntas frequentes de lojistas de construção</a></li>
+          </ol>
+        </nav>
+
+        <h2 id="dores-construcao">1. As Dores Reais dos Depósitos: Comparação de Orçamento e Sazonalidade</h2>
+        <p>Gerir uma loja de materiais de construção envolve lidar com milhares de SKUs pesados, custos altos de frete e clientes que chegam com uma lista de orçamento pedindo desconto igual ao do concorrente. Quando chove em excesso, as obras abertas desaceleram e o caixa sente imediatamente.</p>
+
+        <h2 id="fases-da-obra">2. Retenção nas Fases da Obra: da Alvenaria ao Acabamento e Eletros</h2>
+        <ul class="article-checklist">
+          <li><strong>Desempate sem ceder na margem:</strong> em vez de cobrir o preço do cimento com margem negativa, o balcão mostra que fechar a nota na loja gera múltiplos números da sorte em promoção legalizada na <a href="https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas" target="_blank" rel="noopener noreferrer">SPA/MF</a>.</li>
+          <li><strong>Consolidação de itens complementares:</strong> o construtor inclui conexões hidráulicas, fiação, ferramentas e acessórios na mesma compra para não perder a faixa promocional.</li>
+          <li><strong>Integração com grandes marcas no ponto de venda:</strong> operações exclusivas permitem inclusive bonificar linhas específicas de eletros e tecnologia residencial (como visto no <a href="/cases/tcl/">case TCL</a>).</li>
+        </ul>
+
+        <h2 id="roi-construcao">3. Simulação Ilustrativa para Material de Construção</h2>
+        <p>No cenário de referência da <a href="/calculadora-roi/?segmento=material-de-construcao">Calculadora de ROI (Material de Construção)</a> — faturamento mensal de R$ 180 mil e ticket médio R$ 350 —, um ganho ilustrativo de 5% nas vendas (R$ 9.000 extras/mês) com 30% de margem produz R$ 2.700 de margem extra simulada diante de um investimento de R$ 400 em <a href="/servicos/campanhas-coletivas/">campanha coletiva</a>.</p>
+
+        <h2 id="faq-construcao">4. Perguntas Frequentes de Lojistas de Construção</h2>
+        <div class="article-faq">
+          <div class="article-faq-item">
+            <h3>Como uma campanha promocional ajuda a vencer a disputa cega de orçamento de obra?</h3>
+            <p>Quando dois depósitos cotam valores quase idênticos para cimento, tijolo ou argamassa, o cliente decide por conveniência e benefício adicional. Estar numa campanha oficial com prêmios pela Loteria Federal funciona como critério prático de desempate.</p>
+          </div>
+          <div class="article-faq-item">
+            <h3>Compras de alto valor no depósito recebem apenas 1 número da sorte?</h3>
+            <p>Não. Como a regra trabalha por múltiplos da faixa mínima (ex.: a cada R$ 50,00 ou R$ 100,00, respeitando os tetos por CPF do regulamento), uma compra de acabamentos gera dezenas de números da sorte automaticamente — valorizando o orçamento completo na sua loja.</p>
+          </div>
+          <div class="article-faq-item">
+            <h3>É possível focar a campanha apenas em tintas, ferramentas ou iluminação em vez do cimento?</h3>
+            <p>Sim. Em Campanhas Exclusivas, marcas ou home centers definem exatamente quais categorias ou marcas parceiras concedem números em dobro ou participam do regulamento aprovado pela SPA/MF.</p>
+          </div>
+        </div>
+
+        <div class="article-cta-box">
+          <h2>Quer transformar orçamentos de obra em recompra de acabamentos e maior margem?</h2>
+          <p>Simule os parâmetros reais da sua loja de construção ou fale com nossa equipe comercial.</p>
+          <div class="cta-group">
+            <a href="/calculadora-roi/?segmento=material-de-construcao" class="btn btn--primary">Simular ROI para Construção <span aria-hidden="true">→</span></a>
+            <a href="/contato/?perfil=Lojista&amp;assunto=Campanha+Construcao" class="btn btn--outline">Solicitar Proposta B2B</a>
           </div>
         </div>
       </section>

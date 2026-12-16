@@ -23,13 +23,17 @@
   const elRevenue = document.getElementById('roi-revenue');
   const elTicket = document.getElementById('roi-ticket');
   const elSalesLift = document.getElementById('roi-sales-lift');
+  const elSalesLiftRange = document.getElementById('roi-sales-lift-range');
   const elMargin = document.getElementById('roi-margin');
+  const elMarginRange = document.getElementById('roi-margin-range');
   const elPlan = document.getElementById('roi-plan-cost');
   const elTicketAct = document.getElementById('roi-ticket-activation');
   const elTicketLift = document.getElementById('roi-ticket-lift');
   const elReset = document.getElementById('roi-reset-btn');
 
-  // Saídas KPI
+  // Saídas KPI e Barras Visuais
+  const outSegmentName = document.getElementById('roi-out-segment-name');
+  const outMultiple = document.getElementById('roi-out-multiple');
   const outRevenueIncrease = document.getElementById('roi-out-revenue-increase');
   const outExtraMargin = document.getElementById('roi-out-extra-margin');
   const outPlanCost = document.getElementById('roi-out-plan-cost');
@@ -39,6 +43,13 @@
   const outTicketIncrement = document.getElementById('roi-out-ticket-increment');
   const outTicketExtraRev = document.getElementById('roi-out-ticket-extra-rev');
   const outTotalCombined = document.getElementById('roi-out-total-combined');
+
+  const barPlan = document.getElementById('roi-bar-plan');
+  const barPlanVal = document.getElementById('roi-bar-plan-val');
+  const barMargin = document.getElementById('roi-bar-margin');
+  const barMarginVal = document.getElementById('roi-bar-margin-val');
+  const barRevenue = document.getElementById('roi-bar-revenue');
+  const barRevenueVal = document.getElementById('roi-bar-revenue-val');
 
   const fmtCurrency = new Intl.NumberFormat('pt-BR', {
     style: 'currency',
@@ -68,11 +79,19 @@
     const revenueIncrease = monthlyRevenue * (salesLiftPct / 100);
     const extraMargin = revenueIncrease * (contributionMarginPct / 100);
     const roiPct = planCost > 0 ? ((extraMargin - planCost) / planCost) * 100 : 0;
+    const multipleVal = planCost > 0 ? extraMargin / planCost : 0;
     const ticketActivatedTransactions = avgTransactions * (ticketActivationPct / 100);
     const ticketAvgIncrement = averageTicket * (ticketLiftPct / 100);
     const ticketExtraRevenue = ticketActivatedTransactions * ticketAvgIncrement;
     const totalCombined = revenueIncrease + ticketExtraRevenue;
 
+    if (outSegmentName && elSegment) {
+      const selectedOpt = elSegment.options[elSegment.selectedIndex];
+      outSegmentName.textContent = selectedOpt ? selectedOpt.textContent : 'Segmento personalizado';
+    }
+    if (outMultiple) {
+      outMultiple.textContent = `${multipleVal.toFixed(1).replace('.', ',')}x retorno sobre o plano`;
+    }
     if (outRevenueIncrease) outRevenueIncrease.textContent = fmtCurrency.format(revenueIncrease);
     if (outExtraMargin) outExtraMargin.textContent = fmtCurrency.format(extraMargin);
     if (outPlanCost) outPlanCost.textContent = fmtCurrency.format(planCost);
@@ -81,7 +100,16 @@
     if (outTicketActivated) outTicketActivated.textContent = fmtInt.format(Math.round(ticketActivatedTransactions));
     if (outTicketIncrement) outTicketIncrement.textContent = fmtCurrency.format(ticketAvgIncrement);
     if (outTicketExtraRev) outTicketExtraRev.textContent = fmtCurrency.format(ticketExtraRevenue);
-    if (outTotalCombined) outTotalCombined.textContent = fmtCurrency.format(totalCombined);
+    if (outTotalCombined) outTotalCombined.textContent = `${fmtCurrency.format(totalCombined)}/mês`;
+
+    const maxBar = Math.max(revenueIncrease, extraMargin, planCost, 1);
+    const pctWidth = (v) => `${Math.min(100, Math.max(v > 0 ? 8 : 0, Math.round((v / maxBar) * 100)))}%`;
+    if (barPlan) barPlan.style.width = pctWidth(planCost);
+    if (barPlanVal) barPlanVal.textContent = fmtCurrency.format(planCost);
+    if (barMargin) barMargin.style.width = pctWidth(extraMargin);
+    if (barMarginVal) barMarginVal.textContent = fmtCurrency.format(extraMargin);
+    if (barRevenue) barRevenue.style.width = pctWidth(revenueIncrease);
+    if (barRevenueVal) barRevenueVal.textContent = fmtCurrency.format(revenueIncrease);
   }
 
   const presetButtons = Array.from(document.querySelectorAll('.roi-preset-chip[data-roi-load]'));
@@ -116,7 +144,32 @@
     elSegment.addEventListener('change', () => {
       if (elSegment.value !== 'personalizado') {
         loadSegment(elSegment.value, false);
+      } else {
+        syncPresetChips(null);
+        recalculate();
       }
+    });
+  }
+
+  if (elSalesLiftRange && elSalesLift) {
+    elSalesLiftRange.addEventListener('input', () => {
+      elSalesLift.value = elSalesLiftRange.value;
+      recalculate();
+    });
+    elSalesLift.addEventListener('input', () => {
+      const v = Math.min(30, Math.max(1, Number(elSalesLift.value) || 0));
+      elSalesLiftRange.value = String(v);
+    });
+  }
+
+  if (elMarginRange && elMargin) {
+    elMarginRange.addEventListener('input', () => {
+      elMargin.value = elMarginRange.value;
+      recalculate();
+    });
+    elMargin.addEventListener('input', () => {
+      const v = Math.min(70, Math.max(5, Number(elMargin.value) || 0));
+      elMarginRange.value = String(v);
     });
   }
 
@@ -133,8 +186,12 @@
 
   if (elReset) {
     elReset.addEventListener('click', () => {
-      if (elSalesLift) elSalesLift.value = String(defaults.salesLiftPct ?? 5);
-      if (elMargin) elMargin.value = String(defaults.contributionMarginPct ?? 30);
+      const defSales = defaults.salesLiftPct ?? 5;
+      const defMargin = defaults.contributionMarginPct ?? 30;
+      if (elSalesLift) elSalesLift.value = String(defSales);
+      if (elSalesLiftRange) elSalesLiftRange.value = String(defSales);
+      if (elMargin) elMargin.value = String(defMargin);
+      if (elMarginRange) elMarginRange.value = String(defMargin);
       if (elPlan) elPlan.value = String(defaults.planCost ?? 400);
       if (elTicketAct) elTicketAct.value = String(defaults.ticketActivationPct ?? 10);
       if (elTicketLift) elTicketLift.value = String(defaults.ticketLiftPct ?? 5);
@@ -159,8 +216,13 @@
     });
   });
 
-  if (elSegment && elSegment.value) {
-    syncPresetChips(elSegment.value);
+  const urlSegment = new URLSearchParams(window.location.search).get('segmento');
+  if (urlSegment && segmentsById.has(urlSegment)) {
+    loadSegment(urlSegment, false);
+  } else {
+    if (elSegment && elSegment.value) {
+      syncPresetChips(elSegment.value);
+    }
+    recalculate();
   }
-  recalculate();
 })();

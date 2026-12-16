@@ -69,6 +69,13 @@ export function renderRoiSimulatorSection({ isHome = false } = {}) {
     averageTicket: initialSeg.averageTicket,
     ...ROI_DEFAULTS
   });
+  const initialMultiple = initialCalc.planCost > 0
+    ? (initialCalc.extraMargin / initialCalc.planCost).toFixed(1).replace('.', ',')
+    : '0,0';
+  const initialBarMax = Math.max(initialCalc.revenueIncrease, initialCalc.extraMargin, initialCalc.planCost, 1);
+  const initialPlanPct = Math.max(8, Math.round((initialCalc.planCost / initialBarMax) * 100));
+  const initialMarginPct = Math.max(8, Math.round((initialCalc.extraMargin / initialBarMax) * 100));
+  const initialRevPct = Math.max(8, Math.round((initialCalc.revenueIncrease / initialBarMax) * 100));
 
   const segmentOptions = ROI_SEGMENTS.map(
     (seg, idx) => `<option value="${seg.id}"${idx === 0 ? ' selected' : ''}>${seg.name}</option>`
@@ -78,7 +85,9 @@ export function renderRoiSimulatorSection({ isHome = false } = {}) {
     { id: 'minimercado', label: 'Minimercado' },
     { id: 'supermercado', label: 'Supermercado' },
     { id: 'farmacia', label: 'Farmácia' },
-    { id: 'posto-de-combustiveis', label: 'Posto' }
+    { id: 'posto-de-combustiveis', label: 'Posto' },
+    { id: 'loja-de-roupas', label: 'Moda' },
+    { id: 'pet-shop', label: 'Pet Shop' }
   ];
 
   const quickPresetButtons = quickPresets
@@ -130,48 +139,62 @@ export function renderRoiSimulatorSection({ isHome = false } = {}) {
               <button type="button" class="btn btn--outline btn--sm" id="roi-reset-btn">Restaurar padrão</button>
             </div>
 
-            <div class="form-grid">
-              <div class="form-field form-field--full">
-                <label for="roi-segment">Segmento comercial de referência</label>
-                <select id="roi-segment" class="form-control">
-                  ${segmentOptions}
-                  <option value="personalizado">Personalizado (valores editados manualmente)</option>
-                </select>
-              </div>
+            <div class="roi-form-section">
+              <p class="roi-form-section__title">1. Perfil do seu negócio</p>
+              <div class="form-grid">
+                <div class="form-field form-field--full">
+                  <label for="roi-segment">Segmento comercial de referência</label>
+                  <select id="roi-segment" class="form-control">
+                    ${segmentOptions}
+                    <option value="personalizado">Personalizado (valores editados manualmente)</option>
+                  </select>
+                </div>
 
-              <div class="form-field">
-                <label for="roi-revenue">Faturamento mensal (R$)</label>
-                <input type="number" id="roi-revenue" class="form-control" min="0" step="1000" value="${initialSeg.monthlyRevenue}">
-              </div>
+                <div class="form-field">
+                  <label for="roi-revenue">Faturamento mensal (R$)</label>
+                  <input type="number" id="roi-revenue" class="form-control" min="0" step="1000" value="${initialSeg.monthlyRevenue}">
+                </div>
 
-              <div class="form-field">
-                <label for="roi-ticket">Ticket médio atual (R$)</label>
-                <input type="number" id="roi-ticket" class="form-control" min="1" step="1" value="${initialSeg.averageTicket}">
+                <div class="form-field">
+                  <label for="roi-ticket">Ticket médio atual (R$)</label>
+                  <input type="number" id="roi-ticket" class="form-control" min="1" step="1" value="${initialSeg.averageTicket}">
+                </div>
               </div>
+            </div>
 
-              <div class="form-field">
-                <label for="roi-sales-lift">Aumento estimado de vendas (%)</label>
-                <input type="number" id="roi-sales-lift" class="form-control" min="0" step="0.5" value="${ROI_DEFAULTS.salesLiftPct}">
-              </div>
+            <div class="roi-form-section">
+              <p class="roi-form-section__title">2. Premissas da campanha e investimento</p>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="roi-sales-lift">Aumento estimado de vendas (%)</label>
+                  <div class="roi-range-wrap">
+                    <input type="range" id="roi-sales-lift-range" class="roi-range-input" min="1" max="30" step="0.5" value="${ROI_DEFAULTS.salesLiftPct}" aria-label="Controle deslizante de aumento estimado de vendas em porcentagem">
+                    <input type="number" id="roi-sales-lift" class="form-control" min="0" step="0.5" value="${ROI_DEFAULTS.salesLiftPct}">
+                  </div>
+                </div>
 
-              <div class="form-field">
-                <label for="roi-margin">Margem de contribuição estimada (%)</label>
-                <input type="number" id="roi-margin" class="form-control" min="0" max="100" step="1" value="${ROI_DEFAULTS.contributionMarginPct}">
-              </div>
+                <div class="form-field">
+                  <label for="roi-margin">Margem de contribuição estimada (%)</label>
+                  <div class="roi-range-wrap">
+                    <input type="range" id="roi-margin-range" class="roi-range-input" min="5" max="70" step="1" value="${ROI_DEFAULTS.contributionMarginPct}" aria-label="Controle deslizante de margem de contribuição em porcentagem">
+                    <input type="number" id="roi-margin" class="form-control" min="0" max="100" step="1" value="${ROI_DEFAULTS.contributionMarginPct}">
+                  </div>
+                </div>
 
-              <div class="form-field">
-                <label for="roi-plan-cost">Valor simulado do plano / ação (R$)</label>
-                <input type="number" id="roi-plan-cost" class="form-control" min="1" step="10" value="${ROI_DEFAULTS.planCost}">
-              </div>
+                <div class="form-field">
+                  <label for="roi-plan-cost">Valor simulado do plano / ação (R$)</label>
+                  <input type="number" id="roi-plan-cost" class="form-control" min="1" step="10" value="${ROI_DEFAULTS.planCost}">
+                </div>
 
-              <div class="form-field">
-                <label for="roi-ticket-activation">Transações com aumento do ticket (%)</label>
-                <input type="number" id="roi-ticket-activation" class="form-control" min="0" max="100" step="1" value="${ROI_DEFAULTS.ticketActivationPct}">
-              </div>
+                <div class="form-field">
+                  <label for="roi-ticket-activation">Transações com aumento do ticket (%)</label>
+                  <input type="number" id="roi-ticket-activation" class="form-control" min="0" max="100" step="1" value="${ROI_DEFAULTS.ticketActivationPct}">
+                </div>
 
-              <div class="form-field form-field--full">
-                <label for="roi-ticket-lift">Aumento percentual no ticket médio (%)</label>
-                <input type="number" id="roi-ticket-lift" class="form-control" min="0" step="0.5" value="${ROI_DEFAULTS.ticketLiftPct}">
+                <div class="form-field form-field--full">
+                  <label for="roi-ticket-lift">Aumento percentual no ticket médio (%)</label>
+                  <input type="number" id="roi-ticket-lift" class="form-control" min="0" step="0.5" value="${ROI_DEFAULTS.ticketLiftPct}">
+                </div>
               </div>
             </div>
 
@@ -183,11 +206,48 @@ export function renderRoiSimulatorSection({ isHome = false } = {}) {
           <!-- Coluna de Resultados -->
           <div class="roi-results-col">
             <div class="roi-results-card roi-results-card--primary">
+              <div class="roi-live-bar">
+                <span class="roi-live-dot" aria-hidden="true"></span>
+                <span>Simulação ao vivo · <strong id="roi-out-segment-name">${initialSeg.name}</strong></span>
+              </div>
               <h3>Impacto estimado em vendas e ROI</h3>
 
               <div class="roi-highlight-box">
-                <span class="roi-highlight-label">ROI Estimado sobre o Investimento</span>
+                <div>
+                  <span class="roi-highlight-label">ROI Estimado sobre o Investimento</span>
+                  <span class="roi-multiple-pill" id="roi-out-multiple">${initialMultiple}x retorno sobre o plano</span>
+                </div>
                 <strong class="roi-highlight-value" id="roi-out-roi-pct">${fmtInt.format(Math.round(initialCalc.roiPct))}%</strong>
+              </div>
+
+              <div class="roi-visual-bars" aria-label="Comparativo proporcional entre investimento, margem extra e faturamento adicional">
+                <div class="roi-bar-row">
+                  <div class="roi-bar-head">
+                    <span>Investimento simulado</span>
+                    <strong id="roi-bar-plan-val">${fmtCurrency.format(initialCalc.planCost)}</strong>
+                  </div>
+                  <div class="roi-bar-track">
+                    <div class="roi-bar-fill roi-bar-fill--plan" id="roi-bar-plan" style="width: ${initialPlanPct}%;"></div>
+                  </div>
+                </div>
+                <div class="roi-bar-row">
+                  <div class="roi-bar-head">
+                    <span>Margem extra estimada</span>
+                    <strong id="roi-bar-margin-val">${fmtCurrency.format(initialCalc.extraMargin)}</strong>
+                  </div>
+                  <div class="roi-bar-track">
+                    <div class="roi-bar-fill roi-bar-fill--margin" id="roi-bar-margin" style="width: ${initialMarginPct}%;"></div>
+                  </div>
+                </div>
+                <div class="roi-bar-row">
+                  <div class="roi-bar-head">
+                    <span>Aumento de faturamento</span>
+                    <strong id="roi-bar-revenue-val">${fmtCurrency.format(initialCalc.revenueIncrease)}</strong>
+                  </div>
+                  <div class="roi-bar-track">
+                    <div class="roi-bar-fill roi-bar-fill--revenue" id="roi-bar-revenue" style="width: ${initialRevPct}%;"></div>
+                  </div>
+                </div>
               </div>
 
               <div class="roi-kpi-grid">
@@ -206,7 +266,7 @@ export function renderRoiSimulatorSection({ isHome = false } = {}) {
               </div>
             </div>
 
-            <div class="roi-results-card">
+            <div class="roi-results-card roi-results-card--ticket">
               <h3>Impacto adicional no ticket médio</h3>
 
               <div class="roi-kpi-grid roi-kpi-grid--2">
@@ -228,9 +288,10 @@ export function renderRoiSimulatorSection({ isHome = false } = {}) {
                 </div>
               </div>
 
-              <p class="roi-combined-note">
-                Soma ilustrativa de vendas + ticket médio: <strong id="roi-out-total-combined">${fmtCurrency.format(initialCalc.totalCombinedRevenueIncrease)}</strong>/mês.
-              </p>
+              <div class="roi-combined-banner">
+                <span>Potencial combinado (vendas + alavanca de ticket):</span>
+                <strong id="roi-out-total-combined">${fmtCurrency.format(initialCalc.totalCombinedRevenueIncrease)}</strong>
+              </div>
             </div>
 
             <div class="cta-group">
@@ -2465,8 +2526,9 @@ export function getBlogHubContent() {
 
         <div class="blog-filter-bar" role="group" aria-label="Filtrar artigos do blog por categoria">
           <button type="button" class="blog-filter-pill is-active" data-blog-filter="todos" aria-pressed="true">Todos (${BLOG_POSTS.length})</button>
+          <button type="button" class="blog-filter-pill" data-blog-filter="segmentos" aria-pressed="false">Por Segmento (${BLOG_POSTS.filter((p) => p.categorySlug === 'segmentos').length})</button>
           <button type="button" class="blog-filter-pill" data-blog-filter="compliance" aria-pressed="false">Legislação &amp; SPA/MF</button>
-          <button type="button" class="blog-filter-pill" data-blog-filter="estrategia" aria-pressed="false">Coletivas, Comunitárias &amp; Segmentos</button>
+          <button type="button" class="blog-filter-pill" data-blog-filter="estrategia" aria-pressed="false">Coletivas &amp; Comunitárias</button>
           <button type="button" class="blog-filter-pill" data-blog-filter="gamificacao" aria-pressed="false">Gamificação &amp; Psicologia</button>
           <button type="button" class="blog-filter-pill" data-blog-filter="varejo" aria-pressed="false">Adimplência &amp; Varejo</button>
         </div>
