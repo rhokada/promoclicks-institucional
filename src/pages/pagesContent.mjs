@@ -961,8 +961,8 @@ export function getNatalPremiadoContent() {
           </div>
           <div class="trust-strip" role="list" aria-label="Resumo das condições oficiais do Natal Premiado 2026">
             <div class="trust-pill" role="listitem">
-              <strong class="badge-prize" style="font-size: 0.95rem; padding: 2px 10px;">Cartão Pré-Pago de ${NATAL_PREMIADO_2026.prizes.mainPrizeValue}</strong>
-              <span>Sem função saque ou transferência · ${NATAL_PREMIADO_2026.certificateFull} · ${NATAL_PREMIADO_2026.participatingCompaniesCount} empresas aderentes</span>
+              <strong class="badge-prize" style="font-size: 0.95rem; padding: 2px 10px;">Prêmio R$ 1.000</strong>
+              <span>Cartão Pré-Pago sem saque ou transferência · ${NATAL_PREMIADO_2026.certificateNumber} · ${NATAL_PREMIADO_2026.participatingCompaniesCount} empresas</span>
             </div>
             <div class="trust-pill" role="listitem">
               <strong class="trust-pill__badge">
