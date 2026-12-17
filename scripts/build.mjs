@@ -94,8 +94,8 @@ const dynamicRouteRedirects = Object.values(SITE_CONFIG.routes)
   .flatMap((r) => {
     const bare = r.path.slice(0, -1);
     return [
-      `${bare.padEnd(46)}${r.path.padEnd(39)}301`,
-      `${(bare + '/index.html').padEnd(46)}${r.path.padEnd(39)}301`
+      `${bare.padEnd(Math.max(46, bare.length + 2))}${r.path.padEnd(Math.max(39, r.path.length + 2))}301`,
+      `${`${bare}/index.html`.padEnd(Math.max(46, bare.length + 13))}${r.path.padEnd(Math.max(39, r.path.length + 2))}301`
     ];
   });
 

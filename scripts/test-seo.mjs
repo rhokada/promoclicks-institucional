@@ -343,6 +343,19 @@ function runTests() {
       'dist/_headers no repositório de produção não deve conter noindex'
     );
   }
+  const redirectsPath = join(DIST, '_redirects');
+  assert.equal(existsSync(redirectsPath), true, 'dist/_redirects deve existir em dist/');
+  const redirectLines = readFileSync(redirectsPath, 'utf8')
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line && !line.startsWith('#'));
+  for (const line of redirectLines) {
+    assert.equal(
+      line.split(/\s+/).length,
+      3,
+      `Linha de _redirects malformada (esperados 3 tokens separados por espaço): ${line}`
+    );
+  }
 
   console.log('✔ Suíte scripts/test-seo.mjs concluída com sucesso (todos os assertions passaram).');
 }
