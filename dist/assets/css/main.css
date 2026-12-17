@@ -22841,3 +22841,127 @@ body {
     height: 38px;
   }
 }
+
+/* ==========================================================================
+   Heroes Internas Centralizadas com Background Fotográfico (Padrão Home v=5.1)
+   ========================================================================== */
+.page-hero--centered {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding-top: clamp(2.8rem, 5.5vw, 4.6rem);
+  padding-bottom: clamp(2.8rem, 5.2vw, 4.4rem);
+  background: #121010;
+  color: #ffffff;
+}
+
+.page-hero--centered .hero-centered-copy {
+  max-width: 840px;
+}
+
+.page-hero--centered .hero-centered-copy h1 {
+  max-width: 24ch;
+  color: #ffffff;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.42);
+}
+
+.page-hero--centered .hero-centered-copy .lead {
+  max-width: 68ch;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.page-hero--centered .case-hero-brand-pill {
+  margin: 0 auto 1.15rem;
+}
+
+.page-hero--centered .author-avatar-wrap {
+  margin: 0 auto 1rem;
+  width: 136px;
+  height: 136px;
+}
+
+.page-hero--centered .author-hero-role {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0.2rem auto 0.65rem;
+}
+
+.page-hero--centered .author-meta-pills {
+  justify-content: center;
+  margin-bottom: 1.25rem;
+}
+
+.page-hero--centered .notice-banner--dark {
+  max-width: 860px;
+  margin: 0 auto;
+  text-align: left;
+  background: rgba(18, 16, 16, 0.72);
+  border-color: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+}
+
+.page-hero--centered .blog-filter-bar,
+.page-hero--centered .glossary-alpha-nav {
+  justify-content: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.page-hero--centered .glossary-search-bar {
+  width: 100%;
+  max-width: 620px;
+  margin: 1rem auto 0.85rem;
+}
+
+.blog-article-hero.page-hero--centered {
+  padding-top: clamp(2.8rem, 5.2vw, 4.4rem);
+  padding-bottom: clamp(2.6rem, 4.8vw, 4rem);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.blog-article-hero.page-hero--centered .hero-centered-copy {
+  max-width: 880px;
+}
+
+.blog-article-hero.page-hero--centered .hero-centered-copy h1 {
+  max-width: 28ch;
+  color: #ffffff;
+}
+
+.blog-article-hero.page-hero--centered .hero-centered-copy .lead {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.blog-article-hero.page-hero--centered .blog-article-meta {
+  justify-content: center;
+  margin-top: 1.15rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.blog-article-hero.page-hero--centered .blog-article-meta span,
+.blog-article-hero.page-hero--centered .blog-article-meta strong {
+  color: #ffffff;
+}
+
+.blog-article-hero.page-hero--centered .blog-article-meta a {
+  color: #ff9c8f;
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .page-hero--centered {
+    padding-top: 2rem;
+    padding-bottom: 2.25rem;
+  }
+
+  .page-hero--centered .hero-centered-copy h1 {
+    font-size: clamp(1.5rem, 6vw, 2.05rem);
+  }
+
+  .page-hero--centered .author-avatar-wrap {
+    width: 112px;
+    height: 112px;
+  }
+}

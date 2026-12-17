@@ -44,8 +44,8 @@
   <meta property="og:title" content="Glossário de Promoções Comerciais, SPA/MF e Varejo | PromoClicks">
   <meta property="og:description" content="Glossário completo com 20 entidades sobre SPA/MF, Lei nº 5.768/71, SCPC, taxa GRU, campanhas coletivas, comunitárias, adimplência premiada e LGPD.">
   <meta property="og:url" content="https://promoclicks.com.br/glossario/">
-  <meta property="og:image" content="https://promoclicks.com.br/assets/images/editorial/quem-somos-governanca-estrategia-dados.jpg">
-  <meta property="og:image:secure_url" content="https://promoclicks.com.br/assets/images/editorial/quem-somos-governanca-estrategia-dados.jpg">
+  <meta property="og:image" content="https://promoclicks.com.br/assets/images/og/og-glossario.jpg">
+  <meta property="og:image:secure_url" content="https://promoclicks.com.br/assets/images/og/og-glossario.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -55,7 +55,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Glossário de Promoções Comerciais, SPA/MF e Varejo | PromoClicks">
   <meta name="twitter:description" content="Glossário completo com 20 entidades sobre SPA/MF, Lei nº 5.768/71, SCPC, taxa GRU, campanhas coletivas, comunitárias, adimplência premiada e LGPD.">
-  <meta name="twitter:image" content="https://promoclicks.com.br/assets/images/editorial/quem-somos-governanca-estrategia-dados.jpg">
+  <meta name="twitter:image" content="https://promoclicks.com.br/assets/images/og/og-glossario.jpg">
   <meta name="twitter:image:alt" content="Glossário oficial da PromoClicks sobre legislação SPA/MF e estratégia promocional">
 
   <!-- Tipografia Oficial do Manual: Alegreya Sans + Poppins (Otimizada para PageSpeed com carregamento assíncrono não-bloqueante) -->
@@ -70,8 +70,10 @@
   </noscript>
 
   <link rel="preload" as="image" href="/assets/images/brand/promoclicks-logo-horizontal-light.webp" type="image/webp" fetchpriority="high">
+  <!-- Preload da Imagem LCP (PageSpeed Insights Mobile & Desktop) -->
+  <link rel="preload" as="image" href="/assets/images/editorial/hero-glossario-480w.webp" imagesrcset="/assets/images/editorial/hero-glossario-480w.webp 480w, /assets/images/editorial/hero-glossario-800w.webp 800w, /assets/images/editorial/hero-glossario-1200w.webp 1200w" imagesizes="100vw" fetchpriority="high">
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=5.0">
+  <link rel="stylesheet" href="/assets/css/main.css?v=5.1">
   <!-- Descoberta de Agentes de IA e Catálogos de Recursos (RFC 8288, RFC 9727, ARD & llmstxt.org) -->
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Documentation">
   <link rel="api-catalog" href="/.well-known/api-catalog" type="application/linkset+json">
@@ -236,8 +238,18 @@
   </nav>
   <main id="conteudo-principal">
     
-    <section class="glossary-hero">
-      <div class="container">
+    
+    <section class="page-hero page-hero--centered glossary-hero">
+      <div class="hero-bg-media" aria-hidden="true">
+        <picture>
+          <source type="image/webp" srcset="/assets/images/editorial/hero-glossario-480w.webp 480w, /assets/images/editorial/hero-glossario-800w.webp 800w, /assets/images/editorial/hero-glossario-1200w.webp 1200w" sizes="100vw">
+          <img src="/assets/images/editorial/hero-glossario.jpg" alt="Biblioteca de referência executiva sobre regulamentação SPA/MF e promoções comerciais" width="1200" height="675" loading="eager" fetchpriority="high" class="hero-bg-media__img">
+        </picture>
+        <div class="hero-bg-scrim"></div>
+      </div>
+      <div class="container hero-centered-stack">
+        <div class="hero-centered-copy">
+          
         <h1>Glossário de Promoções Comerciais, SPA/MF e Estratégia Promocional.</h1>
         <p class="lead">
           Definições diretas e fundamentadas para as dúvidas mais pesquisadas sobre Secretaria de Prêmios e Apostas (SPA/MF), Lei nº 5.768/71, SCPC, campanhas coletivas, comunitárias, gamificação ética no PDV e adimplência premiada.
@@ -249,6 +261,7 @@
         <div class="glossary-alpha-nav" role="group" aria-label="Filtrar termos por letra inicial">
           <button type="button" class="glossary-alpha-link is-active" data-glossary-alpha="ALL" aria-pressed="true">Todos (20)</button>
           <button type="button" class="glossary-alpha-link" data-glossary-alpha="A" aria-pressed="false">A</button><button type="button" class="glossary-alpha-link" data-glossary-alpha="C" aria-pressed="false">C</button><button type="button" class="glossary-alpha-link" data-glossary-alpha="D" aria-pressed="false">D</button><button type="button" class="glossary-alpha-link" data-glossary-alpha="G" aria-pressed="false">G</button><button type="button" class="glossary-alpha-link" data-glossary-alpha="L" aria-pressed="false">L</button><button type="button" class="glossary-alpha-link" data-glossary-alpha="N" aria-pressed="false">N</button><button type="button" class="glossary-alpha-link" data-glossary-alpha="P" aria-pressed="false">P</button><button type="button" class="glossary-alpha-link" data-glossary-alpha="S" aria-pressed="false">S</button>
+        </div>
         </div>
       </div>
     </section>

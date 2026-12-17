@@ -1065,8 +1065,8 @@ export const BLOG_POSTS = [
       url: '/blog/autor/roberto-okada/'
     },
     coverImage: {
-      slug: 'quem-somos-governanca-estrategia-dados',
-      src: '/assets/images/editorial/quem-somos-governanca-estrategia-dados.webp',
+      slug: 'hero-glossario',
+      src: '/assets/images/editorial/hero-glossario.webp',
       alt: 'Ambiente executivo de compliance e governança regulatória analisando documentos da Secretaria de Prêmios e Apostas do Ministério da Fazenda',
       width: 1376,
       height: 768
@@ -1390,8 +1390,8 @@ export const BLOG_POSTS = [
       url: '/blog/autor/roberto-okada/'
     },
     coverImage: {
-      slug: 'participe-jornada-mobile-comprovante',
-      src: '/assets/images/editorial/participe-jornada-mobile-comprovante.webp',
+      slug: 'hero-psicologia-jogos',
+      src: '/assets/images/editorial/hero-psicologia-jogos.webp',
       alt: 'Consumidora sorrindo ao usar smartphone na loja física para participar de dinâmica promocional com comprovante fiscal',
       width: 1376,
       height: 768
@@ -1545,8 +1545,8 @@ export const BLOG_POSTS = [
       url: '/blog/autor/roberto-okada/'
     },
     coverImage: {
-      slug: 'servicos-dados-analytics-varejo',
-      src: '/assets/images/editorial/servicos-dados-analytics-varejo.webp',
+      slug: 'hero-calculadora-roi',
+      src: '/assets/images/editorial/hero-calculadora-roi.webp',
       alt: 'Analistas financeiros e de inteligência de dados avaliando indicadores de adimplência e retenção de clientes recorrentes',
       width: 1376,
       height: 768
@@ -1720,8 +1720,8 @@ export const BLOG_POSTS = [
       url: '/blog/autor/roberto-okada/'
     },
     coverImage: {
-      slug: 'servicos-ecossistema-campanhas-varejo',
-      src: '/assets/images/editorial/servicos-ecossistema-campanhas-varejo.webp',
+      slug: 'hero-varejo-inteligencia-promocional',
+      src: '/assets/images/editorial/hero-varejo-inteligencia-promocional.webp',
       alt: 'Ecossistema integrado de lojas, farmácias, mercados e consumidores conectados a campanhas promocionais multissetoriais',
       width: 1376,
       height: 768
@@ -1888,8 +1888,8 @@ export const BLOG_POSTS = [
       url: '/blog/autor/roberto-okada/'
     },
     coverImage: {
-      slug: 'blog-campanhas-coletivas-vs-exclusivas',
-      src: '/assets/images/editorial/blog-campanhas-coletivas-vs-exclusivas.webp',
+      slug: 'servicos-ecossistema-campanhas-varejo',
+      src: '/assets/images/editorial/servicos-ecossistema-campanhas-varejo.webp',
       alt: 'Corredor comercial e clientes com sacolas de compras em campanha promocional para mercados e varejo alimentar',
       width: 1376,
       height: 768
@@ -2049,9 +2049,9 @@ export const BLOG_POSTS = [
       url: '/blog/autor/roberto-okada/'
     },
     coverImage: {
-      slug: 'blog-gamificacao-pdv-ticket-medio',
-      src: '/assets/images/editorial/blog-gamificacao-pdv-ticket-medio.webp',
-      alt: 'Atendimento em loja contemporânea com cliente escaneando cupom pelo celular no balcão do PDV',
+      slug: 'hero-farmacias',
+      src: '/assets/images/editorial/hero-farmacias.webp',
+      alt: 'Interior contemporâneo de farmácia e drogaria com iluminação quente e prateleiras para campanhas promocionais',
       width: 1376,
       height: 768
     },
@@ -2191,9 +2191,9 @@ export const BLOG_POSTS = [
       url: '/blog/autor/roberto-okada/'
     },
     coverImage: {
-      slug: 'servicos-dados-analytics-varejo',
-      src: '/assets/images/editorial/servicos-dados-analytics-varejo.webp',
-      alt: 'Gestores de varejo e redes analisando indicadores de conversão da pista para loja de conveniência',
+      slug: 'hero-postos',
+      src: '/assets/images/editorial/hero-postos.webp',
+      alt: 'Posto de combustíveis moderno com loja de conveniência iluminada ao entardecer para campanhas de fidelização',
       width: 1376,
       height: 768
     },
@@ -2338,9 +2338,9 @@ export const BLOG_POSTS = [
       url: '/blog/autor/roberto-okada/'
     },
     coverImage: {
-      slug: 'blog-natal-premiado-estrategia-lojistas',
-      src: '/assets/images/editorial/blog-natal-premiado-estrategia-lojistas.webp',
-      alt: 'Vitrine de loja de moda brasileira com iluminação festiva e pacotes elegantes para campanha sazonal',
+      slug: 'hero-moda-varejo',
+      src: '/assets/images/editorial/hero-moda-varejo.webp',
+      alt: 'Interior contemporâneo de loja de moda brasileira com iluminação direcional para campanha promocional sem liquidação',
       width: 1376,
       height: 768
     },
@@ -2474,9 +2474,9 @@ export const BLOG_POSTS = [
       url: '/blog/autor/roberto-okada/'
     },
     coverImage: {
-      slug: 'servicos-coletivas-comercio-local',
-      src: '/assets/images/editorial/servicos-coletivas-comercio-local.webp',
-      alt: 'Comércio de bairro com pet shop e consumidores participando de campanha promocional comunitária',
+      slug: 'hero-pet-shop',
+      src: '/assets/images/editorial/hero-pet-shop.webp',
+      alt: 'Pet shop e clínica veterinária moderna com iluminação acolhedora para campanhas de recorrência',
       width: 1376,
       height: 768
     },
@@ -2610,9 +2610,9 @@ export const BLOG_POSTS = [
       url: '/blog/autor/roberto-okada/'
     },
     coverImage: {
-      slug: 'servicos-exclusivas-flagship-store',
-      src: '/assets/images/editorial/servicos-exclusivas-flagship-store.webp',
-      alt: 'Loja ampla com atendimento consultivo apresentando soluções de acabamento e equipamentos com campanha promocional',
+      slug: 'hero-construcao',
+      src: '/assets/images/editorial/hero-construcao.webp',
+      alt: 'Showroom arquitetônico de materiais de construção e acabamentos para campanha promocional de alto ticket',
       width: 1376,
       height: 768
     },

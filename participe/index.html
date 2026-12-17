@@ -44,19 +44,19 @@
   <meta property="og:title" content="Como participar das promoções da PromoClicks">
   <meta property="og:description" content="Passo a passo para consumidores cadastrarem cupons do Natal Premiado 2026 (SPA/MF nº 04.054723/2026) no portal oficial e guia para empresas.">
   <meta property="og:url" content="https://promoclicks.com.br/participe/">
-  <meta property="og:image" content="https://promoclicks.com.br/assets/images/brand/og-promoclicks-share.jpg">
-  <meta property="og:image:secure_url" content="https://promoclicks.com.br/assets/images/brand/og-promoclicks-share.jpg">
+  <meta property="og:image" content="https://promoclicks.com.br/assets/images/og/og-participe.jpg">
+  <meta property="og:image:secure_url" content="https://promoclicks.com.br/assets/images/og/og-participe.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="PromoClicks — Promoções Comerciais Regulamentadas e Aceleração de Vendas">
+  <meta property="og:image:alt" content="Como participar do Natal Premiado 2026 ou planejar sua campanha. — PromoClicks">
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Como participar das promoções da PromoClicks">
   <meta name="twitter:description" content="Passo a passo para consumidores cadastrarem cupons do Natal Premiado 2026 (SPA/MF nº 04.054723/2026) no portal oficial e guia para empresas.">
-  <meta name="twitter:image" content="https://promoclicks.com.br/assets/images/brand/og-promoclicks-share.jpg">
-  <meta name="twitter:image:alt" content="PromoClicks — Promoções Comerciais Regulamentadas e Aceleração de Vendas">
+  <meta name="twitter:image" content="https://promoclicks.com.br/assets/images/og/og-participe.jpg">
+  <meta name="twitter:image:alt" content="Como participar do Natal Premiado 2026 ou planejar sua campanha. — PromoClicks">
 
   <!-- Tipografia Oficial do Manual: Alegreya Sans + Poppins (Otimizada para PageSpeed com carregamento assíncrono não-bloqueante) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -71,9 +71,9 @@
 
   <link rel="preload" as="image" href="/assets/images/brand/promoclicks-logo-horizontal-light.webp" type="image/webp" fetchpriority="high">
   <!-- Preload da Imagem LCP (PageSpeed Insights Mobile & Desktop) -->
-  <link rel="preload" as="image" href="/assets/images/editorial/participe-jornada-mobile-comprovante-480w.webp" imagesrcset="/assets/images/editorial/participe-jornada-mobile-comprovante-480w.webp 480w, /assets/images/editorial/participe-jornada-mobile-comprovante-800w.webp 800w, /assets/images/editorial/participe-jornada-mobile-comprovante-1200w.webp 1200w" imagesizes="(max-width: 920px) 100vw, 50vw" fetchpriority="high">
+  <link rel="preload" as="image" href="/assets/images/editorial/participe-jornada-mobile-comprovante-480w.webp" imagesrcset="/assets/images/editorial/participe-jornada-mobile-comprovante-480w.webp 480w, /assets/images/editorial/participe-jornada-mobile-comprovante-800w.webp 800w, /assets/images/editorial/participe-jornada-mobile-comprovante-1200w.webp 1200w" imagesizes="100vw" fetchpriority="high">
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=5.0">
+  <link rel="stylesheet" href="/assets/css/main.css?v=5.1">
   <!-- Descoberta de Agentes de IA e Catálogos de Recursos (RFC 8288, RFC 9727, ARD & llmstxt.org) -->
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Documentation">
   <link rel="api-catalog" href="/.well-known/api-catalog" type="application/linkset+json">
@@ -239,14 +239,23 @@
   <main id="conteudo-principal">
     
     <!-- Hero Participe -->
-    <section class="page-hero">
-      <div class="container hero-grid">
-        <div>
+    
+    <section class="page-hero page-hero--centered">
+      <div class="hero-bg-media" aria-hidden="true">
+        <picture>
+          <source type="image/webp" srcset="/assets/images/editorial/participe-jornada-mobile-comprovante-480w.webp 480w, /assets/images/editorial/participe-jornada-mobile-comprovante-800w.webp 800w, /assets/images/editorial/participe-jornada-mobile-comprovante-1200w.webp 1200w" sizes="100vw">
+          <img src="/assets/images/editorial/participe-jornada-mobile-comprovante.jpg" alt="Consumidor segurando smartphone ao lado de comprovante fiscal de compra e sacola de varejo para registro na campanha" width="1200" height="675" loading="eager" fetchpriority="high" class="hero-bg-media__img">
+        </picture>
+        <div class="hero-bg-scrim"></div>
+      </div>
+      <div class="container hero-centered-stack">
+        <div class="hero-centered-copy">
+          
           <h1>Como participar do Natal Premiado 2026 ou planejar sua campanha.</h1>
           <p class="lead">
             Para consumidores que compraram em uma das 14 empresas participantes do <strong>Natal Premiado 2026</strong>, o cadastro de comprovantes está aberto até <strong>25/12/2026</strong>. Para empresas, nossa equipe planeja as próximas campanhas coletivas e exclusivas.
           </p>
-          <div class="cta-group">
+          <div class="cta-group cta-group--centered">
             <a href="#consumidor" class="btn btn--primary" data-track="participe_anchor_consumidor" data-track-label="Participe: Sou Consumidor">
               Jornada do Consumidor (B2C) <span aria-hidden="true">↓</span>
             </a>
@@ -254,22 +263,6 @@
               Jornada da Empresa (B2B) <span aria-hidden="true">↓</span>
             </a>
           </div>
-        </div>
-        <div>
-          <figure class="media-card">
-    <picture>
-      <source
-        type="image/webp"
-        srcset="/assets/images/editorial/participe-jornada-mobile-comprovante-480w.webp 480w, /assets/images/editorial/participe-jornada-mobile-comprovante-800w.webp 800w, /assets/images/editorial/participe-jornada-mobile-comprovante-1200w.webp 1200w"
-        sizes="(max-width: 920px) 100vw, 50vw">
-      <img
-        src="/assets/images/editorial/participe-jornada-mobile-comprovante.jpg"
-        alt="Consumidor segurando smartphone ao lado de comprovante fiscal de compra e sacola de varejo para registro na campanha"
-        width="1200"
-        height="670"
-        loading="eager" fetchpriority="high">
-    </picture>
-  </figure>
         </div>
       </div>
     </section>

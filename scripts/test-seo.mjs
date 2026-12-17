@@ -388,6 +388,68 @@ function runTests() {
   assert.equal(redirectsTextFull.includes('/bio '), true, '_redirects deve redirecionar /bio para /links/');
   assert.equal(redirectsTextFull.includes('/link-na-bio '), true, '_redirects deve redirecionar /link-na-bio para /links/');
 
+  // 5. Unicidade absoluta das imagens Open Graph (og:image / twitter:image) em todas as URLs individuais
+  const allRoutes = Object.values(SITE_CONFIG.routes);
+  const seenOgImages = new Map();
+  for (const route of allRoutes) {
+    const htmlFile = join(DIST, route.outputFile);
+    const html = readFileSync(htmlFile, 'utf8');
+    const ogMatch = html.match(/<meta property="og:image" content="([^"]+)"\s*\/?>/i);
+    const twMatch = html.match(/<meta name="twitter:image" content="([^"]+)"\s*\/?>/i);
+    assert.ok(ogMatch && ogMatch[1], `Rota ${route.path} deve emitir meta property="og:image"`);
+    assert.ok(twMatch && twMatch[1], `Rota ${route.path} deve emitir meta name="twitter:image"`);
+    const ogUrl = ogMatch[1];
+    assert.equal(twMatch[1], ogUrl, `twitter:image deve espelhar og:image em ${route.path}`);
+    assert.equal(
+      seenOgImages.has(ogUrl),
+      false,
+      `og:image duplicada (${ogUrl}) entre ${seenOgImages.get(ogUrl)} e ${route.path}`
+    );
+    seenOgImages.set(ogUrl, route.path);
+
+    const parsedOg = new URL(ogUrl);
+    assert.equal(
+      parsedOg.pathname.startsWith('/assets/images/og/og-'),
+      true,
+      `og:image de ${route.path} deve apontar para /assets/images/og/og-*.jpg (${parsedOg.pathname})`
+    );
+    const ogDiskPath = join(DIST, parsedOg.pathname.replace(/^\//, ''));
+    assert.equal(existsSync(ogDiskPath), true, `Arquivo físico de og:image ausente em dist/: ${ogDiskPath}`);
+  }
+  assert.equal(
+    seenOgImages.size,
+    allRoutes.length,
+    `Todas as ${allRoutes.length} rotas individuais devem ter og:image exclusiva`
+  );
+
+  // 6. Padronização das heroes internas (imagem editorial de fundo + texto centralizado como na Home)
+  const centeredHeroRoutes = [
+    '/quem-somos/',
+    '/servicos/',
+    '/servicos/campanhas-coletivas/',
+    '/servicos/campanhas-exclusivas/',
+    '/servicos/inteligencia-de-dados/',
+    '/calculadora-roi/',
+    '/natal-premiado/',
+    '/cases/',
+    '/cases/languiru/',
+    '/cases/dermaclub/',
+    '/participe/',
+    '/contato/',
+    '/na-midia/',
+    '/blog/',
+    '/blog/promocoes-para-farmacias-e-drogarias/',
+    '/glossario/',
+    '/blog/autor/roberto-okada/'
+  ];
+  for (const routePath of centeredHeroRoutes) {
+    const route = SITE_CONFIG.routes[routePath];
+    assert.ok(route, `Rota de hero centralizada deve existir: ${routePath}`);
+    const html = readFileSync(join(DIST, route.outputFile), 'utf8');
+    assert.equal(html.includes('page-hero--centered'), true, `Rota ${routePath} deve usar page-hero--centered`);
+    assert.equal(html.includes('hero-bg-media'), true, `Rota ${routePath} deve usar imagem editorial de fundo hero-bg-media`);
+  }
+
   console.log('✔ Suíte scripts/test-seo.mjs concluída com sucesso (todos os assertions passaram).');
 }
 

@@ -629,3 +629,13 @@ export function getCommercialWhatsappUrl(
   if (!phone) return '/contato/';
   return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 }
+
+export function getOgSlugForRoute(routePath) {
+  if (!routePath || routePath === '/') return 'home';
+  if (routePath === '/404.html') return '404';
+  return routePath.replace(/^\/+|\/+$/g, '').replace(/\//g, '--');
+}
+
+export function getUniqueOgImageForRoute(routePath) {
+  return `/assets/images/og/og-${getOgSlugForRoute(routePath)}.jpg`;
+}

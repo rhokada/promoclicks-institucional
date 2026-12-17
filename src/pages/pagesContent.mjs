@@ -57,6 +57,33 @@ function renderBenefitIcon(name, { dark = false } = {}) {
   return `<span class="${cls}" aria-hidden="true">${icons[name] || icons.shield}</span>`;
 }
 
+function renderEditorialHero({
+  slug,
+  alt,
+  bodyHtml,
+  extraClasses = '',
+  belowCopyHtml = '',
+  tag = 'section',
+  width = 1200,
+  height = 675
+}) {
+  return `
+    <${tag} class="page-hero page-hero--centered${extraClasses ? ` ${extraClasses}` : ''}">
+      <div class="hero-bg-media" aria-hidden="true">
+        <picture>
+          <source type="image/webp" srcset="/assets/images/editorial/${slug}-480w.webp 480w, /assets/images/editorial/${slug}-800w.webp 800w, /assets/images/editorial/${slug}-1200w.webp 1200w" sizes="100vw">
+          <img src="/assets/images/editorial/${slug}.jpg" alt="${alt}" width="${width}" height="${height}" loading="eager" fetchpriority="high" class="hero-bg-media__img">
+        </picture>
+        <div class="hero-bg-scrim"></div>
+      </div>
+      <div class="container hero-centered-stack">
+        <div class="hero-centered-copy">
+          ${bodyHtml}
+        </div>${belowCopyHtml ? `\n        ${belowCopyHtml}` : ''}
+      </div>
+    </${tag}>`;
+}
+
 function renderPageFaqSection(routeKey, { surface = 'surface-light' } = {}) {
   const faq = PAGE_FAQS[routeKey];
   if (!faq || !Array.isArray(faq.items) || !faq.items.length) return '';
@@ -880,28 +907,19 @@ export function getQuemSomosContent() {
   const h1 = SITE_CONFIG.routes['/quem-somos/'].h1;
   return `
     <!-- Hero Institucional -->
-    <section class="page-hero">
-      <div class="container hero-grid">
-        <div>
+    ${renderEditorialHero({
+      slug: 'quem-somos-governanca-estrategia-dados',
+      alt: 'Lideranças estratégicas analisando fluxo de jornada promocional e indicadores de dados em sala de reunião executiva',
+      bodyHtml: `
           <h1>${h1}</h1>
           <p class="lead">
             A ${BRAND_HTML} não é apenas uma plataforma: é uma empresa capacitada e habilitada para estruturar promoções comerciais legalizadas completas. Nossa razão social é <strong>BIG DATA HELIX TECNOLOGIA LTDA</strong> (CNPJ: 26.702.873/0001-30). Levamos a experiência obtida na operação de grandes promoções nacionais para empresas de diversos portes e segmentos, com segurança jurídica e clareza operacional.
           </p>
-          <div class="cta-group">
+          <div class="cta-group cta-group--centered">
             <a href="/servicos/" class="btn btn--primary">Conhecer nossas soluções <span aria-hidden="true">→</span></a>
             <a href="/contato/?assunto=Quero+incluir+minha+empresa+/+loja+em+uma+campanha" class="btn btn--secondary">Falar com nossa equipe</a>
-          </div>
-        </div>
-        <div>
-          ${renderResponsiveImage({
-            slug: 'quem-somos-governanca-estrategia-dados',
-            alt: 'Lideranças estratégicas analisando fluxo de jornada promocional e indicadores de dados em sala de reunião executiva',
-            priority: true,
-            lightCard: false
-          })}
-        </div>
-      </div>
-    </section>
+          </div>`
+    })}
 
     <!-- Faixa de Clientes e Autoridade Corporativa -->
     ${renderClientLogosTrustStrip({
@@ -1099,28 +1117,19 @@ export function getServicosContent() {
   const h1 = SITE_CONFIG.routes['/servicos/'].h1;
   return `
     <!-- Hero de Serviços -->
-    <section class="page-hero">
-      <div class="container hero-grid">
-        <div>
+    ${renderEditorialHero({
+      slug: 'servicos-ecossistema-campanhas-varejo',
+      alt: 'Corredor de estabelecimento comercial moderno com iluminação arquitetônica quente simbolizando ecossistema de campanhas para varejo',
+      bodyHtml: `
           <h1>${h1}</h1>
           <p class="lead">
             Estruturamos soluções promocionais legalizadas para diferentes necessidades: campanhas coletivas com custos compartilhados, projetos exclusivos sob medida para marcas e indústrias, além de campanhas inovadoras desenvolvidas pela ${BRAND_HTML}.
           </p>
-          <div class="cta-group">
+          <div class="cta-group cta-group--centered">
             <a href="/contato/?assunto=Quero+incluir+minha+empresa+/+loja+em+uma+campanha" class="btn btn--primary">Solicitar recomendação para minha empresa <span aria-hidden="true">→</span></a>
             <a href="/natal-premiado/" class="btn btn--secondary">Ver Natal Premiado 2026 (Case em andamento)</a>
-          </div>
-        </div>
-        <div>
-          ${renderResponsiveImage({
-            slug: 'servicos-ecossistema-campanhas-varejo',
-            alt: 'Corredor de estabelecimento comercial moderno com iluminação arquitetônica quente simbolizando ecossistema de campanhas para varejo',
-            priority: true,
-            lightCard: false
-          })}
-        </div>
-      </div>
-    </section>
+          </div>`
+    })}
 
     <!-- As Modalidades de Soluções -->
     <section class="section surface-light">
@@ -1275,29 +1284,20 @@ export function getServicosContent() {
 export function getServicoColetivasContent() {
   const h1 = SITE_CONFIG.routes['/servicos/campanhas-coletivas/'].h1;
   return `
-    <section class="page-hero">
-      <div class="container hero-grid">
-        <div>
+    ${renderEditorialHero({
+      slug: 'servicos-coletivas-comercio-local',
+      alt: 'Galeria comercial com lojistas locais e consumidores participando de campanha promocional coletiva',
+      bodyHtml: `
           <h1>${h1}</h1>
           <p class="lead">
             Nosso objetivo: oferecer promoções de sorteios, com a mesma qualidade de entrega de grandes marcas, para empresas de qualquer tamanho e segmento, a um custo inferior ao valor do próprio prêmio.<br>
             Participe de promoções comerciais compartilhadas e legalizadas. Custos legais, impostos, burocracia e premiação são rateados entre os participantes, permitindo que seu estabelecimento ofereça uma grande campanha com investimento menor que o próprio prêmio.
           </p>
-          <div class="cta-group">
+          <div class="cta-group cta-group--centered">
             <a href="/natal-premiado/" class="btn btn--primary">Veja nosso case de sucesso: Natal Premiado 2026 <span aria-hidden="true">→</span></a>
             <a href="/contato/?perfil=Lojista&amp;assunto=Quero+incluir+minha+empresa+/+loja+em+uma+campanha" class="btn btn--secondary">Solicitar atendimento comercial</a>
-          </div>
-        </div>
-        <div>
-          ${renderResponsiveImage({
-            slug: 'servicos-coletivas-comercio-local',
-            alt: 'Galeria comercial com lojistas locais e consumidores participando de campanha promocional coletiva',
-            priority: true,
-            lightCard: false
-          })}
-        </div>
-      </div>
-    </section>
+          </div>`
+    })}
 
     <section class="section surface-light">
       <div class="container">
@@ -1400,28 +1400,19 @@ export function getServicoColetivasContent() {
 export function getServicoExclusivasContent() {
   const h1 = SITE_CONFIG.routes['/servicos/campanhas-exclusivas/'].h1;
   return `
-    <section class="page-hero">
-      <div class="container hero-grid">
-        <div>
+    ${renderEditorialHero({
+      slug: 'servicos-exclusivas-flagship-store',
+      alt: 'Flagship store de grande rede varejista com atendimento exclusivo e experiência de compra personalizada',
+      bodyHtml: `
           <h1>${h1}</h1>
           <p class="lead">
             Planejamos e operamos campanhas promocionais exclusivas para indústrias, marcas, redes varejistas e centros comerciais. Desenvolvemos modelos de participação dos consumidores exclusivos e inovadores, voltados ao alcance de objetivos estratégicos mais amplos e avançados.
           </p>
-          <div class="cta-group">
+          <div class="cta-group cta-group--centered">
             <a href="/contato/?perfil=Marca+ou+Rede&amp;assunto=Campanha+Exclusiva" class="btn btn--primary">Solicitar proposta sob medida <span aria-hidden="true">→</span></a>
             <a href="/cases/" class="btn btn--secondary">Ver referências de escala e participação</a>
-          </div>
-        </div>
-        <div>
-          ${renderResponsiveImage({
-            slug: 'servicos-exclusivas-flagship-store',
-            alt: 'Flagship store de grande rede varejista com atendimento exclusivo e experiência de compra personalizada',
-            priority: true,
-            lightCard: false
-          })}
-        </div>
-      </div>
-    </section>
+          </div>`
+    })}
 
     <section class="section surface-light">
       <div class="container">
@@ -1521,28 +1512,19 @@ export function getServicoExclusivasContent() {
 export function getServicoDadosContent() {
   const h1 = SITE_CONFIG.routes['/servicos/inteligencia-de-dados/'].h1;
   return `
-    <section class="page-hero">
-      <div class="container hero-grid">
-        <div>
+    ${renderEditorialHero({
+      slug: 'servicos-dados-analytics-varejo',
+      alt: 'Painel operacional com métricas e analytics de campanhas promocionais de varejo em tablet corporativo',
+      bodyHtml: `
           <h1>${h1}</h1>
           <p class="lead">
             Campanhas tradicionais terminam no dia do sorteio. Na PromoClicks, cada participação registrada gera aprendizado estruturado sobre alcance, conversão de cadastro e comportamento de compra no seu negócio.
           </p>
-          <div class="cta-group">
+          <div class="cta-group cta-group--centered">
             <a href="/contato/?assunto=Inteligencia+de+Dados+Promocionais" class="btn btn--primary">Conversar sobre inteligência promocional <span aria-hidden="true">→</span></a>
             <a href="/cases/" class="btn btn--secondary">Ver aplicação nos cases de referência</a>
-          </div>
-        </div>
-        <div>
-          ${renderResponsiveImage({
-            slug: 'servicos-dados-analytics-varejo',
-            alt: 'Painel operacional com métricas e analytics de campanhas promocionais de varejo em tablet corporativo',
-            priority: true,
-            lightCard: false
-          })}
-        </div>
-      </div>
-    </section>
+          </div>`
+    })}
 
     <section class="section surface-light">
       <div class="container">
@@ -1639,22 +1621,24 @@ export function getNatalPremiadoContent() {
   const phase = getCampaignPhase(NATAL_PREMIADO_2026);
   return `
     <!-- Hero Natal Premiado -->
-    <section class="page-hero">
-      <div class="container hero-grid">
-        <div>
+    ${renderEditorialHero({
+      slug: 'natal-premiado-experiencia-varejo-sazonal',
+      alt: 'Experiência de compra natalina em loja participante do Natal Premiado com entrega de comprovante fiscal e sacola de presentes',
+      bodyHtml: `
           <h1>${h1}</h1>
           <p class="lead">
             Nesta edição, 14 empresas aderiram à nossa campanha Natal Premiado. A oferta foi muito clara, simples e efetiva para seus clientes, a cada R$ 50,00 em compras concorrerem ao sorteio do <span class="badge-prize">Prêmio de R$ 1.000</span>! <br>O estímulo que faltava para aumentar as vendas e engajar seus clientes.
           </p>
-          <div class="cta-group">
+          <div class="cta-group cta-group--centered">
             <a href="/contato/?perfil=Lojista&amp;assunto=Campanha+Coletiva" class="btn btn--primary" data-track="natal_hero_comercial" data-track-label="Natal Hero: Quero testar sem compromisso">
               Quero testar sem compromisso <span aria-hidden="true">→</span>
             </a>
             <a href="${NATAL_PREMIADO_2026.portalUrl}?utm=institucional" target="_blank" rel="noopener noreferrer" class="btn btn--secondary" data-track="natal_hero_consumidor" data-track-label="Natal Hero: Acessar portal Natal Premiado">
               Quero ver o portal da campanha <span aria-hidden="true">↗</span>
             </a>
-          </div>
-          <div class="trust-strip" role="list" aria-label="Resumo das condições oficiais do Natal Premiado 2026">
+          </div>`,
+      belowCopyHtml: `
+          <div class="trust-strip trust-strip--centered" role="list" aria-label="Resumo das condições oficiais do Natal Premiado 2026">
             <div class="trust-pill" role="listitem">
               <strong class="badge-prize" style="font-size: 0.95rem; padding: 2px 10px;">Prêmio R$ 1.000</strong>
               <span>Cartão Pré-Pago sem saque ou transferência · ${NATAL_PREMIADO_2026.certificateNumber} · ${NATAL_PREMIADO_2026.participatingCompaniesCount} empresas</span>
@@ -1679,18 +1663,8 @@ export function getNatalPremiadoContent() {
                 <li>Cobrança: redução de inadimplência</li>
               </ul>
             </div>
-          </div>
-        </div>
-        <div>
-          ${renderResponsiveImage({
-            slug: 'natal-premiado-experiencia-varejo-sazonal',
-            alt: 'Experiência de compra natalina em loja participante do Natal Premiado com entrega de comprovante fiscal e sacola de presentes',
-            priority: true,
-            lightCard: false
-          })}
-        </div>
-      </div>
-    </section>
+          </div>`
+    })}
 
     <!-- Regras Oficiais, Status e Acesso para Consumidores e Empresas -->
     <section class="section surface-light">
@@ -1761,28 +1735,19 @@ export function getCasesContent() {
   const h1 = SITE_CONFIG.routes['/cases/'].h1;
   return `
     <!-- Hero Cases -->
-    <section class="page-hero">
-      <div class="container hero-grid">
-        <div>
+    ${renderEditorialHero({
+      slug: 'cases-sucesso-crescimento-comercial',
+      alt: 'Equipe executiva celebrando resultados comerciais auditados e crescimento de vendas no varejo',
+      bodyHtml: `
           <h1>${h1}</h1>
           <p class="lead">
             Conheça operações promocionais realizadas com foco em conformidade perante a SPA/MF e mensuração clara de funil: <strong>Urbano Alimentos</strong> (180 mil usuários únicos e 91 mil cadastros em 3 meses), <strong>Ultrafarma</strong> (163 mil acessos e 101 mil clientes cadastrados em 3 meses) e <strong>SIG Combibloc</strong>.
           </p>
-          <div class="cta-group">
+          <div class="cta-group cta-group--centered">
             <a href="/contato/?assunto=Campanha+Exclusiva" class="btn btn--primary">Planejar campanha para minha marca ou loja <span aria-hidden="true">→</span></a>
             <a href="/servicos/" class="btn btn--secondary">Conhecer Soluções PromoClicks</a>
-          </div>
-        </div>
-        <div>
-          ${renderResponsiveImage({
-            slug: 'cases-sucesso-crescimento-comercial',
-            alt: 'Equipe executiva celebrando resultados comerciais auditados e crescimento de vendas no varejo',
-            priority: true,
-            lightCard: false
-          })}
-        </div>
-      </div>
-    </section>
+          </div>`
+    })}
 
     <!-- Faixa de Marcas -->
     ${renderClientLogosTrustStrip({
@@ -1961,32 +1926,23 @@ export function getParticipeContent() {
   const h1 = SITE_CONFIG.routes['/participe/'].h1;
   return `
     <!-- Hero Participe -->
-    <section class="page-hero">
-      <div class="container hero-grid">
-        <div>
+    ${renderEditorialHero({
+      slug: 'participe-jornada-mobile-comprovante',
+      alt: 'Consumidor segurando smartphone ao lado de comprovante fiscal de compra e sacola de varejo para registro na campanha',
+      bodyHtml: `
           <h1>${h1}</h1>
           <p class="lead">
             Para consumidores que compraram em uma das 14 empresas participantes do <strong>Natal Premiado 2026</strong>, o cadastro de comprovantes está aberto até <strong>25/12/2026</strong>. Para empresas, nossa equipe planeja as próximas campanhas coletivas e exclusivas.
           </p>
-          <div class="cta-group">
+          <div class="cta-group cta-group--centered">
             <a href="#consumidor" class="btn btn--primary" data-track="participe_anchor_consumidor" data-track-label="Participe: Sou Consumidor">
               Jornada do Consumidor (B2C) <span aria-hidden="true">↓</span>
             </a>
             <a href="#lojista" class="btn btn--secondary" data-track="participe_anchor_lojista" data-track-label="Participe: Sou Empresa">
               Jornada da Empresa (B2B) <span aria-hidden="true">↓</span>
             </a>
-          </div>
-        </div>
-        <div>
-          ${renderResponsiveImage({
-            slug: 'participe-jornada-mobile-comprovante',
-            alt: 'Consumidor segurando smartphone ao lado de comprovante fiscal de compra e sacola de varejo para registro na campanha',
-            priority: true,
-            lightCard: false
-          })}
-        </div>
-      </div>
-    </section>
+          </div>`
+    })}
 
     <!-- Seletor Interativo Acessível (Tabs WAI-ARIA + Fallback completo) -->
     <section class="section surface-light">
@@ -2158,14 +2114,15 @@ export function getContatoContent() {
   const h1 = SITE_CONFIG.routes['/contato/'].h1;
   return `
     <!-- Hero Contato -->
-    <section class="page-hero" style="padding-bottom: 3rem;">
-      <div class="container">
+    ${renderEditorialHero({
+      slug: 'hero-contato',
+      alt: 'Recepção executiva de atendimento consultivo da PromoClicks em São Paulo',
+      bodyHtml: `
         <h1>${h1}</h1>
         <p class="lead">
           Preencha os dados abaixo de acordo com o seu perfil (Lojista, Marca/Rede, Parceiro ou Consumidor). Nossa estrutura organiza automaticamente seu resumo de atendimento para agilizar o retorno da equipe PromoClicks.
-        </p>
-      </div>
-    </section>
+        </p>`
+    })}
 
     <!-- Seção Principal de Contato e Formulário Inteligente -->
     <section class="section surface-light">
@@ -2335,14 +2292,15 @@ export function getContatoContent() {
 export function getPoliticaPrivacidadeContent() {
   const h1 = SITE_CONFIG.routes['/politica-de-privacidade/'].h1;
   return `
-    <section class="page-hero" style="padding-bottom: 2.5rem;">
-      <div class="container">
+    ${renderEditorialHero({
+      slug: 'hero-glossario',
+      alt: 'Biblioteca jurídica e de governança corporativa dedicada à conformidade LGPD',
+      bodyHtml: `
         <h1>${h1}</h1>
         <p class="lead">
           Estrutura institucional dedicada à transparência sobre o tratamento de dados pessoais no site da PromoClicks e nos ambientes de campanhas promocionais.
-        </p>
-      </div>
-    </section>
+        </p>`
+    })}
 
     <section class="section surface-light">
       <div class="container">
@@ -2393,14 +2351,15 @@ export function getPoliticaPrivacidadeContent() {
 export function getTermosUsoContent() {
   const h1 = SITE_CONFIG.routes['/termos-de-uso/'].h1;
   return `
-    <section class="page-hero" style="padding-bottom: 2.5rem;">
-      <div class="container">
+    ${renderEditorialHero({
+      slug: 'quem-somos-governanca-estrategia-dados',
+      alt: 'Ambiente institucional de governança e termos de utilização da plataforma PromoClicks',
+      bodyHtml: `
         <h1>${h1}</h1>
         <p class="lead">
           Regras de utilização, propriedade intelectual da marca PromoClicks e limites de responsabilidade sobre informações preliminares de campanhas.
-        </p>
-      </div>
-    </section>
+        </p>`
+    })}
 
     <section class="section surface-light">
       <div class="container">
@@ -2443,22 +2402,23 @@ export function getTermosUsoContent() {
 export function getRegulamentoContent() {
   const h1 = SITE_CONFIG.routes['/regulamento/'].h1;
   return `
-    <section class="page-hero" style="padding-bottom: 2.5rem;">
-      <div class="container">
+    ${renderEditorialHero({
+      slug: 'blog-regulamentacao-spa-compliance',
+      alt: 'Governança jurídica e documentação oficial de promoções regulamentadas perante a SPA/MF',
+      bodyHtml: `
         <h1>${h1}</h1>
         <p class="lead">
           Página de encaminhamento ao documento oficial do Natal Premiado 2026, autorizado perante a Secretaria de Prêmios e Apostas do Ministério da Fazenda (${NATAL_PREMIADO_2026.certificateFull}).
         </p>
-        <div class="cta-group">
+        <div class="cta-group cta-group--centered">
           <a href="${NATAL_PREMIADO_2026.regulationUrl}" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
             Abrir Regulamento Oficial no Portal <span aria-hidden="true">↗</span>
           </a>
           <a href="${NATAL_PREMIADO_2026.regulationPdfUrl}" target="_blank" rel="noopener noreferrer" class="btn btn--secondary">
             Acessar PDF Oficial do Regulamento <span aria-hidden="true">↗</span>
           </a>
-        </div>
-      </div>
-    </section>
+        </div>`
+    })}
 
     <section class="section surface-light">
       <div class="container">
@@ -2547,19 +2507,20 @@ export function getRegulamentoContent() {
 export function get404Content() {
   const h1 = SITE_CONFIG.routes['/404.html'].h1;
   return `
-    <section class="page-hero">
-      <div class="container">
+    ${renderEditorialHero({
+      slug: 'hero-psicologia-jogos',
+      alt: 'Arte arquitetônica abstrata em tons vermelhos e dourados da identidade visual PromoClicks',
+      bodyHtml: `
         <h1>${h1}</h1>
         <p class="lead">
           O link que você acessou pode ter sido movido ou digitado incorretamente. Utilize os atalhos abaixo para continuar navegando pelas páginas oficiais da PromoClicks.
         </p>
-        <div class="cta-group">
+        <div class="cta-group cta-group--centered">
           <a href="/" class="btn btn--primary">Voltar para a Página Inicial <span aria-hidden="true">→</span></a>
           <a href="/natal-premiado/" class="btn btn--secondary">Ver Natal Premiado 2026</a>
           <a href="/contato/" class="btn btn--outline" style="color: #fff; border-color: rgba(255,255,255,0.3);">Falar com a PromoClicks</a>
-        </div>
-      </div>
-    </section>
+        </div>`
+    })}
   `;
 }
 
@@ -2601,10 +2562,13 @@ export function getBlogHubContent() {
 
   return `
     <!-- Hero do Blog -->
-    <section class="blog-hero">
-      <div class="container">
+    ${renderEditorialHero({
+      slug: 'hero-varejo-inteligencia-promocional',
+      alt: 'Varejo brasileiro contemporâneo simbolizando guias e inteligência de promoções comerciais',
+      extraClasses: 'blog-hero',
+      bodyHtml: `
         <h1>${h1}</h1>
-        <p class="lead" style="max-width: 840px;">
+        <p class="lead">
           Artigos técnicos e análises aprofundadas sobre o mercado de promoções comerciais no Brasil: regulamentação SPA/MF, campanhas comunitárias e coletivas, psicologia dos jogos no varejo, adimplência premiada e aplicação por segmento.
         </p>
 
@@ -2615,9 +2579,8 @@ export function getBlogHubContent() {
           <button type="button" class="blog-filter-pill" data-blog-filter="estrategia" aria-pressed="false">Coletivas &amp; Comunitárias</button>
           <button type="button" class="blog-filter-pill" data-blog-filter="gamificacao" aria-pressed="false">Gamificação &amp; Psicologia</button>
           <button type="button" class="blog-filter-pill" data-blog-filter="varejo" aria-pressed="false">Adimplência &amp; Varejo</button>
-        </div>
-      </div>
-    </section>
+        </div>`
+    })}
 
     <!-- Grid de Artigos -->
     <section class="section surface-light">
@@ -2978,8 +2941,12 @@ export function getBlogPostContent(slug) {
   return `
     <!-- Hero do Artigo -->
     <article class="blog-article">
-      <header class="blog-article-hero">
-        <div class="container blog-article-hero__header">
+      ${renderEditorialHero({
+        slug: post.coverImage.slug,
+        alt: post.coverImage.alt,
+        tag: 'header',
+        extraClasses: 'blog-article-hero',
+        bodyHtml: `
           <h1>${post.h1}</h1>
           <p class="lead">${post.lead}</p>
 
@@ -2996,17 +2963,8 @@ export function getBlogPostContent(slug) {
               <span>Leitura e atualização: </span>
               <strong>${post.readingTime} · ${post.updatedAt.split('-').reverse().join('/')}</strong>
             </div>
-          </div>
-
-          <!-- Capa Editorial de Alta Resolução -->
-          <div class="blog-article__cover">
-            <picture>
-              <source type="image/webp" srcset="/assets/images/editorial/${post.coverImage.slug}-480w.webp 480w, /assets/images/editorial/${post.coverImage.slug}-800w.webp 800w, /assets/images/editorial/${post.coverImage.slug}-1200w.webp 1200w" sizes="(max-width: 920px) 100vw, 920px">
-              <img src="/assets/images/editorial/${post.coverImage.slug}.jpg" alt="${post.coverImage.alt}" width="1376" height="768" loading="eager" fetchpriority="high" class="blog-article__cover-img">
-            </picture>
-          </div>
-        </div>
-      </header>
+          </div>`
+      })}
 
       <!-- Conteúdo do Artigo com Menu Sticky e Banner Lateral -->
       <section class="section surface-light">
@@ -3088,8 +3046,11 @@ export function getGlossarioContent() {
   `).join('');
 
   return `
-    <section class="glossary-hero">
-      <div class="container">
+    ${renderEditorialHero({
+      slug: 'hero-glossario',
+      alt: 'Biblioteca de referência executiva sobre regulamentação SPA/MF e promoções comerciais',
+      extraClasses: 'glossary-hero',
+      bodyHtml: `
         <h1>${h1}</h1>
         <p class="lead">
           Definições diretas e fundamentadas para as dúvidas mais pesquisadas sobre Secretaria de Prêmios e Apostas (SPA/MF), Lei nº 5.768/71, SCPC, campanhas coletivas, comunitárias, gamificação ética no PDV e adimplência premiada.
@@ -3101,9 +3062,8 @@ export function getGlossarioContent() {
         <div class="glossary-alpha-nav" role="group" aria-label="Filtrar termos por letra inicial">
           <button type="button" class="glossary-alpha-link is-active" data-glossary-alpha="ALL" aria-pressed="true">Todos (${GLOSSARY_TERMS.length})</button>
           ${letters.map((l) => `<button type="button" class="glossary-alpha-link" data-glossary-alpha="${l}" aria-pressed="false">${l}</button>`).join('')}
-        </div>
-      </div>
-    </section>
+        </div>`
+    })}
 
     <section class="section surface-light">
       <div class="container">
@@ -3161,8 +3121,10 @@ export function getAuthorRobertoOkadaContent() {
 
   return `
     <!-- Hero do Autor / Perfil Executivo -->
-    <section class="page-hero">
-      <div class="container author-hero-grid">
+    ${renderEditorialHero({
+      slug: 'hero-contato',
+      alt: 'Ambiente executivo corporativo da PromoClicks em São Paulo',
+      bodyHtml: `
         <div class="author-avatar-wrap">
           <picture>
             <source srcset="${ceo.photoWebp}" type="image/webp">
@@ -3176,28 +3138,24 @@ export function getAuthorRobertoOkadaContent() {
               class="author-avatar-img">
           </picture>
         </div>
-
-        <div>
-          <h1>${h1}</h1>
-          <p class="author-hero-role">${ceo.jobTitle} da ${BRAND_HTML} · BIG DATA HELIX TECNOLOGIA LTDA</p>
-          <p class="lead">
-            ${ceo.shortBio}
-          </p>
-          <div class="author-meta-pills" role="list" aria-label="Credenciais corporativas de ${ceo.name}">
-            <span class="author-meta-pill" role="listitem">${ceo.location}</span>
-            <span class="author-meta-pill" role="listitem">Fundador desde ${ceo.foundedYear}</span>
-            <span class="author-meta-pill" role="listitem">CNPJ 26.702.873/0001-30</span>
-          </div>
-          <div class="cta-group">
-            <a href="${ceo.linkedinUrl}" target="_blank" rel="noopener noreferrer" class="btn btn--primary" data-track="author_linkedin_click">
-              Conectar no LinkedIn <span aria-hidden="true">↗</span>
-            </a>
-            <a href="/quem-somos/" class="btn btn--secondary">Sobre a PromoClicks</a>
-            <a href="/contato/?assunto=Quero+falar+com+a+diretoria+PromoClicks" class="btn btn--secondary">Contato comercial</a>
-          </div>
+        <h1>${h1}</h1>
+        <p class="author-hero-role">${ceo.jobTitle} da ${BRAND_HTML} · BIG DATA HELIX TECNOLOGIA LTDA</p>
+        <p class="lead">
+          ${ceo.shortBio}
+        </p>
+        <div class="author-meta-pills" role="list" aria-label="Credenciais corporativas de ${ceo.name}">
+          <span class="author-meta-pill" role="listitem">${ceo.location}</span>
+          <span class="author-meta-pill" role="listitem">Fundador desde ${ceo.foundedYear}</span>
+          <span class="author-meta-pill" role="listitem">CNPJ 26.702.873/0001-30</span>
         </div>
-      </div>
-    </section>
+        <div class="cta-group cta-group--centered">
+          <a href="${ceo.linkedinUrl}" target="_blank" rel="noopener noreferrer" class="btn btn--primary" data-track="author_linkedin_click">
+            Conectar no LinkedIn <span aria-hidden="true">↗</span>
+          </a>
+          <a href="/quem-somos/" class="btn btn--secondary">Sobre a PromoClicks</a>
+          <a href="/contato/?assunto=Quero+falar+com+a+diretoria+PromoClicks" class="btn btn--secondary">Contato comercial</a>
+        </div>`
+    })}
 
     <!-- Áreas de Especialidade e Atuação Executiva -->
     <section class="section surface-light">
@@ -3288,9 +3246,10 @@ export function getCasePageContent(slug) {
   const hasBanners = banners.length > 0;
 
   return `
-    <section class="page-hero">
-      <div class="container hero-grid">
-        <div>
+    ${renderEditorialHero({
+      slug: item.heroImageSlug,
+      alt: item.heroImageAlt,
+      bodyHtml: `
           <div class="case-hero-brand-pill">
             <picture>
               <source srcset="${item.logoImage}" type="image/webp">
@@ -3306,21 +3265,11 @@ export function getCasePageContent(slug) {
           </div>
           <h1>${item.h1}</h1>
           <p class="lead">${item.lead}</p>
-          <div class="cta-group">
+          <div class="cta-group cta-group--centered">
             <a href="/contato/?perfil=Marca+ou+Rede&amp;assunto=Campanha+Exclusiva" class="btn btn--primary">Solicitar proposta para minha marca <span aria-hidden="true">→</span></a>
             <a href="${item.servicePath}" class="btn btn--secondary">Conhecer ${item.serviceName}</a>
-          </div>
-        </div>
-        <div>
-          ${renderResponsiveImage({
-            slug: item.heroImageSlug,
-            alt: item.heroImageAlt,
-            priority: true,
-            lightCard: false
-          })}
-        </div>
-      </div>
-    </section>
+          </div>`
+    })}
 
     <section class="section surface-warm">
       <div class="container">
@@ -3498,18 +3447,20 @@ export function getCalculadoraRoiContent() {
 
   return `
     <!-- Hero Calculadora de ROI -->
-    <section class="page-hero" style="padding-bottom: 3rem;">
-      <div class="container">
+    ${renderEditorialHero({
+      slug: 'hero-calculadora-roi',
+      alt: 'Mesa executiva de planejamento estratégico e retorno financeiro para campanhas de varejo',
+      bodyHtml: `
         <h1>${h1}</h1>
         <p class="lead">
           Escolha o seu segmento ou informe o faturamento mensal, ticket médio e margem do seu negócio para simular o impacto estimado de vendas, margem extra, ROI e incremento de ticket médio.
-        </p>
-        <div class="notice-banner notice-banner--dark" role="note" style="margin-top: 1.5rem;">
+        </p>`,
+      belowCopyHtml: `
+        <div class="notice-banner notice-banner--dark" role="note">
           <strong>Transparência Metodológica:</strong>
           Os valores iniciais correspondem a cenários ilustrativos por segmento com premissas editáveis (aumento de vendas padrão de ${ROI_DEFAULTS.salesLiftPct}%, margem de ${ROI_DEFAULTS.contributionMarginPct}%, valor simulado de ${fmtCurrency.format(ROI_DEFAULTS.planCost)}, ativações de ${ROI_DEFAULTS.ticketActivationPct}% e incremento no ticket de ${ROI_DEFAULTS.ticketLiftPct}%). O resultado é uma estimativa matemática que não garante faturamento futuro nem substitui proposta comercial formal.
-        </div>
-      </div>
-    </section>
+        </div>`
+    })}
 
     ${renderRoiSimulatorSection({ isHome: false })}
 
@@ -3602,30 +3553,21 @@ export function getNaMidiaContent() {
 
   return `
     <!-- Hero Institucional: PromoClicks na Mídia -->
-    <section class="page-hero">
-      <div class="container hero-grid">
-        <div>
+    ${renderEditorialHero({
+      slug: 'hero-na-midia',
+      alt: 'Redação e estúdio editorial de imprensa cobrindo iniciativas de marketing promocional da PromoClicks',
+      bodyHtml: `
           <h1>${h1}</h1>
           <p class="lead">
             Acompanhe matérias, entrevistas e colunas publicadas na imprensa regional e nacional sobre como a ${BRAND_HTML} democratiza campanhas promocionais regulamentadas pela SPA/MF para pequenas e médias empresas brasileiras.
           </p>
-          <div class="cta-group">
+          <div class="cta-group cta-group--centered">
             <a href="${pressWaUrl}" target="_blank" rel="noopener noreferrer" class="btn btn--primary" data-track="press_hero_whatsapp">
               Falar no WhatsApp <span aria-hidden="true">↗</span>
             </a>
             <a href="/quem-somos/" class="btn btn--secondary">Conhecer a PromoClicks</a>
-          </div>
-        </div>
-        <div>
-          ${renderResponsiveImage({
-            slug: 'quem-somos-governanca-estrategia-dados',
-            alt: 'Executivo e equipe da PromoClicks analisando resultados de campanhas promocionais e cobertura de imprensa',
-            priority: true,
-            lightCard: false
-          })}
-        </div>
-      </div>
-    </section>
+          </div>`
+    })}
 
     <!-- Reportagens Publicadas -->
     <section class="section surface-light">

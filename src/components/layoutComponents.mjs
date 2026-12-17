@@ -3,7 +3,7 @@
  * Header global, Breadcrumbs, Imagens Responsivas (WebP + srcset), Planos e Footer Global
  */
 
-import { SITE_CONFIG, getCommercialWhatsappUrl } from '../config/siteConfig.mjs';
+import { SITE_CONFIG, getCommercialWhatsappUrl, getUniqueOgImageForRoute } from '../config/siteConfig.mjs';
 import { NATAL_PREMIADO_2026 } from '../config/campaignConfig.mjs';
 import { CLIENT_LOGOS, CLIENT_CASE_FILTERS, BLOG_POSTS } from '../config/blogConfig.mjs';
 import { CASES_CATALOG } from '../config/casesConfig.mjs';
@@ -24,13 +24,21 @@ const ROUTE_LCP_IMAGES = {
   '/servicos/campanhas-coletivas/': 'servicos-coletivas-comercio-local',
   '/servicos/campanhas-exclusivas/': 'servicos-exclusivas-flagship-store',
   '/servicos/inteligencia-de-dados/': 'servicos-dados-analytics-varejo',
+  '/calculadora-roi/': 'hero-calculadora-roi',
   '/natal-premiado/': 'natal-premiado-experiencia-varejo-sazonal',
   '/cases/': 'cases-sucesso-crescimento-comercial',
   ...CASE_LCP_MAP,
-  '/na-midia/': 'quem-somos-governanca-estrategia-dados',
-  '/blog/': 'blog-regulamentacao-spa-compliance',
+  '/na-midia/': 'hero-na-midia',
+  '/blog/': 'hero-varejo-inteligencia-promocional',
+  '/blog/autor/roberto-okada/': 'hero-contato',
+  '/glossario/': 'hero-glossario',
   ...BLOG_LCP_MAP,
-  '/participe/': 'participe-jornada-mobile-comprovante'
+  '/participe/': 'participe-jornada-mobile-comprovante',
+  '/contato/': 'hero-contato',
+  '/politica-de-privacidade/': 'hero-glossario',
+  '/termos-de-uso/': 'quem-somos-governanca-estrategia-dados',
+  '/regulamento/': 'blog-regulamentacao-spa-compliance',
+  '/404.html': 'hero-psicologia-jogos'
 };
 
 export function renderHead(routeKey, customRoute = null) {
@@ -39,10 +47,10 @@ export function renderHead(routeKey, customRoute = null) {
 
   const canonicalUrl = `${SITE_CONFIG.baseUrl}${route.path}`;
   const blogPost = BLOG_POSTS.find((p) => p.path === routeKey);
-  const ogImageRelative = route.ogImage || SITE_CONFIG.defaultOgImage;
+  const ogImageRelative = getUniqueOgImageForRoute(route.path);
   const ogImageUrl = `${SITE_CONFIG.baseUrl}${ogImageRelative}`;
-  const ogImageType = ogImageRelative.endsWith('.webp') ? 'image/webp' : 'image/jpeg';
-  const ogImageAlt = route.ogImageAlt || 'PromoClicks — Promoções Comerciais Regulamentadas e Aceleração de Vendas';
+  const ogImageType = 'image/jpeg';
+  const ogImageAlt = route.ogImageAlt || `${route.h1 || route.title} — PromoClicks`;
   const jsonLdScript = generateJsonLdForRoute(routeKey, route);
   const articleMetaTags = blogPost
     ? `\n  <meta property="article:published_time" content="${blogPost.publishedAt}T09:00:00-03:00">
@@ -54,7 +62,7 @@ ${blogPost.keywords.slice(0, 5).map((kw) => `  <meta property="article:tag" cont
 
   const lcpSlug = ROUTE_LCP_IMAGES[route.path];
   const lcpPreload = lcpSlug
-    ? `\n  <!-- Preload da Imagem LCP (PageSpeed Insights Mobile & Desktop) -->\n  <link rel="preload" as="image" href="/assets/images/editorial/${lcpSlug}-480w.webp" imagesrcset="/assets/images/editorial/${lcpSlug}-480w.webp 480w, /assets/images/editorial/${lcpSlug}-800w.webp 800w, /assets/images/editorial/${lcpSlug}-1200w.webp 1200w" imagesizes="(max-width: 920px) 100vw, 50vw" fetchpriority="high">`
+    ? `\n  <!-- Preload da Imagem LCP (PageSpeed Insights Mobile & Desktop) -->\n  <link rel="preload" as="image" href="/assets/images/editorial/${lcpSlug}-480w.webp" imagesrcset="/assets/images/editorial/${lcpSlug}-480w.webp 480w, /assets/images/editorial/${lcpSlug}-800w.webp 800w, /assets/images/editorial/${lcpSlug}-1200w.webp 1200w" imagesizes="100vw" fetchpriority="high">`
     : '';
 
   return `<head>
@@ -128,7 +136,7 @@ ${blogPost.keywords.slice(0, 5).map((kw) => `  <meta property="article:tag" cont
 
   <link rel="preload" as="image" href="/assets/images/brand/promoclicks-logo-horizontal-light.webp" type="image/webp" fetchpriority="high">${lcpPreload}
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=5.0">
+  <link rel="stylesheet" href="/assets/css/main.css?v=5.1">
   <!-- Descoberta de Agentes de IA e Catálogos de Recursos (RFC 8288, RFC 9727, ARD & llmstxt.org) -->
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Documentation">
   <link rel="api-catalog" href="/.well-known/api-catalog" type="application/linkset+json">

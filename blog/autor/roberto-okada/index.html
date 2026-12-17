@@ -44,8 +44,8 @@
   <meta property="og:title" content="Roberto Okada — Fundador, CEO e Autor | PromoClicks">
   <meta property="og:description" content="Conheça Roberto Okada, fundador e CEO da PromoClicks (Big Data Helix Tecnologia). Especialista em promoções comerciais legalizadas SPA/MF, Big Data e varejo.">
   <meta property="og:url" content="https://promoclicks.com.br/blog/autor/roberto-okada/">
-  <meta property="og:image" content="https://promoclicks.com.br/assets/images/team/roberto-okada.jpg">
-  <meta property="og:image:secure_url" content="https://promoclicks.com.br/assets/images/team/roberto-okada.jpg">
+  <meta property="og:image" content="https://promoclicks.com.br/assets/images/og/og-blog--autor--roberto-okada.jpg">
+  <meta property="og:image:secure_url" content="https://promoclicks.com.br/assets/images/og/og-blog--autor--roberto-okada.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -55,7 +55,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Roberto Okada — Fundador, CEO e Autor | PromoClicks">
   <meta name="twitter:description" content="Conheça Roberto Okada, fundador e CEO da PromoClicks (Big Data Helix Tecnologia). Especialista em promoções comerciais legalizadas SPA/MF, Big Data e varejo.">
-  <meta name="twitter:image" content="https://promoclicks.com.br/assets/images/team/roberto-okada.jpg">
+  <meta name="twitter:image" content="https://promoclicks.com.br/assets/images/og/og-blog--autor--roberto-okada.jpg">
   <meta name="twitter:image:alt" content="Roberto Okada — Fundador e CEO da PromoClicks">
 
   <!-- Tipografia Oficial do Manual: Alegreya Sans + Poppins (Otimizada para PageSpeed com carregamento assíncrono não-bloqueante) -->
@@ -70,8 +70,10 @@
   </noscript>
 
   <link rel="preload" as="image" href="/assets/images/brand/promoclicks-logo-horizontal-light.webp" type="image/webp" fetchpriority="high">
+  <!-- Preload da Imagem LCP (PageSpeed Insights Mobile & Desktop) -->
+  <link rel="preload" as="image" href="/assets/images/editorial/hero-contato-480w.webp" imagesrcset="/assets/images/editorial/hero-contato-480w.webp 480w, /assets/images/editorial/hero-contato-800w.webp 800w, /assets/images/editorial/hero-contato-1200w.webp 1200w" imagesizes="100vw" fetchpriority="high">
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=5.0">
+  <link rel="stylesheet" href="/assets/css/main.css?v=5.1">
   <!-- Descoberta de Agentes de IA e Catálogos de Recursos (RFC 8288, RFC 9727, ARD & llmstxt.org) -->
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Documentation">
   <link rel="api-catalog" href="/.well-known/api-catalog" type="application/linkset+json">
@@ -237,8 +239,18 @@
   <main id="conteudo-principal">
     
     <!-- Hero do Autor / Perfil Executivo -->
-    <section class="page-hero">
-      <div class="container author-hero-grid">
+    
+    <section class="page-hero page-hero--centered">
+      <div class="hero-bg-media" aria-hidden="true">
+        <picture>
+          <source type="image/webp" srcset="/assets/images/editorial/hero-contato-480w.webp 480w, /assets/images/editorial/hero-contato-800w.webp 800w, /assets/images/editorial/hero-contato-1200w.webp 1200w" sizes="100vw">
+          <img src="/assets/images/editorial/hero-contato.jpg" alt="Ambiente executivo corporativo da PromoClicks em São Paulo" width="1200" height="675" loading="eager" fetchpriority="high" class="hero-bg-media__img">
+        </picture>
+        <div class="hero-bg-scrim"></div>
+      </div>
+      <div class="container hero-centered-stack">
+        <div class="hero-centered-copy">
+          
         <div class="author-avatar-wrap">
           <picture>
             <source srcset="/assets/images/team/roberto-okada.webp" type="image/webp">
@@ -252,25 +264,23 @@
               class="author-avatar-img">
           </picture>
         </div>
-
-        <div>
-          <h1>Roberto Okada</h1>
-          <p class="author-hero-role">Fundador e CEO da <span class="brand-name"><span class="brand-promo">Promo</span><span class="brand-clicks">Clicks</span></span> · BIG DATA HELIX TECNOLOGIA LTDA</p>
-          <p class="lead">
-            Fundador e CEO da PromoClicks e da Big Data Helix Tecnologia Ltda. (fundada em 2016 em São Paulo). Especialista em tecnologia aplicada a promoções comerciais legalizadas (SPA/MF), arquitetura de dados (Big Data) e soluções para aceleração de vendas no varejo e na indústria.
-          </p>
-          <div class="author-meta-pills" role="list" aria-label="Credenciais corporativas de Roberto Okada">
-            <span class="author-meta-pill" role="listitem">São Paulo, SP — Brasil</span>
-            <span class="author-meta-pill" role="listitem">Fundador desde 2016</span>
-            <span class="author-meta-pill" role="listitem">CNPJ 26.702.873/0001-30</span>
-          </div>
-          <div class="cta-group">
-            <a href="https://www.linkedin.com/in/robertookada" target="_blank" rel="noopener noreferrer" class="btn btn--primary" data-track="author_linkedin_click">
-              Conectar no LinkedIn <span aria-hidden="true">↗</span>
-            </a>
-            <a href="/quem-somos/" class="btn btn--secondary">Sobre a PromoClicks</a>
-            <a href="/contato/?assunto=Quero+falar+com+a+diretoria+PromoClicks" class="btn btn--secondary">Contato comercial</a>
-          </div>
+        <h1>Roberto Okada</h1>
+        <p class="author-hero-role">Fundador e CEO da <span class="brand-name"><span class="brand-promo">Promo</span><span class="brand-clicks">Clicks</span></span> · BIG DATA HELIX TECNOLOGIA LTDA</p>
+        <p class="lead">
+          Fundador e CEO da PromoClicks e da Big Data Helix Tecnologia Ltda. (fundada em 2016 em São Paulo). Especialista em tecnologia aplicada a promoções comerciais legalizadas (SPA/MF), arquitetura de dados (Big Data) e soluções para aceleração de vendas no varejo e na indústria.
+        </p>
+        <div class="author-meta-pills" role="list" aria-label="Credenciais corporativas de Roberto Okada">
+          <span class="author-meta-pill" role="listitem">São Paulo, SP — Brasil</span>
+          <span class="author-meta-pill" role="listitem">Fundador desde 2016</span>
+          <span class="author-meta-pill" role="listitem">CNPJ 26.702.873/0001-30</span>
+        </div>
+        <div class="cta-group cta-group--centered">
+          <a href="https://www.linkedin.com/in/robertookada" target="_blank" rel="noopener noreferrer" class="btn btn--primary" data-track="author_linkedin_click">
+            Conectar no LinkedIn <span aria-hidden="true">↗</span>
+          </a>
+          <a href="/quem-somos/" class="btn btn--secondary">Sobre a PromoClicks</a>
+          <a href="/contato/?assunto=Quero+falar+com+a+diretoria+PromoClicks" class="btn btn--secondary">Contato comercial</a>
+        </div>
         </div>
       </div>
     </section>

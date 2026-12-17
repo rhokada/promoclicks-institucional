@@ -44,8 +44,8 @@
   <meta property="og:title" content="Natal Premiado 2026 – Participação e Regulamento – PromoClicks">
   <meta property="og:description" content="Natal Premiado 2026 (Certificado SPA/MF nº 04.054723/2026): 14 empresas aderentes, compras elegíveis até 25/12/2026 e acesso direto ao portal oficial.">
   <meta property="og:url" content="https://promoclicks.com.br/natal-premiado/">
-  <meta property="og:image" content="https://promoclicks.com.br/assets/images/brand/og-natal-premiado.jpg">
-  <meta property="og:image:secure_url" content="https://promoclicks.com.br/assets/images/brand/og-natal-premiado.jpg">
+  <meta property="og:image" content="https://promoclicks.com.br/assets/images/og/og-natal-premiado.jpg">
+  <meta property="og:image:secure_url" content="https://promoclicks.com.br/assets/images/og/og-natal-premiado.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -55,7 +55,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Natal Premiado 2026 – Participação e Regulamento – PromoClicks">
   <meta name="twitter:description" content="Natal Premiado 2026 (Certificado SPA/MF nº 04.054723/2026): 14 empresas aderentes, compras elegíveis até 25/12/2026 e acesso direto ao portal oficial.">
-  <meta name="twitter:image" content="https://promoclicks.com.br/assets/images/brand/og-natal-premiado.jpg">
+  <meta name="twitter:image" content="https://promoclicks.com.br/assets/images/og/og-natal-premiado.jpg">
   <meta name="twitter:image:alt" content="Natal Premiado 2026 — Campanha Coletiva com Certificado SPA/MF nº 04.054723/2026 | PromoClicks">
 
   <!-- Tipografia Oficial do Manual: Alegreya Sans + Poppins (Otimizada para PageSpeed com carregamento assíncrono não-bloqueante) -->
@@ -71,9 +71,9 @@
 
   <link rel="preload" as="image" href="/assets/images/brand/promoclicks-logo-horizontal-light.webp" type="image/webp" fetchpriority="high">
   <!-- Preload da Imagem LCP (PageSpeed Insights Mobile & Desktop) -->
-  <link rel="preload" as="image" href="/assets/images/editorial/natal-premiado-experiencia-varejo-sazonal-480w.webp" imagesrcset="/assets/images/editorial/natal-premiado-experiencia-varejo-sazonal-480w.webp 480w, /assets/images/editorial/natal-premiado-experiencia-varejo-sazonal-800w.webp 800w, /assets/images/editorial/natal-premiado-experiencia-varejo-sazonal-1200w.webp 1200w" imagesizes="(max-width: 920px) 100vw, 50vw" fetchpriority="high">
+  <link rel="preload" as="image" href="/assets/images/editorial/natal-premiado-experiencia-varejo-sazonal-480w.webp" imagesrcset="/assets/images/editorial/natal-premiado-experiencia-varejo-sazonal-480w.webp 480w, /assets/images/editorial/natal-premiado-experiencia-varejo-sazonal-800w.webp 800w, /assets/images/editorial/natal-premiado-experiencia-varejo-sazonal-1200w.webp 1200w" imagesizes="100vw" fetchpriority="high">
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=5.0">
+  <link rel="stylesheet" href="/assets/css/main.css?v=5.1">
   <!-- Descoberta de Agentes de IA e Catálogos de Recursos (RFC 8288, RFC 9727, ARD & llmstxt.org) -->
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Documentation">
   <link rel="api-catalog" href="/.well-known/api-catalog" type="application/linkset+json">
@@ -239,14 +239,23 @@
   <main id="conteudo-principal">
     
     <!-- Hero Natal Premiado -->
-    <section class="page-hero">
-      <div class="container hero-grid">
-        <div>
+    
+    <section class="page-hero page-hero--centered">
+      <div class="hero-bg-media" aria-hidden="true">
+        <picture>
+          <source type="image/webp" srcset="/assets/images/editorial/natal-premiado-experiencia-varejo-sazonal-480w.webp 480w, /assets/images/editorial/natal-premiado-experiencia-varejo-sazonal-800w.webp 800w, /assets/images/editorial/natal-premiado-experiencia-varejo-sazonal-1200w.webp 1200w" sizes="100vw">
+          <img src="/assets/images/editorial/natal-premiado-experiencia-varejo-sazonal.jpg" alt="Experiência de compra natalina em loja participante do Natal Premiado com entrega de comprovante fiscal e sacola de presentes" width="1200" height="675" loading="eager" fetchpriority="high" class="hero-bg-media__img">
+        </picture>
+        <div class="hero-bg-scrim"></div>
+      </div>
+      <div class="container hero-centered-stack">
+        <div class="hero-centered-copy">
+          
           <h1>Natal Premiado: mais um motivo para seus clientes comprarem na sua loja.</h1>
           <p class="lead">
             Nesta edição, 14 empresas aderiram à nossa campanha Natal Premiado. A oferta foi muito clara, simples e efetiva para seus clientes, a cada R$ 50,00 em compras concorrerem ao sorteio do <span class="badge-prize">Prêmio de R$ 1.000</span>! <br>O estímulo que faltava para aumentar as vendas e engajar seus clientes.
           </p>
-          <div class="cta-group">
+          <div class="cta-group cta-group--centered">
             <a href="/contato/?perfil=Lojista&amp;assunto=Campanha+Coletiva" class="btn btn--primary" data-track="natal_hero_comercial" data-track-label="Natal Hero: Quero testar sem compromisso">
               Quero testar sem compromisso <span aria-hidden="true">→</span>
             </a>
@@ -254,7 +263,9 @@
               Quero ver o portal da campanha <span aria-hidden="true">↗</span>
             </a>
           </div>
-          <div class="trust-strip" role="list" aria-label="Resumo das condições oficiais do Natal Premiado 2026">
+        </div>
+        
+          <div class="trust-strip trust-strip--centered" role="list" aria-label="Resumo das condições oficiais do Natal Premiado 2026">
             <div class="trust-pill" role="listitem">
               <strong class="badge-prize" style="font-size: 0.95rem; padding: 2px 10px;">Prêmio R$ 1.000</strong>
               <span>Cartão Pré-Pago sem saque ou transferência · 04.054723/2026 · 14 empresas</span>
@@ -280,23 +291,6 @@
               </ul>
             </div>
           </div>
-        </div>
-        <div>
-          <figure class="media-card">
-    <picture>
-      <source
-        type="image/webp"
-        srcset="/assets/images/editorial/natal-premiado-experiencia-varejo-sazonal-480w.webp 480w, /assets/images/editorial/natal-premiado-experiencia-varejo-sazonal-800w.webp 800w, /assets/images/editorial/natal-premiado-experiencia-varejo-sazonal-1200w.webp 1200w"
-        sizes="(max-width: 920px) 100vw, 50vw">
-      <img
-        src="/assets/images/editorial/natal-premiado-experiencia-varejo-sazonal.jpg"
-        alt="Experiência de compra natalina em loja participante do Natal Premiado com entrega de comprovante fiscal e sacola de presentes"
-        width="1200"
-        height="670"
-        loading="eager" fetchpriority="high">
-    </picture>
-  </figure>
-        </div>
       </div>
     </section>
 
