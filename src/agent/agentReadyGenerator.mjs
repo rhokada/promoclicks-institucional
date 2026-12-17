@@ -21,6 +21,7 @@ import { CASES_CATALOG } from '../config/casesConfig.mjs';
 import { BLOG_POSTS } from '../config/blogConfig.mjs';
 import { GLOSSARY_TERMS } from '../config/glossaryConfig.mjs';
 import { PRESS_ARTICLES } from '../config/pressConfig.mjs';
+import { PAGE_FAQS } from '../config/faqConfig.mjs';
 
 export function generateAgentReadyArtifacts() {
   const baseUrl = SITE_CONFIG.baseUrl;
@@ -519,6 +520,14 @@ Leitura e auditoria de cupons fiscais e comprovantes, separando alcance (acessos
 - Auth.md: ${baseUrl}/auth.md
 `;
 
+  const formatFaqMd = (routeKey) => {
+    const faq = PAGE_FAQS[routeKey];
+    if (!faq || !faq.items?.length) return '';
+    return `\n## Perguntas Frequentes (FAQ)\n${faq.items
+      .map((item) => `### ${item.question}\n${item.answer}\n`)
+      .join('\n')}`;
+  };
+
   // =========================================================================
   // 15. Geração de Markdown para cada rota do site (Content Negotiation)
   // =========================================================================
@@ -544,7 +553,7 @@ Sua empresa pode compartilhar custos em uma campanha coletiva ou criar uma açã
 ## Contato Oficial
 - Comercial (B2B): ${channels.commercialEmail} | WhatsApp: ${channels.whatsappCommercialDisplay} (${baseUrl}/contato/)
 - Consumidor (Natal Premiado 2026): ${campaign.consumerSupportEmail} (${campaign.consumerSupportUrl})
-`;
+${formatFaqMd('/')}`;
 
   // Rota PromoClicks na Mídia (/na-midia/)
   routeMarkdownMap['na-midia/index.md'] = `# PromoClicks na Mídia | Reportagens e Imprensa
@@ -604,7 +613,7 @@ Projetos sob medida para redes, marcas e indústrias com mecânicas próprias e 
 ## 3. Inteligência de Dados Aplicada
 Validação de comprovantes fiscais e leitura estruturada de funil sem confundir alcance com compras válidas.
 - Link: ${baseUrl}/servicos/inteligencia-de-dados/
-`;
+${formatFaqMd('/servicos/')}`;
 
   // Rota Calculadora de ROI (/calculadora-roi/)
   routeMarkdownMap['calculadora-roi/index.md'] = `# Calculadora de ROI para Campanhas Promocionais | PromoClicks
@@ -627,7 +636,7 @@ Validação de comprovantes fiscais e leitura estruturada de funil sem confundir
 - **Conformidade SPA/MF**: A PromoClicks coordena toda a documentação regulatória.
 - **QR Code e URL Dedicada**: Página exclusiva vinculada ao estabelecimento.
 - **Case em Andamento**: [Natal Premiado 2026](${baseUrl}/natal-premiado/) (${campaign.certificateFull}).
-`;
+${formatFaqMd('/servicos/campanhas-coletivas/')}`;
 
   // Rota Campanhas Exclusivas (/servicos/campanhas-exclusivas/)
   routeMarkdownMap['servicos/campanhas-exclusivas/index.md'] = `# Campanhas Promocionais Exclusivas | PromoClicks
@@ -639,7 +648,7 @@ Validação de comprovantes fiscais e leitura estruturada de funil sem confundir
 - Hotsite mobile-first com a identidade da marca e validação antifraude de cupons fiscais.
 - Apuração vinculada à Loteria Federal e relatórios gerenciais.
 - Referências operacionais: Urbano Alimentos e Ultrafarma (${baseUrl}/cases/).
-`;
+${formatFaqMd('/servicos/campanhas-exclusivas/')}`;
 
   // Rota Inteligência de Dados (/servicos/inteligencia-de-dados/)
   routeMarkdownMap['servicos/inteligencia-de-dados/index.md'] = `# Inteligência de Dados e Validação de Cupons Fiscais | PromoClicks
@@ -651,7 +660,7 @@ Validação de comprovantes fiscais e leitura estruturada de funil sem confundir
 - Prevenção à duplicidade e checagem antifraude.
 - Tratamento de dados em conformidade com a LGPD (Lei nº 13.709/2018).
 - Indicadores de participação para recompra e retenção.
-`;
+${formatFaqMd('/servicos/inteligencia-de-dados/')}`;
 
   // Rota Quem Somos (/quem-somos/)
   routeMarkdownMap['quem-somos/index.md'] = `# Quem Somos — PromoClicks

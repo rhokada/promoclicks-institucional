@@ -5,6 +5,7 @@
 
 import { SITE_CONFIG, getCommercialWhatsappUrl } from '../config/siteConfig.mjs';
 import { PRESS_ARTICLES } from '../config/pressConfig.mjs';
+import { PAGE_FAQS } from '../config/faqConfig.mjs';
 import { NATAL_PREMIADO_2026, getCampaignPhase } from '../config/campaignConfig.mjs';
 import { ROI_DEFAULTS, ROI_SEGMENTS, calculateRoiScenario } from '../config/roiCalculatorConfig.mjs';
 import { BLOG_CATEGORIES, BLOG_POSTS, CLIENT_LOGOS, getBlogPostBySlug } from '../config/blogConfig.mjs';
@@ -54,6 +55,60 @@ function renderBenefitIcon(name, { dark = false } = {}) {
   };
   const cls = dark ? 'benefit-icon-badge benefit-icon-badge--dark' : 'benefit-icon-badge';
   return `<span class="${cls}" aria-hidden="true">${icons[name] || icons.shield}</span>`;
+}
+
+function renderPageFaqSection(routeKey, { surface = 'surface-light' } = {}) {
+  const faq = PAGE_FAQS[routeKey];
+  if (!faq || !Array.isArray(faq.items) || !faq.items.length) return '';
+
+  const itemsHtml = faq.items
+    .map(
+      (item, idx) => `
+        <details class="faq-item"${idx === 0 ? ' open' : ''}>
+          <summary>${item.question}</summary>
+          <div class="faq-answer">
+            <p>${item.answer}</p>
+          </div>
+        </details>`
+    )
+    .join('');
+
+  const waFaqUrl = getCommercialWhatsappUrl(
+    `Olá! Estava lendo as perguntas frequentes (${routeKey}) e quero tirar uma dúvida com a equipe da PromoClicks.`
+  );
+
+  return `
+    <!-- Perguntas Frequentes (FAQ com Schema.org FAQPage) -->
+    <section class="section ${surface} faq-section" id="perguntas-frequentes" aria-labelledby="faq-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="faq-heading">${faq.title}</h2>
+          </div>
+          <p>${faq.subtitle}</p>
+        </div>
+
+        <div class="faq-shell">
+          <div class="faq-list">
+            ${itemsHtml}
+          </div>
+
+          <div class="faq-cta-strip">
+            <div class="faq-cta-strip__copy">
+              <strong>Ainda tem alguma dúvida regulatória ou comercial?</strong>
+              <span>Fale diretamente com nossos especialistas pelo WhatsApp ou consulte os termos técnicos no Glossário SPA/MF.</span>
+            </div>
+            <div class="cta-group">
+              <a href="${waFaqUrl}" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm" data-track="faq_whatsapp_cta" data-track-label="${routeKey}">
+                Tirar dúvida no WhatsApp <span aria-hidden="true">↗</span>
+              </a>
+              <a href="/glossario/" class="btn btn--outline btn--sm">Consultar Glossário SPA/MF</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  `;
 }
 
 export function renderRoiSimulatorSection({ isHome = false } = {}) {
@@ -815,6 +870,8 @@ export function getHomeContent() {
         </div>
       </div>
     </section>
+
+    ${renderPageFaqSection('/', { surface: 'surface-light' })}
   `;
 }
 
@@ -1209,6 +1266,8 @@ export function getServicosContent() {
         </div>
       </div>
     </section>
+
+    ${renderPageFaqSection('/servicos/', { surface: 'surface-light' })}
   `;
 }
 
@@ -1332,6 +1391,8 @@ export function getServicoColetivasContent() {
         </div>
       </div>
     </section>
+
+    ${renderPageFaqSection('/servicos/campanhas-coletivas/', { surface: 'surface-light' })}
   `;
 }
 
@@ -1451,6 +1512,8 @@ export function getServicoExclusivasContent() {
         </div>
       </div>
     </section>
+
+    ${renderPageFaqSection('/servicos/campanhas-exclusivas/', { surface: 'surface-warm' })}
   `;
 }
 
@@ -1565,6 +1628,8 @@ export function getServicoDadosContent() {
         </div>
       </div>
     </section>
+
+    ${renderPageFaqSection('/servicos/inteligencia-de-dados/', { surface: 'surface-warm' })}
   `;
 }
 

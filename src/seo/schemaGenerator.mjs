@@ -12,6 +12,7 @@ import { BLOG_POSTS, CLIENT_LOGOS } from '../config/blogConfig.mjs';
 import { GLOSSARY_TERMS, GLOSSARY_FAQS } from '../config/glossaryConfig.mjs';
 import { CASES_CATALOG } from '../config/casesConfig.mjs';
 import { PRESS_ARTICLES } from '../config/pressConfig.mjs';
+import { PAGE_FAQS } from '../config/faqConfig.mjs';
 
 export function getOrganizationSchema() {
   return {
@@ -105,6 +106,23 @@ export function getBreadcrumbSchema(breadcrumbs) {
       position: idx + 1,
       name: item.name,
       item: `${SITE_CONFIG.baseUrl}${item.path}`
+    }))
+  };
+}
+
+export function getFaqPageSchema(canonicalUrl, items) {
+  return {
+    '@type': 'FAQPage',
+    '@id': `${canonicalUrl}#faq`,
+    url: canonicalUrl,
+    inLanguage: SITE_CONFIG.locale,
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer
+      }
     }))
   };
 }
@@ -473,6 +491,11 @@ export function generateJsonLdForRoute(routeKey, customRoute = null) {
       description: route.description,
       inLanguage: SITE_CONFIG.locale
     });
+  }
+
+  const pageFaq = PAGE_FAQS[routeKey];
+  if (pageFaq && Array.isArray(pageFaq.items) && pageFaq.items.length > 0) {
+    graph.push(getFaqPageSchema(canonicalUrl, pageFaq.items));
   }
 
   const breadcrumbSchema = getBreadcrumbSchema(route.breadcrumbs);

@@ -13,6 +13,7 @@ import { CASES_CATALOG } from '../src/config/casesConfig.mjs';
 import { BLOG_POSTS } from '../src/config/blogConfig.mjs';
 import { GLOSSARY_TERMS } from '../src/config/glossaryConfig.mjs';
 import { PRESS_ARTICLES } from '../src/config/pressConfig.mjs';
+import { PAGE_FAQS } from '../src/config/faqConfig.mjs';
 import { validateInternalHref } from './seoValidators.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -263,6 +264,30 @@ function runTests() {
     const caseHtml = readFileSync(casePath, 'utf8');
     assert.equal(caseHtml.includes(item.brandName), true, `Case ${item.slug} deve conter o nome da marca`);
     assert.equal(caseHtml.includes('"CreativeWork"'), true, `Case ${item.slug} deve emitir JSON-LD CreativeWork`);
+  }
+
+  const faqEntries = Object.entries(PAGE_FAQS);
+  assert.equal(faqEntries.length, 5, 'PAGE_FAQS deve cobrir Home e 4 páginas de serviços');
+  for (const [routeKey, faq] of faqEntries) {
+    const route = SITE_CONFIG.routes[routeKey];
+    assert.ok(route, `Rota de FAQ configurada: ${routeKey}`);
+    const pageHtml = readFileSync(join(DIST, route.outputFile), 'utf8');
+    assert.equal(pageHtml.includes('id="perguntas-frequentes"'), true, `Página ${routeKey} deve conter seção FAQ visível`);
+    assert.equal(pageHtml.includes('class="faq-list"'), true, `Página ${routeKey} deve renderizar faq-list`);
+    const ldMatch = pageHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    assert.ok(ldMatch, `Página ${routeKey} deve conter JSON-LD`);
+    const parsedLd = JSON.parse(ldMatch[1]);
+    const faqNode = (parsedLd['@graph'] || []).find((node) => node['@type'] === 'FAQPage');
+    assert.ok(faqNode, `Página ${routeKey} deve emitir nó JSON-LD FAQPage`);
+    assert.equal(faqNode.mainEntity.length, faq.items.length, `FAQPage em ${routeKey} deve espelhar todas as ${faq.items.length} perguntas`);
+    for (const qa of faq.items) {
+      assert.equal(pageHtml.includes(qa.question), true, `Pergunta visível ausente em ${routeKey}: ${qa.question}`);
+      assert.equal(
+        faqNode.mainEntity.some((entry) => entry.name === qa.question && entry.acceptedAnswer?.text === qa.answer),
+        true,
+        `Schema FAQPage divergente em ${routeKey} para: ${qa.question}`
+      );
+    }
   }
 
   console.log('✔ Suíte scripts/test-seo.mjs concluída com sucesso (todos os assertions passaram).');
