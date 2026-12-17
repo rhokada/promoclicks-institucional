@@ -17196,37 +17196,59 @@ body.nav-lock {
   }
 }
 
-@media (min-width: 1041px) and (max-width: 1340px) {
+@media (min-width: 1041px) and (max-width: 1520px) {
   .header-inner {
-    gap: 8px;
+    gap: 10px;
   }
 
   .brand-logo img {
-    width: 142px;
+    width: clamp(134px, 10.5vw, 162px);
+    height: auto;
   }
 
   .nav-link {
-    padding: 6px 8px;
-    font-size: 0.82rem;
+    padding: 7px 10px;
+    font-size: 0.88rem;
     gap: 4px;
     white-space: nowrap;
   }
 
   .nav-badge-pill {
-    font-size: 0.6rem;
-    padding: 2px 5px;
+    font-size: 0.62rem;
+    padding: 2px 6px;
   }
 
   .header-actions {
     gap: 8px;
-    margin-left: 6px;
+    margin-left: 4px;
+    flex-shrink: 0;
   }
 
   .header-cta {
-    padding: 8px 13px;
-    font-size: 0.82rem;
-    min-height: 38px;
+    padding: 9px 15px;
+    font-size: 0.85rem;
+    min-height: 40px;
     white-space: nowrap;
+  }
+}
+
+@media (min-width: 1041px) and (max-width: 1240px) {
+  .header-inner {
+    gap: 6px;
+  }
+
+  .brand-logo img {
+    width: 128px;
+  }
+
+  .nav-link {
+    padding: 6px 7px;
+    font-size: 0.8rem;
+  }
+
+  .header-cta {
+    padding: 8px 12px;
+    font-size: 0.8rem;
   }
 }
 
@@ -21205,9 +21227,18 @@ body {
 }
 
 @media (max-width: 640px) {
+  .home-offer-banner {
+    padding: 0.65rem 0;
+  }
+
+  .hero-section--centered {
+    padding-top: 1.75rem;
+    padding-bottom: 2.25rem;
+  }
+
   .hero-quick-chips {
     gap: 0.4rem;
-    margin: 0.75rem auto 1.15rem;
+    margin: 0.65rem auto 1rem;
   }
 
   .hero-quick-chip {
@@ -21319,7 +21350,7 @@ body {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 2rem;
-  align-items: start;
+  align-items: stretch;
 }
 
 .blog-article-main {
