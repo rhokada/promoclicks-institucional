@@ -16,7 +16,9 @@ import { BLOG_SUPPLEMENTS } from '../config/blogSupplements.mjs';
 import {
   renderResponsiveImage,
   renderCompactBrandsStrip,
-  renderClientLogosTrustStrip
+  renderClientLogosTrustStrip,
+  getCaseSectorForSegment,
+  DOCUMENTED_METRIC_CASE_IDS
 } from '../components/layoutComponents.mjs';
 import {
   renderArchitecturePipeline,
@@ -1982,11 +1984,20 @@ export function getCasesContent() {
           </p>
         </div>
 
-        <div class="case-portfolio-grid">
+        <p class="clients-filter-status" data-cases-catalog-status hidden aria-live="polite" style="margin-bottom: 1.25rem;"></p>
+
+        <div class="case-portfolio-grid" data-cases-catalog-sync>
           ${CASES_CATALOG.map((item) => {
             const thumb = item.banners && item.banners[0];
+            const logoMeta = CLIENT_LOGOS.find((c) => c.casePath === `/cases/${item.slug}/`);
+            const filterList = logoMeta && Array.isArray(logoMeta.filterTags) ? logoMeta.filterTags.join(' ') : '';
+            const sector = getCaseSectorForSegment((logoMeta && logoMeta.segment) || item.segment);
+            const hasMetrics = Boolean(logoMeta && DOCUMENTED_METRIC_CASE_IDS.has(logoMeta.id));
+            const evidenceBadge = hasMetrics
+              ? '<span class="client-evidence-badge client-evidence-badge--metrics" style="align-self: flex-start; margin-bottom: 0.35rem;">Métricas documentadas</span>'
+              : '<span class="client-evidence-badge" style="align-self: flex-start; margin-bottom: 0.35rem;">Arquitetura e mecânica</span>';
             return `
-          <article class="case-portfolio-card">
+          <article class="case-portfolio-card" data-case-filters="${filterList}" data-case-sector="${sector.id}">
             ${thumb ? `<div class="case-portfolio-thumb">
               <picture>
                 <source srcset="/assets/images/cases/${thumb.slug}-480w.webp 480w, /assets/images/cases/${thumb.slug}-800w.webp 800w" sizes="(max-width: 720px) 100vw, 340px" type="image/webp">
@@ -2000,6 +2011,7 @@ export function getCasesContent() {
                   <img src="${item.logoImage.replace('.webp', '.png')}" alt="Logotipo ${item.brandName}" width="${item.logoWidth}" height="${item.logoHeight}" loading="lazy" decoding="async">
                 </picture>
               </div>
+              ${evidenceBadge}
               <h3>${item.brandName}</h3>
               <p class="case-portfolio-segment">${item.segment}</p>
               <p>${item.markdownSummary}</p>

@@ -482,6 +482,10 @@ function runTests() {
     assert.equal(html.includes('hero-bg-media'), true, `Rota ${routePath} deve usar imagem editorial de fundo hero-bg-media`);
   }
 
+  const casesIndexHtml = readFileSync(join(DIST, 'cases', 'index.html'), 'utf8');
+  assert.equal(casesIndexHtml.includes('data-cases-catalog-sync'), true, '/cases/ deve sincronizar o catálogo detalhado com os filtros');
+  assert.equal(casesIndexHtml.includes('class="case-portfolio-card" data-case-filters='), true, 'Cards do catálogo detalhado em /cases/ devem possuir data-case-filters e data-case-sector');
+
   console.log('✔ Suíte scripts/test-seo.mjs concluída com sucesso (todos os assertions passaram).');
 }
 

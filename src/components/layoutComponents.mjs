@@ -397,6 +397,16 @@ export function renderCompactBrandsStrip({
   </section>`;
 }
 
+export function getCaseSectorForSegment(segment) {
+  const s = String(segment || '').toLowerCase();
+  if (/aliment|latic|grão|coco|instant|prote/.test(s)) return { id: 'alimentos', label: 'Alimentos & Bebidas' };
+  if (/farm|cosm|belez|dermo|esmalt/.test(s)) return { id: 'saude-beleza', label: 'Saúde & Beleza' };
+  if (/cooperat|financ|educa|social|cidadan/.test(s)) return { id: 'cooperativas-servicos', label: 'Cooperativas, Educação & Social' };
+  return { id: 'industria-varejo', label: 'Indústria, Eletrônicos & B2B' };
+}
+
+export const DOCUMENTED_METRIC_CASE_IDS = new Set(['urbano', 'ultrafarma']);
+
 export function renderClientLogosTrustStrip({
   title = 'Marcas e Redes com Operações Realizadas',
   subtitle = 'Soluções de promoções comerciais regulamentadas aplicadas em grandes referências da indústria de bens de consumo, varejo farmacêutico e embalagens.',
@@ -405,13 +415,7 @@ export function renderClientLogosTrustStrip({
   enableSectorFilter = false
 } = {}) {
   const sectionClass = light ? 'section clients-section surface-light' : 'section clients-section surface-dark';
-  const sectorMap = (segment) => {
-    const s = String(segment || '').toLowerCase();
-    if (/aliment|latic|grão|coco|instant|prote/.test(s)) return { id: 'alimentos', label: 'Alimentos & Bebidas' };
-    if (/farm|cosm|belez|dermo|esmalt/.test(s)) return { id: 'saude-beleza', label: 'Saúde & Beleza' };
-    if (/cooperat|financ|educa|social|cidadan/.test(s)) return { id: 'cooperativas-servicos', label: 'Cooperativas, Educação & Social' };
-    return { id: 'industria-varejo', label: 'Indústria, Eletrônicos & B2B' };
-  };
+  const sectorMap = getCaseSectorForSegment;
   const sectorDefinitions = [
     { id: 'todos', label: 'Todos os setores' },
     { id: 'alimentos', label: 'Alimentos & Bebidas' },
@@ -419,7 +423,7 @@ export function renderClientLogosTrustStrip({
     { id: 'industria-varejo', label: 'Indústria, Eletrônicos & B2B' },
     { id: 'cooperativas-servicos', label: 'Cooperativas, Educação & Social' }
   ];
-  const documentedMetricIds = new Set(['urbano', 'ultrafarma']);
+  const documentedMetricIds = DOCUMENTED_METRIC_CASE_IDS;
 
   const filterBarHtml = enableFilter
     ? `
@@ -693,7 +697,7 @@ export function renderFooter(currentPath = '') {
   </div>
 
   <script src="/assets/js/analytics.js?v=2.0" defer></script>
-  <script src="/assets/js/main.js?v=4.0" defer></script>${roiScriptTag}`;
+  <script src="/assets/js/main.js?v=4.1" defer></script>${roiScriptTag}`;
 }
 
 function renderBioCookieAndScripts() {
@@ -741,7 +745,7 @@ function renderBioCookieAndScripts() {
     </div>
   </aside>
   <script src="/assets/js/analytics.js?v=2.0" defer></script>
-  <script src="/assets/js/main.js?v=4.0" defer></script>`;
+  <script src="/assets/js/main.js?v=4.1" defer></script>`;
 }
 
 export function renderPageLayout(routeKey, mainContentHtml, customRoute = null) {

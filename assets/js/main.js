@@ -1170,6 +1170,8 @@
     const filterBtns = $$('[data-clients-filter]', root);
     const sectorBtns = $$('[data-clients-sector]', root);
     const caseCards = $$('.client-logo-card', root);
+    const syncedPortfolioCards = $$('[data-cases-catalog-sync] .case-portfolio-card');
+    const syncedStatusEl = $('[data-cases-catalog-status]');
     const statusEl = $('[data-clients-filter-status]', root);
     const gridEl = $('.clients-grid', root);
 
@@ -1180,32 +1182,59 @@
     let selectedSector = 'todos';
     let selectedSectorLabel = 'Todos os setores';
 
+    const matchesFilter = (el) => {
+      const tags = (el.getAttribute('data-case-filters') || '').split(/\s+/).filter(Boolean);
+      const cardSector = el.getAttribute('data-case-sector') || '';
+      const matchObj = selectedObjective === 'todos' || tags.includes(selectedObjective);
+      const matchSec = selectedSector === 'todos' || cardSector === selectedSector;
+      return matchObj && matchSec;
+    };
+
     const applyDualFilter = () => {
       if (gridEl) gridEl.classList.add('is-revealed');
 
       let visibleCount = 0;
       caseCards.forEach((card) => {
-        const tags = (card.getAttribute('data-case-filters') || '').split(/\s+/).filter(Boolean);
-        const cardSector = card.getAttribute('data-case-sector') || '';
-        const matchObj = selectedObjective === 'todos' || tags.includes(selectedObjective);
-        const matchSec = selectedSector === 'todos' || cardSector === selectedSector;
-        const show = matchObj && matchSec;
+        const show = matchesFilter(card);
         card.hidden = !show;
         card.style.display = show ? '' : 'none';
         if (show) visibleCount += 1;
       });
 
+      let syncedVisibleCount = 0;
+      syncedPortfolioCards.forEach((card) => {
+        const show = matchesFilter(card);
+        card.hidden = !show;
+        card.style.display = show ? '' : 'none';
+        if (show) syncedVisibleCount += 1;
+      });
+
+      const isAll = selectedObjective === 'todos' && selectedSector === 'todos';
+      const parts = [];
+      if (selectedObjective !== 'todos') parts.push(`objetivo "${selectedObjectiveLabel}"`);
+      if (selectedSector !== 'todos') parts.push(`setor "${selectedSectorLabel}"`);
+
       if (statusEl) {
-        if (selectedObjective === 'todos' && selectedSector === 'todos') {
+        if (isAll) {
           statusEl.textContent = `Exibindo todos os ${visibleCount} cases realizados — selecione um objetivo ou setor acima para filtrar.`;
         } else {
-          const parts = [];
-          if (selectedObjective !== 'todos') parts.push(`objetivo "${selectedObjectiveLabel}"`);
-          if (selectedSector !== 'todos') parts.push(`setor "${selectedSectorLabel}"`);
           statusEl.textContent =
             visibleCount === 1
               ? `Exibindo 1 case para ${parts.join(' e ')}.`
               : `Exibindo ${visibleCount} cases para ${parts.join(' e ')}.`;
+        }
+      }
+
+      if (syncedStatusEl) {
+        if (isAll) {
+          syncedStatusEl.hidden = true;
+          syncedStatusEl.textContent = '';
+        } else {
+          syncedStatusEl.hidden = false;
+          syncedStatusEl.textContent =
+            syncedVisibleCount === 1
+              ? `Filtro aplicado ao catálogo detalhado: exibindo 1 case para ${parts.join(' e ')}.`
+              : `Filtro aplicado ao catálogo detalhado: exibindo ${syncedVisibleCount} cases para ${parts.join(' e ')}.`;
         }
       }
 
