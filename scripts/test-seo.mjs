@@ -198,6 +198,7 @@ function runTests() {
   const mainCss = readFileSync(join(DIST, 'assets/css/main.css'), 'utf8');
   assert.equal(mainCss.includes('body.nav-lock .menu-toggle'), true, 'CSS deve ocultar hamburger quando o drawer está aberto');
   assert.equal(mainCss.includes('.nav-link--parent .dropdown-chevron'), true, 'CSS deve ocultar chevron duplicado no drawer mobile');
+  assert.equal(mainCss.includes('.hero-bg-media picture'), true, 'CSS deve garantir height: 100% no <picture> da hero no mobile');
 
   assert.equal(BLOG_POSTS.length, 15, 'Devem existir exatamente 15 artigos no blog');
   for (const post of BLOG_POSTS) {
