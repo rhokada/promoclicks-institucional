@@ -2179,6 +2179,11 @@ export function getContatoContent() {
           <div class="card" style="margin-top: 1.5rem; background: var(--color-surface); border-left: 4px solid var(--color-brand-red);">
             <h3 style="font-size: 1.15rem; margin-bottom: 0.75rem;">Canais Oficiais Validados</h3>
             <p style="font-size: 0.95rem; margin-bottom: 0.5rem;">
+              <strong>Telefone / WhatsApp comercial:</strong>
+              <a href="${getCommercialWhatsappUrl('Olá! Vim pela página de Contato da PromoClicks e gostaria de atendimento comercial.')}" target="_blank" rel="noopener noreferrer" style="color: var(--color-brand-red); font-weight: 600;">${SITE_CONFIG.channels.whatsappCommercialDisplay} (WhatsApp)</a>
+              · <a href="tel:${SITE_CONFIG.channels.commercialPhoneTel}" style="text-decoration: underline;">Ligar agora</a>
+            </p>
+            <p style="font-size: 0.95rem; margin-bottom: 0.5rem;">
               <strong>E-mail comercial (B2B):</strong> <a href="mailto:${SITE_CONFIG.channels.commercialEmail}" style="color: var(--color-brand-red); font-weight: 600;">${SITE_CONFIG.channels.commercialEmail}</a>
             </p>
             <p style="font-size: 0.95rem; margin-bottom: 0.5rem;">

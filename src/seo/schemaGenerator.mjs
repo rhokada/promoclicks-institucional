@@ -46,6 +46,15 @@ export function getOrganizationSchema() {
     founder: {
       '@id': `${SITE_CONFIG.baseUrl}${SITE_CONFIG.ceo.authorPath}#person`
     },
+    telephone: '+55-15-3247-1698',
+    contactPoint: {
+      '@type': 'ContactPoint',
+      telephone: '+55-15-3247-1698',
+      email: SITE_CONFIG.channels.commercialEmail,
+      contactType: 'sales',
+      areaServed: 'BR',
+      availableLanguage: 'Portuguese'
+    },
     sameAs: [SITE_CONFIG.socialInstagramUrl]
   };
 }

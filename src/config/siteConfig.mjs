@@ -29,10 +29,11 @@ export const SITE_CONFIG = {
     consumerRegulationPdfUrl: NATAL_PREMIADO_2026.regulationPdfUrl,
     consumerSupportUrl: NATAL_PREMIADO_2026.consumerSupportUrl,
     consumerSupportEmail: NATAL_PREMIADO_2026.consumerSupportEmail,
-    // Número comercial autorizado pelo proprietário para homologação em Dezembro/2026.
-    // Números 5511998765432 (placeholder) e (31) 98409-5406 (não validado) mantidos fora do fluxo ativo.
-    whatsappCommercialVerified: '5511971596496',
-    whatsappCommercialDisplay: '+55 (11) 97159-6496'
+    // Número comercial oficial confirmado pelo proprietário (+55 15 3247-1698).
+    // Números 5511998765432 (placeholder), (31) 98409-5406 e 5511971596496 mantidos fora do fluxo ativo.
+    whatsappCommercialVerified: '551532471698',
+    whatsappCommercialDisplay: '+55 (15) 3247-1698',
+    commercialPhoneTel: '+551532471698'
   },
 
   ceo: {

@@ -15,7 +15,7 @@ Sua empresa pode compartilhar custos em uma campanha coletiva ou criar uma açã
 - **Portal e Regulamento Oficial:** https://natalpremiado.promoclicks.com.br | https://natalpremiado.promoclicks.com.br/regulamento
 
 ## Contato Oficial
-- Comercial (B2B): contato@promoclicks.com.br | WhatsApp: +55 (11) 97159-6496 (https://promoclicks.com.br/contato/)
+- Comercial (B2B): contato@promoclicks.com.br | WhatsApp: +55 (15) 3247-1698 (https://promoclicks.com.br/contato/)
 - Consumidor (Natal Premiado 2026): natalpremiado@promoclicks.com.br (https://natalpremiado.promoclicks.com.br/contato)
 
 ## Perguntas Frequentes (FAQ)

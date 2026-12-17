@@ -78,6 +78,7 @@ function runTests() {
   // 4. Varredura negativa de regressões em artefatos públicos compilados
   const forbiddenPatterns = [
     /998765432/,
+    /971596496/,
     /98409-5406/,
     /#planos\b/,
     /prêmios em dinheiro/i,
@@ -172,7 +173,9 @@ function runTests() {
   assert.equal(homeHtml.includes('home-offer-banner'), true, 'Banner de topo deve usar home-offer-banner focado no mês grátis');
   assert.equal(homeHtml.includes('Experimente a PromoClicks de graça!'), true, 'Banner de topo deve exibir oferta na Home');
   assert.equal(homeHtml.includes('Janeiro de 2027'), true, 'Banner de topo deve exibir validade até Janeiro de 2027');
-  assert.equal(homeHtml.includes('wa.me/5511971596496'), true, 'Home deve incluir link WhatsApp comercial autorizado');
+  assert.equal(homeHtml.includes('wa.me/551532471698'), true, 'Home deve incluir link WhatsApp comercial oficial 15 3247-1698');
+  assert.equal(homeHtml.includes('+55 (15) 3247-1698'), true, 'Home deve exibir telefone oficial +55 (15) 3247-1698');
+  assert.equal(homeHtml.includes('+55-15-3247-1698'), true, 'JSON-LD Organization deve incluir +55-15-3247-1698');
   assert.equal(homeHtml.includes('floating-whatsapp-btn'), true, 'Botão flutuante de WhatsApp deve estar no canto direito');
   assert.equal(homeHtml.includes('href="/na-midia/"'), true, 'Navegação e Home devem linkar para /na-midia/');
   assert.equal(homeHtml.includes('hero-bg-media'), true, 'Hero deve usar novo container de fundo hero-bg-media');
@@ -228,8 +231,13 @@ function runTests() {
     assert.equal(postHtml.includes('blog-article-sidebar'), true, `Artigo ${post.slug} deve conter sidebar sticky`);
     assert.equal(postHtml.includes('article-sticky-toc'), true, `Artigo ${post.slug} deve conter menu sticky de sumário`);
     assert.equal(postHtml.includes('article-sticky-promo'), true, `Artigo ${post.slug} deve conter banner lateral de oferta grátis em Janeiro`);
-    assert.equal(postHtml.includes('wa.me/5511971596496'), true, `Artigo ${post.slug} deve redirecionar oferta lateral para WhatsApp`);
+    assert.equal(postHtml.includes('wa.me/551532471698'), true, `Artigo ${post.slug} deve redirecionar oferta lateral para WhatsApp oficial 15 3247-1698`);
   }
+
+  const contatoHtml = readFileSync(join(DIST, 'contato', 'index.html'), 'utf8');
+  assert.equal(contatoHtml.includes('+55 (15) 3247-1698'), true, 'Contato deve exibir +55 (15) 3247-1698');
+  assert.equal(contatoHtml.includes('tel:+551532471698'), true, 'Contato deve incluir link tel:+551532471698');
+  assert.equal(contatoHtml.includes('wa.me/551532471698'), true, 'Contato deve incluir link WhatsApp wa.me/551532471698');
 
   assert.equal(PRESS_ARTICLES.length, 2, 'Catálogo Na Mídia deve conter as 2 reportagens verificadas');
   const naMidiaPath = join(DIST, 'na-midia', 'index.html');

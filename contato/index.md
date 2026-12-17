@@ -1,6 +1,7 @@
 # Contato Comercial e Suporte | PromoClicks
 
 ## Atendimento Comercial (B2B)
+- Telefone / WhatsApp comercial: +55 (15) 3247-1698 (https://wa.me/551532471698)
 - E-mail comercial: contato@promoclicks.com.br
 - Formulário estruturado: https://promoclicks.com.br/contato/
 - Horário: Segunda a sexta-feira, das 09h às 18h (horário de Brasília)

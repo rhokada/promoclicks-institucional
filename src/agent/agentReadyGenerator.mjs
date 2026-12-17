@@ -474,6 +474,7 @@ Razão Social: ${campaign.promoterLegalName}
 CNPJ: ${campaign.promoterCnpj}
 Sede: ${campaign.promoterLocation}
 Website Institucional: ${baseUrl}
+Telefone / WhatsApp Comercial: ${channels.whatsappCommercialDisplay} (https://wa.me/${channels.whatsappCommercialVerified})
 Contato Comercial (B2B): ${channels.commercialEmail}
 Suporte ao Consumidor (Natal Premiado 2026): ${campaign.consumerSupportEmail}
 
@@ -753,6 +754,7 @@ ${CASES_CATALOG.map((c) => `- **${c.brandName}** (${c.segment}): ${c.markdownSum
   routeMarkdownMap['contato/index.md'] = `# Contato Comercial e Suporte | PromoClicks
 
 ## Atendimento Comercial (B2B)
+- Telefone / WhatsApp comercial: ${channels.whatsappCommercialDisplay} (https://wa.me/${channels.whatsappCommercialVerified})
 - E-mail comercial: ${channels.commercialEmail}
 - Formulário estruturado: ${baseUrl}/contato/
 - Horário: ${channels.commercialHours}
