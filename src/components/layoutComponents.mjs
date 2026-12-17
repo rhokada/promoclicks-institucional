@@ -128,7 +128,7 @@ ${blogPost.keywords.slice(0, 5).map((kw) => `  <meta property="article:tag" cont
 
   <link rel="preload" as="image" href="/assets/images/brand/promoclicks-logo-horizontal-light.webp" type="image/webp" fetchpriority="high">${lcpPreload}
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=4.9">
+  <link rel="stylesheet" href="/assets/css/main.css?v=5.0">
   <!-- Descoberta de Agentes de IA e Catálogos de Recursos (RFC 8288, RFC 9727, ARD & llmstxt.org) -->
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Documentation">
   <link rel="api-catalog" href="/.well-known/api-catalog" type="application/linkset+json">
@@ -459,6 +459,7 @@ export function renderFooter(currentPath = '') {
               <li><a href="/glossario/">Glossário promocional (SPA/MF)</a></li>
               <li><a href="/participe/">Como participar</a></li>
               <li><a href="/contato/">Contato comercial</a></li>
+              <li><a href="/links/">Links Oficiais (Bio)</a></li>
             </ul>
           </div>
 
@@ -581,11 +582,72 @@ export function renderFooter(currentPath = '') {
   </div>
 
   <script src="/assets/js/analytics.js" defer></script>
-  <script src="/assets/js/main.js?v=3.8" defer></script>${roiScriptTag}`;
+  <script src="/assets/js/main.js?v=3.9" defer></script>${roiScriptTag}`;
+}
+
+function renderBioCookieAndScripts() {
+  return `<aside class="cookie-banner" id="cookie-consent-banner" role="dialog" aria-modal="false" aria-labelledby="cookie-banner-title" hidden>
+    <div class="cookie-banner__inner">
+      <div class="cookie-banner__head">
+        <span class="cookie-banner__icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        </span>
+        <div>
+          <p class="cookie-banner__title" id="cookie-banner-title">Privacidade e Política de Cookies (LGPD)</p>
+          <p class="cookie-banner__desc">Utilizamos cookies essenciais para o funcionamento do site e cookies analíticos opcionais (GA4). Consulte nossa <a href="/politica-de-privacidade/">Política de Privacidade</a>.</p>
+        </div>
+      </div>
+
+      <div class="cookie-prefs" id="cookie-pref-panel" hidden>
+        <div class="cookie-pref-row">
+          <div class="cookie-pref-info">
+            <strong>Cookies essenciais</strong>
+            <span>Necessários para navegação e segurança do portal. Sempre ativos.</span>
+          </div>
+          <label class="cookie-toggle">
+            <input type="checkbox" class="cookie-toggle__input" checked disabled aria-label="Cookies essenciais sempre ativos">
+            <span class="cookie-toggle__slider" aria-hidden="true"></span>
+          </label>
+        </div>
+        <div class="cookie-pref-row">
+          <div class="cookie-pref-info">
+            <strong>Cookies analíticos (Google Analytics)</strong>
+            <span>Ajudam a entender métricas agregadas de navegação sem identificação individual.</span>
+          </div>
+          <label class="cookie-toggle" for="cookie-analytics-toggle">
+            <input type="checkbox" id="cookie-analytics-toggle" class="cookie-toggle__input" checked aria-label="Permitir cookies analíticos">
+            <span class="cookie-toggle__slider" aria-hidden="true"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="cookie-banner__actions">
+        <button type="button" class="btn btn--primary btn--sm" id="cookie-accept-all">Aceitar todos</button>
+        <button type="button" class="btn btn--outline btn--sm" id="cookie-reject-optional">Apenas essenciais</button>
+        <button type="button" class="btn btn--outline btn--sm" id="cookie-toggle-prefs" aria-expanded="false" aria-controls="cookie-pref-panel">Personalizar</button>
+        <button type="button" class="btn btn--secondary btn--sm" id="cookie-save-prefs" hidden>Salvar preferências</button>
+      </div>
+    </div>
+  </aside>
+  <script src="/assets/js/analytics.js" defer></script>
+  <script src="/assets/js/main.js?v=3.9" defer></script>`;
 }
 
 export function renderPageLayout(routeKey, mainContentHtml, customRoute = null) {
   const route = customRoute || SITE_CONFIG.routes[routeKey];
+  if (route && route.standaloneBio) {
+    return `<!doctype html>
+<html lang="pt-BR">
+${renderHead(routeKey, route)}
+<body class="bio-page">
+  <a class="skip-link" href="#conteudo-principal">Pular para os links principais</a>
+  <main id="conteudo-principal" class="bio-main">
+    ${mainContentHtml}
+  </main>
+  ${renderBioCookieAndScripts()}
+</body>
+</html>`;
+  }
   return `<!doctype html>
 <html lang="pt-BR">
 ${renderHead(routeKey, route)}

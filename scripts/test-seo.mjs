@@ -374,6 +374,20 @@ function runTests() {
     );
   }
 
+  const bioPath = join(DIST, 'links', 'index.html');
+  assert.equal(existsSync(bioPath), true, 'Página Link na Bio /links/ deve existir em dist/');
+  const bioHtml = readFileSync(bioPath, 'utf8');
+  assert.equal(bioHtml.includes('bio-shell'), true, 'Link na Bio deve conter estrutura bio-shell');
+  assert.equal(bioHtml.includes('"CollectionPage"'), true, 'Link na Bio deve emitir JSON-LD CollectionPage');
+  assert.equal(bioHtml.includes('wa.me/551532471698'), true, 'Link na Bio deve conter WhatsApp comercial oficial');
+  assert.equal(bioHtml.includes('instagram.com/promoclicks.oficial'), true, 'Link na Bio deve conter Instagram oficial');
+  for (const requiredHref of ['/calculadora-roi/', '/cases/', '/natal-premiado/', '/na-midia/', '/blog/', '/glossario/']) {
+    assert.equal(bioHtml.includes(`href="${requiredHref}"`), true, `Link na Bio deve conter atalho ${requiredHref}`);
+  }
+  const redirectsTextFull = readFileSync(redirectsPath, 'utf8');
+  assert.equal(redirectsTextFull.includes('/bio '), true, '_redirects deve redirecionar /bio para /links/');
+  assert.equal(redirectsTextFull.includes('/link-na-bio '), true, '_redirects deve redirecionar /link-na-bio para /links/');
+
   console.log('✔ Suíte scripts/test-seo.mjs concluída com sucesso (todos os assertions passaram).');
 }
 

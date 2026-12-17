@@ -389,6 +389,29 @@ export const SITE_CONFIG = {
         { name: 'Contato', path: '/contato/' }
       ]
     },
+    '/links/': {
+      path: '/links/',
+      outputFile: 'links/index.html',
+      standaloneBio: true,
+      title: 'Links Oficiais PromoClicks | Promoções Regulamentadas SPA/MF',
+      description:
+        'Acesse os canais oficiais da PromoClicks: WhatsApp comercial, teste grátis em Janeiro, calculadora de ROI, 21 cases, Natal Premiado 2026 e blog.',
+      robots: 'index, follow',
+      lastModified: '2026-12-17',
+      h1: 'PromoClicks — Links Oficiais',
+      searchIntent: 'Navegacional Social / Link na Bio (Acesso rápido aos canais, soluções, cases e portais oficiais)',
+      primaryKeyword: 'links oficiais PromoClicks',
+      secondaryKeywords: [
+        'link na bio PromoClicks',
+        'WhatsApp comercial PromoClicks',
+        'Natal Premiado 2026',
+        'calculadora ROI promoções'
+      ],
+      breadcrumbs: [
+        { name: 'Início', path: '/' },
+        { name: 'Links Oficiais', path: '/links/' }
+      ]
+    },
     '/blog/autor/roberto-okada/': {
       path: '/blog/autor/roberto-okada/',
       outputFile: 'blog/autor/roberto-okada/index.html',

@@ -927,6 +927,21 @@
     });
   });
 
+  $$('[data-bio-copy]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const url = btn.getAttribute('data-bio-copy') || window.location.href;
+      const statusEl = $('[data-bio-copy-status]');
+      const ok = await copyTextSafe(url);
+      if (statusEl) {
+        statusEl.textContent = ok
+          ? `Link copiado: ${url}`
+          : `Copie o endereço oficial: ${url}`;
+        statusEl.hidden = false;
+      }
+      track('bio_copy_link', { url, ok });
+    });
+  });
+
   /* ==========================================================================
      Comentários do Blog (Persistência Local Segura + Encaminhamento Editorial)
      ========================================================================== */

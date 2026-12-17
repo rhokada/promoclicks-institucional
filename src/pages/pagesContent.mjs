@@ -3682,6 +3682,265 @@ export function getNaMidiaContent() {
   `;
 }
 
+export function getLinksBioContent() {
+  const bioWhatsappUrl = getCommercialWhatsappUrl(
+    'Olá! Vim pelo Link na Bio da PromoClicks (@promoclicks.oficial) e quero ativar o mês grátis de teste em Janeiro.'
+  );
+  const bioWhatsappDirect = getCommercialWhatsappUrl(
+    'Olá! Vim pelo Link na Bio da PromoClicks e gostaria de conversar com a equipe comercial.'
+  );
+
+  const bioIcon = (name) => {
+    const map = {
+      roi: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>',
+      users: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+      spark: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+      chart: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg>',
+      mail: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>',
+      trophy: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>',
+      news: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>',
+      shield: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>',
+      user: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+      gift: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>',
+      receipt: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>',
+      book: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+      glossary: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+      globe: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>'
+    };
+    return map[name] || map.globe;
+  };
+
+  const groups = [
+    {
+      title: 'Para Empresas & Lojistas',
+      links: [
+        {
+          href: '/calculadora-roi/',
+          icon: 'roi',
+          title: 'Simulador / Calculadora de ROI',
+          sub: 'Projete faturamento extra e margem em 24 segmentos do varejo',
+          track: 'bio_roi'
+        },
+        {
+          href: '/servicos/campanhas-coletivas/',
+          icon: 'users',
+          title: 'Campanhas Coletivas Regulamentadas',
+          sub: 'Divida prêmios e taxas SPA/MF com QR Code e página /SUALOJA',
+          track: 'bio_coletivas'
+        },
+        {
+          href: '/servicos/campanhas-exclusivas/',
+          icon: 'spark',
+          title: 'Campanhas Exclusivas para Marcas & Indústrias',
+          sub: 'Projetos sob medida com gamificação, embalagem e auditoria',
+          track: 'bio_exclusivas'
+        },
+        {
+          href: '/servicos/inteligencia-de-dados/',
+          icon: 'chart',
+          title: 'Inteligência de Dados & Mapeamento de PDV',
+          sub: 'Cupons fiscais, análise de preços e rastreamento via QR Code',
+          track: 'bio_dados'
+        },
+        {
+          href: '/contato/?perfil=Lojista&amp;assunto=Campanha+Coletiva',
+          icon: 'mail',
+          title: 'Solicitar Proposta Comercial',
+          sub: `Atendimento consultivo B2B · ${SITE_CONFIG.channels.whatsappCommercialDisplay}`,
+          track: 'bio_contato'
+        }
+      ]
+    },
+    {
+      title: 'Cases, Portfólio & Imprensa',
+      links: [
+        {
+          href: '/cases/',
+          icon: 'trophy',
+          title: `${CASES_CATALOG.length} Cases de Sucesso por Marca`,
+          sub: 'Urbano, Ultrafarma, L\'Oréal, Seara, TCL, Sicoob, Nissin e mais',
+          track: 'bio_cases'
+        },
+        {
+          href: '/na-midia/',
+          icon: 'news',
+          title: 'PromoClicks na Mídia',
+          sub: 'Reportagens em O Vigilante Online e Araraquara News',
+          track: 'bio_na_midia'
+        },
+        {
+          href: '/quem-somos/',
+          icon: 'shield',
+          title: 'Quem Somos & Governança',
+          sub: 'Big Data Helix Tecnologia (desde 2016) · SPA/MF e LGPD',
+          track: 'bio_quem_somos'
+        },
+        {
+          href: SITE_CONFIG.ceo.authorPath,
+          icon: 'user',
+          title: 'CEO Roberto Okada — Perfil & Artigos',
+          sub: 'Fundador da PromoClicks e especialista em promoções legais',
+          track: 'bio_ceo'
+        }
+      ]
+    },
+    {
+      title: 'Natal Premiado 2026 & Consumidores',
+      links: [
+        {
+          href: '/natal-premiado/',
+          icon: 'gift',
+          title: 'Natal Premiado 2026 — Página Oficial',
+          sub: `${NATAL_PREMIADO_2026.participatingCompaniesCount} empresas · Prêmio R$ 1.000 · ${NATAL_PREMIADO_2026.certificateNumber}`,
+          track: 'bio_natal'
+        },
+        {
+          href: NATAL_PREMIADO_2026.registrationUrl,
+          external: true,
+          icon: 'receipt',
+          title: 'Cadastrar Cupom Fiscal no Portal',
+          sub: 'Participe com compras a partir de R$ 50 nas lojas aderentes',
+          track: 'bio_natal_cadastro'
+        },
+        {
+          href: '/participe/',
+          icon: 'shield',
+          title: 'Como Participar, Regulamento & Suporte',
+          sub: 'Passo a passo do consumidor e datas oficiais da Loteria Federal',
+          track: 'bio_participe'
+        }
+      ]
+    },
+    {
+      title: 'Conteúdo, Guias & Site Completo',
+      links: [
+        {
+          href: '/blog/',
+          icon: 'book',
+          title: 'Blog & Guias de Promoções por Segmento',
+          sub: `${BLOG_POSTS.length} artigos sobre SPA/MF, gamificação, varejo e adimplência`,
+          track: 'bio_blog'
+        },
+        {
+          href: '/glossario/',
+          icon: 'glossary',
+          title: 'Glossário Promocional SPA/MF',
+          sub: `${GLOSSARY_TERMS.length} termos essenciais de legislação e sorteios comerciais`,
+          track: 'bio_glossario'
+        },
+        {
+          href: '/',
+          icon: 'globe',
+          title: 'Acessar Site Institucional Completo',
+          sub: 'promoclicks.com.br — Conheça todas as soluções e filtros',
+          track: 'bio_home'
+        }
+      ]
+    }
+  ];
+
+  const groupsHtml = groups
+    .map(
+      (group) => `
+      <section class="bio-group" aria-label="${group.title}">
+        <h2 class="bio-group__title">${group.title}</h2>
+        <div class="bio-list">
+          ${group.links
+            .map((link) => {
+              const externalAttrs = link.external ? ' target="_blank" rel="noopener noreferrer"' : '';
+              const arrowChar = link.external ? '↗' : '→';
+              return `
+          <a class="bio-link-card" href="${link.href}"${externalAttrs} data-track="${link.track}">
+            <span class="bio-link-card__icon">${bioIcon(link.icon)}</span>
+            <span class="bio-link-card__body">
+              <strong class="bio-link-card__title">${link.title}</strong>
+              <span class="bio-link-card__sub">${link.sub}</span>
+            </span>
+            <span class="bio-link-card__arrow" aria-hidden="true">${arrowChar}</span>
+          </a>`;
+            })
+            .join('')}
+        </div>
+      </section>`
+    )
+    .join('\n');
+
+  return `
+    <div class="bio-shell">
+      <header class="bio-header">
+        <a href="/" class="bio-logo-link" aria-label="PromoClicks — Ir para o site oficial">
+          <picture>
+            <source srcset="/assets/images/brand/promoclicks-logo-horizontal-dark.webp" type="image/webp">
+            <img
+              src="/assets/images/brand/promoclicks-logo-horizontal-dark.png"
+              alt="Logotipo oficial PromoClicks"
+              width="175"
+              height="60"
+              loading="eager"
+              fetchpriority="high"
+              class="bio-logo">
+          </picture>
+        </a>
+        <p class="bio-handle">${SITE_CONFIG.socialInstagram}</p>
+        <h1 class="bio-title">PromoClicks — Links Oficiais</h1>
+        <p class="bio-tagline">
+          Promoções comerciais e sorteios regulamentados na SPA/MF para aumentar vendas, ticket médio e recorrência — sem burocracia.
+        </p>
+        <div class="bio-badges" aria-label="Diferenciais oficiais">
+          <span class="bio-badge">100% Legal SPA/MF</span>
+          <span class="bio-badge">${CASES_CATALOG.length} Cases Documentados</span>
+          <span class="bio-badge">Desde 2016</span>
+        </div>
+
+        <nav class="bio-social-row" aria-label="Canais diretos e redes sociais">
+          <a href="${bioWhatsappDirect}" target="_blank" rel="noopener noreferrer" class="bio-social-btn" aria-label="Falar no WhatsApp Comercial" data-track="bio_social_whatsapp">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.81 14.07c-.24.68-1.42 1.31-1.97 1.39-.51.08-1.15.11-1.85-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.18-.31.4-.44.54-.15.15-.3.31-.13.61.17.3.76 1.26 1.64 2.04 1.13 1 2.08 1.31 2.38 1.46.3.15.47.12.64-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.34.07.12.07.69-.17 1.37z"/></svg>
+          </a>
+          <a href="${SITE_CONFIG.socialInstagramUrl}" target="_blank" rel="noopener noreferrer" class="bio-social-btn" aria-label="Instagram oficial @promoclicks.oficial" data-track="bio_social_instagram">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="${SITE_CONFIG.ceo.linkedinUrl}" target="_blank" rel="noopener noreferrer" class="bio-social-btn" aria-label="LinkedIn do CEO Roberto Okada" data-track="bio_social_linkedin">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a href="mailto:${SITE_CONFIG.channels.commercialEmail}" class="bio-social-btn" aria-label="Enviar e-mail comercial para ${SITE_CONFIG.channels.commercialEmail}" data-track="bio_social_email">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </a>
+          <button type="button" class="bio-social-btn" data-bio-copy="${SITE_CONFIG.baseUrl}/links/" aria-label="Copiar link desta página de bio">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+        </nav>
+        <p class="bio-copy-status" data-bio-copy-status aria-live="polite" hidden></p>
+      </header>
+
+      <a href="${bioWhatsappUrl}" target="_blank" rel="noopener noreferrer" class="bio-featured" data-track="bio_featured_offer">
+        <span class="bio-featured__badge">Oferta Especial · Válida até Janeiro de 2027</span>
+        <span class="bio-featured__body">
+          <strong class="bio-featured__title">Experimente a PromoClicks de graça em Janeiro</strong>
+          <span class="bio-featured__desc">Ative sua condição de teste direto no WhatsApp comercial (${SITE_CONFIG.channels.whatsappCommercialDisplay}).</span>
+        </span>
+        <span class="bio-featured__arrow" aria-hidden="true">↗</span>
+      </a>
+
+      ${groupsHtml}
+
+      <footer class="bio-footer">
+        <nav class="bio-footer__links" aria-label="Links institucionais e privacidade">
+          <a href="/politica-de-privacidade/">Privacidade</a>
+          <span aria-hidden="true">·</span>
+          <a href="/termos-de-uso/">Termos</a>
+          <span aria-hidden="true">·</span>
+          <a href="/regulamento/">Regulamento</a>
+          <span aria-hidden="true">·</span>
+          <button type="button" class="bio-footer__cookie-btn" data-open-cookie-prefs>Cookies</button>
+        </nav>
+        <p class="bio-footer__legal">
+          © 2026 PromoClicks · BIG DATA HELIX TECNOLOGIA LTDA (CNPJ 26.702.873/0001-30)
+        </p>
+      </footer>
+    </div>
+  `;
+}
+
 export const PAGE_RENDERERS = {
   '/': getHomeContent,
   '/quem-somos/': getQuemSomosContent,
@@ -3697,6 +3956,7 @@ export const PAGE_RENDERERS = {
   ...Object.fromEntries(CASES_CATALOG.map((c) => [`/cases/${c.slug}/`, () => getCasePageContent(c.slug)])),
   '/participe/': getParticipeContent,
   '/contato/': getContatoContent,
+  '/links/': getLinksBioContent,
   '/blog/': getBlogHubContent,
   '/glossario/': getGlossarioContent,
   ...Object.fromEntries(BLOG_POSTS.map((post) => [post.path, () => getBlogPostContent(post.slug)])),

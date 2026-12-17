@@ -105,6 +105,10 @@ const redirectsTxt = [
   '/sitemap.xml/                                 /sitemap.xml                           301',
   '/sitemap_index.xml                            /sitemap.xml                           301',
   '/index.html                                   /                                      301',
+  '/bio                                          /links/                                301',
+  '/bio/                                         /links/                                301',
+  '/link-na-bio                                  /links/                                301',
+  '/link-na-bio/                                 /links/                                301',
   ...dynamicRouteRedirects,
   ''
 ].join('\n');

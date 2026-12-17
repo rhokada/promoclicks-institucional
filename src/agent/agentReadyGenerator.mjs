@@ -782,7 +782,43 @@ Página institucional de encaminhamento para a documentação oficial do **Natal
 - Suporte ao participante: ${campaign.consumerSupportEmail} (${campaign.consumerSupportUrl})
 `;
 
+  // Rota Link na Bio (/links/)
+  routeMarkdownMap['links/index.md'] = `# PromoClicks — Links Oficiais (Link na Bio)
+
+Hub oficial de acesso rápido da **PromoClicks** (${SITE_CONFIG.socialInstagram}) — promoções comerciais e sorteios regulamentados perante a SPA/MF.
+
+## Destaque & Atendimento Direto
+- Testar grátis em Janeiro (WhatsApp Comercial ${channels.whatsappCommercialDisplay}): https://wa.me/${channels.whatsappCommercialVerified}
+- Solicitar proposta comercial: ${baseUrl}/contato/
+- Instagram oficial: ${SITE_CONFIG.socialInstagramUrl}
+- LinkedIn do CEO Roberto Okada: ${SITE_CONFIG.ceo.linkedinUrl}
+- E-mail comercial: ${channels.commercialEmail}
+
+## Para Empresas & Lojistas
+- Simulador / Calculadora de ROI (24 segmentos): ${baseUrl}/calculadora-roi/
+- Campanhas Coletivas Regulamentadas: ${baseUrl}/servicos/campanhas-coletivas/
+- Campanhas Exclusivas para Marcas e Indústrias: ${baseUrl}/servicos/campanhas-exclusivas/
+- Inteligência de Dados e Mapeamento de PDV: ${baseUrl}/servicos/inteligencia-de-dados/
+
+## Cases, Imprensa & Institucional
+- 21 Cases de Sucesso por Marca: ${baseUrl}/cases/
+- PromoClicks na Mídia: ${baseUrl}/na-midia/
+- Quem Somos & Governança: ${baseUrl}/quem-somos/
+- CEO Roberto Okada: ${baseUrl}${SITE_CONFIG.ceo.authorPath}
+
+## Natal Premiado 2026 & Consumidores
+- Página Oficial do Natal Premiado 2026: ${baseUrl}/natal-premiado/
+- Cadastrar Comprovante Fiscal: ${campaign.registrationUrl}
+- Como Participar e Regulamento: ${baseUrl}/participe/
+
+## Conteúdo & Site Completo
+- Blog e Guias SPA/MF: ${baseUrl}/blog/
+- Glossário Promocional SPA/MF: ${baseUrl}/glossario/
+- Site Institucional Completo: ${baseUrl}/
+`;
+
   // Espelhamento para arquivos .md planos
+  routeMarkdownMap['links.md'] = routeMarkdownMap['links/index.md'];
   routeMarkdownMap['blog/autor/roberto-okada.md'] = routeMarkdownMap['blog/autor/roberto-okada/index.md'];
   routeMarkdownMap['natal-premiado.md'] = routeMarkdownMap['natal-premiado/index.md'];
   routeMarkdownMap['servicos.md'] = routeMarkdownMap['servicos/index.md'];
