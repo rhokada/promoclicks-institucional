@@ -24,6 +24,15 @@ export const BLOG_CATEGORIES = [
   { id: 'segmentos', name: 'Aplicação por Segmento', slug: 'segmentos' }
 ];
 
+export const CLIENT_CASE_FILTERS = [
+  { id: 'todos', label: 'Todos os cases', shortLabel: 'Todos' },
+  { id: 'vendas-pdv', label: 'Giro & Mapeamento PDV', shortLabel: 'Giro & PDV' },
+  { id: 'embalagem-recorrencia', label: 'Embalagem & Recorrência', shortLabel: 'Embalagem & Recorrência' },
+  { id: 'digital-gamificacao', label: 'Gamificação & Digital', shortLabel: 'Gamificação & Digital' },
+  { id: 'rastreamento-dados', label: 'QR Code & Inteligência de Dados', shortLabel: 'QR Code & Dados' },
+  { id: 'b2b-redes', label: 'B2B, Cooperativas & Redes', shortLabel: 'B2B, Cooperativas & Redes' }
+];
+
 export const CLIENT_LOGOS = [
   {
     id: 'urbano',
@@ -33,6 +42,9 @@ export const CLIENT_LOGOS = [
     image: '/assets/images/clients/logo-urbano-v2.webp',
     width: 174,
     height: 76,
+    achievementTag: '180 mil usuários · 91 mil cadastros (3 meses)',
+    achievementNote: 'Lives digitais e campanha 65 anos na embalagem',
+    filterTags: ['embalagem-recorrencia', 'digital-gamificacao'],
     quote: 'Referência em escala de cadastros e validação de cupons no varejo alimentar.'
   },
   {
@@ -43,6 +55,9 @@ export const CLIENT_LOGOS = [
     image: '/assets/images/clients/logo-loreal-v2.webp',
     width: 283,
     height: 76,
+    achievementTag: 'Redes sociais + mapeamento de PDVs',
+    achievementNote: 'Campanhas Verão e Passaporte Revitalift',
+    filterTags: ['vendas-pdv', 'rastreamento-dados'],
     quote: 'Engajamento de consumidores através de mecânicas de premiação refinadas.'
   },
   {
@@ -53,6 +68,9 @@ export const CLIENT_LOGOS = [
     image: '/assets/images/clients/logo-ultrafarma-v2.webp',
     width: 312,
     height: 76,
+    achievementTag: '163 mil acessos · 101 mil cadastros',
+    achievementNote: 'Roleta digital gamificada em lojas e online',
+    filterTags: ['digital-gamificacao'],
     quote: 'Campanha de grande escala com milhares de acessos e adesão maciça no checkout.'
   },
   {
@@ -63,6 +81,9 @@ export const CLIENT_LOGOS = [
     image: '/assets/images/clients/logo-seara-v2.webp',
     width: 123,
     height: 76,
+    achievementTag: 'Vendas no PDV + mapeamento de lojas',
+    achievementNote: 'Campanha nacional Mestre do Sabor',
+    filterTags: ['vendas-pdv', 'rastreamento-dados'],
     quote: 'Ativação promocional orientada a giro de estoque e incentivo à compra no PDV.'
   },
   {
@@ -73,6 +94,9 @@ export const CLIENT_LOGOS = [
     image: '/assets/images/clients/logo-sig-v2.webp',
     width: 116,
     height: 76,
+    achievementTag: 'Rastreamento unitário de embalagens',
+    achievementNote: 'Validação ponta a ponta por código único',
+    filterTags: ['rastreamento-dados', 'b2b-redes'],
     quote: 'Inovação e inteligência em iniciativas de relacionamento e valor de marca.'
   },
   {
@@ -83,6 +107,9 @@ export const CLIENT_LOGOS = [
     image: '/assets/images/clients/logo-broto-legal-v2.webp',
     width: 108,
     height: 76,
+    achievementTag: 'Recorrência com saldo + embalagem',
+    achievementNote: 'Valor mínimo em compras e ativação em SP',
+    filterTags: ['embalagem-recorrencia'],
     quote: 'Aceleração de vendas e fidelização de consumidores na categoria de alimentos essenciais.'
   },
   {
@@ -93,6 +120,9 @@ export const CLIENT_LOGOS = [
     image: '/assets/images/clients/logo-quata-v2.webp',
     width: 169,
     height: 76,
+    achievementTag: 'Lançamentos em mídias e PDVs',
+    achievementNote: 'Quatá Kids (Luccas Neto) e Quatazinho',
+    filterTags: ['vendas-pdv', 'embalagem-recorrencia'],
     quote: 'Mecânicas de premiação e incentivo ao giro de produtos lácteos no grande varejo.'
   },
   {
@@ -103,6 +133,9 @@ export const CLIENT_LOGOS = [
     image: '/assets/images/clients/logo-tcl-v2.webp',
     width: 135,
     height: 76,
+    achievementTag: 'Auditoria de notas de alto ticket',
+    achievementNote: 'Varejo físico e e-commerce de eletrônicos',
+    filterTags: ['vendas-pdv'],
     quote: 'Campanhas de ativação de marca e incentivo a vendas no varejo eletroeletrônico.'
   },
   {
@@ -113,6 +146,9 @@ export const CLIENT_LOGOS = [
     image: '/assets/images/clients/logo-sococo-v2.webp',
     width: 273,
     height: 76,
+    achievementTag: 'Giro no autosserviço sem app',
+    achievementNote: 'Cadastro mobile ágil de cupom fiscal',
+    filterTags: ['vendas-pdv', 'embalagem-recorrencia'],
     quote: 'Engajamento de consumidores e aceleração de giro de estoque nos canais de autosserviço.'
   },
   {
@@ -123,6 +159,9 @@ export const CLIENT_LOGOS = [
     image: '/assets/images/clients/logo-sicoob-v2.webp',
     width: 257,
     height: 76,
+    achievementTag: 'Poupança Premiada · LGPD + SPA',
+    achievementNote: 'Incentivo auditável para cooperados',
+    filterTags: ['b2b-redes'],
     quote: 'Ações de incentivo, fidelização de cooperados e campanhas promocionais de alto engajamento.'
   },
   {
@@ -133,6 +172,9 @@ export const CLIENT_LOGOS = [
     image: '/assets/images/clients/logo-instituto-galo-v2.webp',
     width: 67,
     height: 76,
+    achievementTag: 'Mobilização social auditável',
+    achievementNote: 'Alta escala de acessos e transparência SPA',
+    filterTags: ['digital-gamificacao', 'b2b-redes'],
     quote: 'Mecânicas transparentes e mobilização de causas com auditoria e conformidade integral.'
   },
   {
@@ -143,6 +185,9 @@ export const CLIENT_LOGOS = [
     image: '/assets/images/clients/logo-nissin-v2.webp',
     width: 151,
     height: 76,
+    achievementTag: 'Mapeamento PDV + análise de preços',
+    achievementNote: 'Inteligência competitiva de gôndola nacional',
+    filterTags: ['vendas-pdv', 'rastreamento-dados'],
     quote: 'Ações promocionais massivas com mecânicas de sorteio e alto engajamento no PDV.'
   },
   {
@@ -153,6 +198,9 @@ export const CLIENT_LOGOS = [
     image: '/assets/images/clients/logo-sabor-maximo-v2.webp',
     width: 132,
     height: 76,
+    achievementTag: 'Ativação e vendas na embalagem (RJ)',
+    achievementNote: 'Reforço regional de marca no PDV',
+    filterTags: ['embalagem-recorrencia'],
     quote: 'Ativação regional no Rio de Janeiro com foco na exposição promocional diretamente na embalagem.'
   },
   {
@@ -163,6 +211,9 @@ export const CLIENT_LOGOS = [
     image: '/assets/images/clients/logo-colorama-v2.webp',
     width: 150,
     height: 76,
+    achievementTag: 'Exposição nacional + mapeamento PDV',
+    achievementNote: 'Redes sociais e identificação de lojas finais',
+    filterTags: ['vendas-pdv', 'rastreamento-dados'],
     quote: 'Aumento de exposição nacional em redes sociais e mapeamento inteligente dos PDVs finais.'
   },
   {
@@ -173,6 +224,9 @@ export const CLIENT_LOGOS = [
     image: '/assets/images/clients/logo-gloria-v2.webp',
     width: 95,
     height: 76,
+    achievementTag: '1º sorteio nacional + mapeamento PDV',
+    achievementNote: 'Alcance em redes sociais em todo o Brasil',
+    filterTags: ['vendas-pdv', 'rastreamento-dados'],
     quote: 'Primeira promoção de sorteio nacional da marca com presença digital e mapeamento de PDVs.'
   },
   {
@@ -183,6 +237,9 @@ export const CLIENT_LOGOS = [
     image: '/assets/images/clients/logo-languiru-v2.webp',
     width: 243,
     height: 76,
+    achievementTag: 'QR Code único de rastreio + sorteio',
+    achievementNote: 'Inovação reconhecida na região Sul',
+    filterTags: ['rastreamento-dados', 'b2b-redes'],
     quote: 'Unificação inovadora entre rastreamento por QR Code único e promoção na região Sul.'
   },
   {
@@ -193,6 +250,9 @@ export const CLIENT_LOGOS = [
     image: '/assets/images/clients/logo-editora-moderna-v2.webp',
     width: 285,
     height: 76,
+    achievementTag: '2 promoções simultâneas integradas',
+    achievementNote: 'Pais de alunos + diretores de escolas',
+    filterTags: ['b2b-redes'],
     quote: 'Duas promoções simultâneas integrando pais de alunos e diretores escolares para venda de livros.'
   },
   {
@@ -203,6 +263,9 @@ export const CLIENT_LOGOS = [
     image: '/assets/images/clients/logo-caal-v2.webp',
     width: 195,
     height: 76,
+    achievementTag: 'Ativação em cesta básica + antifraude',
+    achievementNote: 'Cadastro mobile por nota fiscal no varejo',
+    filterTags: ['vendas-pdv', 'b2b-redes'],
     quote: 'Ativação promocional para categoria de cesta essencial com auditoria fiscal simplificada.'
   },
   {
@@ -213,6 +276,9 @@ export const CLIENT_LOGOS = [
     image: '/assets/images/clients/logo-grupo-vamos-v2.webp',
     width: 310,
     height: 62,
+    achievementTag: 'Múltiplas edições B2B e frotas',
+    achievementNote: 'Incentivo na rede de caminhões e peças',
+    filterTags: ['b2b-redes'],
     quote: 'Campanhas B2B recorrentes para frotistas, peças e rede de concessionárias com governança SPA.'
   },
   {
@@ -223,6 +289,9 @@ export const CLIENT_LOGOS = [
     image: '/assets/images/clients/logo-grau-tecnico-v2.webp',
     width: 183,
     height: 76,
+    achievementTag: 'Campanha nacional em rede de ensino',
+    achievementNote: 'Missão Grau Técnico com cadastro mobile',
+    filterTags: ['b2b-redes'],
     quote: 'Mobilização promocional nacional padronizada para rede de ensino profissionalizante.'
   },
   {
@@ -233,6 +302,9 @@ export const CLIENT_LOGOS = [
     image: '/assets/images/clients/logo-dermaclub-v2.webp',
     width: 310,
     height: 37,
+    achievementTag: 'Fidelidade digital + sorteio SPA/MF',
+    achievementNote: 'Engajamento recorrente em dermocosméticos',
+    filterTags: ['digital-gamificacao'],
     quote: 'Ações promocionais regulamentadas integradas à fidelização em dermocosméticos.'
   }
 ];

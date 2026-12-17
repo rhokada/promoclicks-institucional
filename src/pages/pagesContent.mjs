@@ -499,8 +499,9 @@ export function getHomeContent() {
     <!-- Faixa de Autoridade e Marcas com Operações Realizadas -->
     ${renderClientLogosTrustStrip({
       title: 'Marcas e Redes com Operações Realizadas',
-      subtitle: 'Operações conduzidas em grandes marcas do varejo, indústria e cooperativas.',
-      light: true
+      subtitle: 'Filtre por objetivo ou cenário comercial e veja o que foi realizado em cada marca.',
+      light: true,
+      enableFilter: true
     })}
 
     <!-- Proposta Explícita: Campanhas Coletivas Regulamentadas -->
@@ -1786,8 +1787,9 @@ export function getCasesContent() {
     <!-- Faixa de Marcas -->
     ${renderClientLogosTrustStrip({
       title: 'Marcas e Redes com Operações Realizadas',
-      subtitle: 'Grandes marcas, cooperativas e redes como Urbano Alimentos, Ultrafarma, L\'Oréal Paris, Seara, SIG Combibloc, TCL, Sococo, Sicoob, Broto Legal, Quatá Alimentos, Colorama, Glória, Languiru, Editora Moderna, Grupo Vamos, Grau Técnico, CAAL Arroz Saboroso, Sabor Máximo, Dermaclub, Instituto Galo e Nissin Foods.',
-      light: true
+      subtitle: 'Filtre por objetivo comercial ou explore grandes marcas, cooperativas e redes atendidas pela PromoClicks.',
+      light: true,
+      enableFilter: true
     })}
 
     <!-- Nota Metodológica Obrigatória -->

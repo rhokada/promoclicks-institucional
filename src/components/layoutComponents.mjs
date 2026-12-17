@@ -5,7 +5,7 @@
 
 import { SITE_CONFIG, getCommercialWhatsappUrl } from '../config/siteConfig.mjs';
 import { NATAL_PREMIADO_2026 } from '../config/campaignConfig.mjs';
-import { CLIENT_LOGOS, BLOG_POSTS } from '../config/blogConfig.mjs';
+import { CLIENT_LOGOS, CLIENT_CASE_FILTERS, BLOG_POSTS } from '../config/blogConfig.mjs';
 import { CASES_CATALOG } from '../config/casesConfig.mjs';
 import { generateJsonLdForRoute } from '../seo/schemaGenerator.mjs';
 
@@ -128,7 +128,7 @@ ${blogPost.keywords.slice(0, 5).map((kw) => `  <meta property="article:tag" cont
 
   <link rel="preload" as="image" href="/assets/images/brand/promoclicks-logo-horizontal-light.webp" type="image/webp" fetchpriority="high">${lcpPreload}
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=4.8">
+  <link rel="stylesheet" href="/assets/css/main.css?v=4.9">
   <!-- Descoberta de Agentes de IA e Catálogos de Recursos (RFC 8288, RFC 9727, ARD & llmstxt.org) -->
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Documentation">
   <link rel="api-catalog" href="/.well-known/api-catalog" type="application/linkset+json">
@@ -351,12 +351,44 @@ export function renderResponsiveImage({
 export function renderClientLogosTrustStrip({
   title = 'Marcas e Redes com Operações Realizadas',
   subtitle = 'Soluções de promoções comerciais regulamentadas aplicadas em grandes referências da indústria de bens de consumo, varejo farmacêutico e embalagens.',
-  light = false
+  light = false,
+  enableFilter = false
 } = {}) {
   const sectionClass = light ? 'section clients-section surface-light' : 'section clients-section surface-dark';
 
-  const logoCards = CLIENT_LOGOS.map((client) => `
-    <a class="client-logo-card client-logo-card--link" href="${client.casePath}" role="listitem" data-client="${client.id}" aria-label="Ver case ${client.name} — ${client.segment}">
+  const filterBarHtml = enableFilter
+    ? `
+      <div class="clients-filter-wrap">
+        <div class="clients-filter-bar" role="toolbar" aria-label="Filtrar cases realizados por objetivo ou situação">
+          ${CLIENT_CASE_FILTERS.map((filter, idx) => {
+            const count =
+              filter.id === 'todos'
+                ? CLIENT_LOGOS.length
+                : CLIENT_LOGOS.filter((c) => Array.isArray(c.filterTags) && c.filterTags.includes(filter.id)).length;
+            const activeClass = idx === 0 ? ' is-active' : '';
+            return `<button type="button" class="clients-filter-btn${activeClass}" data-clients-filter="${filter.id}" data-clients-filter-label="${filter.label}" aria-pressed="${idx === 0 ? 'true' : 'false'}">
+              <span>${filter.shortLabel}</span>
+              <span class="clients-filter-btn__count">${count}</span>
+            </button>`;
+          }).join('\n          ')}
+        </div>
+        <p class="clients-filter-status" data-clients-filter-status aria-live="polite">
+          Exibindo todos os ${CLIENT_LOGOS.length} cases realizados — selecione um objetivo acima para filtrar.
+        </p>
+      </div>`
+    : '';
+
+  const logoCards = CLIENT_LOGOS.map((client) => {
+    const filterList = Array.isArray(client.filterTags) ? client.filterTags.join(' ') : '';
+    const achievementHtml = client.achievementTag
+      ? `<span class="client-logo-achievement">${client.achievementTag}</span>`
+      : '';
+    const detailHtml = client.achievementNote
+      ? `<span class="client-logo-detail">${client.achievementNote}</span>`
+      : '';
+
+    return `
+    <a class="client-logo-card client-logo-card--link" href="${client.casePath}" role="listitem" data-client="${client.id}" data-case-filters="${filterList}" aria-label="Ver case ${client.name} — ${client.achievementTag || client.segment}">
       <div class="client-logo-img-wrap">
         <picture>
           <source srcset="${client.image}" type="image/webp">
@@ -372,17 +404,19 @@ export function renderClientLogosTrustStrip({
       <div class="client-logo-info">
         <strong class="client-logo-name">${client.name}</strong>
         <span class="client-logo-segment">${client.segment}</span>
+        ${achievementHtml}
+        ${detailHtml}
         <span class="client-logo-cta">Ver case <span aria-hidden="true">→</span></span>
       </div>
-    </a>
-  `).join('');
+    </a>`;
+  }).join('');
 
-  return `<section class="${sectionClass}">
+  return `<section class="${sectionClass}"${enableFilter ? ' data-clients-filter-root' : ''}>
     <div class="container">
       <div class="clients-header text-center">
         <h2>${title}</h2>
         <p class="lead">${subtitle}</p>
-      </div>
+      </div>${filterBarHtml}
       <div class="clients-grid" role="list" aria-label="Empresas parceiras e clientes da PromoClicks">
         ${logoCards}
       </div>
@@ -547,7 +581,7 @@ export function renderFooter(currentPath = '') {
   </div>
 
   <script src="/assets/js/analytics.js" defer></script>
-  <script src="/assets/js/main.js?v=3.7" defer></script>${roiScriptTag}`;
+  <script src="/assets/js/main.js?v=3.8" defer></script>${roiScriptTag}`;
 }
 
 export function renderPageLayout(routeKey, mainContentHtml, customRoute = null) {

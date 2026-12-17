@@ -10,7 +10,7 @@ import { SITE_CONFIG } from '../src/config/siteConfig.mjs';
 import { NATAL_PREMIADO_2026, getCampaignPhase } from '../src/config/campaignConfig.mjs';
 import { ROI_DEFAULTS, ROI_SEGMENTS, calculateRoiScenario } from '../src/config/roiCalculatorConfig.mjs';
 import { CASES_CATALOG } from '../src/config/casesConfig.mjs';
-import { BLOG_POSTS } from '../src/config/blogConfig.mjs';
+import { BLOG_POSTS, CLIENT_LOGOS, CLIENT_CASE_FILTERS } from '../src/config/blogConfig.mjs';
 import { GLOSSARY_TERMS } from '../src/config/glossaryConfig.mjs';
 import { PRESS_ARTICLES } from '../src/config/pressConfig.mjs';
 import { PAGE_FAQS } from '../src/config/faqConfig.mjs';
@@ -354,6 +354,23 @@ function runTests() {
       line.split(/\s+/).length,
       3,
       `Linha de _redirects malformada (esperados 3 tokens separados por espaço): ${line}`
+    );
+  }
+
+  const homeIndexHtml = readFileSync(join(DIST, 'index.html'), 'utf8');
+  assert.equal(homeIndexHtml.includes('clients-filter-bar'), true, 'Home deve renderizar barra de filtro de cases');
+  for (const filter of CLIENT_CASE_FILTERS) {
+    assert.equal(
+      homeIndexHtml.includes(`data-clients-filter="${filter.id}"`),
+      true,
+      `Home deve incluir botão de filtro ${filter.id}`
+    );
+  }
+  for (const client of CLIENT_LOGOS) {
+    assert.equal(
+      homeIndexHtml.includes(client.achievementTag),
+      true,
+      `Home deve exibir tag de resultado do case ${client.name}`
     );
   }
 

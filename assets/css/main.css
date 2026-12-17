@@ -22326,3 +22326,151 @@ body {
     padding: 1rem 1.1rem 1.15rem;
   }
 }
+
+/* ==========================================================================
+   Filtro de Cases na Home & Tags do que foi Realizado (v=4.9)
+   ========================================================================== */
+.clients-filter-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 auto 1.6rem;
+  max-width: 980px;
+}
+
+.clients-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+  width: 100%;
+}
+
+.clients-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(20, 20, 20, 0.14);
+  background: var(--pc-white);
+  color: var(--pc-text-primary);
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  min-height: 38px;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.clients-filter-btn:hover,
+.clients-filter-btn:focus-visible {
+  border-color: rgba(196, 28, 28, 0.45);
+  color: var(--pc-red);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(20, 20, 20, 0.06);
+}
+
+.clients-filter-btn.is-active {
+  background: var(--pc-red);
+  border-color: var(--pc-red);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(196, 28, 28, 0.24);
+}
+
+.clients-filter-btn__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(20, 20, 20, 0.07);
+  color: var(--pc-text-secondary);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.clients-filter-btn.is-active .clients-filter-btn__count {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.clients-filter-status {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--pc-text-secondary);
+  text-align: center;
+}
+
+.client-logo-info {
+  flex: 1 1 auto;
+  width: 100%;
+  align-items: center;
+}
+
+.client-logo-achievement {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.35rem;
+  padding: 0.28rem 0.6rem;
+  border-radius: 8px;
+  background: rgba(196, 28, 28, 0.08);
+  border: 1px solid rgba(196, 28, 28, 0.2);
+  color: #9e1414;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.28;
+  text-align: center;
+  max-width: 100%;
+}
+
+.client-logo-detail {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: var(--pc-text-secondary);
+  text-align: center;
+}
+
+.client-logo-info .client-logo-cta {
+  margin-top: auto;
+  padding-top: 0.45rem;
+}
+
+@media (max-width: 599px) {
+  .clients-filter-wrap {
+    margin-bottom: 1.25rem;
+    gap: 0.6rem;
+  }
+
+  .clients-filter-bar {
+    gap: 0.45rem;
+  }
+
+  .clients-filter-btn {
+    padding: 0.45rem 0.78rem;
+    font-size: 0.8rem;
+    min-height: 36px;
+  }
+
+  .clients-filter-status {
+    font-size: 0.8rem;
+  }
+
+  .client-logo-achievement {
+    font-size: 0.69rem;
+    padding: 0.24rem 0.45rem;
+    line-height: 1.25;
+  }
+
+  .client-logo-detail {
+    font-size: 0.68rem;
+    line-height: 1.3;
+  }
+}

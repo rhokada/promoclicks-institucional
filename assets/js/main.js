@@ -1131,6 +1131,55 @@
   }
 
   /* ==========================================================================
+     Filtro Interativo de Cases por Objetivo/Situação (Home e /cases/)
+     ========================================================================== */
+  $$('[data-clients-filter-root]').forEach((root) => {
+    const filterBtns = $$('[data-clients-filter]', root);
+    const caseCards = $$('.client-logo-card', root);
+    const statusEl = $('[data-clients-filter-status]', root);
+    const gridEl = $('.clients-grid', root);
+
+    if (!filterBtns.length || !caseCards.length) return;
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.getAttribute('data-clients-filter') || 'todos';
+        const label = btn.getAttribute('data-clients-filter-label') || selected;
+
+        filterBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+
+        if (gridEl) gridEl.classList.add('is-revealed');
+
+        let visibleCount = 0;
+        caseCards.forEach((card) => {
+          const tags = (card.getAttribute('data-case-filters') || '').split(/\s+/).filter(Boolean);
+          const show = selected === 'todos' || tags.includes(selected);
+          card.hidden = !show;
+          card.style.display = show ? '' : 'none';
+          if (show) visibleCount += 1;
+        });
+
+        if (statusEl) {
+          if (selected === 'todos') {
+            statusEl.textContent = `Exibindo todos os ${visibleCount} cases realizados — selecione um objetivo acima para filtrar.`;
+          } else {
+            statusEl.textContent =
+              visibleCount === 1
+                ? `Exibindo 1 case para "${label}".`
+                : `Exibindo ${visibleCount} cases para "${label}".`;
+          }
+        }
+
+        track('clients_filter_select', { filter: selected, visibleCount });
+      });
+    });
+  });
+
+  /* ==========================================================================
      Busca e Navegação Alfabética do Glossário (/glossario/)
      ========================================================================== */
   const glossarySearchInput = $('[data-glossary-search]');
