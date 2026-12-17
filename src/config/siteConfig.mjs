@@ -81,7 +81,7 @@ export const SITE_CONFIG = {
       title: 'Campanhas Coletivas',
       shortTitle: 'Campanhas coletivas',
       summary:
-        'Seu estabelecimento participa de uma promoção compartilhada legalizada. Custos legais, impostos, burocracia e premiação são rateados, com investimento menor que o próprio prêmio.',
+        'Seu estabelecimento participa de uma promoção compartilhada legalizada. A estrutura jurídica, operacional e a premiação são compartilhadas entre as empresas participantes, com investimento menor que o próprio prêmio.',
       ctaLabel: 'Explorar campanhas coletivas',
       featured: true
     },
@@ -113,17 +113,17 @@ export const SITE_CONFIG = {
     {
       question: 'Como o consumidor participa do Natal Premiado 2026?',
       answer:
-        'As compras elegíveis (a partir de R$ 50,00 e seus múltiplos nas 14 empresas aderentes) e o cadastro no portal oficial ocorrem de 01/12/2026 a 25/12/2026 (até às 23h59, horário de Brasília) em natalpremiado.promoclicks.com.br/novo-cadastro, conforme o Certificado de Autorização SPA/MF nº 04.054723/2026.'
+        'As compras elegíveis (a partir de R$ 50,00 e seus múltiplos nas 14 empresas participantes) e o cadastro no portal oficial ocorrem de 01/12/2026 a 25/12/2026 (até às 23h59, horário de Brasília) em natalpremiado.promoclicks.com.br/novo-cadastro, conforme o Certificado de Autorização SPA/MF nº 04.054723/2026.'
     },
     {
       question: 'Qual é o prêmio e quando acontecem o sorteio e a apuração?',
       answer:
-        'O prêmio principal é 1 Cartão Pré-Pago de R$ 1.000,00 sem função saque e/ou transferência (além de Prêmio Extra previsto em regulamento para aderente específica). A extração da Loteria Federal está prevista para 30/12/2026 e a apuração para 04/01/2027 às 18h00, com divulgação no portal oficial após confirmação do contemplado.'
+        'O prêmio principal é 1 Cartão Pré-Pago de R$ 1.000,00 sem função saque e/ou transferência (além de Prêmio Extra previsto em regulamento para empresa participante específica). A extração da Loteria Federal está prevista para 30/12/2026 e a apuração para 04/01/2027 às 18h00, com divulgação no portal oficial apenas após verificação e confirmação do contemplado.'
     },
     {
       question: 'Empresas ainda podem contratar campanhas coletivas ou exclusivas?',
       answer:
-        'A adesão de empresas para a edição Natal Premiado 2026 já foi encerrada com 14 aderentes. Lojistas, redes e marcas podem solicitar proposta para próximas campanhas coletivas ou projetos exclusivos sob medida pelo formulário comercial.'
+        'A adesão de empresas para a edição Natal Premiado 2026 já foi encerrada com 14 empresas participantes. Lojistas, redes e marcas podem solicitar proposta para próximas campanhas coletivas ou projetos exclusivos sob medida pelo formulário comercial.'
     }
   ],
 
@@ -135,7 +135,7 @@ export const SITE_CONFIG = {
       description:
         'Planeje uma promoção comercial com a PromoClicks. Compare campanhas coletivas e exclusivas, conheça a plataforma e solicite uma proposta.',
       robots: 'index, follow',
-      lastModified: '2026-12-16',
+      lastModified: '2026-12-17',
       h1: 'Promoções comerciais e sorteios legalizados para empresas',
       searchIntent: 'Institucional e Comercial B2B (Descoberta de soluções promocionais e encaminhamento ao portal)',
       primaryKeyword: 'promoções comerciais e sorteios legalizados',
@@ -154,7 +154,7 @@ export const SITE_CONFIG = {
       description:
         'Conheça a PromoClicks (Big Data Helix Tecnologia): equipe especializada, governança regulatória perante a SPA/MF e trajetória em campanhas promocionais.',
       robots: 'index, follow',
-      lastModified: '2026-12-16',
+      lastModified: '2026-12-15',
       h1: 'PromoClicks: estratégia, tecnologia e operação de campanhas promocionais',
       searchIntent: 'Informacional e Institucional (Avaliação de equipe, trajetória e credenciais verificadas)',
       primaryKeyword: 'empresa de promoções comerciais legalizadas',
@@ -176,7 +176,7 @@ export const SITE_CONFIG = {
       description:
         'Compare formatos de campanhas promocionais, entregas jurídicas e responsabilidades operacionais entre ações coletivas compartilhadas e exclusivas sob medida.',
       robots: 'index, follow',
-      lastModified: '2026-12-16',
+      lastModified: '2026-12-17',
       h1: 'Soluções em campanhas promocionais para lojas, marcas e indústrias',
       searchIntent: 'Comercial e Transacional B2B (Comparação de soluções de marketing promocional)',
       primaryKeyword: 'gestão de campanhas promocionais para empresas',
@@ -198,7 +198,7 @@ export const SITE_CONFIG = {
       description:
         'Entenda o modelo de rateio em promoções coletivas para lojistas, as condições reais de operação perante a SPA/MF e o acompanhamento de novos ciclos.',
       robots: 'index, follow',
-      lastModified: '2026-12-16',
+      lastModified: '2026-12-17',
       h1: 'Campanhas promocionais coletivas: estrutura compartilhada para movimentar sua loja.',
       searchIntent: 'Comercial B2B Específica (Rateio, condições reais e planejamento de próximos ciclos)',
       primaryKeyword: 'promoções coletivas para lojistas',
@@ -220,7 +220,7 @@ export const SITE_CONFIG = {
       description:
         'Projetos promocionais sob medida para marcas, redes e indústrias. Veja mecânicas, prazos de protocolo na SPA/MF e cases para solicitar orçamento.',
       robots: 'index, follow',
-      lastModified: '2026-12-16',
+      lastModified: '2026-12-17',
       h1: 'Campanhas promocionais exclusivas: mecânica e identidade desenhadas para a sua marca.',
       searchIntent: 'Comercial B2B Enterprise (Contratação de campanha promocional customizada para marca ou rede)',
       primaryKeyword: 'campanhas promocionais exclusivas sob medida',
@@ -242,7 +242,7 @@ export const SITE_CONFIG = {
       description:
         'Distinga visitas, cadastros consentidos (LGPD) e compras fiscais válidas. Transforme registros promocionais em leitura operacional para recompra.',
       robots: 'index, follow',
-      lastModified: '2026-12-16',
+      lastModified: '2026-12-17',
       h1: 'Inteligência de dados aplicada: transforme participação promocional em resultados e recompra.',
       searchIntent: 'Comercial e Analítica B2B (Validação fiscal e mensuração de funil promocional)',
       primaryKeyword: 'validação de cupons fiscais e dados promocionais',
@@ -264,7 +264,7 @@ export const SITE_CONFIG = {
       description:
         'Simule o retorno estimado (ROI) de uma campanha promocional por segmento comercial com faturamento, ticket médio, margem de contribuição e impacto no caixa.',
       robots: 'index, follow',
-      lastModified: '2026-12-16',
+      lastModified: '2026-12-17',
       h1: 'Calculadora de ROI para campanhas promocionais no varejo',
       searchIntent: 'Comercial e Ferramenta B2B (Simulação de retorno estimado por segmento e premissas editáveis)',
       primaryKeyword: 'calculadora de roi campanha promocional varejo',
@@ -284,9 +284,9 @@ export const SITE_CONFIG = {
       outputFile: 'natal-premiado/index.html',
       title: 'Natal Premiado 2026 – Participação e Regulamento – PromoClicks',
       description:
-        'Natal Premiado 2026 (Certificado SPA/MF nº 04.054723/2026): 14 empresas aderentes, compras elegíveis até 25/12/2026 e acesso direto ao portal oficial.',
+        'Natal Premiado 2026 (Certificado SPA/MF nº 04.054723/2026): 14 empresas participantes, compras elegíveis até 25/12/2026 às 23h59 e acesso direto ao portal oficial.',
       robots: 'index, follow',
-      lastModified: '2026-12-16',
+      lastModified: '2026-12-17',
       ogImage: '/assets/images/brand/og-natal-premiado.jpg',
       ogImageAlt: 'Natal Premiado 2026 — Campanha Coletiva com Certificado SPA/MF nº 04.054723/2026 | PromoClicks',
       h1: 'Natal Premiado: mais um motivo para seus clientes comprarem na sua loja.',
@@ -309,7 +309,7 @@ export const SITE_CONFIG = {
       description:
         'Conheça o método operacional e resultados documentados da PromoClicks em campanhas para Urbano Alimentos, Ultrafarma e SIG Combibloc.',
       robots: 'index, follow',
-      lastModified: '2026-12-16',
+      lastModified: '2026-12-17',
       h1: 'Cases e resultados de campanhas promocionais da PromoClicks',
       searchIntent: 'Comercial e Investigativa B2B (Avaliação de evidências e vínculo com os serviços)',
       primaryKeyword: 'cases de marketing promocional e resultados',
@@ -331,7 +331,7 @@ export const SITE_CONFIG = {
       description:
         'Confira reportagens sobre a PromoClicks no O Vigilante Online e Araraquara News sobre campanhas promocionais regulamentadas pela SPA/MF para PMEs.',
       robots: 'index, follow',
-      lastModified: '2026-12-16',
+      lastModified: '2026-12-14',
       ogImage: '/assets/images/editorial/quem-somos-governanca-estrategia-dados-1200w.webp',
       ogImageAlt: 'PromoClicks na mídia — reportagens e entrevistas sobre campanhas promocionais regulamentadas',
       h1: 'PromoClicks na Mídia: nossa presença na imprensa brasileira',
@@ -354,7 +354,7 @@ export const SITE_CONFIG = {
       description:
         'Passo a passo para consumidores cadastrarem cupons do Natal Premiado 2026 (SPA/MF nº 04.054723/2026) no portal oficial e guia para empresas.',
       robots: 'index, follow',
-      lastModified: '2026-12-16',
+      lastModified: '2026-12-17',
       h1: 'Como participar do Natal Premiado 2026 ou planejar sua campanha.',
       searchIntent: 'Navegacional e Operacional B2C / B2B (Prioridade no cadastro e regulamento do consumidor)',
       primaryKeyword: 'como participar das promoções PromoClicks',
@@ -375,7 +375,7 @@ export const SITE_CONFIG = {
       description:
         'Solicite uma proposta de campanha promocional coletiva ou exclusiva para sua empresa ou acesse os canais oficiais de suporte ao consumidor.',
       robots: 'index, follow',
-      lastModified: '2026-12-16',
+      lastModified: '2026-12-17',
       h1: 'Solicite uma proposta de campanha promocional ou fale com nossa equipe',
       searchIntent: 'Transacional B2B e Direcionamento B2C (Separação clara entre proposta comercial e suporte)',
       primaryKeyword: 'solicitar proposta campanha promocional PromoClicks',
@@ -395,7 +395,7 @@ export const SITE_CONFIG = {
       standaloneBio: true,
       title: 'Links Oficiais PromoClicks | Promoções Regulamentadas SPA/MF',
       description:
-        'Acesse os canais oficiais da PromoClicks: WhatsApp comercial, teste grátis em Janeiro, calculadora de ROI, 21 cases, Natal Premiado 2026 e blog.',
+        'Acesse os canais oficiais da PromoClicks: cadastro de compras do Natal Premiado 2026, WhatsApp comercial, calculadora de ROI, portfólio de 21 cases e blog.',
       robots: 'index, follow',
       lastModified: '2026-12-17',
       h1: 'PromoClicks — Links Oficiais',
@@ -419,7 +419,7 @@ export const SITE_CONFIG = {
       description:
         'Conheça Roberto Okada, fundador e CEO da PromoClicks (Big Data Helix Tecnologia). Especialista em promoções comerciais legalizadas SPA/MF, Big Data e varejo.',
       robots: 'index, follow',
-      lastModified: '2026-12-16',
+      lastModified: '2026-12-15',
       ogImage: '/assets/images/team/roberto-okada.jpg',
       ogImageAlt: 'Roberto Okada — Fundador e CEO da PromoClicks',
       h1: 'Roberto Okada',
@@ -509,7 +509,7 @@ export const SITE_CONFIG = {
       description:
         'Artigos estratégicos sobre SPA/MF, campanhas coletivas e comunitárias, psicologia dos jogos, adimplência premiada e aplicações por segmento.',
       robots: 'index, follow',
-      lastModified: '2026-12-16',
+      lastModified: '2026-12-17',
       h1: 'Inteligência Promocional, Compliance SPA/MF e Estratégia de Varejo.',
       ogImage: '/assets/images/editorial/blog-regulamentacao-spa-compliance.jpg',
       ogImageAlt: 'Central de inteligência promocional e compliance regulatório SPA/MF da PromoClicks',
@@ -531,7 +531,7 @@ export const SITE_CONFIG = {
       outputFile: 'glossario/index.html',
       title: 'Glossário de Promoções Comerciais, SPA/MF e Varejo | PromoClicks',
       description:
-        'Glossário completo com 20 entidades sobre SPA/MF, Lei nº 5.768/71, SCPC, taxa GRU, campanhas coletivas, comunitárias, adimplência premiada e LGPD.',
+        'Glossário completo com 20 termos sobre SPA/MF, Lei nº 5.768/71, SCPC, taxa GRU, campanhas coletivas, comunitárias, adimplência premiada e LGPD.',
       robots: 'index, follow',
       lastModified: '2026-12-16',
       h1: 'Glossário de Promoções Comerciais, SPA/MF e Estratégia Promocional.',

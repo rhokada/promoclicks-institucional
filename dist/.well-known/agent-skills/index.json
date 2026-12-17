@@ -6,7 +6,7 @@
       "type": "skill-md",
       "description": "Consulta as informações oficiais do Natal Premiado 2026 (Certificado de Autorização SPA/MF nº 04.054723/2026): vigência, regras de participação, premiação e portal oficial.",
       "url": "https://promoclicks.com.br/.well-known/agent-skills/consultar-campanha-natal-premiado/SKILL.md",
-      "digest": "sha256:f8eb1fe75de283c29ad354a8ebb789faa90257427356e85830167c73c0e4cb03"
+      "digest": "sha256:3dfcaa910b2abb1dbffafc8f7bee7bc4146ca84dce992f2dff2c2d4faf640b26"
     },
     {
       "name": "solicitar-proposta-campanha",

@@ -136,7 +136,7 @@ ${blogPost.keywords.slice(0, 5).map((kw) => `  <meta property="article:tag" cont
 
   <link rel="preload" as="image" href="/assets/images/brand/promoclicks-logo-horizontal-light.webp" type="image/webp" fetchpriority="high">${lcpPreload}
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=5.2">
+  <link rel="stylesheet" href="/assets/css/main.css?v=5.3">
   <!-- Descoberta de Agentes de IA e Catálogos de Recursos (RFC 8288, RFC 9727, ARD & llmstxt.org) -->
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Documentation">
   <link rel="api-catalog" href="/.well-known/api-catalog" type="application/linkset+json">
@@ -206,7 +206,7 @@ export function renderHeader(currentPath) {
                 <span class="dropdown-item-num">01</span>
                 <div class="dropdown-item-text">
                   <strong class="dropdown-item-title">Campanhas Coletivas</strong>
-                  <span class="dropdown-item-desc">Promoções compartilhadas com custos e premiações rateados.</span>
+                  <span class="dropdown-item-desc">Estrutura jurídica, operacional e premiação compartilhadas entre empresas participantes.</span>
                 </div>
               </a>
               <a class="dropdown-item${isCurrent('/servicos/campanhas-exclusivas/') ? ' dropdown-item--active' : ''}" href="/servicos/campanhas-exclusivas/">
@@ -289,8 +289,8 @@ export function renderHeader(currentPath) {
 
       <!-- Ações Desktop do Header -->
       <div class="header-actions">
-        <a href="/contato/?assunto=Quero+planejar+uma+campanha" class="btn btn--primary header-cta" data-track="cta_header_click" data-track-label="Header: Planejar Campanha">
-          Planejar Campanha <span aria-hidden="true">↗</span>
+        <a href="/contato/?assunto=Quero+planejar+uma+campanha" class="btn btn--primary header-cta" data-track="commercial_cta_click" data-track-label="Header: Planejar Campanha">
+          Planejar Campanha <span aria-hidden="true">→</span>
         </a>
       </div>
 
@@ -356,38 +356,120 @@ export function renderResponsiveImage({
   </figure>`;
 }
 
+export function renderCompactBrandsStrip({
+  title = 'Marcas atendidas em operações regulamentadas',
+  ctaHref = '/cases/',
+  ctaLabel = 'Explorar catálogo completo (21 cases)'
+} = {}) {
+  const featuredIds = ['urbano', 'ultrafarma', 'loreal', 'seara', 'sig', 'tcl', 'sococo', 'sicoob', 'nissin', 'colorama', 'languiru', 'instituto-galo'];
+  const items = featuredIds
+    .map((id) => CLIENT_LOGOS.find((c) => c.id === id))
+    .filter(Boolean);
+
+  const tilesHtml = items
+    .map(
+      (client) => `
+        <a class="compact-brand-tile" href="${client.casePath}" aria-label="Ver case ${client.name} (${client.segment})">
+          <picture>
+            <source srcset="${client.image}" type="image/webp">
+            <img
+              src="${client.image.replace('.webp', '.png')}"
+              alt="Logotipo oficial ${client.name}"
+              width="${client.width}"
+              height="${client.height}"
+              loading="lazy"
+              decoding="async">
+          </picture>
+        </a>`
+    )
+    .join('');
+
+  return `<section class="compact-brands-band surface-light" aria-label="${title}">
+    <div class="container compact-brands-band__inner">
+      <div class="compact-brands-band__head">
+        <p class="compact-brands-band__title">${title}</p>
+        <a href="${ctaHref}" class="compact-brands-band__link">${ctaLabel} <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="compact-brands-grid" role="list" aria-label="Logotipos de marcas atendidas pela PromoClicks">
+        ${tilesHtml}
+      </div>
+    </div>
+  </section>`;
+}
+
 export function renderClientLogosTrustStrip({
   title = 'Marcas e Redes com Operações Realizadas',
   subtitle = 'Soluções de promoções comerciais regulamentadas aplicadas em grandes referências da indústria de bens de consumo, varejo farmacêutico e embalagens.',
   light = false,
-  enableFilter = false
+  enableFilter = false,
+  enableSectorFilter = false
 } = {}) {
   const sectionClass = light ? 'section clients-section surface-light' : 'section clients-section surface-dark';
+  const sectorMap = (segment) => {
+    const s = String(segment || '').toLowerCase();
+    if (/aliment|latic|grão|coco|instant|prote/.test(s)) return { id: 'alimentos', label: 'Alimentos & Bebidas' };
+    if (/farm|cosm|belez|dermo|esmalt/.test(s)) return { id: 'saude-beleza', label: 'Saúde & Beleza' };
+    if (/cooperat|financ|educa|social|cidadan/.test(s)) return { id: 'cooperativas-servicos', label: 'Cooperativas, Educação & Social' };
+    return { id: 'industria-varejo', label: 'Indústria, Eletrônicos & B2B' };
+  };
+  const sectorDefinitions = [
+    { id: 'todos', label: 'Todos os setores' },
+    { id: 'alimentos', label: 'Alimentos & Bebidas' },
+    { id: 'saude-beleza', label: 'Saúde & Beleza' },
+    { id: 'industria-varejo', label: 'Indústria, Eletrônicos & B2B' },
+    { id: 'cooperativas-servicos', label: 'Cooperativas, Educação & Social' }
+  ];
+  const documentedMetricIds = new Set(['urbano', 'ultrafarma']);
 
   const filterBarHtml = enableFilter
     ? `
       <div class="clients-filter-wrap">
-        <div class="clients-filter-bar" role="toolbar" aria-label="Filtrar cases realizados por objetivo ou situação">
-          ${CLIENT_CASE_FILTERS.map((filter, idx) => {
-            const count =
-              filter.id === 'todos'
-                ? CLIENT_LOGOS.length
-                : CLIENT_LOGOS.filter((c) => Array.isArray(c.filterTags) && c.filterTags.includes(filter.id)).length;
-            const activeClass = idx === 0 ? ' is-active' : '';
-            return `<button type="button" class="clients-filter-btn${activeClass}" data-clients-filter="${filter.id}" data-clients-filter-label="${filter.label}" aria-pressed="${idx === 0 ? 'true' : 'false'}">
-              <span>${filter.shortLabel}</span>
-              <span class="clients-filter-btn__count">${count}</span>
-            </button>`;
-          }).join('\n          ')}
+        <div class="clients-filter-group">
+          <span class="clients-filter-group__label">Filtrar por objetivo:</span>
+          <div class="clients-filter-bar" role="toolbar" aria-label="Filtrar cases realizados por objetivo">
+            ${CLIENT_CASE_FILTERS.map((filter, idx) => {
+              const count =
+                filter.id === 'todos'
+                  ? CLIENT_LOGOS.length
+                  : CLIENT_LOGOS.filter((c) => Array.isArray(c.filterTags) && c.filterTags.includes(filter.id)).length;
+              const activeClass = idx === 0 ? ' is-active' : '';
+              return `<button type="button" class="clients-filter-btn${activeClass}" data-clients-filter="${filter.id}" data-clients-filter-label="${filter.label}" aria-pressed="${idx === 0 ? 'true' : 'false'}">
+                <span>${filter.shortLabel}</span>
+                <span class="clients-filter-btn__count">${count}</span>
+              </button>`;
+            }).join('\n            ')}
+          </div>
         </div>
+        ${enableSectorFilter ? `
+        <div class="clients-filter-group">
+          <span class="clients-filter-group__label">Filtrar por setor:</span>
+          <div class="clients-filter-bar" role="toolbar" aria-label="Filtrar cases realizados por setor">
+            ${sectorDefinitions.map((sec, idx) => {
+              const count =
+                sec.id === 'todos'
+                  ? CLIENT_LOGOS.length
+                  : CLIENT_LOGOS.filter((c) => sectorMap(c.segment).id === sec.id).length;
+              const activeClass = idx === 0 ? ' is-active' : '';
+              return `<button type="button" class="clients-filter-btn${activeClass}" data-clients-sector="${sec.id}" data-clients-sector-label="${sec.label}" aria-pressed="${idx === 0 ? 'true' : 'false'}">
+                <span>${sec.label}</span>
+                <span class="clients-filter-btn__count">${count}</span>
+              </button>`;
+            }).join('\n            ')}
+          </div>
+        </div>` : ''}
         <p class="clients-filter-status" data-clients-filter-status aria-live="polite">
-          Exibindo todos os ${CLIENT_LOGOS.length} cases realizados — selecione um objetivo acima para filtrar.
+          Exibindo todos os ${CLIENT_LOGOS.length} cases realizados — selecione um objetivo${enableSectorFilter ? ' ou setor' : ''} acima para filtrar.
         </p>
       </div>`
     : '';
 
   const logoCards = CLIENT_LOGOS.map((client) => {
     const filterList = Array.isArray(client.filterTags) ? client.filterTags.join(' ') : '';
+    const sector = sectorMap(client.segment);
+    const hasMetrics = documentedMetricIds.has(client.id);
+    const evidenceBadge = hasMetrics
+      ? '<span class="client-evidence-badge client-evidence-badge--metrics">Métricas documentadas</span>'
+      : '<span class="client-evidence-badge">Arquitetura e mecânica</span>';
     const achievementHtml = client.achievementTag
       ? `<span class="client-logo-achievement">${client.achievementTag}</span>`
       : '';
@@ -396,7 +478,7 @@ export function renderClientLogosTrustStrip({
       : '';
 
     return `
-    <a class="client-logo-card client-logo-card--link" href="${client.casePath}" role="listitem" data-client="${client.id}" data-case-filters="${filterList}" aria-label="Ver case ${client.name} — ${client.achievementTag || client.segment}">
+    <a class="client-logo-card client-logo-card--link" href="${client.casePath}" role="listitem" data-client="${client.id}" data-case-filters="${filterList}" data-case-sector="${sector.id}" aria-label="Ver case ${client.name} — ${client.achievementTag || client.segment}">
       <div class="client-logo-img-wrap">
         <picture>
           <source srcset="${client.image}" type="image/webp">
@@ -410,6 +492,7 @@ export function renderClientLogosTrustStrip({
         </picture>
       </div>
       <div class="client-logo-info">
+        ${evidenceBadge}
         <strong class="client-logo-name">${client.name}</strong>
         <span class="client-logo-segment">${client.segment}</span>
         ${achievementHtml}
@@ -434,9 +517,29 @@ export function renderClientLogosTrustStrip({
 
 export function renderFooter(currentPath = '') {
   const roiScriptTag = currentPath === '/' || currentPath === '/calculadora-roi/'
-    ? '\n  <script src="/assets/js/roi-calculator.js?v=2.0" defer></script>'
+    ? '\n  <script src="/assets/js/roi-calculator.js?v=2.1" defer></script>'
     : '';
-  return `<footer class="site-footer">
+  const inlineWaUrl = getCommercialWhatsappUrl('Olá! Vim pelo site da PromoClicks e gostaria de atendimento comercial.');
+  return `
+  <aside class="inline-whatsapp-strip" aria-label="Atendimento direto pelo WhatsApp">
+    <div class="container inline-whatsapp-strip__inner">
+      <div class="inline-whatsapp-strip__copy">
+        <strong>Prefere conversar pelo WhatsApp?</strong>
+        <span>Atendimento comercial de segunda a sexta, das 09h às 18h (Brasília) · ${SITE_CONFIG.channels.whatsappCommercialDisplay}.</span>
+      </div>
+      <div class="inline-whatsapp-strip__actions">
+        <a href="${inlineWaUrl}" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp btn--sm" data-track="whatsapp_click" data-track-label="inline_footer_whatsapp">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span>Falar no WhatsApp</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a href="/contato/?perfil=Lojista&amp;assunto=Campanha+Coletiva" class="btn btn--outline btn--sm" data-track="commercial_cta_click" data-track-label="inline_footer_proposta">
+          Solicitar proposta <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+  <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
@@ -447,8 +550,8 @@ export function renderFooter(currentPath = '') {
             </picture>
           </a>
           <p>Estratégia para incentivar a próxima compra. Campanhas promocionais legalizadas, método operacional e inteligência de dados a serviço de empresas que buscam vender mais com segurança jurídica e clareza regulatória perante a SPA/MF.</p>
-          <a href="/contato/?perfil=Lojista&amp;assunto=Quero+incluir+minha+empresa+/+loja+em+uma+campanha" class="btn btn--primary" data-track="cta_footer_click" data-track-label="Footer: Falar com a PromoClicks">
-            Falar com a PromoClicks <span aria-hidden="true">↗</span>
+          <a href="/contato/?perfil=Lojista&amp;assunto=Quero+incluir+minha+empresa+/+loja+em+uma+campanha" class="btn btn--primary" data-track="commercial_cta_click" data-track-label="Footer: Falar com a PromoClicks">
+            Falar com a PromoClicks <span aria-hidden="true">→</span>
           </a>
         </div>
 
@@ -489,12 +592,12 @@ export function renderFooter(currentPath = '') {
               <li><a href="/politica-de-privacidade/">Política de Privacidade (LGPD)</a></li>
               <li><a href="/termos-de-uso/">Termos de Uso</a></li>
               <li><button type="button" class="footer-cookie-btn" data-open-cookie-prefs>Gerenciar preferências de cookies</button></li>
-              <li><a href="${NATAL_PREMIADO_2026.regulationUrl}" target="_blank" rel="noopener noreferrer">Regulamento Oficial (${NATAL_PREMIADO_2026.certificateNumber})</a></li>
+              <li><a href="${NATAL_PREMIADO_2026.regulationUrl}" target="_blank" rel="noopener noreferrer" data-track="portal_access_click" data-track-label="footer_regulamento">Regulamento Oficial (${NATAL_PREMIADO_2026.certificateNumber}) ↗</a></li>
               <li><a href="/regulamento/">Resumo e Documentos da Campanha</a></li>
-              <li><a href="mailto:${SITE_CONFIG.channels.commercialEmail}">Comercial: ${SITE_CONFIG.channels.commercialEmail}</a></li>
-              <li><a href="${getCommercialWhatsappUrl('Olá! Vim pelo rodapé da PromoClicks e gostaria de atendimento comercial.')}" target="_blank" rel="noopener noreferrer">WhatsApp Comercial: ${SITE_CONFIG.channels.whatsappCommercialDisplay}</a></li>
-              <li><a href="mailto:${NATAL_PREMIADO_2026.consumerSupportEmail}">Suporte ao consumidor: ${NATAL_PREMIADO_2026.consumerSupportEmail}</a></li>
-              <li><a href="${SITE_CONFIG.socialInstagramUrl}" target="_blank" rel="noopener noreferrer">Instagram: ${SITE_CONFIG.socialInstagram}</a></li>
+              <li><a href="mailto:${SITE_CONFIG.channels.commercialEmail}" data-track="mailto_proposal_click" data-track-label="footer_email">Comercial: ${SITE_CONFIG.channels.commercialEmail} ↗</a></li>
+              <li><a href="${getCommercialWhatsappUrl('Olá! Vim pelo rodapé da PromoClicks e gostaria de atendimento comercial.')}" target="_blank" rel="noopener noreferrer" data-track="whatsapp_click" data-track-label="footer_whatsapp">WhatsApp Comercial: ${SITE_CONFIG.channels.whatsappCommercialDisplay} ↗</a></li>
+              <li><a href="mailto:${NATAL_PREMIADO_2026.consumerSupportEmail}">Suporte ao consumidor: ${NATAL_PREMIADO_2026.consumerSupportEmail} ↗</a></li>
+              <li><a href="${SITE_CONFIG.socialInstagramUrl}" target="_blank" rel="noopener noreferrer">Instagram: ${SITE_CONFIG.socialInstagram} ↗</a></li>
             </ul>
           </div>
         </div>
@@ -513,10 +616,10 @@ export function renderFooter(currentPath = '') {
       </div>
     </div>
   </footer>
-  <a href="${getCommercialWhatsappUrl('Olá! Vim pelo site da PromoClicks e quero testar o mês grátis em Janeiro.')}" target="_blank" rel="noopener noreferrer" class="floating-whatsapp-btn" id="floating-whatsapp-btn" aria-label="Falar com a PromoClicks no WhatsApp" data-track="floating_whatsapp_click">
+  <a href="${getCommercialWhatsappUrl('Olá! Vim pelo site da PromoClicks e quero testar o mês grátis em Janeiro.')}" target="_blank" rel="noopener noreferrer" class="floating-whatsapp-btn" id="floating-whatsapp-btn" aria-label="Falar com a PromoClicks no WhatsApp" data-track="whatsapp_click" data-track-label="floating_whatsapp_desktop">
     <span class="floating-whatsapp-btn__icon" aria-hidden="true">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.81 14.07c-.24.68-1.42 1.31-1.97 1.39-.51.08-1.15.11-1.85-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.18-.31.4-.44.54-.15.15-.3.31-.13.61.17.3.76 1.26 1.64 2.04 1.13 1 2.08 1.31 2.38 1.46.3.15.47.12.64-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.34.07.12.07.69-.17 1.37z"/>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
       </svg>
     </span>
     <span class="floating-whatsapp-btn__label">WhatsApp</span>
@@ -571,10 +674,10 @@ export function renderFooter(currentPath = '') {
       <button type="button" class="exit-modal__close" id="exit-modal-close" aria-label="Fechar oferta especial">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
-      <span class="exit-modal__badge">Oferta Especial de Janeiro · Expira em Fevereiro de 2027</span>
+      <span class="exit-modal__badge">Oferta Especial · Solicitações até 31/01/2027 (Expira em Fevereiro de 2027)</span>
       <p class="exit-modal__title" id="exit-modal-title">Antes de sair: experimente a PromoClicks de graça em Janeiro!</p>
       <p class="exit-modal__desc">
-        Garanta a condição gratuita de experimentação para validar sua próxima campanha promocional regulamentada sem compromisso inicial. Promoção válida em Janeiro e que expira em Fevereiro de 2027.
+        Solicite até 31/01/2027 (expira em Fevereiro de 2027) para utilizar 1 mês gratuito de teste na plataforma em campanha coletiva regulamentada. Após o período de teste, a contratação de planos regulares é opcional, sem cobrança automática.
       </p>
       <ul class="exit-modal__list">
         <li>Conformidade jurídica completa na SPA/MF (Lei nº 5.768/71)</li>
@@ -582,15 +685,15 @@ export function renderFooter(currentPath = '') {
         <li>Zero integração com ERP ou frente de caixa (PDV)</li>
       </ul>
       <div class="exit-modal__actions">
-        <a href="${getCommercialWhatsappUrl('Olá! Vi a oferta especial de Janeiro e quero ativar meu mês grátis de teste na PromoClicks.')}" target="_blank" rel="noopener noreferrer" class="btn btn--primary" data-track="exit_modal_cta_free">Testar grátis no WhatsApp <span aria-hidden="true">↗</span></a>
-        <a href="/calculadora-roi/" class="btn btn--outline" data-track="exit_modal_cta_roi">Simular ROI da minha loja</a>
+        <a href="${getCommercialWhatsappUrl('Olá! Vi a oferta especial de Janeiro e quero ativar meu mês grátis de teste na PromoClicks.')}" target="_blank" rel="noopener noreferrer" class="btn btn--primary" data-track="whatsapp_click" data-track-label="exit_modal_cta_free">Testar grátis no WhatsApp <span aria-hidden="true">↗</span></a>
+        <a href="/calculadora-roi/" class="btn btn--outline" data-track="commercial_cta_click" data-track-label="exit_modal_cta_roi">Simular ROI da minha loja <span aria-hidden="true">→</span></a>
       </div>
       <button type="button" class="exit-modal__dismiss" data-exit-dismiss>Agora não, continuar navegando</button>
     </div>
   </div>
 
-  <script src="/assets/js/analytics.js" defer></script>
-  <script src="/assets/js/main.js?v=3.9" defer></script>${roiScriptTag}`;
+  <script src="/assets/js/analytics.js?v=2.0" defer></script>
+  <script src="/assets/js/main.js?v=4.0" defer></script>${roiScriptTag}`;
 }
 
 function renderBioCookieAndScripts() {
@@ -637,8 +740,8 @@ function renderBioCookieAndScripts() {
       </div>
     </div>
   </aside>
-  <script src="/assets/js/analytics.js" defer></script>
-  <script src="/assets/js/main.js?v=3.9" defer></script>`;
+  <script src="/assets/js/analytics.js?v=2.0" defer></script>
+  <script src="/assets/js/main.js?v=4.0" defer></script>`;
 }
 
 export function renderPageLayout(routeKey, mainContentHtml, customRoute = null) {

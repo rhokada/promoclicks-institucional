@@ -73,7 +73,7 @@
   <!-- Preload da Imagem LCP (PageSpeed Insights Mobile & Desktop) -->
   <link rel="preload" as="image" href="/assets/images/editorial/servicos-coletivas-comercio-local-480w.webp" imagesrcset="/assets/images/editorial/servicos-coletivas-comercio-local-480w.webp 480w, /assets/images/editorial/servicos-coletivas-comercio-local-800w.webp 800w, /assets/images/editorial/servicos-coletivas-comercio-local-1200w.webp 1200w" imagesizes="100vw" fetchpriority="high">
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=5.2">
+  <link rel="stylesheet" href="/assets/css/main.css?v=5.3">
   <!-- Descoberta de Agentes de IA e Catálogos de Recursos (RFC 8288, RFC 9727, ARD & llmstxt.org) -->
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Documentation">
   <link rel="api-catalog" href="/.well-known/api-catalog" type="application/linkset+json">
@@ -137,7 +137,7 @@
                 <span class="dropdown-item-num">01</span>
                 <div class="dropdown-item-text">
                   <strong class="dropdown-item-title">Campanhas Coletivas</strong>
-                  <span class="dropdown-item-desc">Promoções compartilhadas com custos e premiações rateados.</span>
+                  <span class="dropdown-item-desc">Estrutura jurídica, operacional e premiação compartilhadas entre empresas participantes.</span>
                 </div>
               </a>
               <a class="dropdown-item" href="/servicos/campanhas-exclusivas/">
@@ -220,8 +220,8 @@
 
       <!-- Ações Desktop do Header -->
       <div class="header-actions">
-        <a href="/contato/?assunto=Quero+planejar+uma+campanha" class="btn btn--primary header-cta" data-track="cta_header_click" data-track-label="Header: Planejar Campanha">
-          Planejar Campanha <span aria-hidden="true">↗</span>
+        <a href="/contato/?assunto=Quero+planejar+uma+campanha" class="btn btn--primary header-cta" data-track="commercial_cta_click" data-track-label="Header: Planejar Campanha">
+          Planejar Campanha <span aria-hidden="true">→</span>
         </a>
       </div>
 
@@ -376,8 +376,28 @@
         </div>
       </div>
     </section>
+    
+    <section class="section surface-light" id="decisoes-operacionais">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Como funciona o acúmulo de saldo em compras recorrentes (exemplo ilustrativo)</h2>
+          </div>
+          <p class="section-lede">Para categorias de giro contínuo como arroz e feijão, a mecânica de saldo acumulado incentiva que o consumidor volte a comprar a mesma marca até atingir o valor elegível:</p>
+        </div>
+        
+        <div class="card">
+          <ul class="check-list">
+            <li><strong>Exemplo ilustrativo — Compra 1 (Dia 1):</strong> o consumidor compra R$ 30,00 em produtos participantes e cadastra o comprovante fiscal; o saldo fica registrado em sua conta.</li>
+            <li><strong>Exemplo ilustrativo — Compra 2 (Dia 12):</strong> em uma nova visita ao mercado, compra mais R$ 25,00 da marca; o sistema soma R$ 55,00 acumulados, libera a participação elegível e mantém o saldo excedente conforme o regulamento.</li>
+            <li><strong>Verificação de recorrência:</strong> a recompra é medida pela plataforma ao identificar múltiplos comprovantes válidos de um mesmo CPF em datas distintas dentro da janela oficial da promoção.</li>
+          </ul>
+        </div>
+        <div class="notice-banner" role="note" style="margin-top: 1.25rem;">Valores acima são meramente ilustrativos para explicar a mecânica de saldo; o valor mínimo exato e o período oficial constam do regulamento da edição.</div>
+      </div>
+    </section>
 
-    <section class="section surface-light">
+    <section class="section surface-warm">
       <div class="container">
         <div class="section-header">
           <div>
@@ -431,6 +451,25 @@
     </section>
   
   </main>
+  
+  <aside class="inline-whatsapp-strip" aria-label="Atendimento direto pelo WhatsApp">
+    <div class="container inline-whatsapp-strip__inner">
+      <div class="inline-whatsapp-strip__copy">
+        <strong>Prefere conversar pelo WhatsApp?</strong>
+        <span>Atendimento comercial de segunda a sexta, das 09h às 18h (Brasília) · +55 (15) 3247-1698.</span>
+      </div>
+      <div class="inline-whatsapp-strip__actions">
+        <a href="https://wa.me/551532471698?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20PromoClicks%20e%20gostaria%20de%20atendimento%20comercial." target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp btn--sm" data-track="whatsapp_click" data-track-label="inline_footer_whatsapp">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span>Falar no WhatsApp</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a href="/contato/?perfil=Lojista&amp;assunto=Campanha+Coletiva" class="btn btn--outline btn--sm" data-track="commercial_cta_click" data-track-label="inline_footer_proposta">
+          Solicitar proposta <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </aside>
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
@@ -442,8 +481,8 @@
             </picture>
           </a>
           <p>Estratégia para incentivar a próxima compra. Campanhas promocionais legalizadas, método operacional e inteligência de dados a serviço de empresas que buscam vender mais com segurança jurídica e clareza regulatória perante a SPA/MF.</p>
-          <a href="/contato/?perfil=Lojista&amp;assunto=Quero+incluir+minha+empresa+/+loja+em+uma+campanha" class="btn btn--primary" data-track="cta_footer_click" data-track-label="Footer: Falar com a PromoClicks">
-            Falar com a PromoClicks <span aria-hidden="true">↗</span>
+          <a href="/contato/?perfil=Lojista&amp;assunto=Quero+incluir+minha+empresa+/+loja+em+uma+campanha" class="btn btn--primary" data-track="commercial_cta_click" data-track-label="Footer: Falar com a PromoClicks">
+            Falar com a PromoClicks <span aria-hidden="true">→</span>
           </a>
         </div>
 
@@ -484,12 +523,12 @@
               <li><a href="/politica-de-privacidade/">Política de Privacidade (LGPD)</a></li>
               <li><a href="/termos-de-uso/">Termos de Uso</a></li>
               <li><button type="button" class="footer-cookie-btn" data-open-cookie-prefs>Gerenciar preferências de cookies</button></li>
-              <li><a href="https://natalpremiado.promoclicks.com.br/regulamento" target="_blank" rel="noopener noreferrer">Regulamento Oficial (04.054723/2026)</a></li>
+              <li><a href="https://natalpremiado.promoclicks.com.br/regulamento" target="_blank" rel="noopener noreferrer" data-track="portal_access_click" data-track-label="footer_regulamento">Regulamento Oficial (04.054723/2026) ↗</a></li>
               <li><a href="/regulamento/">Resumo e Documentos da Campanha</a></li>
-              <li><a href="mailto:contato@promoclicks.com.br">Comercial: contato@promoclicks.com.br</a></li>
-              <li><a href="https://wa.me/551532471698?text=Ol%C3%A1!%20Vim%20pelo%20rodap%C3%A9%20da%20PromoClicks%20e%20gostaria%20de%20atendimento%20comercial." target="_blank" rel="noopener noreferrer">WhatsApp Comercial: +55 (15) 3247-1698</a></li>
-              <li><a href="mailto:natalpremiado@promoclicks.com.br">Suporte ao consumidor: natalpremiado@promoclicks.com.br</a></li>
-              <li><a href="https://www.instagram.com/promoclicks.oficial/" target="_blank" rel="noopener noreferrer">Instagram: @promoclicks.oficial</a></li>
+              <li><a href="mailto:contato@promoclicks.com.br" data-track="mailto_proposal_click" data-track-label="footer_email">Comercial: contato@promoclicks.com.br ↗</a></li>
+              <li><a href="https://wa.me/551532471698?text=Ol%C3%A1!%20Vim%20pelo%20rodap%C3%A9%20da%20PromoClicks%20e%20gostaria%20de%20atendimento%20comercial." target="_blank" rel="noopener noreferrer" data-track="whatsapp_click" data-track-label="footer_whatsapp">WhatsApp Comercial: +55 (15) 3247-1698 ↗</a></li>
+              <li><a href="mailto:natalpremiado@promoclicks.com.br">Suporte ao consumidor: natalpremiado@promoclicks.com.br ↗</a></li>
+              <li><a href="https://www.instagram.com/promoclicks.oficial/" target="_blank" rel="noopener noreferrer">Instagram: @promoclicks.oficial ↗</a></li>
             </ul>
           </div>
         </div>
@@ -508,10 +547,10 @@
       </div>
     </div>
   </footer>
-  <a href="https://wa.me/551532471698?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20PromoClicks%20e%20quero%20testar%20o%20m%C3%AAs%20gr%C3%A1tis%20em%20Janeiro." target="_blank" rel="noopener noreferrer" class="floating-whatsapp-btn" id="floating-whatsapp-btn" aria-label="Falar com a PromoClicks no WhatsApp" data-track="floating_whatsapp_click">
+  <a href="https://wa.me/551532471698?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20PromoClicks%20e%20quero%20testar%20o%20m%C3%AAs%20gr%C3%A1tis%20em%20Janeiro." target="_blank" rel="noopener noreferrer" class="floating-whatsapp-btn" id="floating-whatsapp-btn" aria-label="Falar com a PromoClicks no WhatsApp" data-track="whatsapp_click" data-track-label="floating_whatsapp_desktop">
     <span class="floating-whatsapp-btn__icon" aria-hidden="true">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.81 14.07c-.24.68-1.42 1.31-1.97 1.39-.51.08-1.15.11-1.85-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.18-.31.4-.44.54-.15.15-.3.31-.13.61.17.3.76 1.26 1.64 2.04 1.13 1 2.08 1.31 2.38 1.46.3.15.47.12.64-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.34.07.12.07.69-.17 1.37z"/>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
       </svg>
     </span>
     <span class="floating-whatsapp-btn__label">WhatsApp</span>
@@ -566,10 +605,10 @@
       <button type="button" class="exit-modal__close" id="exit-modal-close" aria-label="Fechar oferta especial">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
-      <span class="exit-modal__badge">Oferta Especial de Janeiro · Expira em Fevereiro de 2027</span>
+      <span class="exit-modal__badge">Oferta Especial · Solicitações até 31/01/2027 (Expira em Fevereiro de 2027)</span>
       <p class="exit-modal__title" id="exit-modal-title">Antes de sair: experimente a PromoClicks de graça em Janeiro!</p>
       <p class="exit-modal__desc">
-        Garanta a condição gratuita de experimentação para validar sua próxima campanha promocional regulamentada sem compromisso inicial. Promoção válida em Janeiro e que expira em Fevereiro de 2027.
+        Solicite até 31/01/2027 (expira em Fevereiro de 2027) para utilizar 1 mês gratuito de teste na plataforma em campanha coletiva regulamentada. Após o período de teste, a contratação de planos regulares é opcional, sem cobrança automática.
       </p>
       <ul class="exit-modal__list">
         <li>Conformidade jurídica completa na SPA/MF (Lei nº 5.768/71)</li>
@@ -577,14 +616,14 @@
         <li>Zero integração com ERP ou frente de caixa (PDV)</li>
       </ul>
       <div class="exit-modal__actions">
-        <a href="https://wa.me/551532471698?text=Ol%C3%A1!%20Vi%20a%20oferta%20especial%20de%20Janeiro%20e%20quero%20ativar%20meu%20m%C3%AAs%20gr%C3%A1tis%20de%20teste%20na%20PromoClicks." target="_blank" rel="noopener noreferrer" class="btn btn--primary" data-track="exit_modal_cta_free">Testar grátis no WhatsApp <span aria-hidden="true">↗</span></a>
-        <a href="/calculadora-roi/" class="btn btn--outline" data-track="exit_modal_cta_roi">Simular ROI da minha loja</a>
+        <a href="https://wa.me/551532471698?text=Ol%C3%A1!%20Vi%20a%20oferta%20especial%20de%20Janeiro%20e%20quero%20ativar%20meu%20m%C3%AAs%20gr%C3%A1tis%20de%20teste%20na%20PromoClicks." target="_blank" rel="noopener noreferrer" class="btn btn--primary" data-track="whatsapp_click" data-track-label="exit_modal_cta_free">Testar grátis no WhatsApp <span aria-hidden="true">↗</span></a>
+        <a href="/calculadora-roi/" class="btn btn--outline" data-track="commercial_cta_click" data-track-label="exit_modal_cta_roi">Simular ROI da minha loja <span aria-hidden="true">→</span></a>
       </div>
       <button type="button" class="exit-modal__dismiss" data-exit-dismiss>Agora não, continuar navegando</button>
     </div>
   </div>
 
-  <script src="/assets/js/analytics.js" defer></script>
-  <script src="/assets/js/main.js?v=3.9" defer></script>
+  <script src="/assets/js/analytics.js?v=2.0" defer></script>
+  <script src="/assets/js/main.js?v=4.0" defer></script>
 </body>
 </html>

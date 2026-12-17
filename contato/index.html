@@ -73,7 +73,7 @@
   <!-- Preload da Imagem LCP (PageSpeed Insights Mobile & Desktop) -->
   <link rel="preload" as="image" href="/assets/images/editorial/hero-contato-480w.webp" imagesrcset="/assets/images/editorial/hero-contato-480w.webp 480w, /assets/images/editorial/hero-contato-800w.webp 800w, /assets/images/editorial/hero-contato-1200w.webp 1200w" imagesizes="100vw" fetchpriority="high">
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=5.2">
+  <link rel="stylesheet" href="/assets/css/main.css?v=5.3">
   <!-- Descoberta de Agentes de IA e Catálogos de Recursos (RFC 8288, RFC 9727, ARD & llmstxt.org) -->
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Documentation">
   <link rel="api-catalog" href="/.well-known/api-catalog" type="application/linkset+json">
@@ -137,7 +137,7 @@
                 <span class="dropdown-item-num">01</span>
                 <div class="dropdown-item-text">
                   <strong class="dropdown-item-title">Campanhas Coletivas</strong>
-                  <span class="dropdown-item-desc">Promoções compartilhadas com custos e premiações rateados.</span>
+                  <span class="dropdown-item-desc">Estrutura jurídica, operacional e premiação compartilhadas entre empresas participantes.</span>
                 </div>
               </a>
               <a class="dropdown-item" href="/servicos/campanhas-exclusivas/">
@@ -220,8 +220,8 @@
 
       <!-- Ações Desktop do Header -->
       <div class="header-actions">
-        <a href="/contato/?assunto=Quero+planejar+uma+campanha" class="btn btn--primary header-cta" data-track="cta_header_click" data-track-label="Header: Planejar Campanha">
-          Planejar Campanha <span aria-hidden="true">↗</span>
+        <a href="/contato/?assunto=Quero+planejar+uma+campanha" class="btn btn--primary header-cta" data-track="commercial_cta_click" data-track-label="Header: Planejar Campanha">
+          Planejar Campanha <span aria-hidden="true">→</span>
         </a>
       </div>
 
@@ -238,7 +238,7 @@
   </nav>
   <main id="conteudo-principal">
     
-    <!-- Hero Contato -->
+    <!-- Hero Contato (Seleção de Perfil logo no início) -->
     
     <section class="page-hero page-hero--centered">
       <div class="hero-bg-media" aria-hidden="true">
@@ -253,176 +253,215 @@
           
         <h1>Solicite uma proposta de campanha promocional ou fale com nossa equipe</h1>
         <p class="lead">
-          Preencha os dados abaixo de acordo com o seu perfil (Lojista, Marca/Rede, Parceiro ou Consumidor). Nossa estrutura organiza automaticamente seu resumo de atendimento para agilizar o retorno da equipe PromoClicks.
+          Escolha primeiro o seu perfil para seguir pelo canal correto: <strong>empresas e lojistas</strong> (proposta comercial em 2 etapas) ou <strong>consumidores participantes</strong> (suporte direto do Natal Premiado 2026).
         </p>
+        <div class="cta-group cta-group--centered">
+          <a href="#formulario-comercial" class="btn btn--primary" data-track="commercial_cta_click" data-track-label="contato_hero_empresa">
+            Sou empresa — Solicitar proposta <span aria-hidden="true">→</span>
+          </a>
+          <a href="#suporte-consumidor" class="btn btn--secondary" data-track="portal_access_click" data-track-label="contato_hero_consumidor">
+            Sou consumidor — Suporte Natal Premiado <span aria-hidden="true">→</span>
+          </a>
+        </div>
         </div>
       </div>
     </section>
 
-    <!-- Seção Principal de Contato e Formulário Inteligente -->
+    <!-- Seleção de Perfil e Fluxo Transparente -->
     <section class="section surface-light">
-      <div class="container contact-layout">
-        <!-- Coluna de Informações e Governança de Atendimento -->
-        <div>
-          <h2>Atendimento segmentado por objetivo.</h2>
-          <p>
-            Para garantir agilidade tanto aos estabelecimentos que desejam aderir às campanhas quanto aos consumidores que buscam informações, estruturamos nosso atendimento por frente:
-          </p>
-
-          <div class="cards-grid" style="margin: 1.5rem 0;">
-            <article class="card">
-              <h3>Lojistas e Campanhas Coletivas</h3>
-              <p>Planejamento de próximas campanhas coletivas com custos rateados e orientação sobre prazos regulatórios na SPA/MF (adesão da edição Natal Premiado 2026 encerrada).</p>
-            </article>
-
-            <article class="card">
-              <h3>Marcas, Redes e Associações</h3>
-              <p>Diagnóstico estratégico para campanhas promocionais exclusivas, mecânicas dedicadas e inteligência de dados em múltiplas unidades.</p>
-            </article>
-
-            <article class="card">
-              <h3>Participantes do Natal Premiado 2026</h3>
-              <p>
-                Dúvidas sobre cupons, cadastro ou regras do <strong>Certificado de Autorização SPA/MF nº 04.054723/2026</strong> são atendidas diretamente no <a href="https://natalpremiado.promoclicks.com.br/contato" target="_blank" rel="noopener noreferrer" style="color: var(--color-brand-red); font-weight: 600;">Fale Conosco do portal oficial</a> ou pelo e-mail <a href="mailto:natalpremiado@promoclicks.com.br" style="color: var(--color-brand-red); font-weight: 600;">natalpremiado@promoclicks.com.br</a>.
-              </p>
-            </article>
+      <div class="container">
+        <div class="contact-profile-selector" role="region" aria-label="Selecione seu perfil antes de preencher">
+          <p class="contact-profile-selector__label"><strong>Comece selecionando seu perfil:</strong></p>
+          <div class="contact-profile-selector__btns" role="group" aria-label="Atalhos de perfil de atendimento">
+            <button type="button" class="clients-filter-btn is-active" data-contact-profile-pick="Lojista" aria-pressed="true">Lojista / Comércio</button>
+            <button type="button" class="clients-filter-btn" data-contact-profile-pick="Marca ou Rede" aria-pressed="false">Marca / Rede / Indústria</button>
+            <button type="button" class="clients-filter-btn" data-contact-profile-pick="Parceiro" aria-pressed="false">Parceiro / Agência / CDL</button>
+            <button type="button" class="clients-filter-btn" data-contact-profile-pick="Consumidor" aria-pressed="false">Consumidor Participante</button>
           </div>
-
-          <div class="card" style="margin-top: 1.5rem; background: var(--color-surface); border-left: 4px solid var(--color-brand-red);">
-            <h3 style="font-size: 1.15rem; margin-bottom: 0.75rem;">Canais Oficiais Validados</h3>
-            <p style="font-size: 0.95rem; margin-bottom: 0.5rem;">
-              <strong>Telefone / WhatsApp comercial:</strong>
-              <a href="https://wa.me/551532471698?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20Contato%20da%20PromoClicks%20e%20gostaria%20de%20atendimento%20comercial." target="_blank" rel="noopener noreferrer" style="color: var(--color-brand-red); font-weight: 600;">+55 (15) 3247-1698 (WhatsApp)</a>
-              · <a href="tel:+551532471698" style="text-decoration: underline;">Ligar agora</a>
-            </p>
-            <p style="font-size: 0.95rem; margin-bottom: 0.5rem;">
-              <strong>E-mail comercial (B2B):</strong> <a href="mailto:contato@promoclicks.com.br" style="color: var(--color-brand-red); font-weight: 600;">contato@promoclicks.com.br</a>
-            </p>
-            <p style="font-size: 0.95rem; margin-bottom: 0.5rem;">
-              <strong>Suporte ao consumidor (Natal Premiado 2026):</strong> <a href="mailto:natalpremiado@promoclicks.com.br" style="color: var(--color-brand-red); font-weight: 600;">natalpremiado@promoclicks.com.br</a> · <a href="https://natalpremiado.promoclicks.com.br/regulamento" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">Regulamento oficial</a>
-            </p>
-            <p style="font-size: 0.95rem; margin-bottom: 0.5rem;">
-              <strong>Horário operacional:</strong> Segunda a sexta-feira, das 09h às 18h (horário de Brasília).
-            </p>
-            <p style="font-size: 0.95rem; margin-bottom: 0;">
-              <strong>Instagram oficial:</strong> <a href="https://www.instagram.com/promoclicks.oficial/" target="_blank" rel="noopener noreferrer" style="color: var(--color-brand-red); font-weight: 600;">@promoclicks.oficial</a>
-            </p>
-          </div>
-
-          <div class="notice-banner" role="note" style="margin-top: 1.5rem;">
-            <strong>Presença Digital e Transparência:</strong>
-            Acompanhe as atualizações oficiais pelo Instagram <strong>@promoclicks.oficial</strong>. Nenhuma taxa é cobrada de consumidores para recebimento de prêmios contemplados.
+          <div class="notice-banner" id="contact-consumer-callout" role="region" aria-label="Canal exclusivo para consumidores" style="margin-top: 1rem;" hidden>
+            <strong>Atendimento direto para participantes do Natal Premiado 2026:</strong>
+            Você não precisa preencher o briefing comercial abaixo. Acesse o <a href="https://natalpremiado.promoclicks.com.br/contato" target="_blank" rel="noopener noreferrer" style="color: var(--color-brand-red); font-weight: 700;" data-track="portal_access_click" data-track-label="contato_callout_portal">Atendimento no portal oficial ↗</a>, envie e-mail para <a href="mailto:natalpremiado@promoclicks.com.br" style="color: var(--color-brand-red); font-weight: 700;">natalpremiado@promoclicks.com.br ↗</a> ou consulte o <a href="/regulamento/" style="text-decoration: underline;">Regulamento →</a>.
           </div>
         </div>
 
-        <!-- Coluna do Formulário Estruturado (Sem falso envio) -->
-        <div class="form-card">
-          <h2 style="font-size: 1.65rem; margin-bottom: 0.35rem;">Formulário de Solicitação e Briefing Comercial</h2>
-          <p style="font-size: 1rem; margin-bottom: 1.5rem;">
-            Os campos marcados com <strong>*</strong> são obrigatórios. Este formulário prepara seu resumo estruturado para encaminhamento ao canal oficial por e-mail (<a href="mailto:contato@promoclicks.com.br" style="color: var(--color-brand-red); font-weight: 600;">contato@promoclicks.com.br</a>), sem envio automático em segundo plano.
-          </p>
-
-          <form id="contact-form" novalidate
-            toolname="solicitar_proposta_campanha"
-            tooldescription="Prepara resumo de solicitação comercial para campanhas promocionais coletivas ou exclusivas da PromoClicks.">
-            <div class="form-grid">
-              <div class="form-field">
-                <label for="field-nome">Nome completo <span class="req" aria-hidden="true">*</span></label>
-                <input type="text" id="field-nome" name="nome" class="form-control" placeholder="Seu nome e sobrenome" autocomplete="name" required toolparamdescription="Nome completo do responsável comercial, lojista ou contato">
-              </div>
-
-              <div class="form-field">
-                <label for="field-perfil">Seu perfil <span class="req" aria-hidden="true">*</span></label>
-                <select id="field-perfil" name="perfil" class="form-control" required toolparamdescription="Perfil do interessado: Lojista, Marca ou Rede, Parceiro ou Consumidor">
-                  <option value="Lojista" selected>Lojista / Estabelecimento Comercial</option>
-                  <option value="Marca ou Rede">Gestor de Marca / Rede / Shopping / Indústria</option>
-                  <option value="Parceiro">Agência / Associação / Parceiro Comercial</option>
-                  <option value="Consumidor">Consumidor Participante</option>
-                </select>
-              </div>
-
-              <div class="form-field">
-                <label for="field-email">E-mail profissional ou de contato <span class="req" aria-hidden="true">*</span></label>
-                <input type="email" id="field-email" name="email" class="form-control" placeholder="voce@empresa.com.br" autocomplete="email" required toolparamdescription="E-mail profissional ou corporativo para recebimento da proposta e contato">
-              </div>
-
-              <div class="form-field">
-                <label for="field-telefone">Telefone / WhatsApp com DDD <span class="req" aria-hidden="true">*</span></label>
-                <input type="tel" id="field-telefone" name="telefone" class="form-control" placeholder="(00) 00000-0000" autocomplete="tel" required toolparamdescription="Telefone celular ou WhatsApp com DDD para contato direto">
-              </div>
-
-              <div class="form-field form-field--full">
-                <label for="field-assunto">Assunto principal <span class="req" aria-hidden="true">*</span></label>
-                <select id="field-assunto" name="assunto" class="form-control" required toolparamdescription="Assunto da solicitação: Experimente Gratis, Campanha Coletiva, Campanha Exclusiva, Inteligência de Dados, Parceria Comercial ou Dúvida de Consumidor">
-                  <option value="Quero incluir minha empresa / loja em uma campanha" selected>Quero incluir minha empresa / loja em uma campanha</option>
-                  <option value="Experimente Gratis">Experimente a PromoClicks de graça (válido até Janeiro de 2027)</option>
-                  <option value="Campanha Coletiva">Interesse em próximas Campanhas Coletivas</option>
-                  <option value="Campanha Exclusiva">Orçamento de Campanha Exclusiva para Marca ou Indústria</option>
-                  <option value="Inteligencia de Dados">Inteligência de Dados Aplicada ao Varejo</option>
-                  <option value="Parceria Comercial">Parceria com Associação Comercial / Agência / Advocacia</option>
-                  <option value="Duvida de Consumidor">Dúvida de Consumidor sobre participação (Natal Premiado 2026)</option>
-                  <option value="Outro Assunto">Outro assunto institucional</option>
-                </select>
-              </div>
-
-              <!-- Campos Condicionais B2B (Empresa e Cidade) -->
-              <div class="form-field conditional-group" id="group-empresa">
-                <label for="field-empresa">Nome da Empresa / Loja</label>
-                <input type="text" id="field-empresa" name="empresa" class="form-control" placeholder="Nome fantasia do estabelecimento" autocomplete="organization" toolparamdescription="Nome fantasia ou razão social da empresa ou estabelecimento">
-              </div>
-
-              <div class="form-field conditional-group" id="group-cidade">
-                <label for="field-cidade">Cidade / UF</label>
-                <input type="text" id="field-cidade" name="cidade" class="form-control" placeholder="Ex.: São Paulo / SP" toolparamdescription="Cidade e Estado (UF) do estabelecimento comercial">
-              </div>
-
-              <div class="form-field form-field--full">
-                <label for="field-mensagem">Mensagem ou objetivos da campanha <span class="req" aria-hidden="true">*</span></label>
-                <textarea id="field-mensagem" name="mensagem" class="form-control" placeholder="Conte brevemente sobre o seu estabelecimento, segmento ou dúvida para direcionarmos o atendimento..." required toolparamdescription="Detalhes do briefing, número de pontos de venda, dúvidas sobre regulamentação SPA ou solicitação"></textarea>
-              </div>
-
-              <div class="form-field form-field--full">
-                <label class="checkbox-row" for="field-consentimento">
-                  <input type="checkbox" id="field-consentimento" name="consentimento" required>
-                  <span>
-                    Concordo em preparar os dados acima para encaminhar minha solicitação ao atendimento oficial da PromoClicks, conforme as diretrizes da <a href="/politica-de-privacidade/" style="text-decoration: underline; font-weight: 600;">Política de Privacidade (LGPD)</a>. <span class="req" aria-hidden="true">*</span>
-                  </span>
-                </label>
-              </div>
+        <div class="contact-layout" style="margin-top: 2rem;">
+          <!-- Coluna do Formulário Comercial (1. Preparar resumo -> 2. Enviar por e-mail) -->
+          <div class="form-card" id="formulario-comercial">
+            <div class="contact-stepper" aria-label="Etapas do atendimento por resumo">
+              <span class="contact-stepper__step is-current">1. Preparar resumo</span>
+              <span aria-hidden="true">→</span>
+              <span class="contact-stepper__step">2. Enviar por e-mail</span>
             </div>
-
-            <div class="cta-group" style="margin-top: 1.5rem;">
-              <button type="submit" class="btn btn--primary" style="width: 100%;">
-                Preparar resumo da solicitação <span aria-hidden="true">→</span>
-              </button>
-            </div>
-          </form>
-
-          <!-- Painel de Retorno Transparente e Canais Oficiais Validados -->
-          <div class="form-feedback" id="form-feedback" role="status" aria-live="polite" tabindex="-1" hidden>
-            <h3>Resumo preparado localmente para envio</h3>
-            <p id="feedback-intro" style="font-size: 1rem; margin-bottom: 0.75rem;"></p>
-            <div class="cta-group" style="margin-bottom: 1.25rem;">
-              <a href="mailto:contato@promoclicks.com.br" class="btn btn--primary" id="email-summary-btn" data-track="contact_mailto_click">
-                Enviar por E-mail (contato@promoclicks.com.br) <span aria-hidden="true">→</span>
-              </a>
-              <button type="button" class="btn btn--outline" id="copy-summary-btn" data-track="contact_copy_summary" data-track-label="Copiar resumo do contato">
-                Copiar texto do resumo
-              </button>
-            </div>
-            <p id="consumer-support-note" style="font-size: 0.9rem; margin-bottom: 0.75rem;" hidden>
-              Para suporte do Natal Premiado 2026, utilize também o portal <a href="https://natalpremiado.promoclicks.com.br/contato" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">natalpremiado.promoclicks.com.br/contato</a> (natalpremiado@promoclicks.com.br).
+            <h2 style="font-size: 1.65rem; margin-bottom: 0.35rem;">Preparar resumo para proposta comercial</h2>
+            <p style="font-size: 0.98rem; margin-bottom: 1.25rem;">
+              <strong>Atenção:</strong> preencher e clicar em “Preparar resumo” <strong>não conclui o envio automaticamente</strong>. O resumo é gerado apenas no seu navegador para você conferir e clicar na <strong>Etapa 2 (Enviar por E-mail)</strong> ou enviar pelo WhatsApp.
             </p>
-            <p style="font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--color-text-muted);">
-              <strong>Resumo estruturado gerado (nenhum dado foi transmitido automaticamente pela web):</strong>
+
+            <form id="contact-form" novalidate
+              toolname="solicitar_proposta_campanha"
+              tooldescription="Prepara resumo de solicitação comercial para campanhas promocionais coletivas ou exclusivas da PromoClicks.">
+              <div class="form-grid">
+                <div class="form-field form-field--full">
+                  <label for="field-perfil">Seu perfil <span class="req" aria-hidden="true">*</span></label>
+                  <select id="field-perfil" name="perfil" class="form-control" required toolparamdescription="Perfil do interessado: Lojista, Marca ou Rede, Parceiro ou Consumidor">
+                    <option value="Lojista" selected>Lojista / Estabelecimento Comercial</option>
+                    <option value="Marca ou Rede">Gestor de Marca / Rede / Shopping / Indústria</option>
+                    <option value="Parceiro">Agência / Associação / Parceiro Comercial</option>
+                    <option value="Consumidor">Consumidor Participante (dúvida sobre Natal Premiado)</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label for="field-nome">Nome completo <span class="req" aria-hidden="true">*</span></label>
+                  <input type="text" id="field-nome" name="nome" class="form-control" placeholder="Seu nome e sobrenome" autocomplete="name" required toolparamdescription="Nome completo do responsável comercial, lojista ou contato">
+                </div>
+
+                <div class="form-field">
+                  <label for="field-email">E-mail profissional ou de contato <span class="req" aria-hidden="true">*</span></label>
+                  <input type="email" id="field-email" name="email" class="form-control" placeholder="voce@empresa.com.br" autocomplete="email" required toolparamdescription="E-mail profissional ou corporativo para recebimento da proposta e contato">
+                </div>
+
+                <div class="form-field">
+                  <label for="field-telefone">Telefone / WhatsApp com DDD <span class="req" aria-hidden="true">*</span></label>
+                  <input type="tel" id="field-telefone" name="telefone" class="form-control" placeholder="(00) 00000-0000" autocomplete="tel" required toolparamdescription="Telefone celular ou WhatsApp com DDD para contato direto">
+                </div>
+
+                <div class="form-field">
+                  <label for="field-assunto">Assunto principal <span class="req" aria-hidden="true">*</span></label>
+                  <select id="field-assunto" name="assunto" class="form-control" required toolparamdescription="Assunto da solicitação: Experimente Gratis, Campanha Coletiva, Campanha Exclusiva, Inteligência de Dados, Parceria Comercial ou Dúvida de Consumidor">
+                    <option value="Quero incluir minha empresa / loja em uma campanha" selected>Quero incluir minha empresa / loja em uma campanha</option>
+                    <option value="Experimente Gratis">1 mês grátis de teste (solicitações até 31/01/2027)</option>
+                    <option value="Campanha Coletiva">Interesse em próximas Campanhas Coletivas</option>
+                    <option value="Campanha Exclusiva">Orçamento de Campanha Exclusiva para Marca ou Indústria</option>
+                    <option value="Inteligencia de Dados">Inteligência de Dados Aplicada ao Varejo</option>
+                    <option value="Parceria Comercial">Parceria com Associação Comercial / Agência / Advocacia</option>
+                    <option value="Duvida de Consumidor">Dúvida de Consumidor sobre participação (Natal Premiado 2026)</option>
+                    <option value="Outro Assunto">Outro assunto institucional</option>
+                  </select>
+                </div>
+
+                <!-- Campos Condicionais B2B (Empresa e Cidade) -->
+                <div class="form-field conditional-group" id="group-empresa">
+                  <label for="field-empresa">Nome da Empresa / Loja</label>
+                  <input type="text" id="field-empresa" name="empresa" class="form-control" placeholder="Nome fantasia do estabelecimento" autocomplete="organization" toolparamdescription="Nome fantasia ou razão social da empresa ou estabelecimento">
+                </div>
+
+                <div class="form-field conditional-group" id="group-cidade">
+                  <label for="field-cidade">Cidade / UF</label>
+                  <input type="text" id="field-cidade" name="cidade" class="form-control" placeholder="Ex.: São Paulo / SP" toolparamdescription="Cidade e Estado (UF) do estabelecimento comercial">
+                </div>
+
+                <div class="form-field form-field--full">
+                  <label for="field-mensagem">Mensagem ou objetivos da campanha <span class="req" aria-hidden="true">*</span></label>
+                  <textarea id="field-mensagem" name="mensagem" class="form-control" placeholder="Conte brevemente sobre o seu estabelecimento, segmento ou dúvida para direcionarmos o atendimento..." required toolparamdescription="Detalhes do briefing, número de pontos de venda, dúvidas sobre regulamentação SPA ou solicitação"></textarea>
+                </div>
+
+                <div class="form-field form-field--full">
+                  <label class="checkbox-row" for="field-consentimento">
+                    <input type="checkbox" id="field-consentimento" name="consentimento" required>
+                    <span>
+                      Entendo que este passo apenas prepara o resumo localmente e concordo com a <a href="/politica-de-privacidade/" style="text-decoration: underline; font-weight: 600;">Política de Privacidade (LGPD)</a>. <span class="req" aria-hidden="true">*</span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="cta-group" style="margin-top: 1.5rem;">
+                <button type="submit" class="btn btn--primary" style="width: 100%;">
+                  Etapa 1: Preparar resumo (não envia ainda) <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- Painel de Retorno Transparente (Etapa 2 obrigatória) -->
+            <div class="form-feedback" id="form-feedback" role="status" aria-live="polite" tabindex="-1" hidden>
+              <h3>Etapa 1 concluída — falta enviar sua solicitação</h3>
+              <p id="feedback-intro" style="font-size: 1rem; margin-bottom: 0.75rem;"></p>
+              <div class="cta-group" style="margin-bottom: 1.25rem;">
+                <a href="mailto:contato@promoclicks.com.br" class="btn btn--primary" id="email-summary-btn" data-track="mailto_proposal_click" data-track-label="contato_enviar_email">
+                  Etapa 2: Enviar por E-mail (contato@promoclicks.com.br) <span aria-hidden="true">↗</span>
+                </a>
+                <button type="button" class="btn btn--outline" id="copy-summary-btn" data-track="contact_copy_summary" data-track-label="Copiar resumo do contato">
+                  Copiar texto do resumo
+                </button>
+              </div>
+              <p id="consumer-support-note" style="font-size: 0.9rem; margin-bottom: 0.75rem;" hidden>
+                Para suporte do Natal Premiado 2026, utilize também o portal <a href="https://natalpremiado.promoclicks.com.br/contato" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;" data-track="portal_access_click" data-track-label="contato_feedback_suporte">natalpremiado.promoclicks.com.br/contato ↗</a> (natalpremiado@promoclicks.com.br).
+              </p>
+              <p style="font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--color-text-muted);">
+                <strong>Resumo gerado localmente (nenhum dado foi transmitido pela web):</strong>
+              </p>
+              <pre class="summary-box" id="form-summary-box"></pre>
+            </div>
+          </div>
+
+          <!-- Coluna de Canais Diretos e Separação do Suporte ao Consumidor -->
+          <div>
+            <h2>Canais diretos separados por necessidade</h2>
+            <p>
+              Para garantir atendimento objetivo, mantemos os canais comerciais para empresas separados do suporte aos consumidores participantes.
             </p>
-            <pre class="summary-box" id="form-summary-box"></pre>
+
+            <div class="card" style="margin-top: 1.25rem; background: var(--color-surface); border-left: 4px solid var(--color-brand-red);">
+              <h3 style="font-size: 1.15rem; margin-bottom: 0.75rem;">Atendimento Comercial (Empresas e Lojistas)</h3>
+              <p style="font-size: 0.95rem; margin-bottom: 0.5rem;">
+                <strong>Telefone / WhatsApp comercial:</strong>
+                <a href="https://wa.me/551532471698?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20Contato%20da%20PromoClicks%20e%20gostaria%20de%20atendimento%20comercial." target="_blank" rel="noopener noreferrer" style="color: var(--color-brand-red); font-weight: 600;" data-track="whatsapp_click" data-track-label="contato_canal_whatsapp">+55 (15) 3247-1698 (WhatsApp) ↗</a>
+                · <a href="tel:+551532471698" style="text-decoration: underline;">Ligar agora</a>
+              </p>
+              <p style="font-size: 0.95rem; margin-bottom: 0.5rem;">
+                <strong>E-mail comercial:</strong> <a href="mailto:contato@promoclicks.com.br" style="color: var(--color-brand-red); font-weight: 600;" data-track="mailto_proposal_click" data-track-label="contato_canal_email">contato@promoclicks.com.br ↗</a>
+              </p>
+              <p style="font-size: 0.95rem; margin-bottom: 0.5rem;">
+                <strong>Horário operacional:</strong> Segunda a sexta-feira, das 09h às 18h (horário de Brasília).
+              </p>
+              <p style="font-size: 0.95rem; margin-bottom: 0;">
+                <strong>Instagram oficial:</strong> <a href="https://www.instagram.com/promoclicks.oficial/" target="_blank" rel="noopener noreferrer" style="color: var(--color-brand-red); font-weight: 600;">@promoclicks.oficial ↗</a>
+              </p>
+            </div>
+
+            <article class="card card--featured" id="suporte-consumidor" style="margin-top: 1.5rem;">
+              <div class="card-icon-top"><span class="benefit-icon-badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg></span></div>
+              <h3>Suporte ao Participante (Natal Premiado 2026)</h3>
+              <p>
+                Comprou em uma das 14 empresas participantes e tem dúvida sobre cadastro de comprovante, números da sorte ou regras do <strong>Certificado de Autorização SPA/MF nº 04.054723/2026</strong>? Use os canais exclusivos da campanha:
+              </p>
+              <ul class="check-list">
+                <li><strong>Atendimento no portal:</strong> <a href="https://natalpremiado.promoclicks.com.br/contato" target="_blank" rel="noopener noreferrer" style="color: var(--color-brand-red); font-weight: 600;" data-track="portal_access_click" data-track-label="contato_suporte_portal">natalpremiado.promoclicks.com.br/contato ↗</a></li>
+                <li><strong>E-mail de suporte:</strong> <a href="mailto:natalpremiado@promoclicks.com.br" style="color: var(--color-brand-red); font-weight: 600;">natalpremiado@promoclicks.com.br ↗</a></li>
+                <li><strong>Regulamento oficial:</strong> <a href="/regulamento/" style="text-decoration: underline;">Consultar resumo e PDF oficial →</a></li>
+              </ul>
+            </article>
+
+            <div class="notice-banner" role="note" style="margin-top: 1.5rem;">
+              <strong>Segurança ao Participante:</strong>
+              Nenhuma taxa é cobrada de consumidores para participar ou receber prêmios contemplados em campanhas operadas pela PromoClicks.
+            </div>
           </div>
         </div>
       </div>
     </section>
   
   </main>
+  
+  <aside class="inline-whatsapp-strip" aria-label="Atendimento direto pelo WhatsApp">
+    <div class="container inline-whatsapp-strip__inner">
+      <div class="inline-whatsapp-strip__copy">
+        <strong>Prefere conversar pelo WhatsApp?</strong>
+        <span>Atendimento comercial de segunda a sexta, das 09h às 18h (Brasília) · +55 (15) 3247-1698.</span>
+      </div>
+      <div class="inline-whatsapp-strip__actions">
+        <a href="https://wa.me/551532471698?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20PromoClicks%20e%20gostaria%20de%20atendimento%20comercial." target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp btn--sm" data-track="whatsapp_click" data-track-label="inline_footer_whatsapp">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span>Falar no WhatsApp</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a href="/contato/?perfil=Lojista&amp;assunto=Campanha+Coletiva" class="btn btn--outline btn--sm" data-track="commercial_cta_click" data-track-label="inline_footer_proposta">
+          Solicitar proposta <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </aside>
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
@@ -434,8 +473,8 @@
             </picture>
           </a>
           <p>Estratégia para incentivar a próxima compra. Campanhas promocionais legalizadas, método operacional e inteligência de dados a serviço de empresas que buscam vender mais com segurança jurídica e clareza regulatória perante a SPA/MF.</p>
-          <a href="/contato/?perfil=Lojista&amp;assunto=Quero+incluir+minha+empresa+/+loja+em+uma+campanha" class="btn btn--primary" data-track="cta_footer_click" data-track-label="Footer: Falar com a PromoClicks">
-            Falar com a PromoClicks <span aria-hidden="true">↗</span>
+          <a href="/contato/?perfil=Lojista&amp;assunto=Quero+incluir+minha+empresa+/+loja+em+uma+campanha" class="btn btn--primary" data-track="commercial_cta_click" data-track-label="Footer: Falar com a PromoClicks">
+            Falar com a PromoClicks <span aria-hidden="true">→</span>
           </a>
         </div>
 
@@ -476,12 +515,12 @@
               <li><a href="/politica-de-privacidade/">Política de Privacidade (LGPD)</a></li>
               <li><a href="/termos-de-uso/">Termos de Uso</a></li>
               <li><button type="button" class="footer-cookie-btn" data-open-cookie-prefs>Gerenciar preferências de cookies</button></li>
-              <li><a href="https://natalpremiado.promoclicks.com.br/regulamento" target="_blank" rel="noopener noreferrer">Regulamento Oficial (04.054723/2026)</a></li>
+              <li><a href="https://natalpremiado.promoclicks.com.br/regulamento" target="_blank" rel="noopener noreferrer" data-track="portal_access_click" data-track-label="footer_regulamento">Regulamento Oficial (04.054723/2026) ↗</a></li>
               <li><a href="/regulamento/">Resumo e Documentos da Campanha</a></li>
-              <li><a href="mailto:contato@promoclicks.com.br">Comercial: contato@promoclicks.com.br</a></li>
-              <li><a href="https://wa.me/551532471698?text=Ol%C3%A1!%20Vim%20pelo%20rodap%C3%A9%20da%20PromoClicks%20e%20gostaria%20de%20atendimento%20comercial." target="_blank" rel="noopener noreferrer">WhatsApp Comercial: +55 (15) 3247-1698</a></li>
-              <li><a href="mailto:natalpremiado@promoclicks.com.br">Suporte ao consumidor: natalpremiado@promoclicks.com.br</a></li>
-              <li><a href="https://www.instagram.com/promoclicks.oficial/" target="_blank" rel="noopener noreferrer">Instagram: @promoclicks.oficial</a></li>
+              <li><a href="mailto:contato@promoclicks.com.br" data-track="mailto_proposal_click" data-track-label="footer_email">Comercial: contato@promoclicks.com.br ↗</a></li>
+              <li><a href="https://wa.me/551532471698?text=Ol%C3%A1!%20Vim%20pelo%20rodap%C3%A9%20da%20PromoClicks%20e%20gostaria%20de%20atendimento%20comercial." target="_blank" rel="noopener noreferrer" data-track="whatsapp_click" data-track-label="footer_whatsapp">WhatsApp Comercial: +55 (15) 3247-1698 ↗</a></li>
+              <li><a href="mailto:natalpremiado@promoclicks.com.br">Suporte ao consumidor: natalpremiado@promoclicks.com.br ↗</a></li>
+              <li><a href="https://www.instagram.com/promoclicks.oficial/" target="_blank" rel="noopener noreferrer">Instagram: @promoclicks.oficial ↗</a></li>
             </ul>
           </div>
         </div>
@@ -500,10 +539,10 @@
       </div>
     </div>
   </footer>
-  <a href="https://wa.me/551532471698?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20PromoClicks%20e%20quero%20testar%20o%20m%C3%AAs%20gr%C3%A1tis%20em%20Janeiro." target="_blank" rel="noopener noreferrer" class="floating-whatsapp-btn" id="floating-whatsapp-btn" aria-label="Falar com a PromoClicks no WhatsApp" data-track="floating_whatsapp_click">
+  <a href="https://wa.me/551532471698?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20PromoClicks%20e%20quero%20testar%20o%20m%C3%AAs%20gr%C3%A1tis%20em%20Janeiro." target="_blank" rel="noopener noreferrer" class="floating-whatsapp-btn" id="floating-whatsapp-btn" aria-label="Falar com a PromoClicks no WhatsApp" data-track="whatsapp_click" data-track-label="floating_whatsapp_desktop">
     <span class="floating-whatsapp-btn__icon" aria-hidden="true">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.81 14.07c-.24.68-1.42 1.31-1.97 1.39-.51.08-1.15.11-1.85-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.18-.31.4-.44.54-.15.15-.3.31-.13.61.17.3.76 1.26 1.64 2.04 1.13 1 2.08 1.31 2.38 1.46.3.15.47.12.64-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.34.07.12.07.69-.17 1.37z"/>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
       </svg>
     </span>
     <span class="floating-whatsapp-btn__label">WhatsApp</span>
@@ -558,10 +597,10 @@
       <button type="button" class="exit-modal__close" id="exit-modal-close" aria-label="Fechar oferta especial">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
-      <span class="exit-modal__badge">Oferta Especial de Janeiro · Expira em Fevereiro de 2027</span>
+      <span class="exit-modal__badge">Oferta Especial · Solicitações até 31/01/2027 (Expira em Fevereiro de 2027)</span>
       <p class="exit-modal__title" id="exit-modal-title">Antes de sair: experimente a PromoClicks de graça em Janeiro!</p>
       <p class="exit-modal__desc">
-        Garanta a condição gratuita de experimentação para validar sua próxima campanha promocional regulamentada sem compromisso inicial. Promoção válida em Janeiro e que expira em Fevereiro de 2027.
+        Solicite até 31/01/2027 (expira em Fevereiro de 2027) para utilizar 1 mês gratuito de teste na plataforma em campanha coletiva regulamentada. Após o período de teste, a contratação de planos regulares é opcional, sem cobrança automática.
       </p>
       <ul class="exit-modal__list">
         <li>Conformidade jurídica completa na SPA/MF (Lei nº 5.768/71)</li>
@@ -569,14 +608,14 @@
         <li>Zero integração com ERP ou frente de caixa (PDV)</li>
       </ul>
       <div class="exit-modal__actions">
-        <a href="https://wa.me/551532471698?text=Ol%C3%A1!%20Vi%20a%20oferta%20especial%20de%20Janeiro%20e%20quero%20ativar%20meu%20m%C3%AAs%20gr%C3%A1tis%20de%20teste%20na%20PromoClicks." target="_blank" rel="noopener noreferrer" class="btn btn--primary" data-track="exit_modal_cta_free">Testar grátis no WhatsApp <span aria-hidden="true">↗</span></a>
-        <a href="/calculadora-roi/" class="btn btn--outline" data-track="exit_modal_cta_roi">Simular ROI da minha loja</a>
+        <a href="https://wa.me/551532471698?text=Ol%C3%A1!%20Vi%20a%20oferta%20especial%20de%20Janeiro%20e%20quero%20ativar%20meu%20m%C3%AAs%20gr%C3%A1tis%20de%20teste%20na%20PromoClicks." target="_blank" rel="noopener noreferrer" class="btn btn--primary" data-track="whatsapp_click" data-track-label="exit_modal_cta_free">Testar grátis no WhatsApp <span aria-hidden="true">↗</span></a>
+        <a href="/calculadora-roi/" class="btn btn--outline" data-track="commercial_cta_click" data-track-label="exit_modal_cta_roi">Simular ROI da minha loja <span aria-hidden="true">→</span></a>
       </div>
       <button type="button" class="exit-modal__dismiss" data-exit-dismiss>Agora não, continuar navegando</button>
     </div>
   </div>
 
-  <script src="/assets/js/analytics.js" defer></script>
-  <script src="/assets/js/main.js?v=3.9" defer></script>
+  <script src="/assets/js/analytics.js?v=2.0" defer></script>
+  <script src="/assets/js/main.js?v=4.0" defer></script>
 </body>
 </html>

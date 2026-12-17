@@ -170,13 +170,18 @@ function runTests() {
   assert.equal(homeHtml.includes('roi-sales-lift-range'), true, 'Simulador de ROI deve exibir controle deslizante de vendas');
   assert.equal(homeHtml.includes('hero-section--centered'), true, 'Hero da Home deve usar classe centralizada');
   assert.equal(homeHtml.includes('benefit-icon-badge'), true, 'Benefícios devem exibir ícones padronizados');
-  assert.equal(homeHtml.includes('home-offer-banner'), true, 'Banner de topo deve usar home-offer-banner focado no mês grátis');
-  assert.equal(homeHtml.includes('Experimente a PromoClicks de graça!'), true, 'Banner de topo deve exibir oferta na Home');
-  assert.equal(homeHtml.includes('Janeiro de 2027'), true, 'Banner de topo deve exibir validade até Janeiro de 2027');
+  assert.equal(homeHtml.includes('hero-offer-condition'), true, 'Home deve exibir linha de condição de teste junto ao botão na Hero');
+  assert.equal(homeHtml.includes('Janeiro de 2027'), true, 'Home deve informar condição de Janeiro de 2027 com regras após o teste');
+  assert.equal(homeHtml.includes('compact-brands-band'), true, 'Home deve exibir faixa compacta de marcas');
+  assert.equal(homeHtml.includes('id="cases-destaque"'), true, 'Home deve destacar 3 cases de referência');
+  assert.equal(homeHtml.includes('inline-whatsapp-strip'), true, 'Páginas devem oferecer atendimento WhatsApp integrado ao conteúdo');
+  assert.equal(homeHtml.includes('roi-out-formula'), true, 'Calculadora deve exibir fórmula do ROI líquido junto ao resultado');
+  assert.equal(homeHtml.includes('roi-out-net-increment'), true, 'Calculadora deve exibir incremento líquido estimado');
+  assert.equal(homeHtml.includes('margem adicional para cada R$ 1 investido'), true, 'Calculadora deve diferenciar margem adicional por real investido de ROI líquido');
   assert.equal(homeHtml.includes('wa.me/551532471698'), true, 'Home deve incluir link WhatsApp comercial oficial 15 3247-1698');
   assert.equal(homeHtml.includes('+55 (15) 3247-1698'), true, 'Home deve exibir telefone oficial +55 (15) 3247-1698');
   assert.equal(homeHtml.includes('+55-15-3247-1698'), true, 'JSON-LD Organization deve incluir +55-15-3247-1698');
-  assert.equal(homeHtml.includes('floating-whatsapp-btn'), true, 'Botão flutuante de WhatsApp deve estar no canto direito');
+  assert.equal(homeHtml.includes('floating-whatsapp-btn'), true, 'Botão flutuante de WhatsApp deve existir com posicionamento seguro em telas largas');
   assert.equal(homeHtml.includes('href="/na-midia/"'), true, 'Navegação e Home devem linkar para /na-midia/');
   assert.equal(homeHtml.includes('hero-bg-media'), true, 'Hero deve usar novo container de fundo hero-bg-media');
   assert.equal(homeHtml.includes('hero-bg-promoclicks'), true, 'Hero deve usar nova imagem de fundo hero-bg-promoclicks');
@@ -212,6 +217,11 @@ function runTests() {
     assert.equal(postHtml.includes('property="og:type" content="article"'), true, `Artigo ${post.slug} deve usar og:type=article`);
     assert.equal(postHtml.includes('property="article:published_time"'), true, `Artigo ${post.slug} deve incluir article:published_time`);
     assert.equal(postHtml.includes('article-takeaways'), true, `Artigo ${post.slug} deve conter quadro article-takeaways`);
+    assert.equal(
+      postHtml.indexOf('article-takeaways') < postHtml.indexOf('article-ai-summary'),
+      true,
+      `Artigo ${post.slug} deve exibir o resumo executivo antes da barra de resumo com IA`
+    );
     assert.equal(postHtml.includes('article-entities'), true, `Artigo ${post.slug} deve conter strip de entidades`);
     assert.equal(postHtml.includes('article-toc'), true, `Artigo ${post.slug} deve conter sumário article-toc`);
     assert.equal(postHtml.includes('article-faq'), true, `Artigo ${post.slug} deve conter FAQ article-faq`);
@@ -358,22 +368,43 @@ function runTests() {
     );
   }
 
-  const homeIndexHtml = readFileSync(join(DIST, 'index.html'), 'utf8');
-  assert.equal(homeIndexHtml.includes('clients-filter-bar'), true, 'Home deve renderizar barra de filtro de cases');
+  const casesHubHtml = readFileSync(join(DIST, 'cases', 'index.html'), 'utf8');
+  assert.equal(casesHubHtml.includes('clients-filter-bar'), true, 'Catálogo /cases/ deve renderizar barra de filtro de cases');
+  assert.equal(casesHubHtml.includes('data-clients-sector='), true, 'Catálogo /cases/ deve oferecer filtro separado por setor');
   for (const filter of CLIENT_CASE_FILTERS) {
     assert.equal(
-      homeIndexHtml.includes(`data-clients-filter="${filter.id}"`),
+      casesHubHtml.includes(`data-clients-filter="${filter.id}"`),
       true,
-      `Home deve incluir botão de filtro ${filter.id}`
+      `Catálogo /cases/ deve incluir botão de filtro ${filter.id}`
     );
   }
   for (const client of CLIENT_LOGOS) {
     assert.equal(
-      homeIndexHtml.includes(client.achievementTag),
+      casesHubHtml.includes(client.achievementTag),
       true,
-      `Home deve exibir tag de resultado do case ${client.name}`
+      `Catálogo /cases/ deve exibir tag de resultado do case ${client.name}`
     );
   }
+
+  // Verificações P0 da auditoria de SEO e UX
+  const natalP0Html = readFileSync(join(DIST, 'natal-premiado', 'index.html'), 'utf8');
+  assert.equal(natalP0Html.includes('Cadastrar minha compra'), true, 'P0 /natal-premiado/ deve priorizar "Cadastrar minha compra"');
+  assert.equal(natalP0Html.includes('Já tenho cadastro'), true, 'P0 /natal-premiado/ deve exibir "Já tenho cadastro"');
+  assert.equal(natalP0Html.includes('Ver regulamento'), true, 'P0 /natal-premiado/ deve exibir "Ver regulamento"');
+  assert.equal(natalP0Html.includes('Quero uma campanha como esta'), true, 'P0 /natal-premiado/ deve manter entrada comercial em segundo plano');
+
+  const participeP0Html = readFileSync(join(DIST, 'participe', 'index.html'), 'utf8');
+  assert.equal(participeP0Html.includes('role="tablist"'), false, 'P0 /participe/ não deve duplicar âncoras com abas tablist');
+  assert.equal(participeP0Html.includes('Cadastrar minha compra'), true, 'P0 /participe/ deve exibir caminho claro "Cadastrar minha compra"');
+  assert.equal(participeP0Html.includes('Planejar uma campanha'), true, 'P0 /participe/ deve exibir caminho claro "Planejar uma campanha"');
+
+  const regP0Html = readFileSync(join(DIST, 'regulamento', 'index.html'), 'utf8');
+  assert.equal(regP0Html.includes('mantém marcação <code>noindex</code>'), false, 'P0 /regulamento/ não deve explicar marcação noindex no texto ao consumidor');
+
+  assert.equal(glossarioHtml.includes('20 termos encontrados'), true, '/glossario/ deve exibir "20 termos encontrados"');
+
+  const sitemapLastmods = new Set([...sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((m) => m[1]));
+  assert.equal(sitemapLastmods.size >= 3, true, 'sitemap.xml deve refletir datas lastmod granulares por URL (não uma data única global)');
 
   const bioPath = join(DIST, 'links', 'index.html');
   assert.equal(existsSync(bioPath), true, 'Página Link na Bio /links/ deve existir em dist/');

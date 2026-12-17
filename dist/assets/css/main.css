@@ -22975,3 +22975,472 @@ body {
     height: 112px;
   }
 }
+
+/* ==========================================================================
+   Ajustes de Auditoria SEO & UX (P0 / P1 / P2 + Zero Sobreposição WhatsApp)
+   ========================================================================== */
+html {
+  scroll-padding-bottom: 96px;
+}
+
+.hero-offer-condition,
+.hero-secondary-note {
+  margin: 0.9rem auto 0;
+  max-width: 68ch;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.86);
+  text-align: center;
+}
+
+.hero-offer-condition strong,
+.hero-secondary-note strong {
+  color: #ffffff;
+}
+
+.hero-secondary-note a {
+  color: #ffb4a8;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.hero-consumer-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem 1rem;
+  margin: 1.15rem auto 0;
+  padding: 0.65rem 1.1rem;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
+  font-size: 0.88rem;
+  color: #f8fafc;
+}
+
+.hero-consumer-bar__text {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+}
+
+.hero-consumer-bar__text .benefit-icon-badge {
+  width: 28px;
+  height: 28px;
+}
+
+.hero-consumer-bar__links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hero-consumer-bar__links a {
+  color: #ffd7d0;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hero-consumer-bar__links a:hover {
+  color: #ffffff;
+}
+
+/* Faixa Compacta de Marcas (Home & Quem Somos) */
+.compact-brands-band {
+  padding: 1.75rem 0;
+  border-bottom: 1px solid var(--pc-border-light, #e5e7eb);
+}
+
+.compact-brands-band__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.compact-brands-band__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.compact-brands-band__title {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--color-text-muted, #4b5563);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.compact-brands-band__link {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-brand-red, #c41c1c);
+  text-decoration: none;
+}
+
+.compact-brands-band__link:hover {
+  text-decoration: underline;
+}
+
+.compact-brands-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.compact-brand-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 62px;
+  padding: 0.65rem 0.85rem;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 12px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.compact-brand-tile:hover,
+.compact-brand-tile:focus-visible {
+  transform: translateY(-2px);
+  border-color: rgba(196, 28, 28, 0.35);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+
+.compact-brand-tile img {
+  max-height: 36px;
+  max-width: 118px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+@media (max-width: 960px) {
+  .compact-brands-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .compact-brands-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  .compact-brand-tile {
+    min-height: 54px;
+    padding: 0.5rem;
+  }
+
+  .compact-brand-tile img {
+    max-height: 30px;
+    max-width: 92px;
+  }
+}
+
+/* Badges de evidência & filtros separados por Objetivo + Setor */
+.clients-filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: 0.85rem;
+}
+
+.clients-filter-group__label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-text-muted, #4b5563);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.client-evidence-badge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+}
+
+.client-evidence-badge--metrics {
+  background: #fef2f2;
+  color: #991b1b;
+  border-color: #fecaca;
+}
+
+/* Calculadora de ROI: fórmula, incremento líquido e grade de 4 KPIs */
+.roi-results-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.85rem;
+}
+
+.roi-results-heading h3 {
+  margin: 0;
+}
+
+.roi-formula-box {
+  margin: 0.85rem 0 1.15rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: #f8fafc;
+}
+
+.roi-kpi-grid--4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.roi-scenario-note {
+  margin: 0.9rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* Contato: seleção rápida de perfil + stepper de 2 etapas */
+.contact-profile-selector {
+  padding: 1.25rem 1.4rem;
+  border-radius: 16px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.contact-profile-selector__label {
+  margin: 0 0 0.75rem;
+  font-size: 0.95rem;
+  color: #0f172a;
+}
+
+.contact-profile-selector__btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.contact-stepper {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #991b1b;
+}
+
+.contact-stepper__step.is-current {
+  color: #7f1d1d;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Inteligência de Dados: card de relatório ilustrativo */
+.sample-report-card {
+  padding: 1.5rem;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+}
+
+.sample-report-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+/* Blog tracks & Glossário link direto */
+.blog-tracks-section {
+  margin-bottom: 1.5rem;
+}
+
+.glossary-copy-anchor {
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  border-radius: 999px;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease;
+}
+
+.glossary-copy-anchor:hover,
+.glossary-copy-anchor:focus-visible {
+  border-color: var(--color-brand-red, #c41c1c);
+  color: var(--color-brand-red, #c41c1c);
+}
+
+.glossary-term-anchor {
+  color: inherit;
+  text-decoration: none;
+}
+
+.glossary-term-anchor:hover {
+  text-decoration: underline;
+}
+
+.glossary-links-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-text-muted, #4b5563);
+  margin-right: 0.25rem;
+}
+
+/* Link na Bio: pilha prioritária Consumidor + Lojista */
+.bio-priority-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-bottom: 1.75rem;
+}
+
+.bio-priority-stack .bio-featured {
+  margin-bottom: 0;
+}
+
+.bio-consumer-highlight {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1rem 1.1rem;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(15, 23, 42, 0.92));
+  border: 1px solid rgba(52, 211, 153, 0.42);
+  color: #ffffff;
+  text-decoration: none;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.bio-consumer-highlight:hover,
+.bio-consumer-highlight:focus-visible {
+  transform: translateY(-2px);
+  border-color: #34d399;
+  box-shadow: 0 12px 26px rgba(16, 185, 129, 0.2);
+}
+
+.bio-featured__badge--consumer {
+  background: rgba(16, 185, 129, 0.22);
+  color: #a7f3d0;
+  border-color: rgba(52, 211, 153, 0.45);
+}
+
+/* Atendimento WhatsApp Integrado ao Conteúdo + Flutuante Zero-Sobreposição */
+.inline-whatsapp-strip {
+  background: #0f172a;
+  color: #f8fafc;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 1.25rem 0;
+}
+
+.inline-whatsapp-strip__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+}
+
+.inline-whatsapp-strip__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.inline-whatsapp-strip__copy strong {
+  color: #ffffff;
+  font-size: 1rem;
+}
+
+.inline-whatsapp-strip__copy span {
+  color: #cbd5e1;
+  font-size: 0.88rem;
+}
+
+.inline-whatsapp-strip__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.btn--whatsapp {
+  background: #15803d;
+  color: #ffffff;
+  border: 1px solid #15803d;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.btn--whatsapp:hover,
+.btn--whatsapp:focus-visible {
+  background: #166534;
+  border-color: #166534;
+  color: #ffffff;
+}
+
+.inline-whatsapp-strip .btn--outline {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.inline-whatsapp-strip .btn--outline:hover,
+.inline-whatsapp-strip .btn--outline:focus-visible {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+/* Em >= 1400px (ex.: 1440px), o flutuante fica estritamente na margem lateral direita
+   fora do container (1240px -> direita em 1340px; botão ocupa 1344..1428px, zero sobreposição) */
+.floating-whatsapp-btn {
+  right: 12px;
+  bottom: 20px;
+  width: 84px;
+  padding: 10px 8px;
+  border-radius: 16px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  text-align: center;
+}
+
+/* Em <= 1399px (1135px, 768px, 390px, 360px), não há margem lateral segura:
+   oculta o flutuante fixo para nunca encobrir filtros, cards ou foco por teclado,
+   mantendo o atendimento integrado em .inline-whatsapp-strip, Hero, Drawer e Footer */
+@media (max-width: 1399px) {
+  .floating-whatsapp-btn {
+    display: none !important;
+  }
+}

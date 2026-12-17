@@ -251,8 +251,8 @@ export const CASES_CATALOG = [
     title: 'Case Seara: Ativação Promocional no PDV – PromoClicks',
     description:
       'Operação promocional para Seara orientada a giro no ponto de venda, validação de comprovantes fiscais e conformidade perante a SPA/MF.',
-    h1: 'Case Seara: ativação promocional orientada ao giro de produtos no ponto de venda.',
-    lead: 'Estrutura promocional de varejo alimentar para a <strong>Seara</strong>, conectando estímulos de compra no PDV à plataforma digital PromoClicks de cadastro rápido e validação antifraude.',
+    h1: 'Case Seara (Mestre do Sabor): ativação promocional orientada ao ponto de venda.',
+    lead: 'Na campanha nacional <strong>Mestre do Sabor</strong> para a <strong>Seara</strong>, conectamos a divulgação de marca à validação de comprovantes fiscais no ponto de venda e ao mapeamento de lojas finais, separando alcance de mídia de leitura no varejo.',
     primaryKeyword: 'case Seara promoção no ponto de venda',
     secondaryKeywords: ['promoção indústria alimentos PDV', 'validação cupom fiscal bens de consumo'],
     featuredMetrics: [
@@ -619,8 +619,8 @@ export const CASES_CATALOG = [
     title: 'Case Nissin Foods: Promoção em Alta Escala – PromoClicks',
     description:
       'Operação promocional para Nissin Foods com alta capacidade de processamento de cadastros, auditoria de comprovantes e governança SPA/MF.',
-    h1: 'Case Nissin Foods: ações promocionais de grande volume e alto engajamento no PDV.',
-    lead: 'Infraestrutura promocional para a <strong>Nissin Foods</strong> desenhada para sustentar campanhas de consumo massivo no varejo brasileiro, unindo simplicidade para o shopper e rigor antifraude na validação.',
+    h1: 'Case Nissin Foods: operação promocional nacional e inteligência de PDV.',
+    lead: 'Infraestrutura promocional multicanal para a <strong>Nissin Foods</strong> cobrindo supermercados, atacarejos e varejo regional no Brasil, unindo cadastro mobile de comprovantes, auditoria antifraude e leitura de preços na ponta.',
     primaryKeyword: 'case Nissin Foods promoção nacional',
     secondaryKeywords: ['campanha promocional consumo massivo', 'plataforma sorteio alto volume PDV'],
     featuredMetrics: [
@@ -1104,6 +1104,30 @@ export const CASES_CATALOG = [
   }
 ];
 
+const CASE_LAST_MODIFIED_BY_SLUG = {
+  'urbano-alimentos': '2026-12-17',
+  ultrafarma: '2026-12-17',
+  seara: '2026-12-17',
+  'nissin-foods': '2026-12-17',
+  'sig-combibloc': '2026-12-15',
+  'loreal-paris': '2026-12-15',
+  'broto-legal': '2026-12-15',
+  'quata-alimentos': '2026-12-15',
+  tcl: '2026-12-15',
+  sococo: '2026-12-15',
+  sicoob: '2026-12-15',
+  'instituto-galo': '2026-12-15',
+  'sabor-maximo': '2026-12-16',
+  colorama: '2026-12-16',
+  gloria: '2026-12-16',
+  languiru: '2026-12-16',
+  'editora-moderna': '2026-12-16',
+  'caal-arroz-saboroso': '2026-12-16',
+  'grupo-vamos': '2026-12-16',
+  'grau-tecnico': '2026-12-16',
+  dermaclub: '2026-12-16'
+};
+
 export const CASE_ROUTES_MAP = Object.fromEntries(
   CASES_CATALOG.map((item) => [
     `/cases/${item.slug}/`,
@@ -1113,7 +1137,7 @@ export const CASE_ROUTES_MAP = Object.fromEntries(
       title: item.title,
       description: item.description,
       robots: 'index, follow',
-      lastModified: '2026-12-16',
+      lastModified: CASE_LAST_MODIFIED_BY_SLUG[item.slug] || '2026-12-16',
       h1: item.h1,
       searchIntent: `Investigativa B2B (${item.segment} · ${item.serviceName})`,
       primaryKeyword: item.primaryKeyword,

@@ -1,9 +1,9 @@
-# Psicologia dos Jogos no Varejo: Por que Recompensas Superam Descontos Lineares no Caixa.
+# Psicologia dos Jogos no Varejo: Como Recompensas Podem Superar Descontos Lineares no Caixa.
 
-> Descontos de 5% no preço dificilmente alteram o comportamento de compra porque se diluem no custo do produto. Já dinâmicas promocionais apoiadas na psicologia dos jogos — meta-gradiente, antecipação hedônica e recompensa tangível — mobilizam atenção e protegem a margem da loja.
+> Na modelagem promocional, descontos pequenos de 5% no preço tendem a se diluir na percepção de valor do cliente. Dinâmicas apoiadas em estudos de comportamento — meta-gradiente, antecipação e recompensa tangível — oferecem uma hipótese alternativa para mobilizar atenção preservando margem.
 
 - **Categoria:** Gamificação & Tecnologia
 - **Autor:** Roberto Okada (https://promoclicks.com.br/blog/autor/roberto-okada/)
 - **Leitura:** 10 min de leitura
-- **Resumo:** Mecanismos comportamentais éticos aplicados a campanhas regulamentadas na SPA/MF: por que faixas de compra elevam o carrinho, comparação entre gamificação legal e apostas, e casos práticos.
+- **Resumo:** Fundamentos comportamentais éticos aplicados a campanhas regulamentadas na SPA/MF: efeito meta-gradiente, antecipação, hipótese frente a descontos lineares e casos práticos.
 - **Artigo completo:** https://promoclicks.com.br/blog/psicologia-dos-jogos-e-recompensa-no-varejo/

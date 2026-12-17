@@ -23,13 +23,14 @@ export const NATAL_PREMIADO_2026 = {
   promoterLocation: 'São Paulo/SP',
   participatingCompaniesCount: 14,
   portalUrl: 'https://natalpremiado.promoclicks.com.br',
+  portalHomeUrl: 'https://natalpremiado.promoclicks.com.br/home',
   registrationUrl: 'https://natalpremiado.promoclicks.com.br/novo-cadastro',
   regulationUrl: 'https://natalpremiado.promoclicks.com.br/regulamento',
   regulationPdfUrl: 'https://natalpremiado.promoclicks.com.br/assets/pdf-regulamento/Regulamento.pdf',
   consumerSupportUrl: 'https://natalpremiado.promoclicks.com.br/contato',
   consumerSupportEmail: 'natalpremiado@promoclicks.com.br',
   spaReferenceUrl: 'https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas/promocao-comercial',
-  lastReviewedAt: '2026-12-16',
+  lastReviewedAt: '2026-12-17',
   timezone: 'America/Sao_Paulo',
 
   dates: {
@@ -61,10 +62,10 @@ export const NATAL_PREMIADO_2026 = {
     minimumPurchaseValue: 'R$ 50,00',
     luckyNumberRule: '1 número da sorte a cada R$ 50,00 em compras e seus múltiplos',
     cpfLimitsNote:
-      'Os limites de números da sorte por CPF variam por empresa aderente conforme definido no regulamento oficial (ex.: 10, 20, 30 ou 50 números conforme o participante).',
+      'Os limites de números da sorte por CPF variam por empresa participante conforme definido no regulamento oficial (ex.: 10, 20, 30 ou 50 números conforme o estabelecimento).',
     acceptedDocuments: 'NFS-e, NF-e, NFC-e, CF-e-SAT, ECF e comprovantes de pagamento POS (Crédito, Débito ou PIX)',
     extraPrizeNote:
-      'O regulamento também prevê a Série “PRÊMIO EXTRA” (1 Cartão Pré-Pago de R$ 200,00) exclusiva para compras >= R$ 50,00 em aderente específica descrita nas cláusulas 1.2.1 e 8.2.2.'
+      'O regulamento também prevê a Série “PRÊMIO EXTRA” (1 Cartão Pré-Pago de R$ 200,00) exclusiva para compras >= R$ 50,00 em empresa participante específica descrita nas cláusulas 1.2.1 e 8.2.2.'
   },
 
   prizes: {
@@ -123,7 +124,7 @@ export function getCampaignPhase(campaign = NATAL_PREMIADO_2026, now = new Date(
     return {
       phase: 'participation_active',
       saoPauloDate: todayIso,
-      badgeLabel: 'Edição 2026 em andamento · Adesão B2B encerrada · Cadastro de cupons aberto (01/12 a 25/12/2026)',
+      badgeLabel: 'Edição 2026 em andamento · Cadastro de compras aberto até 25/12/2026 às 23h59 (horário de Brasília)',
       b2bAction: 'Planejar a próxima campanha coletiva ou exclusiva com a PromoClicks',
       b2cAction: 'Cadastrar comprovante no portal oficial e consultar o regulamento'
     };
@@ -133,9 +134,9 @@ export function getCampaignPhase(campaign = NATAL_PREMIADO_2026, now = new Date(
     return {
       phase: 'participation_ended',
       saoPauloDate: todayIso,
-      badgeLabel: 'Compras e cadastros encerrados · Acompanhamento de sorteio e apuração',
+      badgeLabel: 'Compras e cadastros encerrados em 25/12/2026 · Acompanhamento de sorteio e apuração',
       b2bAction: 'Solicitar proposta para futuras campanhas coletivas ou exclusivas',
-      b2cAction: 'Consultar apuração e divulgação oficial no portal do Natal Premiado'
+      b2cAction: 'Acompanhar extração (30/12), apuração (04/01/2027) e divulgação oficial após confirmação'
     };
   }
 

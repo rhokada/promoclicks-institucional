@@ -314,13 +314,13 @@ export const BLOG_POSTS = [
     slug: 'como-funciona-regulamentacao-spa-campanhas-promocionais',
     path: '/blog/como-funciona-regulamentacao-spa-campanhas-promocionais/',
     outputFile: 'blog/como-funciona-regulamentacao-spa-campanhas-promocionais/index.html',
-    title: 'Regulamentação SPA/MF: Promoções sem Risco Jurídico | PromoClicks',
+    title: 'Como Solicitar Autorização SPA/MF para Promoções | PromoClicks',
     description:
-      'Entenda os prazos da SPA/MF, taxas de fiscalização (GRU), regras para sorteios pela Loteria Federal e o protocolo SCPC para proteger sua marca.',
+      'Entenda como solicitar autorização na SPA/MF: prazos no SCPC, taxas de fiscalização (GRU), regras da Lei nº 5.768/71 e sorteios pela Loteria Federal.',
     category: 'Legislação & Compliance SPA',
     categorySlug: 'compliance',
     publishedAt: '2026-10-15',
-    updatedAt: '2026-12-16',
+    updatedAt: '2026-12-17',
     readingTime: '10 min de leitura',
     timeRequired: 'PT10M',
     breadcrumbLabel: 'Regulamentação SPA/MF',
@@ -381,8 +381,8 @@ export const BLOG_POSTS = [
       width: 1376,
       height: 768
     },
-    h1: 'Regulamentação SPA/MF: Como Homologar Promoções Comerciais na Lei nº 5.768/71 sem Risco Jurídico.',
-    lead: 'Realizar uma campanha promocional com distribuição de prêmios no Brasil exige autorização formal prévia da Secretaria de Prêmios e Apostas do Ministério da Fazenda (SPA/MF). Conheça a base legal da Lei nº 5.768/71, as taxas de fiscalização, a documentação do SCPC e como campanhas coletivas regulamentadas reduzem custo e burocracia.',
+    h1: 'Como Solicitar Autorização para uma Promoção Comercial na SPA/MF (Lei nº 5.768/71).',
+    lead: 'Realizar uma campanha promocional com distribuição gratuita de prêmios no Brasil exige autorização prévia da Secretaria de Prêmios e Apostas do Ministério da Fazenda (SPA/MF). Confira o resumo prático, os links oficiais do governo, as taxas GRU, os prazos no SCPC e como campanhas coletivas reduzem custo e burocracia.',
     excerpt:
       'Guia técnico atualizado sobre a Lei Federal nº 5.768/71, Decreto nº 70.951/72, tabela GRU da SPA/MF, checklist documental SCPC, prestação de contas e modelo coletivo com custos rateados.',
     keywords: [
@@ -398,12 +398,12 @@ export const BLOG_POSTS = [
     contentHtml: `
       <section class="blog-article__body">
         <div class="article-takeaways">
-          <p class="article-toc__title">Principais pontos deste guia</p>
+          <p class="article-toc__title">Resumo direto e fontes oficiais</p>
           <ul class="article-checklist">
-            <li>Toda promoção atrelada a compra de bens ou serviços exige <strong>Certificado de Autorização prévio da SPA/MF</strong> antes da divulgação pública.</li>
-            <li>O Decreto nº 70.951/72 veda a distribuição de <strong>dinheiro em espécie</strong>; formatos legais utilizam mercadorias, serviços ou <strong>Cartão Pré-Pago sem saque e transferência</strong>.</li>
-            <li>O protocolo no sistema <strong>SCPC</strong> deve ocorrer entre <strong>40 e 120 dias antes</strong> do início da ação, mediante recolhimento da Taxa de Fiscalização (GRU).</li>
-            <li>Em uma <strong>campanha coletiva regulamentada</strong>, lojistas compartilham taxas, regulamento, plataforma e prêmio com investimento menor que o valor do próprio prêmio.</li>
+            <li>Toda promoção atrelada a compra de bens ou serviços exige <strong>Certificado de Autorização prévio da <a href="https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas" target="_blank" rel="noopener noreferrer">SPA/MF ↗</a></strong> antes da divulgação pública (<a href="https://www.planalto.gov.br/ccivil_03/leis/l5768.htm" target="_blank" rel="noopener noreferrer">Lei nº 5.768/71 ↗</a>).</li>
+            <li>O Decreto nº 70.951/72 veda a distribuição de <strong>dinheiro em espécie</strong>; formatos autorizados utilizam mercadorias, serviços ou <strong>Cartão Pré-Pago sem saque e transferência</strong>.</li>
+            <li>O protocolo no sistema <strong><a href="https://scpc.seae.fazenda.gov.br/" target="_blank" rel="noopener noreferrer">SCPC ↗</a></strong> deve ocorrer entre <strong>40 e 120 dias antes</strong> do início da ação, mediante recolhimento da Taxa de Fiscalização (GRU).</li>
+            <li>Em uma <strong><a href="/servicos/campanhas-coletivas/">campanha coletiva regulamentada</a></strong>, a estrutura jurídica, tecnológica e a premiação são compartilhadas entre as empresas participantes.</li>
           </ul>
         </div>
 
@@ -883,7 +883,7 @@ export const BLOG_POSTS = [
     category: 'Varejo & Sazonalidade',
     categorySlug: 'varejo',
     publishedAt: '2026-10-19',
-    updatedAt: '2026-12-16',
+    updatedAt: '2026-12-17',
     readingTime: '9 min de leitura',
     timeRequired: 'PT9M',
     breadcrumbLabel: 'Estratégias Natal Premiado',
@@ -919,11 +919,11 @@ export const BLOG_POSTS = [
     faqs: [
       {
         question: 'Ainda posso inscrever minha loja na edição Natal Premiado 2026?',
-        answer: 'Não. A turma de 2026 já teve a adesão de empresas encerrada com as 14 empresas homologadas no certificado SPA/MF nº 04.054723/2026. Já estamos recebendo manifestações de interesse para os próximos ciclos coletivos e projetos exclusivos.'
+        answer: 'Não. A edição de 2026 já teve a adesão de empresas encerrada com as 14 empresas participantes homologadas no certificado SPA/MF nº 04.054723/2026. Nossa equipe já recebe manifestações de interesse para as próximas edições coletivas e projetos exclusivos.'
       },
       {
-        question: 'Quem já é consumidor de uma das 14 lojas participa como?',
-        answer: 'Basta guardar o documento fiscal/POS das compras a partir de R$ 50,00 realizadas entre 01/12/2026 e 25/12/2026 e cadastrá-lo até às 23h59 de 25/12/2026 no portal oficial da campanha.'
+        question: 'Quem comprou em uma das 14 empresas participantes do Natal Premiado 2026 participa como?',
+        answer: 'Guarde o documento fiscal ou comprovante POS das compras a partir de R$ 50,00 realizadas entre 01/12/2026 e 25/12/2026 e conclua o cadastro até às 23h59 de 25/12/2026 (horário de Brasília) em natalpremiado.promoclicks.com.br/novo-cadastro.'
       }
     ],
     coverImage: {
@@ -933,10 +933,10 @@ export const BLOG_POSTS = [
       width: 1376,
       height: 768
     },
-    h1: 'Natal Premiado 2026: Estratégias Táticas para Lojistas Multiplicarem Vendas no Fim de Ano.',
-    lead: 'Entenda como empresas de rua, serviços e comércios regionais utilizam campanhas coletivas regulamentadas para oferecer premiações atrativas com investimento acessível, aumentar o ticket no balcão e transformar o fluxo sazonal em relacionamento contínuo.',
+    h1: 'Natal Premiado 2026: Como Lojistas Estruturam Campanhas Coletivas no Fim de Ano.',
+    lead: 'Análise datada da edição Natal Premiado 2026 (SPA/MF nº 04.054723/2026, compras até 25/12/2026): entenda o que é hipótese de planejamento comercial, o que é regra homologada e como preparar sua loja para a próxima edição coletiva.',
     excerpt:
-      'Playbook operacional baseado no Natal Premiado 2026 (SPA/MF nº 04.054723/2026): rateio inteligente em campanhas coletivas, rotina semanal de PDV, erros comuns e próximos ciclos.',
+      'Guia datado sobre a edição Natal Premiado 2026 (SPA/MF nº 04.054723/2026): estrutura compartilhada, rotina no caixa, separação entre hipótese de lucro e resultado apurado, e acesso ao cadastro vigente.',
     keywords: [
       'Natal Premiado 2026 lojistas',
       'estratégia vendas fim de ano varejo',
@@ -948,90 +948,96 @@ export const BLOG_POSTS = [
     contentHtml: `
       <section class="blog-article__body">
         <div class="article-takeaways">
-          <p class="article-toc__title">Principais pontos deste guia</p>
+          <p class="article-toc__title">Resumo executivo (Edição 2026 · Conferido em 17/12/2026)</p>
           <ul class="article-checklist">
-            <li>Campanhas coletivas regulamentadas permitem ao comércio independente competir no fim de ano pagando <strong>cota menor que o valor do prêmio</strong>.</li>
-            <li>No <strong>Natal Premiado 2026</strong> (SPA/MF nº 04.054723/2026), 14 empresas aderentes oferecem 1 número da sorte a cada R$ 50,00 em compras para concorrer ao Cartão Pré-Pago de R$ 1.000,00.</li>
-            <li>O resultado da loja depende diretamente da ativação no PDV: QR Code visível na altura dos olhos, fala ativa da equipe no caixa e divulgação no WhatsApp da base.</li>
+            <li><strong>Edição Natal Premiado 2026 em andamento:</strong> 14 empresas participantes sob o <strong>Certificado SPA/MF nº 04.054723/2026</strong>; cadastro de compras aberto de <strong>01/12/2026 a 25/12/2026 até às 23h59 (horário de Brasília)</strong>.</li>
+            <li><strong>Hipótese de planejamento vs. resultado apurado:</strong> qualquer projeção de aumento de vendas ou lucro é uma <em>hipótese de simulação</em> que varia por segmento, margem e execução no caixa — resultados consolidados só existem após o encerramento e conferência de cada loja.</li>
+            <li><strong>Próximos passos:</strong> consumidores com compras elegíveis até 25/12/2026 devem <a href="https://natalpremiado.promoclicks.com.br/novo-cadastro" target="_blank" rel="noopener noreferrer">cadastrar o comprovante no portal oficial ↗</a>; lojistas interessados podem planejar entrada na <a href="/servicos/campanhas-coletivas/">próxima edição coletiva →</a>.</li>
           </ul>
         </div>
 
         <nav class="article-toc" aria-label="Sumário do artigo Natal Premiado para Lojistas">
           <p class="article-toc__title">Neste artigo</p>
           <ol class="article-toc__list">
-            <li><a href="#forca-campanha-coletiva">1. Por que a campanha coletiva nivelou a disputa para o comércio local</a></li>
-            <li><a href="#estrutura-natal-2026">2. Raio-X oficial do Natal Premiado 2026 (SPA/MF nº 04.054723/2026)</a></li>
-            <li><a href="#playbook-pdv">3. Playbook de execução na loja em 4 frentes práticas</a></li>
-            <li><a href="#erros-evitar">4. 3 erros que reduzem os cadastros da sua loja (e como evitar)</a></li>
-            <li><a href="#faq-natal">5. Perguntas frequentes para quem quer entrar nos próximos ciclos</a></li>
+            <li><a href="#forca-campanha-coletiva">1. Por que a campanha coletiva reduz a barreira de entrada do comércio local</a></li>
+            <li><a href="#estrutura-natal-2026">2. Raio-X datado do Natal Premiado 2026 (SPA/MF nº 04.054723/2026)</a></li>
+            <li><a href="#hipotese-vs-apurado">3. Separação entre hipótese de lucro e resultado apurado na loja</a></li>
+            <li><a href="#playbook-pdv">4. Playbook de execução no ponto de venda em 4 frentes práticas</a></li>
+            <li><a href="#erros-evitar">5. 3 erros que reduzem os cadastros da sua loja (e como evitar)</a></li>
+            <li><a href="#faq-natal">6. Perguntas frequentes para empresas e consumidores</a></li>
           </ol>
         </nav>
 
-        <p>Nos períodos de maior demanda do varejo, grandes redes monopolizam a atenção dos consumidores com sorteios milionários e publicidade massiva. Para uma loja independente, clínica, pet shop ou supermercado de bairro, bancar sozinho uma promoção legalizada na SPA/MF costuma ser financeiramente inviável.</p>
-        <p>É exatamente para resolver essa assimetria que a <a href="/servicos/campanhas-coletivas/">PromoClicks estrutura campanhas coletivas regulamentadas</a>: empresas participantes dividem premiação, taxas governamentais, regulamento e tecnologia para oferecer uma promoção oficial robusta com custo enxuto.</p>
+        <p>Nos períodos de maior demanda do varejo, grandes redes concentram a atenção dos consumidores com sorteios próprios e alto investimento de mídia. Para uma loja independente, clínica, pet shop ou supermercado de bairro, bancar sozinho uma promoção homologada na SPA/MF exige verba de premiação, assessoria regulatória e desenvolvimento tecnológico dedicados.</p>
+        <p>Nas <a href="/servicos/campanhas-coletivas/">campanhas coletivas regulamentadas da PromoClicks</a>, a estrutura jurídica, tecnológica e a premiação são compartilhadas entre as empresas participantes — permitindo participar de ciclos oficiais com investimento abaixo do valor do prêmio principal.</p>
 
-        <h2 id="forca-campanha-coletiva">1. Por que a Campanha Coletiva Nivelou a Disputa para o Comércio Local</h2>
-        <p>Quando o cliente sabe que comprar no seu estabelecimento garante números da sorte oficiais vinculados à <a href="https://loterias.caixa.gov.br/Paginas/Federal.aspx" target="_blank" rel="noopener noreferrer">Loteria Federal</a>, sua loja deixa de disputar apenas por desconto de preço e passa a entregar um <strong>benefício emocional concreto no fechamento da venda</strong>.</p>
-        <p>Além disso, cada estabelecimento recebe sua própria URL personalizada dentro do portal da campanha e um QR Code exclusivo de balcão — preservando o protagonismo da sua marca diante dos seus clientes. Se quiser comparar custos com um projeto proprietário, consulte o guia <a href="/blog/campanhas-coletivas-vs-exclusivas-qual-escolher/">Campanhas Coletivas vs. Exclusivas</a> e entenda toda a base legal no <a href="/blog/como-funciona-regulamentacao-spa-campanhas-promocionais/">manual de regulamentação SPA/MF</a>.</p>
+        <h2 id="forca-campanha-coletiva">1. Por que a Campanha Coletiva Reduz a Barreira de Entrada do Comércio Local</h2>
+        <p>Quando o cliente sabe que comprar no seu estabelecimento garante números da sorte oficiais vinculados à <a href="https://loterias.caixa.gov.br/Paginas/Federal.aspx" target="_blank" rel="noopener noreferrer">Loteria Federal ↗</a>, sua loja acrescenta um incentivo comercial transparente no fechamento da compra sem depender exclusivamente de descontos lineares de preço.</p>
+        <p>Cada empresa participante recebe URL própria dentro do portal da campanha e um QR Code individual de balcão, preservando o protagonismo da sua marca. Para avaliar se o modelo compartilhado ou exclusivo faz mais sentido para sua rede, consulte <a href="/blog/campanhas-coletivas-vs-exclusivas-qual-escolher/">Campanhas Coletivas vs. Exclusivas</a> e o guia <a href="/blog/como-funciona-regulamentacao-spa-campanhas-promocionais/">como solicitar autorização na SPA/MF</a>.</p>
 
-        <h2 id="estrutura-natal-2026">2. Raio-X Oficial do Natal Premiado 2026 (SPA/MF nº 04.054723/2026)</h2>
-        <p>A edição em andamento do <a href="/natal-premiado/">Natal Premiado 2026</a> (<a href="https://natalpremiado.promoclicks.com.br/regulamento" target="_blank" rel="noopener noreferrer">consulte o regulamento oficial</a> homologado pela <a href="https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas" target="_blank" rel="noopener noreferrer">SPA/MF</a>) ilustra na prática a simplicidade da mecânica coletiva para o varejo e para o consumidor final. Você também pode visualizar o fluxo passo a passo de lojistas e clientes em <a href="/participe/#lojista">Como Participar</a>:</p>
+        <h2 id="estrutura-natal-2026">2. Raio-X Datado do Natal Premiado 2026 (SPA/MF nº 04.054723/2026)</h2>
+        <p>Os parâmetros abaixo correspondem exclusivamente à edição <strong>Natal Premiado 2026</strong> (<a href="https://natalpremiado.promoclicks.com.br/regulamento" target="_blank" rel="noopener noreferrer">regulamento oficial ↗</a> sob supervisão da <a href="https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas" target="_blank" rel="noopener noreferrer">SPA/MF ↗</a>). Para o passo a passo completo, consulte <a href="/natal-premiado/">Natal Premiado 2026</a> ou <a href="/participe/">Como Participar</a>:</p>
         <div class="table-wrapper">
           <table class="data-table">
             <thead>
               <tr>
-                <th scope="col">Parâmetro Oficial</th>
+                <th scope="col">Parâmetro Oficial (Edição 2026)</th>
                 <th scope="col">Condição Vigente no Regulamento</th>
               </tr>
             </thead>
             <tbody>
               <tr><td><strong>Autorização</strong></td><td>Certificado SPA/MF nº 04.054723/2026 (Modalidade Assemelhada a Sorteio)</td></tr>
-              <tr><td><strong>Empresas Participantes</strong></td><td>14 empresas aderentes (adesão B2B de 2026 encerrada)</td></tr>
-              <tr><td><strong>Mecânica de Compra</strong></td><td>1 número da sorte a cada R$ 50,00 em compras (com limites por CPF por aderente previstos em regulamento)</td></tr>
+              <tr><td><strong>Empresas Participantes</strong></td><td>14 empresas participantes (adesão de empresas para a edição 2026 encerrada)</td></tr>
+              <tr><td><strong>Mecânica de Compra</strong></td><td>1 número da sorte a cada R$ 50,00 em compras (com limites por CPF por empresa previstos no regulamento)</td></tr>
               <tr><td><strong>Período para Consumidores</strong></td><td>Compras e cadastros de 01/12/2026 a 25/12/2026 (até às 23h59, horário de Brasília)</td></tr>
-              <tr><td><strong>Premiação Principal</strong></td><td>Cartão Pré-Pago de R$ 1.000,00 (sem saque ou transferência) + Prêmio Extra previsto no regulamento</td></tr>
-              <tr><td><strong>Extração e Apuração</strong></td><td>Loteria Federal em 30/12/2026 e apuração oficial em 04/01/2027 às 18h00</td></tr>
+              <tr><td><strong>Premiação Principal</strong></td><td>Cartão Pré-Pago de R$ 1.000,00 (sem função saque ou transferência) + Prêmio Extra previsto no regulamento</td></tr>
+              <tr><td><strong>Extração e Apuração</strong></td><td>Loteria Federal em 30/12/2026 e apuração oficial em 04/01/2027 às 18h00 (divulgação após confirmação do contemplado)</td></tr>
             </tbody>
           </table>
         </div>
 
-        <h2 id="playbook-pdv">3. Playbook de Execução na Loja em 4 Frentes Práticas</h2>
-        <p>Lojistas que extraem mais retorno de uma campanha coletiva tratam o QR Code como parte da rotina de atendimento, não apenas como um cartaz colado na parede:</p>
+        <h2 id="hipotese-vs-apurado">3. Separação entre Hipótese de Lucro e Resultado Apurado na Loja</h2>
+        <p>Um erro frequente ao avaliar promoções de fim de ano é confundir uma <strong>simulação prévia de retorno</strong> com um <strong>resultado apurado</strong>. Antes do lançamento, o lojista trabalha com premissas editáveis (faturamento mensal base, margem de contribuição e meta de incremento de vendas) para estimar o ponto de equilíbrio na <a href="/calculadora-roi/">Calculadora de ROI</a> — isso é uma hipótese de trabalho, não uma garantia de vendas.</p>
+        <p>O <strong>resultado apurado</strong> só pode ser medido após o fim da vigência, comparando o faturamento, o ticket médio e a quantidade de comprovantes validados da própria loja contra o período equivalente do ano anterior (controlando sazonalidade de dezembro, fluxo de rua e ações paralelas de mídia).</p>
+
+        <h2 id="playbook-pdv">4. Playbook de Execução no Ponto de Venda em 4 Frentes Práticas</h2>
+        <p>Na prática operacional, o volume de cadastros costuma refletir o quanto a equipe integra a campanha à rotina de atendimento:</p>
         <ul class="article-checklist">
-          <li><strong>Vitrine e entrada visíveis:</strong> comunique logo na porta que a loja participa de promoção oficial regulamentada e o valor mínimo por número da sorte.</li>
-          <li><strong>Display do QR Code ao lado da maquininha:</strong> o momento em que o cliente aguarda o comprovante do pagamento é a melhor janela para escanear o QR Code pelo celular — veja boas práticas de abordagem sem filas no artigo sobre <a href="/blog/gamificacao-no-pdv-aumento-ticket-medio-engajamento/">engajamento no PDV</a>.</li>
-          <li><strong>Script direto do atendente:</strong> oriente toda a equipe a mencionar a chance de concorrer no fechamento do pedido e sinalizar quando faltam poucos reais para completar mais um múltiplo de R$ 50,00.</li>
-          <li><strong>Disparo para base própria (WhatsApp e Instagram):</strong> avise clientes antigos que novas compras até o fim da campanha concorrem automaticamente mediante cadastro do comprovante.</li>
+          <li><strong>Vitrine e entrada visíveis:</strong> informe já na entrada que a loja participa de promoção regulamentada, com o valor mínimo de compra e a data limite de cadastro.</li>
+          <li><strong>Display do QR Code ao lado da maquininha:</strong> o intervalo em que o cliente aguarda o comprovante é a janela mais natural para escanear o QR Code pelo celular — veja também <a href="/blog/gamificacao-no-pdv-aumento-ticket-medio-engajamento/">engajamento no PDV</a>.</li>
+          <li><strong>Abordagem objetiva no caixa:</strong> oriente a equipe a informar as regras fiéis ao regulamento e sinalizar quando a cesta está próxima de completar um múltiplo de R$ 50,00.</li>
+          <li><strong>Comunicação para a base própria (WhatsApp e Instagram):</strong> lembre clientes cadastrados sobre o prazo final (25/12/2026 às 23h59) e o endereço da página da loja.</li>
         </ul>
 
-        <h2 id="erros-evitar">4. 3 Erros que Reduzem os Cadastros da Sua Loja (e Como Evitar)</h2>
-        <h3>4.1. Deixar o material apenas nos fundos ou sem instrução verbal</h3>
-        <p>Sem lembrete no caixa, parte dos compradores joga o cupom fora antes de notar a promoção. Um lembrete de 5 segundos do atendente resolve esse desperdício.</p>
+        <h2 id="erros-evitar">5. 3 Erros que Reduzem os Cadastros da Sua Loja (e Como Evitar)</h2>
+        <h3>5.1. Deixar o material apenas nos fundos ou sem instrução verbal</h3>
+        <p>Sem lembrete no caixa, parte dos compradores descarta o comprovante antes de notar a promoção. Uma orientação curta do atendente reduz essa perda de participação.</p>
 
-        <h3>4.2. Divulgar regras imprecisas fora do regulamento oficial</h3>
-        <p>Alinhe a equipe para seguir estritamente o valor mínimo, as datas e a natureza do prêmio em Cartão Pré-Pago prevista no certificado SPA/MF.</p>
+        <h3>5.2. Divulgar regras imprecisas fora do regulamento oficial</h3>
+        <p>Alinhe a equipe para comunicar estritamente o valor mínimo, os prazos, os limites por CPF de cada empresa e a natureza do prêmio em Cartão Pré-Pago prevista no certificado SPA/MF.</p>
 
-        <h3>4.3. Não projetar o ponto de equilíbrio antes da ação</h3>
-        <p>Antes de aderir aos próximos ciclos, utilize nossa <a href="/calculadora-roi/">Calculadora de ROI</a> para testar quantas vendas extras ou incrementos de ticket pagam integralmente o investimento.</p>
+        <h3>5.3. Não definir antes o critério de comparação pós-campanha</h3>
+        <p>Antes de entrar na próxima edição, registre sua linha de base (faturamento, ticket médio e margem na <a href="/calculadora-roi/">Calculadora de ROI</a>) para avaliar o desempenho real com rigor após o encerramento.</p>
 
-        <h2 id="faq-natal">5. Perguntas Frequentes para Quem Quer Entrar nos Próximos Ciclos</h2>
+        <h2 id="faq-natal">6. Perguntas Frequentes para Empresas e Consumidores</h2>
         <div class="article-faq">
           <div class="article-faq-item">
             <h3>Ainda posso inscrever minha loja na edição Natal Premiado 2026?</h3>
-            <p>Não. A turma de 2026 já teve a adesão de empresas encerrada com as 14 empresas homologadas no certificado SPA/MF nº 04.054723/2026. Já estamos recebendo manifestações de interesse para os próximos ciclos coletivos e projetos exclusivos.</p>
+            <p>Não. A edição de 2026 já teve a adesão de empresas encerrada com as 14 empresas participantes homologadas no certificado SPA/MF nº 04.054723/2026. Nossa equipe já recebe manifestações de interesse para as próximas edições coletivas e projetos exclusivos.</p>
           </div>
           <div class="article-faq-item">
-            <h3>Quem já é consumidor de uma das 14 lojas participa como?</h3>
-            <p>Basta guardar o documento fiscal/POS das compras a partir de R$ 50,00 realizadas entre 01/12/2026 e 25/12/2026 e cadastrá-lo até às 23h59 de 25/12/2026 no portal oficial da campanha.</p>
+            <h3>Quem comprou em uma das 14 empresas participantes do Natal Premiado 2026 participa como?</h3>
+            <p>Guarde o documento fiscal ou comprovante POS das compras a partir de R$ 50,00 realizadas entre 01/12/2026 e 25/12/2026 e conclua o cadastro até às 23h59 de 25/12/2026 (horário de Brasília) em natalpremiado.promoclicks.com.br/novo-cadastro.</p>
           </div>
         </div>
 
         <div class="article-cta-box">
-          <h3>Quer reservar prioridade para as próximas campanhas coletivas?</h3>
-          <p>Fale com nossa equipe comercial ou teste agora o retorno estimado para o segmento da sua loja.</p>
+          <h3>Próximos passos para empresas e consumidores</h3>
+          <p><strong>Lojistas:</strong> planeje sua participação na próxima edição coletiva de 2027. <strong>Consumidores (até 25/12/2026 às 23h59):</strong> cadastre seu comprovante diretamente no portal oficial.</p>
           <div class="cta-group">
-            <a href="/contato/?perfil=Lojista&amp;assunto=Campanha+Coletiva" class="btn btn--primary">Quero participar do próximo ciclo <span aria-hidden="true">→</span></a>
-            <a href="/calculadora-roi/" class="btn btn--outline">Simular ROI da minha loja</a>
+            <a href="/contato/?perfil=Lojista&amp;assunto=Campanha+Coletiva" class="btn btn--primary">Planejar próxima edição coletiva <span aria-hidden="true">→</span></a>
+            <a href="https://natalpremiado.promoclicks.com.br/novo-cadastro" target="_blank" rel="noopener noreferrer" class="btn btn--outline" data-track="portal_access_click" data-track-label="blog_natal_register">Cadastrar minha compra (2026) <span aria-hidden="true">↗</span></a>
+            <a href="/calculadora-roi/" class="btn btn--outline">Simular cenário de ROI <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </section>
@@ -1047,7 +1053,7 @@ export const BLOG_POSTS = [
     category: 'Legislação & Compliance SPA',
     categorySlug: 'compliance',
     publishedAt: '2026-11-04',
-    updatedAt: '2026-12-16',
+    updatedAt: '2026-12-15',
     readingTime: '10 min de leitura',
     timeRequired: 'PT10M',
     breadcrumbLabel: 'O que é a SPA/MF',
@@ -1373,7 +1379,7 @@ export const BLOG_POSTS = [
     category: 'Gamificação & Tecnologia',
     categorySlug: 'gamificacao',
     publishedAt: '2026-11-20',
-    updatedAt: '2026-12-16',
+    updatedAt: '2026-12-17',
     readingTime: '10 min de leitura',
     timeRequired: 'PT10M',
     breadcrumbLabel: 'Psicologia dos Jogos',
@@ -1396,10 +1402,10 @@ export const BLOG_POSTS = [
       width: 1376,
       height: 768
     },
-    h1: 'Psicologia dos Jogos no Varejo: Por que Recompensas Superam Descontos Lineares no Caixa.',
-    lead: 'Descontos de 5% no preço dificilmente alteram o comportamento de compra porque se diluem no custo do produto. Já dinâmicas promocionais apoiadas na psicologia dos jogos — meta-gradiente, antecipação hedônica e recompensa tangível — mobilizam atenção e protegem a margem da loja.',
+    h1: 'Psicologia dos Jogos no Varejo: Como Recompensas Podem Superar Descontos Lineares no Caixa.',
+    lead: 'Na modelagem promocional, descontos pequenos de 5% no preço tendem a se diluir na percepção de valor do cliente. Dinâmicas apoiadas em estudos de comportamento — meta-gradiente, antecipação e recompensa tangível — oferecem uma hipótese alternativa para mobilizar atenção preservando margem.',
     excerpt:
-      'Mecanismos comportamentais éticos aplicados a campanhas regulamentadas na SPA/MF: por que faixas de compra elevam o carrinho, comparação entre gamificação legal e apostas, e casos práticos.',
+      'Fundamentos comportamentais éticos aplicados a campanhas regulamentadas na SPA/MF: efeito meta-gradiente, antecipação, hipótese frente a descontos lineares e casos práticos.',
     keywords: [
       'psicologia dos jogos marketing varejo',
       'efeito meta gradiente ticket médio',
@@ -1410,6 +1416,21 @@ export const BLOG_POSTS = [
     ],
     externalReferences: [
       {
+        label: 'Kivetz, R., Urminsky, O., & Zheng, Y. (2006) — The Goal-Gradient Hypothesis Resurrected: Purchase Acceleration, Illusionary Goal Progress, and Customer Retention',
+        source: 'Journal of Marketing Research (DOI: 10.1509/jmkr.43.1.39)',
+        url: 'https://doi.org/10.1509/jmkr.43.1.39'
+      },
+      {
+        label: 'Loewenstein, G. (1987) — Anticipation and the Valuation of Delayed Consumption',
+        source: 'The Economic Journal (DOI: 10.2307/2232929)',
+        url: 'https://doi.org/10.2307/2232929'
+      },
+      {
+        label: 'Variable-Ratio Schedule — Definição científica de reforço em razão variável na psicologia comportamental',
+        source: 'American Psychological Association (APA Dictionary of Psychology)',
+        url: 'https://dictionary.apa.org/variable-ratio-schedule'
+      },
+      {
         label: 'Lei Federal nº 5.768/1971 — Marco de legalidade para promoções comerciais gratuitas no varejo',
         source: 'Presidência da República (Planalto)',
         url: 'https://www.planalto.gov.br/ccivil_03/leis/l5768.htm'
@@ -1418,11 +1439,6 @@ export const BLOG_POSTS = [
         label: 'Lei Federal nº 14.790/2023 — Regime específico para apostas de quota fixa (distinto do varejo)',
         source: 'Presidência da República (Planalto)',
         url: 'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14790.htm'
-      },
-      {
-        label: 'Secretaria de Prêmios e Apostas (SPA/MF) — Supervisão de mecânicas assemelhadas e vales-brinde',
-        source: 'Ministério da Fazenda (gov.br)',
-        url: 'https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas'
       },
       {
         label: 'Lei nº 13.709/2018 (LGPD) — Transparência e limites éticos no uso de dados comportamentais',
@@ -1487,7 +1503,7 @@ export const BLOG_POSTS = [
         </ul>
 
         <h2 id="casos-aplicados">4. Da Teoria à Prática: Casos Reais e Cálculo de Impacto no Ticket</h2>
-        <p>Na campanha exclusiva da <a href="/cases/ultrafarma/">Ultrafarma</a> conduzida pela PromoClicks, a mecânica interativa de roleta digital alcançou <strong>163 mil acessos ao ambiente digital</strong> e converteu <strong>101 mil clientes cadastrados em 3 meses</strong> — ilustrando na prática como a experiência lúdica no pós-compra multiplica a conversão de cadastros consentidos. Em bens de consumo, a <a href="/cases/urbano-alimentos/">Urbano Alimentos</a> registrou 180 mil usuários únicos e 91 mil cadastros no mesmo trimestre.</p>
+        <p>Na campanha exclusiva da <a href="/cases/ultrafarma/">Ultrafarma</a> conduzida pela PromoClicks, a mecânica interativa de roleta digital alcançou <strong>163 mil acessos ao ambiente digital</strong> e registrou <strong>101 mil clientes cadastrados em janela de 3 meses</strong> — ilustrando na prática como a experiência lúdica no pós-compra estimula a adesão cadastral consentida. Em bens de consumo, a <a href="/cases/urbano-alimentos/">Urbano Alimentos</a> registrou 180 mil usuários únicos e 91 mil cadastros em janela operacional de 3 meses.</p>
         <p>Para mensurar quanto um ganho modesto de ticket médio e taxa de compra gera para o seu negócio sem corroer margem, faça uma simulação personalizada na <a href="/calculadora-roi/">Calculadora de ROI</a> ou aprofunde conceitos no <a href="/glossario/#psicologia-da-recompensa">Glossário PromoClicks</a>.</p>
 
         <h2 id="faq-psicologia">5. Perguntas Frequentes Sobre Psicologia dos Jogos em Promoções</h2>
@@ -1527,7 +1543,7 @@ export const BLOG_POSTS = [
     category: 'Varejo & Sazonalidade',
     categorySlug: 'varejo',
     publishedAt: '2026-11-28',
-    updatedAt: '2026-12-16',
+    updatedAt: '2026-12-17',
     readingTime: '10 min de leitura',
     timeRequired: 'PT10M',
     breadcrumbLabel: 'Inadimplência e Adimplência Premiada',

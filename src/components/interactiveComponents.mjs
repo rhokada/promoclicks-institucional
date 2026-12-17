@@ -3,7 +3,7 @@
  * Substitui diagramas estáticos por blocos semânticos responsivos, tipografia nativa e alta conversão
  */
 
-import { NATAL_PREMIADO_2026 } from '../config/campaignConfig.mjs';
+import { NATAL_PREMIADO_2026, getCampaignPhase } from '../config/campaignConfig.mjs';
 
 /**
  * 1. Ciclo de Conversão e Inteligência Comercial (Arquitetura de Receita)
@@ -203,17 +203,22 @@ export function renderCaseMetricsComparison() {
  * Usado na página Natal Premiado e Campanhas Coletivas
  */
 export function renderNatalTimeline() {
+  const phase = getCampaignPhase(NATAL_PREMIADO_2026);
+  const isRegistrationOpen = phase.phase === 'participation_active';
+  const liveBadgeText = isRegistrationOpen
+    ? `Cadastro de compras aberto (01/12 a 25/12/2026 às 23h59 BRT) · ${NATAL_PREMIADO_2026.certificateFull}`
+    : `Compras encerradas em 25/12/2026 · Acompanhamento de sorteio e apuração · ${NATAL_PREMIADO_2026.certificateFull}`;
   return `<div class="timeline-widget" role="region" aria-label="Cronograma Oficial do Natal Premiado 2026">
     <div class="timeline-widget__header">
       <div class="metric-header-top">
         <span class="pipeline-pill-live">
           <span class="live-dot" aria-hidden="true"></span>
-          Participação B2C Ativa (01/12 a 25/12/2026) · ${NATAL_PREMIADO_2026.certificateFull}
+          ${liveBadgeText}
         </span>
       </div>
       <h3 class="timeline-widget__title">Marcos Oficiais da Campanha Natal Premiado 2026</h3>
       <p class="timeline-widget__desc">
-        Edição em andamento com ${NATAL_PREMIADO_2026.participatingCompaniesCount} empresas aderentes (adesão B2B de 2026 encerrada). Vigência de ${NATAL_PREMIADO_2026.dates.validityLabel}.
+        Edição em andamento com ${NATAL_PREMIADO_2026.participatingCompaniesCount} empresas participantes (adesão de empresas para 2026 encerrada). Vigência de ${NATAL_PREMIADO_2026.dates.validityLabel}.
       </p>
     </div>
 
@@ -225,10 +230,10 @@ export function renderNatalTimeline() {
           <span class="timeline-line" aria-hidden="true"></span>
         </div>
         <div class="timeline-step__card">
-          <span class="timeline-date">Edição 2026 · ${NATAL_PREMIADO_2026.participatingCompaniesCount} Aderentes</span>
+          <span class="timeline-date">Edição 2026 · ${NATAL_PREMIADO_2026.participatingCompaniesCount} Empresas Participantes</span>
           <h4 class="timeline-step__title">Adesão de empresas encerrada</h4>
           <p class="timeline-step__desc">
-            Quadro de ${NATAL_PREMIADO_2026.participatingCompaniesCount} estabelecimentos homologados no ${NATAL_PREMIADO_2026.certificateFull}. Para novas campanhas, nossa equipe atende para os próximos ciclos.
+            Quadro de ${NATAL_PREMIADO_2026.participatingCompaniesCount} estabelecimentos homologados no ${NATAL_PREMIADO_2026.certificateFull}. Para futuras campanhas coletivas, nossa equipe atende para os próximos ciclos.
           </p>
           <span class="timeline-status">Adesão 2026 Encerrada</span>
         </div>
@@ -237,26 +242,26 @@ export function renderNatalTimeline() {
       <!-- Marco 2 -->
       <div class="timeline-step">
         <div class="timeline-step__marker">
-          <span class="step-dot step-dot--highlight">2</span>
+          <span class="step-dot${isRegistrationOpen ? ' step-dot--highlight' : ''}">2</span>
           <span class="timeline-line" aria-hidden="true"></span>
         </div>
-        <div class="timeline-step__card timeline-step__card--highlight">
+        <div class="timeline-step__card${isRegistrationOpen ? ' timeline-step__card--highlight' : ''}">
           <span class="timeline-date">01 a 25 de Dezembro de 2026</span>
           <h4 class="timeline-step__title">Compras elegíveis e cadastro no portal</h4>
           <p class="timeline-step__desc">
             Compras a partir de ${NATAL_PREMIADO_2026.rules.minimumPurchaseValue} (1 número da sorte a cada R$ 50,00) com cadastro aberto das 0h00 de 01/12 até às 23h59 de 25/12/2026 (horário de Brasília).
           </p>
-          <span class="timeline-status timeline-status--active">Período de Participação Aberto</span>
+          <span class="timeline-status${isRegistrationOpen ? ' timeline-status--active' : ''}">${isRegistrationOpen ? 'Período de Participação Aberto' : 'Período de Cadastro Encerrado'}</span>
         </div>
       </div>
 
       <!-- Marco 3 -->
       <div class="timeline-step">
         <div class="timeline-step__marker">
-          <span class="step-dot">3</span>
+          <span class="step-dot${!isRegistrationOpen ? ' step-dot--highlight' : ''}">3</span>
           <span class="timeline-line" aria-hidden="true"></span>
         </div>
-        <div class="timeline-step__card">
+        <div class="timeline-step__card${!isRegistrationOpen ? ' timeline-step__card--highlight' : ''}">
           <span class="timeline-date">30 de Dezembro de 2026</span>
           <h4 class="timeline-step__title">Extração da Loteria Federal</h4>
           <p class="timeline-step__desc">
@@ -273,22 +278,22 @@ export function renderNatalTimeline() {
         </div>
         <div class="timeline-step__card">
           <span class="timeline-date">04 de Janeiro de 2027 · 18h00</span>
-          <h4 class="timeline-step__title">Apuração e divulgação no portal</h4>
+          <h4 class="timeline-step__title">Apuração e divulgação após confirmação</h4>
           <p class="timeline-step__desc">
-            Apuração em 04/01/2027 às 18h00 e divulgação pública no portal oficial após confirmação do contemplado (prêmio principal em Cartão Pré-Pago de ${NATAL_PREMIADO_2026.prizes.mainPrizeValue} sem saque ou transferência).
+            Apuração em 04/01/2027 às 18h00. O resultado será publicado no portal oficial somente após verificação e confirmação do contemplado (Cartão Pré-Pago de ${NATAL_PREMIADO_2026.prizes.mainPrizeValue}, sem saque ou transferência).
           </p>
-          <span class="timeline-status">Encerramento da Vigência</span>
+          <span class="timeline-status">Acompanhamento Oficial</span>
         </div>
       </div>
     </div>
 
     <div class="timeline-widget__cta">
       <div>
-        <strong>Quer estruturar a próxima campanha coletiva ou exclusiva da sua empresa?</strong>
-        <p>Solicite uma proposta para o próximo ciclo ou consulte o regulamento oficial da edição 2026.</p>
+        <strong>Quer estruturar uma campanha como esta para sua empresa?</strong>
+        <p>Solicite uma proposta para a próxima edição coletiva ou para um projeto exclusivo sob medida.</p>
       </div>
-      <a href="/contato/?perfil=Lojista&amp;assunto=Campanha+Coletiva" class="btn btn--primary" data-track="cta_natal_timeline_click">
-        Planejar próxima campanha <span aria-hidden="true">→</span>
+      <a href="/contato/?perfil=Lojista&amp;assunto=Campanha+Coletiva" class="btn btn--primary" data-track="commercial_cta_click" data-track-label="Natal Timeline: Quero uma campanha como esta">
+        Quero uma campanha como esta <span aria-hidden="true">→</span>
       </a>
     </div>
   </div>`;
@@ -317,8 +322,8 @@ export function renderSolutionsMatrix() {
 
         <ul class="matrix-card__features">
           <li><strong>Investimento reduzido:</strong> Cota por loja menor que o valor total do prêmio</li>
-          <li><strong>Custos legais e burocracia:</strong> Taxas SPA/MF, impostos e processos jurídicos rateados</li>
-          <li><strong>Total legalidade:</strong> Operação autorizada pela SPA/MF, sem riscos regulatórios</li>
+          <li><strong>Custos e estrutura compartilhados:</strong> A estrutura jurídica, operacional e a premiação são compartilhadas entre as empresas participantes</li>
+          <li><strong>Total legalidade:</strong> Operação autorizada pela SPA/MF, com regulamento e prestação de contas</li>
           <li><strong>Página customizada:</strong> Ambiente web exclusivo e QR Code individual para a loja</li>
           <li><strong>Edição 2026 em andamento:</strong> Natal Premiado 2026 (${NATAL_PREMIADO_2026.certificateFull})</li>
           <li><strong>Ideal para:</strong> Lojas de rua, comércios locais, restaurantes e pequenas redes</li>
@@ -472,21 +477,21 @@ export function renderVisualHowItWorks() {
     <div class="ps-equation-bar">
       <div class="ps-equation-item">
         <span class="ps-equation-icon" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/><path d="M10 20v-5h4v5"/></svg>
         </span>
         <span>Plano acessível para a loja</span>
       </div>
       <span class="ps-equation-op" aria-hidden="true">+</span>
       <div class="ps-equation-item">
         <span class="ps-equation-icon" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>
         </span>
-        <span>Benefício real para o cliente no caixa</span>
+        <span>Benefício real no comprovante do cliente</span>
       </div>
       <span class="ps-equation-op" aria-hidden="true">=</span>
       <div class="ps-equation-item">
         <span class="ps-equation-icon" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
         </span>
         <span>Maior taxa de compra e escala contínua</span>
       </div>

@@ -34,6 +34,8 @@
   // Saídas KPI e Barras Visuais
   const outSegmentName = document.getElementById('roi-out-segment-name');
   const outMultiple = document.getElementById('roi-out-multiple');
+  const outNetIncrement = document.getElementById('roi-out-net-increment');
+  const outFormula = document.getElementById('roi-out-formula');
   const outRevenueIncrease = document.getElementById('roi-out-revenue-increase');
   const outExtraMargin = document.getElementById('roi-out-extra-margin');
   const outPlanCost = document.getElementById('roi-out-plan-cost');
@@ -42,7 +44,6 @@
   const outTicketActivated = document.getElementById('roi-out-ticket-activated');
   const outTicketIncrement = document.getElementById('roi-out-ticket-increment');
   const outTicketExtraRev = document.getElementById('roi-out-ticket-extra-rev');
-  const outTotalCombined = document.getElementById('roi-out-total-combined');
 
   const barPlan = document.getElementById('roi-bar-plan');
   const barPlanVal = document.getElementById('roi-bar-plan-val');
@@ -55,6 +56,12 @@
     style: 'currency',
     currency: 'BRL',
     maximumFractionDigits: 0
+  });
+  const fmtCurrencyDec = new Intl.NumberFormat('pt-BR', {
+    style: 'currency',
+    currency: 'BRL',
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
   });
   const fmtInt = new Intl.NumberFormat('pt-BR', {
     maximumFractionDigits: 0
@@ -78,19 +85,25 @@
     const avgTransactions = averageTicket > 0 ? monthlyRevenue / averageTicket : 0;
     const revenueIncrease = monthlyRevenue * (salesLiftPct / 100);
     const extraMargin = revenueIncrease * (contributionMarginPct / 100);
-    const roiPct = planCost > 0 ? ((extraMargin - planCost) / planCost) * 100 : 0;
-    const multipleVal = planCost > 0 ? extraMargin / planCost : 0;
+    const netIncrement = extraMargin - planCost;
+    const roiPct = planCost > 0 ? (netIncrement / planCost) * 100 : 0;
+    const marginPerReal = planCost > 0 ? extraMargin / planCost : 0;
     const ticketActivatedTransactions = avgTransactions * (ticketActivationPct / 100);
     const ticketAvgIncrement = averageTicket * (ticketLiftPct / 100);
     const ticketExtraRevenue = ticketActivatedTransactions * ticketAvgIncrement;
-    const totalCombined = revenueIncrease + ticketExtraRevenue;
 
     if (outSegmentName && elSegment) {
       const selectedOpt = elSegment.options[elSegment.selectedIndex];
       outSegmentName.textContent = selectedOpt ? selectedOpt.textContent : 'Segmento personalizado';
     }
     if (outMultiple) {
-      outMultiple.textContent = `${multipleVal.toFixed(1).replace('.', ',')}x retorno sobre o plano`;
+      outMultiple.textContent = `${fmtCurrencyDec.format(marginPerReal)} de margem adicional para cada R$ 1 investido`;
+    }
+    if (outNetIncrement) {
+      outNetIncrement.textContent = fmtCurrency.format(netIncrement);
+    }
+    if (outFormula) {
+      outFormula.textContent = `Cálculo do ROI líquido: (${fmtCurrency.format(extraMargin)} − ${fmtCurrency.format(planCost)}) ÷ ${fmtCurrency.format(planCost)} = ${fmtInt.format(Math.round(roiPct))}% (incremento líquido estimado: ${fmtCurrency.format(netIncrement)}).`;
     }
     if (outRevenueIncrease) outRevenueIncrease.textContent = fmtCurrency.format(revenueIncrease);
     if (outExtraMargin) outExtraMargin.textContent = fmtCurrency.format(extraMargin);
@@ -100,7 +113,6 @@
     if (outTicketActivated) outTicketActivated.textContent = fmtInt.format(Math.round(ticketActivatedTransactions));
     if (outTicketIncrement) outTicketIncrement.textContent = fmtCurrency.format(ticketAvgIncrement);
     if (outTicketExtraRev) outTicketExtraRev.textContent = fmtCurrency.format(ticketExtraRevenue);
-    if (outTotalCombined) outTotalCombined.textContent = `${fmtCurrency.format(totalCombined)}/mês`;
 
     const maxBar = Math.max(revenueIncrease, extraMargin, planCost, 1);
     const pctWidth = (v) => `${Math.min(100, Math.max(v > 0 ? 8 : 0, Math.round((v / maxBar) * 100)))}%`;

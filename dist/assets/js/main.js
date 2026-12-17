@@ -598,7 +598,26 @@
 
       [groupEmpresa, groupCidade].forEach((g) => { if (g) g.hidden = isConsumer; });
       if (empresaInput) empresaInput.required = isB2B;
+      const consumerBannerTop = $('#contact-consumer-callout');
+      if (consumerBannerTop) consumerBannerTop.hidden = !isConsumer;
     };
+
+    // Seletores rápidos de perfil no topo de /contato/
+    $$('[data-contact-profile-pick]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const picked = btn.getAttribute('data-contact-profile-pick');
+        $$('[data-contact-profile-pick]').forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        if (picked && perfilSelect) {
+          matchOption(perfilSelect, picked);
+          updateConditionalFields();
+        }
+        track('contact_profile_selected', { profile_group: picked === 'Consumidor' ? 'consumer' : 'business' });
+      });
+    });
 
     // Pré-preenchimento contextual a partir de ?perfil=&assunto=
     const params = new URLSearchParams(window.location.search);
@@ -616,7 +635,7 @@
     contactForm.addEventListener('focusin', () => {
       if (!formStarted) {
         formStarted = true;
-        track('form_start', { formId: 'contact-form' });
+        track('contact_summary_started', { form_id: 'contact-form' });
       }
     });
 
@@ -654,7 +673,7 @@
 
       if (summaryBox) summaryBox.textContent = preparedText;
       if (feedbackIntro) {
-        feedbackIntro.textContent = `Resumo estruturado localmente para ${(v.nome || '').split(' ')[0]}. Nenhuma mensagem foi enviada automaticamente; escolha abaixo como encaminhar ao canal oficial:`;
+        feedbackIntro.textContent = 'Etapa 1 concluída: seu resumo foi montado apenas no seu navegador. O envio ainda NÃO foi concluído — clique em "Enviar por E-mail" abaixo ou copie o texto para mandar pelo WhatsApp.';
       }
 
       if (consumerSupportNote) {
@@ -667,7 +686,7 @@
         const subject = encodeURIComponent(`[Atendimento PromoClicks] ${v.assunto || 'Solicitação'} - ${v.perfil || ''}`);
         const body = encodeURIComponent(preparedText);
         mailBtn.href = `mailto:${mailTarget}?subject=${subject}&body=${body}`;
-        mailBtn.textContent = `Enviar por E-mail (${mailTarget}) →`;
+        mailBtn.textContent = `Etapa 2: Enviar por E-mail (${mailTarget}) ↗`;
       }
 
       if (feedback) {
@@ -675,10 +694,9 @@
         feedback.focus();
       }
 
-      track('form_message_prepared', {
-        perfil: v.perfil || '',
-        assunto: v.assunto || '',
-        deliveryMode: 'local_summary_only'
+      track('contact_summary_prepared', {
+        profile_group: isConsumer ? 'consumer' : 'business',
+        delivery_mode: 'local_summary_only'
       });
     });
 
@@ -1146,56 +1164,87 @@
   }
 
   /* ==========================================================================
-     Filtro Interativo de Cases por Objetivo/Situação (Home e /cases/)
+     Filtro Interativo de Cases por Objetivo e Setor (/cases/)
      ========================================================================== */
   $$('[data-clients-filter-root]').forEach((root) => {
     const filterBtns = $$('[data-clients-filter]', root);
+    const sectorBtns = $$('[data-clients-sector]', root);
     const caseCards = $$('.client-logo-card', root);
     const statusEl = $('[data-clients-filter-status]', root);
     const gridEl = $('.clients-grid', root);
 
-    if (!filterBtns.length || !caseCards.length) return;
+    if ((!filterBtns.length && !sectorBtns.length) || !caseCards.length) return;
+
+    let selectedObjective = 'todos';
+    let selectedObjectiveLabel = 'Todos os objetivos';
+    let selectedSector = 'todos';
+    let selectedSectorLabel = 'Todos os setores';
+
+    const applyDualFilter = () => {
+      if (gridEl) gridEl.classList.add('is-revealed');
+
+      let visibleCount = 0;
+      caseCards.forEach((card) => {
+        const tags = (card.getAttribute('data-case-filters') || '').split(/\s+/).filter(Boolean);
+        const cardSector = card.getAttribute('data-case-sector') || '';
+        const matchObj = selectedObjective === 'todos' || tags.includes(selectedObjective);
+        const matchSec = selectedSector === 'todos' || cardSector === selectedSector;
+        const show = matchObj && matchSec;
+        card.hidden = !show;
+        card.style.display = show ? '' : 'none';
+        if (show) visibleCount += 1;
+      });
+
+      if (statusEl) {
+        if (selectedObjective === 'todos' && selectedSector === 'todos') {
+          statusEl.textContent = `Exibindo todos os ${visibleCount} cases realizados — selecione um objetivo ou setor acima para filtrar.`;
+        } else {
+          const parts = [];
+          if (selectedObjective !== 'todos') parts.push(`objetivo "${selectedObjectiveLabel}"`);
+          if (selectedSector !== 'todos') parts.push(`setor "${selectedSectorLabel}"`);
+          statusEl.textContent =
+            visibleCount === 1
+              ? `Exibindo 1 case para ${parts.join(' e ')}.`
+              : `Exibindo ${visibleCount} cases para ${parts.join(' e ')}.`;
+        }
+      }
+
+      track('clients_filter_select', {
+        objective: selectedObjective,
+        sector: selectedSector,
+        visibleCount
+      });
+    };
 
     filterBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        const selected = btn.getAttribute('data-clients-filter') || 'todos';
-        const label = btn.getAttribute('data-clients-filter-label') || selected;
-
+        selectedObjective = btn.getAttribute('data-clients-filter') || 'todos';
+        selectedObjectiveLabel = btn.getAttribute('data-clients-filter-label') || selectedObjective;
         filterBtns.forEach((b) => {
           const active = b === btn;
           b.classList.toggle('is-active', active);
           b.setAttribute('aria-pressed', String(active));
         });
+        applyDualFilter();
+      });
+    });
 
-        if (gridEl) gridEl.classList.add('is-revealed');
-
-        let visibleCount = 0;
-        caseCards.forEach((card) => {
-          const tags = (card.getAttribute('data-case-filters') || '').split(/\s+/).filter(Boolean);
-          const show = selected === 'todos' || tags.includes(selected);
-          card.hidden = !show;
-          card.style.display = show ? '' : 'none';
-          if (show) visibleCount += 1;
+    sectorBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedSector = btn.getAttribute('data-clients-sector') || 'todos';
+        selectedSectorLabel = btn.getAttribute('data-clients-sector-label') || selectedSector;
+        sectorBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', String(active));
         });
-
-        if (statusEl) {
-          if (selected === 'todos') {
-            statusEl.textContent = `Exibindo todos os ${visibleCount} cases realizados — selecione um objetivo acima para filtrar.`;
-          } else {
-            statusEl.textContent =
-              visibleCount === 1
-                ? `Exibindo 1 case para "${label}".`
-                : `Exibindo ${visibleCount} cases para "${label}".`;
-          }
-        }
-
-        track('clients_filter_select', { filter: selected, visibleCount });
+        applyDualFilter();
       });
     });
   });
 
   /* ==========================================================================
-     Busca e Navegação Alfabética do Glossário (/glossario/)
+     Busca, Navegação Alfabética e Link Direto no Glossário (/glossario/)
      ========================================================================== */
   const glossarySearchInput = $('[data-glossary-search]');
   const glossaryCards = $$('[data-glossary-term]');
@@ -1223,8 +1272,8 @@
 
       if (glossaryCountEl) {
         glossaryCountEl.textContent = visible === 1
-          ? '1 entidade encontrada'
-          : `${visible} entidades exibidas`;
+          ? '1 termo encontrado'
+          : `${visible} termos encontrados`;
       }
       if (glossaryEmptyEl) {
         glossaryEmptyEl.hidden = visible > 0;
@@ -1244,6 +1293,18 @@
           b.setAttribute('aria-pressed', String(active));
         });
         applyGlossaryFilter();
+      });
+    });
+
+    $$('[data-glossary-copy]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const href = btn.getAttribute('data-glossary-copy') || window.location.href;
+        const ok = await copyTextSafe(href);
+        const original = btn.textContent;
+        btn.textContent = ok ? 'Link copiado ✓' : 'Copiar link';
+        window.setTimeout(() => {
+          btn.textContent = original;
+        }, 2000);
       });
     });
   }

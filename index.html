@@ -73,7 +73,7 @@
   <!-- Preload da Imagem LCP (PageSpeed Insights Mobile & Desktop) -->
   <link rel="preload" as="image" href="/assets/images/editorial/hero-bg-promoclicks-480w.webp" imagesrcset="/assets/images/editorial/hero-bg-promoclicks-480w.webp 480w, /assets/images/editorial/hero-bg-promoclicks-800w.webp 800w, /assets/images/editorial/hero-bg-promoclicks-1200w.webp 1200w" imagesizes="100vw" fetchpriority="high">
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=5.2">
+  <link rel="stylesheet" href="/assets/css/main.css?v=5.3">
   <!-- Descoberta de Agentes de IA e Catálogos de Recursos (RFC 8288, RFC 9727, ARD & llmstxt.org) -->
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Documentation">
   <link rel="api-catalog" href="/.well-known/api-catalog" type="application/linkset+json">
@@ -137,7 +137,7 @@
                 <span class="dropdown-item-num">01</span>
                 <div class="dropdown-item-text">
                   <strong class="dropdown-item-title">Campanhas Coletivas</strong>
-                  <span class="dropdown-item-desc">Promoções compartilhadas com custos e premiações rateados.</span>
+                  <span class="dropdown-item-desc">Estrutura jurídica, operacional e premiação compartilhadas entre empresas participantes.</span>
                 </div>
               </a>
               <a class="dropdown-item" href="/servicos/campanhas-exclusivas/">
@@ -220,8 +220,8 @@
 
       <!-- Ações Desktop do Header -->
       <div class="header-actions">
-        <a href="/contato/?assunto=Quero+planejar+uma+campanha" class="btn btn--primary header-cta" data-track="cta_header_click" data-track-label="Header: Planejar Campanha">
-          Planejar Campanha <span aria-hidden="true">↗</span>
+        <a href="/contato/?assunto=Quero+planejar+uma+campanha" class="btn btn--primary header-cta" data-track="commercial_cta_click" data-track-label="Header: Planejar Campanha">
+          Planejar Campanha <span aria-hidden="true">→</span>
         </a>
       </div>
 
@@ -234,29 +234,7 @@
   
   <main id="conteudo-principal">
     
-    <!-- Banner de Topo: Foco Exclusivo no Mês Grátis de Teste -->
-    <section class="home-offer-banner" aria-label="Oferta especial de mês grátis de teste">
-      <div class="container home-offer-banner__inner">
-        <div class="home-offer-banner__copy">
-          <span class="home-offer-banner__badge">Mês grátis de teste · Válido até Janeiro de 2027</span>
-          <p class="home-offer-banner__title">
-            <strong>Experimente a PromoClicks de graça!</strong>
-          </p>
-          <p class="home-offer-banner__desc">
-            Valide 1 mês grátis em campanha regulamentada pela SPA/MF, com página própria e QR Code sem integração com ERP.
-          </p>
-        </div>
-        <a href="https://wa.me/551532471698?text=Ol%C3%A1!%20Quero%20ativar%20o%20m%C3%AAs%20gr%C3%A1tis%20de%20teste%20da%20PromoClicks%20v%C3%A1lido%20at%C3%A9%20Janeiro%20de%202027." target="_blank" rel="noopener noreferrer" class="home-offer-banner__cta" data-track="banner_top_whatsapp_free">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.81 14.07c-.24.68-1.42 1.31-1.97 1.39-.51.08-1.15.11-1.85-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.18-.31.4-.44.54-.15.15-.3.31-.13.61.17.3.76 1.26 1.64 2.04 1.13 1 2.08 1.31 2.38 1.46.3.15.47.12.64-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.34.07.12.07.69-.17 1.37z"/>
-          </svg>
-          <span>Garantir mês grátis no WhatsApp</span>
-          <span aria-hidden="true">→</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- Hero Principal Enxuto com Fundo Editorial Fotográfico -->
+    <!-- 1. Oferta: Hero Principal com Linha de Condição Junto ao Botão -->
     <section class="hero-section hero-section--centered">
       <div class="hero-bg-media" aria-hidden="true">
         <picture>
@@ -270,20 +248,34 @@
         <div class="hero-centered-copy">
           <h1>Promoções comerciais e sorteios legalizados para empresas</h1>
           <p class="lead">
-            Participe de <strong>campanhas coletivas regulamentadas pela SPA/MF</strong> investindo menos que o próprio prêmio — com regulamento, QR Code da loja e auditoria de cupons prontos para ativar no caixa.
+            Participe de <strong>campanhas coletivas regulamentadas pela SPA/MF</strong> — onde a estrutura e a premiação são compartilhadas entre as empresas participantes — ou estruture uma ação exclusiva para sua marca, com QR Code e auditoria de cupons sem integração com ERP.
           </p>
           <div class="hero-quick-chips" role="list" aria-label="Destaques operacionais">
             <span class="hero-quick-chip" role="listitem">✓ Autorizado SPA/MF</span>
-            <span class="hero-quick-chip" role="listitem">✓ QR Code da sua loja</span>
+            <span class="hero-quick-chip" role="listitem">✓ QR Code e página /SUALOJA</span>
             <span class="hero-quick-chip" role="listitem">✓ Zero integração ERP</span>
           </div>
           <div class="cta-group cta-group--centered">
-            <a href="https://wa.me/551532471698?text=Ol%C3%A1!%20Quero%20planejar%20minha%20campanha%20e%20aproveitar%20o%20m%C3%AAs%20gr%C3%A1tis%20de%20teste%20da%20PromoClicks%20em%20Janeiro." target="_blank" rel="noopener noreferrer" class="btn btn--primary" data-track="hero_cta_whatsapp" data-track-label="Home Hero: Testar 1 mês grátis no WhatsApp">
+            <a href="https://wa.me/551532471698?text=Ol%C3%A1!%20Quero%20planejar%20minha%20campanha%20e%20aproveitar%20o%20m%C3%AAs%20gr%C3%A1tis%20de%20teste%20da%20PromoClicks%20(solicita%C3%A7%C3%B5es%20at%C3%A9%2031%2F01%2F2027)." target="_blank" rel="noopener noreferrer" class="btn btn--primary" data-track="whatsapp_click" data-track-label="home_hero_whatsapp_free">
               Testar 1 mês grátis no WhatsApp <span aria-hidden="true">↗</span>
             </a>
-            <a href="/participe/#consumidor" class="btn btn--secondary" data-track="hero_cta_secondary" data-track-label="Home Hero: Participar de uma promoção">
-              Participar (Natal Premiado 2026)
+            <a href="/contato/?perfil=Lojista&amp;assunto=Campanha+Coletiva" class="btn btn--secondary" data-track="commercial_cta_click" data-track-label="home_hero_proposta">
+              Solicitar proposta <span aria-hidden="true">→</span>
             </a>
+          </div>
+          <p class="hero-offer-condition" role="note">
+            <strong>Condição do mês grátis:</strong> válido para solicitações comerciais feitas em Janeiro de 2027 (expira em Fevereiro de 2027), garantindo 1 mês gratuito de teste na plataforma. Após o teste, a adesão a planos pagos é opcional e sem cobrança automática.
+          </p>
+          <div class="hero-consumer-bar" role="region" aria-label="Acesso direto para consumidores participantes">
+            <span class="hero-consumer-bar__text">
+              <span class="benefit-icon-badge benefit-icon-badge--dark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg></span>
+              <span>Comprou no Natal Premiado 2026 até 25/12 às 23h59?</span>
+            </span>
+            <span class="hero-consumer-bar__links">
+              <a href="https://natalpremiado.promoclicks.com.br/novo-cadastro" target="_blank" rel="noopener noreferrer" data-track="portal_access_click" data-track-label="home_hero_consumer_portal">Cadastrar minha compra ↗</a>
+              <span aria-hidden="true">·</span>
+              <a href="/natal-premiado/">Ver regras e prazos →</a>
+            </span>
           </div>
         </div>
 
@@ -296,14 +288,14 @@
             </div>
           </div>
           <div class="trust-pill trust-pill--icon" role="listitem">
-            <span class="benefit-icon-badge benefit-icon-badge--dark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+            <span class="benefit-icon-badge benefit-icon-badge--dark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/><path d="M10 20v-5h4v5"/></svg></span>
             <div>
               <strong>Página Própria da Loja</strong>
               <span>Link /SUALOJA e QR Code de balcão</span>
             </div>
           </div>
           <div class="trust-pill trust-pill--icon" role="listitem">
-            <span class="benefit-icon-badge benefit-icon-badge--dark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <span class="benefit-icon-badge benefit-icon-badge--dark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg></span>
             <div>
               <strong>100% Legalizado SPA/MF</strong>
               <span>Lei nº 5.768/71 e prestação de contas</span>
@@ -313,726 +305,172 @@
       </div>
     </section>
 
-    <!-- Faixa de Autoridade e Marcas com Operações Realizadas -->
-    <section class="section clients-section surface-light" data-clients-filter-root>
-    <div class="container">
-      <div class="clients-header text-center">
-        <h2>Marcas e Redes com Operações Realizadas</h2>
-        <p class="lead">Filtre por objetivo ou cenário comercial e veja o que foi realizado em cada marca.</p>
+    <!-- Faixa Compacta de Marcas (Antecipa prova de experiência sem alongar a Home) -->
+    <section class="compact-brands-band surface-light" aria-label="Marcas e redes que já operaram com a PromoClicks">
+    <div class="container compact-brands-band__inner">
+      <div class="compact-brands-band__head">
+        <p class="compact-brands-band__title">Marcas e redes que já operaram com a PromoClicks</p>
+        <a href="/cases/" class="compact-brands-band__link">Ver catálogo completo (21 cases) <span aria-hidden="true">→</span></a>
       </div>
-      <div class="clients-filter-wrap">
-        <div class="clients-filter-bar" role="toolbar" aria-label="Filtrar cases realizados por objetivo ou situação">
-          <button type="button" class="clients-filter-btn is-active" data-clients-filter="todos" data-clients-filter-label="Todos os cases" aria-pressed="true">
-              <span>Todos</span>
-              <span class="clients-filter-btn__count">21</span>
-            </button>
-          <button type="button" class="clients-filter-btn" data-clients-filter="vendas-pdv" data-clients-filter-label="Giro & Mapeamento PDV" aria-pressed="false">
-              <span>Giro & PDV</span>
-              <span class="clients-filter-btn__count">9</span>
-            </button>
-          <button type="button" class="clients-filter-btn" data-clients-filter="embalagem-recorrencia" data-clients-filter-label="Embalagem & Recorrência" aria-pressed="false">
-              <span>Embalagem & Recorrência</span>
-              <span class="clients-filter-btn__count">5</span>
-            </button>
-          <button type="button" class="clients-filter-btn" data-clients-filter="digital-gamificacao" data-clients-filter-label="Gamificação & Digital" aria-pressed="false">
-              <span>Gamificação & Digital</span>
-              <span class="clients-filter-btn__count">4</span>
-            </button>
-          <button type="button" class="clients-filter-btn" data-clients-filter="rastreamento-dados" data-clients-filter-label="QR Code & Inteligência de Dados" aria-pressed="false">
-              <span>QR Code & Dados</span>
-              <span class="clients-filter-btn__count">7</span>
-            </button>
-          <button type="button" class="clients-filter-btn" data-clients-filter="b2b-redes" data-clients-filter-label="B2B, Cooperativas & Redes" aria-pressed="false">
-              <span>B2B, Cooperativas & Redes</span>
-              <span class="clients-filter-btn__count">8</span>
-            </button>
-        </div>
-        <p class="clients-filter-status" data-clients-filter-status aria-live="polite">
-          Exibindo todos os 21 cases realizados — selecione um objetivo acima para filtrar.
-        </p>
-      </div>
-      <div class="clients-grid" role="list" aria-label="Empresas parceiras e clientes da PromoClicks">
+      <div class="compact-brands-grid" role="list" aria-label="Logotipos de marcas atendidas pela PromoClicks">
         
-    <a class="client-logo-card client-logo-card--link" href="/cases/urbano-alimentos/" role="listitem" data-client="urbano" data-case-filters="embalagem-recorrencia digital-gamificacao" aria-label="Ver case Urbano Alimentos — 180 mil usuários · 91 mil cadastros (3 meses)">
-      <div class="client-logo-img-wrap">
-        <picture>
-          <source srcset="/assets/images/clients/logo-urbano-v2.webp" type="image/webp">
-          <img
-            src="/assets/images/clients/logo-urbano-v2.png"
-            alt="Logotipo oficial da marca Urbano Alimentos — Cliente e parceiro PromoClicks"
-            width="174"
-            height="76"
-            loading="lazy"
-            decoding="async">
-        </picture>
-      </div>
-      <div class="client-logo-info">
-        <strong class="client-logo-name">Urbano Alimentos</strong>
-        <span class="client-logo-segment">Bens de Consumo & Alimentação</span>
-        <span class="client-logo-achievement">180 mil usuários · 91 mil cadastros (3 meses)</span>
-        <span class="client-logo-detail">Lives digitais e campanha 65 anos na embalagem</span>
-        <span class="client-logo-cta">Ver case <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-    <a class="client-logo-card client-logo-card--link" href="/cases/loreal-paris/" role="listitem" data-client="loreal" data-case-filters="vendas-pdv rastreamento-dados" aria-label="Ver case L'Oréal Paris — Redes sociais + mapeamento de PDVs">
-      <div class="client-logo-img-wrap">
-        <picture>
-          <source srcset="/assets/images/clients/logo-loreal-v2.webp" type="image/webp">
-          <img
-            src="/assets/images/clients/logo-loreal-v2.png"
-            alt="Logotipo oficial da marca L'Oréal Paris — Cliente e parceiro PromoClicks"
-            width="283"
-            height="76"
-            loading="lazy"
-            decoding="async">
-        </picture>
-      </div>
-      <div class="client-logo-info">
-        <strong class="client-logo-name">L'Oréal Paris</strong>
-        <span class="client-logo-segment">Cosméticos & Beleza Global</span>
-        <span class="client-logo-achievement">Redes sociais + mapeamento de PDVs</span>
-        <span class="client-logo-detail">Campanhas Verão e Passaporte Revitalift</span>
-        <span class="client-logo-cta">Ver case <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-    <a class="client-logo-card client-logo-card--link" href="/cases/ultrafarma/" role="listitem" data-client="ultrafarma" data-case-filters="digital-gamificacao" aria-label="Ver case Ultrafarma — 163 mil acessos · 101 mil cadastros">
-      <div class="client-logo-img-wrap">
-        <picture>
-          <source srcset="/assets/images/clients/logo-ultrafarma-v2.webp" type="image/webp">
-          <img
-            src="/assets/images/clients/logo-ultrafarma-v2.png"
-            alt="Logotipo oficial da marca Ultrafarma — Cliente e parceiro PromoClicks"
-            width="312"
-            height="76"
-            loading="lazy"
-            decoding="async">
-        </picture>
-      </div>
-      <div class="client-logo-info">
-        <strong class="client-logo-name">Ultrafarma</strong>
-        <span class="client-logo-segment">Varejo Farmacêutico & E-commerce</span>
-        <span class="client-logo-achievement">163 mil acessos · 101 mil cadastros</span>
-        <span class="client-logo-detail">Roleta digital gamificada em lojas e online</span>
-        <span class="client-logo-cta">Ver case <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-    <a class="client-logo-card client-logo-card--link" href="/cases/seara/" role="listitem" data-client="seara" data-case-filters="vendas-pdv rastreamento-dados" aria-label="Ver case Seara — Vendas no PDV + mapeamento de lojas">
-      <div class="client-logo-img-wrap">
-        <picture>
-          <source srcset="/assets/images/clients/logo-seara-v2.webp" type="image/webp">
-          <img
-            src="/assets/images/clients/logo-seara-v2.png"
-            alt="Logotipo oficial da marca Seara — Cliente e parceiro PromoClicks"
-            width="123"
-            height="76"
-            loading="lazy"
-            decoding="async">
-        </picture>
-      </div>
-      <div class="client-logo-info">
-        <strong class="client-logo-name">Seara</strong>
-        <span class="client-logo-segment">Alimentos & Proteínas de Consumo</span>
-        <span class="client-logo-achievement">Vendas no PDV + mapeamento de lojas</span>
-        <span class="client-logo-detail">Campanha nacional Mestre do Sabor</span>
-        <span class="client-logo-cta">Ver case <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-    <a class="client-logo-card client-logo-card--link" href="/cases/sig-combibloc/" role="listitem" data-client="sig" data-case-filters="rastreamento-dados b2b-redes" aria-label="Ver case SIG Combibloc — Rastreamento unitário de embalagens">
-      <div class="client-logo-img-wrap">
-        <picture>
-          <source srcset="/assets/images/clients/logo-sig-v2.webp" type="image/webp">
-          <img
-            src="/assets/images/clients/logo-sig-v2.png"
-            alt="Logotipo oficial da marca SIG Combibloc — Cliente e parceiro PromoClicks"
-            width="116"
-            height="76"
-            loading="lazy"
-            decoding="async">
-        </picture>
-      </div>
-      <div class="client-logo-info">
-        <strong class="client-logo-name">SIG Combibloc</strong>
-        <span class="client-logo-segment">Embalagens Assépticas & B2B</span>
-        <span class="client-logo-achievement">Rastreamento unitário de embalagens</span>
-        <span class="client-logo-detail">Validação ponta a ponta por código único</span>
-        <span class="client-logo-cta">Ver case <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-    <a class="client-logo-card client-logo-card--link" href="/cases/broto-legal/" role="listitem" data-client="broto-legal" data-case-filters="embalagem-recorrencia" aria-label="Ver case Broto Legal — Recorrência com saldo + embalagem">
-      <div class="client-logo-img-wrap">
-        <picture>
-          <source srcset="/assets/images/clients/logo-broto-legal-v2.webp" type="image/webp">
-          <img
-            src="/assets/images/clients/logo-broto-legal-v2.png"
-            alt="Logotipo oficial da marca Broto Legal — Cliente e parceiro PromoClicks"
-            width="108"
-            height="76"
-            loading="lazy"
-            decoding="async">
-        </picture>
-      </div>
-      <div class="client-logo-info">
-        <strong class="client-logo-name">Broto Legal</strong>
-        <span class="client-logo-segment">Alimentos & Grãos Nobres</span>
-        <span class="client-logo-achievement">Recorrência com saldo + embalagem</span>
-        <span class="client-logo-detail">Valor mínimo em compras e ativação em SP</span>
-        <span class="client-logo-cta">Ver case <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-    <a class="client-logo-card client-logo-card--link" href="/cases/quata-alimentos/" role="listitem" data-client="quata" data-case-filters="vendas-pdv embalagem-recorrencia" aria-label="Ver case Quatá Alimentos — Lançamentos em mídias e PDVs">
-      <div class="client-logo-img-wrap">
-        <picture>
-          <source srcset="/assets/images/clients/logo-quata-v2.webp" type="image/webp">
-          <img
-            src="/assets/images/clients/logo-quata-v2.png"
-            alt="Logotipo oficial da marca Quatá Alimentos — Cliente e parceiro PromoClicks"
-            width="169"
-            height="76"
-            loading="lazy"
-            decoding="async">
-        </picture>
-      </div>
-      <div class="client-logo-info">
-        <strong class="client-logo-name">Quatá Alimentos</strong>
-        <span class="client-logo-segment">Laticínios & Derivados</span>
-        <span class="client-logo-achievement">Lançamentos em mídias e PDVs</span>
-        <span class="client-logo-detail">Quatá Kids (Luccas Neto) e Quatazinho</span>
-        <span class="client-logo-cta">Ver case <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-    <a class="client-logo-card client-logo-card--link" href="/cases/tcl/" role="listitem" data-client="tcl" data-case-filters="vendas-pdv" aria-label="Ver case TCL — Auditoria de notas de alto ticket">
-      <div class="client-logo-img-wrap">
-        <picture>
-          <source srcset="/assets/images/clients/logo-tcl-v2.webp" type="image/webp">
-          <img
-            src="/assets/images/clients/logo-tcl-v2.png"
-            alt="Logotipo oficial da marca TCL — Cliente e parceiro PromoClicks"
-            width="135"
-            height="76"
-            loading="lazy"
-            decoding="async">
-        </picture>
-      </div>
-      <div class="client-logo-info">
-        <strong class="client-logo-name">TCL</strong>
-        <span class="client-logo-segment">Eletrônicos & Tecnologia Global</span>
-        <span class="client-logo-achievement">Auditoria de notas de alto ticket</span>
-        <span class="client-logo-detail">Varejo físico e e-commerce de eletrônicos</span>
-        <span class="client-logo-cta">Ver case <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-    <a class="client-logo-card client-logo-card--link" href="/cases/sococo/" role="listitem" data-client="sococo" data-case-filters="vendas-pdv embalagem-recorrencia" aria-label="Ver case Sococo — Giro no autosserviço sem app">
-      <div class="client-logo-img-wrap">
-        <picture>
-          <source srcset="/assets/images/clients/logo-sococo-v2.webp" type="image/webp">
-          <img
-            src="/assets/images/clients/logo-sococo-v2.png"
-            alt="Logotipo oficial da marca Sococo — Cliente e parceiro PromoClicks"
-            width="273"
-            height="76"
-            loading="lazy"
-            decoding="async">
-        </picture>
-      </div>
-      <div class="client-logo-info">
-        <strong class="client-logo-name">Sococo</strong>
-        <span class="client-logo-segment">Alimentos & Derivados de Coco</span>
-        <span class="client-logo-achievement">Giro no autosserviço sem app</span>
-        <span class="client-logo-detail">Cadastro mobile ágil de cupom fiscal</span>
-        <span class="client-logo-cta">Ver case <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-    <a class="client-logo-card client-logo-card--link" href="/cases/sicoob/" role="listitem" data-client="sicoob" data-case-filters="b2b-redes" aria-label="Ver case Sicoob — Poupança Premiada · LGPD + SPA">
-      <div class="client-logo-img-wrap">
-        <picture>
-          <source srcset="/assets/images/clients/logo-sicoob-v2.webp" type="image/webp">
-          <img
-            src="/assets/images/clients/logo-sicoob-v2.png"
-            alt="Logotipo oficial da marca Sicoob — Cliente e parceiro PromoClicks"
-            width="257"
-            height="76"
-            loading="lazy"
-            decoding="async">
-        </picture>
-      </div>
-      <div class="client-logo-info">
-        <strong class="client-logo-name">Sicoob</strong>
-        <span class="client-logo-segment">Sistema Financeiro Cooperativo</span>
-        <span class="client-logo-achievement">Poupança Premiada · LGPD + SPA</span>
-        <span class="client-logo-detail">Incentivo auditável para cooperados</span>
-        <span class="client-logo-cta">Ver case <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-    <a class="client-logo-card client-logo-card--link" href="/cases/instituto-galo/" role="listitem" data-client="instituto-galo" data-case-filters="digital-gamificacao b2b-redes" aria-label="Ver case Instituto Galo — Mobilização social auditável">
-      <div class="client-logo-img-wrap">
-        <picture>
-          <source srcset="/assets/images/clients/logo-instituto-galo-v2.webp" type="image/webp">
-          <img
-            src="/assets/images/clients/logo-instituto-galo-v2.png"
-            alt="Logotipo oficial da marca Instituto Galo — Cliente e parceiro PromoClicks"
-            width="67"
-            height="76"
-            loading="lazy"
-            decoding="async">
-        </picture>
-      </div>
-      <div class="client-logo-info">
-        <strong class="client-logo-name">Instituto Galo</strong>
-        <span class="client-logo-segment">Iniciativas Sociais & Cidadania</span>
-        <span class="client-logo-achievement">Mobilização social auditável</span>
-        <span class="client-logo-detail">Alta escala de acessos e transparência SPA</span>
-        <span class="client-logo-cta">Ver case <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-    <a class="client-logo-card client-logo-card--link" href="/cases/nissin-foods/" role="listitem" data-client="nissin" data-case-filters="vendas-pdv rastreamento-dados" aria-label="Ver case Nissin Foods — Mapeamento PDV + análise de preços">
-      <div class="client-logo-img-wrap">
-        <picture>
-          <source srcset="/assets/images/clients/logo-nissin-v2.webp" type="image/webp">
-          <img
-            src="/assets/images/clients/logo-nissin-v2.png"
-            alt="Logotipo oficial da marca Nissin Foods — Cliente e parceiro PromoClicks"
-            width="151"
-            height="76"
-            loading="lazy"
-            decoding="async">
-        </picture>
-      </div>
-      <div class="client-logo-info">
-        <strong class="client-logo-name">Nissin Foods</strong>
-        <span class="client-logo-segment">Alimentos & Linha Instantânea</span>
-        <span class="client-logo-achievement">Mapeamento PDV + análise de preços</span>
-        <span class="client-logo-detail">Inteligência competitiva de gôndola nacional</span>
-        <span class="client-logo-cta">Ver case <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-    <a class="client-logo-card client-logo-card--link" href="/cases/sabor-maximo/" role="listitem" data-client="sabor-maximo" data-case-filters="embalagem-recorrencia" aria-label="Ver case Sabor Máximo — Ativação e vendas na embalagem (RJ)">
-      <div class="client-logo-img-wrap">
-        <picture>
-          <source srcset="/assets/images/clients/logo-sabor-maximo-v2.webp" type="image/webp">
-          <img
-            src="/assets/images/clients/logo-sabor-maximo-v2.png"
-            alt="Logotipo oficial da marca Sabor Máximo — Cliente e parceiro PromoClicks"
-            width="132"
-            height="76"
-            loading="lazy"
-            decoding="async">
-        </picture>
-      </div>
-      <div class="client-logo-info">
-        <strong class="client-logo-name">Sabor Máximo</strong>
-        <span class="client-logo-segment">Alimentos & Grãos Nobres</span>
-        <span class="client-logo-achievement">Ativação e vendas na embalagem (RJ)</span>
-        <span class="client-logo-detail">Reforço regional de marca no PDV</span>
-        <span class="client-logo-cta">Ver case <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-    <a class="client-logo-card client-logo-card--link" href="/cases/colorama/" role="listitem" data-client="colorama" data-case-filters="vendas-pdv rastreamento-dados" aria-label="Ver case Colorama — Exposição nacional + mapeamento PDV">
-      <div class="client-logo-img-wrap">
-        <picture>
-          <source srcset="/assets/images/clients/logo-colorama-v2.webp" type="image/webp">
-          <img
-            src="/assets/images/clients/logo-colorama-v2.png"
-            alt="Logotipo oficial da marca Colorama — Cliente e parceiro PromoClicks"
-            width="150"
-            height="76"
-            loading="lazy"
-            decoding="async">
-        </picture>
-      </div>
-      <div class="client-logo-info">
-        <strong class="client-logo-name">Colorama</strong>
-        <span class="client-logo-segment">Beleza, Esmaltes & Cosméticos</span>
-        <span class="client-logo-achievement">Exposição nacional + mapeamento PDV</span>
-        <span class="client-logo-detail">Redes sociais e identificação de lojas finais</span>
-        <span class="client-logo-cta">Ver case <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-    <a class="client-logo-card client-logo-card--link" href="/cases/gloria/" role="listitem" data-client="gloria" data-case-filters="vendas-pdv rastreamento-dados" aria-label="Ver case Glória — 1º sorteio nacional + mapeamento PDV">
-      <div class="client-logo-img-wrap">
-        <picture>
-          <source srcset="/assets/images/clients/logo-gloria-v2.webp" type="image/webp">
-          <img
-            src="/assets/images/clients/logo-gloria-v2.png"
-            alt="Logotipo oficial da marca Glória — Cliente e parceiro PromoClicks"
-            width="95"
-            height="76"
-            loading="lazy"
-            decoding="async">
-        </picture>
-      </div>
-      <div class="client-logo-info">
-        <strong class="client-logo-name">Glória</strong>
-        <span class="client-logo-segment">Laticínios & Alimentos</span>
-        <span class="client-logo-achievement">1º sorteio nacional + mapeamento PDV</span>
-        <span class="client-logo-detail">Alcance em redes sociais em todo o Brasil</span>
-        <span class="client-logo-cta">Ver case <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-    <a class="client-logo-card client-logo-card--link" href="/cases/languiru/" role="listitem" data-client="languiru" data-case-filters="rastreamento-dados b2b-redes" aria-label="Ver case Languiru — QR Code único de rastreio + sorteio">
-      <div class="client-logo-img-wrap">
-        <picture>
-          <source srcset="/assets/images/clients/logo-languiru-v2.webp" type="image/webp">
-          <img
-            src="/assets/images/clients/logo-languiru-v2.png"
-            alt="Logotipo oficial da marca Languiru — Cliente e parceiro PromoClicks"
-            width="243"
-            height="76"
-            loading="lazy"
-            decoding="async">
-        </picture>
-      </div>
-      <div class="client-logo-info">
-        <strong class="client-logo-name">Languiru</strong>
-        <span class="client-logo-segment">Cooperativa & Laticínios</span>
-        <span class="client-logo-achievement">QR Code único de rastreio + sorteio</span>
-        <span class="client-logo-detail">Inovação reconhecida na região Sul</span>
-        <span class="client-logo-cta">Ver case <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-    <a class="client-logo-card client-logo-card--link" href="/cases/editora-moderna/" role="listitem" data-client="editora-moderna" data-case-filters="b2b-redes" aria-label="Ver case Editora Moderna — 2 promoções simultâneas integradas">
-      <div class="client-logo-img-wrap">
-        <picture>
-          <source srcset="/assets/images/clients/logo-editora-moderna-v2.webp" type="image/webp">
-          <img
-            src="/assets/images/clients/logo-editora-moderna-v2.png"
-            alt="Logotipo oficial da marca Editora Moderna — Cliente e parceiro PromoClicks"
-            width="285"
-            height="76"
-            loading="lazy"
-            decoding="async">
-        </picture>
-      </div>
-      <div class="client-logo-info">
-        <strong class="client-logo-name">Editora Moderna</strong>
-        <span class="client-logo-segment">Educação & Mercado Editorial</span>
-        <span class="client-logo-achievement">2 promoções simultâneas integradas</span>
-        <span class="client-logo-detail">Pais de alunos + diretores de escolas</span>
-        <span class="client-logo-cta">Ver case <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-    <a class="client-logo-card client-logo-card--link" href="/cases/caal-arroz-saboroso/" role="listitem" data-client="caal" data-case-filters="vendas-pdv b2b-redes" aria-label="Ver case CAAL — Arroz Saboroso — Ativação em cesta básica + antifraude">
-      <div class="client-logo-img-wrap">
-        <picture>
-          <source srcset="/assets/images/clients/logo-caal-v2.webp" type="image/webp">
-          <img
-            src="/assets/images/clients/logo-caal-v2.png"
-            alt="Logotipo oficial da marca CAAL — Arroz Saboroso — Cliente e parceiro PromoClicks"
-            width="195"
-            height="76"
-            loading="lazy"
-            decoding="async">
-        </picture>
-      </div>
-      <div class="client-logo-info">
-        <strong class="client-logo-name">CAAL — Arroz Saboroso</strong>
-        <span class="client-logo-segment">Cooperativa & Alimentos</span>
-        <span class="client-logo-achievement">Ativação em cesta básica + antifraude</span>
-        <span class="client-logo-detail">Cadastro mobile por nota fiscal no varejo</span>
-        <span class="client-logo-cta">Ver case <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-    <a class="client-logo-card client-logo-card--link" href="/cases/grupo-vamos/" role="listitem" data-client="grupo-vamos" data-case-filters="b2b-redes" aria-label="Ver case Grupo Vamos — Múltiplas edições B2B e frotas">
-      <div class="client-logo-img-wrap">
-        <picture>
-          <source srcset="/assets/images/clients/logo-grupo-vamos-v2.webp" type="image/webp">
-          <img
-            src="/assets/images/clients/logo-grupo-vamos-v2.png"
-            alt="Logotipo oficial da marca Grupo Vamos — Cliente e parceiro PromoClicks"
-            width="310"
-            height="62"
-            loading="lazy"
-            decoding="async">
-        </picture>
-      </div>
-      <div class="client-logo-info">
-        <strong class="client-logo-name">Grupo Vamos</strong>
-        <span class="client-logo-segment">Logística, Caminhões & B2B</span>
-        <span class="client-logo-achievement">Múltiplas edições B2B e frotas</span>
-        <span class="client-logo-detail">Incentivo na rede de caminhões e peças</span>
-        <span class="client-logo-cta">Ver case <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-    <a class="client-logo-card client-logo-card--link" href="/cases/grau-tecnico/" role="listitem" data-client="grau-tecnico" data-case-filters="b2b-redes" aria-label="Ver case Grau Técnico — Campanha nacional em rede de ensino">
-      <div class="client-logo-img-wrap">
-        <picture>
-          <source srcset="/assets/images/clients/logo-grau-tecnico-v2.webp" type="image/webp">
-          <img
-            src="/assets/images/clients/logo-grau-tecnico-v2.png"
-            alt="Logotipo oficial da marca Grau Técnico — Cliente e parceiro PromoClicks"
-            width="183"
-            height="76"
-            loading="lazy"
-            decoding="async">
-        </picture>
-      </div>
-      <div class="client-logo-info">
-        <strong class="client-logo-name">Grau Técnico</strong>
-        <span class="client-logo-segment">Educação Técnica & Ensino</span>
-        <span class="client-logo-achievement">Campanha nacional em rede de ensino</span>
-        <span class="client-logo-detail">Missão Grau Técnico com cadastro mobile</span>
-        <span class="client-logo-cta">Ver case <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-    <a class="client-logo-card client-logo-card--link" href="/cases/dermaclub/" role="listitem" data-client="dermaclub" data-case-filters="digital-gamificacao" aria-label="Ver case Dermaclub — Fidelidade digital + sorteio SPA/MF">
-      <div class="client-logo-img-wrap">
-        <picture>
-          <source srcset="/assets/images/clients/logo-dermaclub-v2.webp" type="image/webp">
-          <img
-            src="/assets/images/clients/logo-dermaclub-v2.png"
-            alt="Logotipo oficial da marca Dermaclub — Cliente e parceiro PromoClicks"
-            width="310"
-            height="37"
-            loading="lazy"
-            decoding="async">
-        </picture>
-      </div>
-      <div class="client-logo-info">
-        <strong class="client-logo-name">Dermaclub</strong>
-        <span class="client-logo-segment">Dermocosméticos & Fidelidade Digital</span>
-        <span class="client-logo-achievement">Fidelidade digital + sorteio SPA/MF</span>
-        <span class="client-logo-detail">Engajamento recorrente em dermocosméticos</span>
-        <span class="client-logo-cta">Ver case <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
+        <a class="compact-brand-tile" href="/cases/urbano-alimentos/" aria-label="Ver case Urbano Alimentos (Bens de Consumo & Alimentação)">
+          <picture>
+            <source srcset="/assets/images/clients/logo-urbano-v2.webp" type="image/webp">
+            <img
+              src="/assets/images/clients/logo-urbano-v2.png"
+              alt="Logotipo oficial Urbano Alimentos"
+              width="174"
+              height="76"
+              loading="lazy"
+              decoding="async">
+          </picture>
+        </a>
+        <a class="compact-brand-tile" href="/cases/ultrafarma/" aria-label="Ver case Ultrafarma (Varejo Farmacêutico & E-commerce)">
+          <picture>
+            <source srcset="/assets/images/clients/logo-ultrafarma-v2.webp" type="image/webp">
+            <img
+              src="/assets/images/clients/logo-ultrafarma-v2.png"
+              alt="Logotipo oficial Ultrafarma"
+              width="312"
+              height="76"
+              loading="lazy"
+              decoding="async">
+          </picture>
+        </a>
+        <a class="compact-brand-tile" href="/cases/loreal-paris/" aria-label="Ver case L'Oréal Paris (Cosméticos & Beleza Global)">
+          <picture>
+            <source srcset="/assets/images/clients/logo-loreal-v2.webp" type="image/webp">
+            <img
+              src="/assets/images/clients/logo-loreal-v2.png"
+              alt="Logotipo oficial L'Oréal Paris"
+              width="283"
+              height="76"
+              loading="lazy"
+              decoding="async">
+          </picture>
+        </a>
+        <a class="compact-brand-tile" href="/cases/seara/" aria-label="Ver case Seara (Alimentos & Proteínas de Consumo)">
+          <picture>
+            <source srcset="/assets/images/clients/logo-seara-v2.webp" type="image/webp">
+            <img
+              src="/assets/images/clients/logo-seara-v2.png"
+              alt="Logotipo oficial Seara"
+              width="123"
+              height="76"
+              loading="lazy"
+              decoding="async">
+          </picture>
+        </a>
+        <a class="compact-brand-tile" href="/cases/sig-combibloc/" aria-label="Ver case SIG Combibloc (Embalagens Assépticas & B2B)">
+          <picture>
+            <source srcset="/assets/images/clients/logo-sig-v2.webp" type="image/webp">
+            <img
+              src="/assets/images/clients/logo-sig-v2.png"
+              alt="Logotipo oficial SIG Combibloc"
+              width="116"
+              height="76"
+              loading="lazy"
+              decoding="async">
+          </picture>
+        </a>
+        <a class="compact-brand-tile" href="/cases/tcl/" aria-label="Ver case TCL (Eletrônicos & Tecnologia Global)">
+          <picture>
+            <source srcset="/assets/images/clients/logo-tcl-v2.webp" type="image/webp">
+            <img
+              src="/assets/images/clients/logo-tcl-v2.png"
+              alt="Logotipo oficial TCL"
+              width="135"
+              height="76"
+              loading="lazy"
+              decoding="async">
+          </picture>
+        </a>
+        <a class="compact-brand-tile" href="/cases/sococo/" aria-label="Ver case Sococo (Alimentos & Derivados de Coco)">
+          <picture>
+            <source srcset="/assets/images/clients/logo-sococo-v2.webp" type="image/webp">
+            <img
+              src="/assets/images/clients/logo-sococo-v2.png"
+              alt="Logotipo oficial Sococo"
+              width="273"
+              height="76"
+              loading="lazy"
+              decoding="async">
+          </picture>
+        </a>
+        <a class="compact-brand-tile" href="/cases/sicoob/" aria-label="Ver case Sicoob (Sistema Financeiro Cooperativo)">
+          <picture>
+            <source srcset="/assets/images/clients/logo-sicoob-v2.webp" type="image/webp">
+            <img
+              src="/assets/images/clients/logo-sicoob-v2.png"
+              alt="Logotipo oficial Sicoob"
+              width="257"
+              height="76"
+              loading="lazy"
+              decoding="async">
+          </picture>
+        </a>
+        <a class="compact-brand-tile" href="/cases/nissin-foods/" aria-label="Ver case Nissin Foods (Alimentos & Linha Instantânea)">
+          <picture>
+            <source srcset="/assets/images/clients/logo-nissin-v2.webp" type="image/webp">
+            <img
+              src="/assets/images/clients/logo-nissin-v2.png"
+              alt="Logotipo oficial Nissin Foods"
+              width="151"
+              height="76"
+              loading="lazy"
+              decoding="async">
+          </picture>
+        </a>
+        <a class="compact-brand-tile" href="/cases/colorama/" aria-label="Ver case Colorama (Beleza, Esmaltes & Cosméticos)">
+          <picture>
+            <source srcset="/assets/images/clients/logo-colorama-v2.webp" type="image/webp">
+            <img
+              src="/assets/images/clients/logo-colorama-v2.png"
+              alt="Logotipo oficial Colorama"
+              width="150"
+              height="76"
+              loading="lazy"
+              decoding="async">
+          </picture>
+        </a>
+        <a class="compact-brand-tile" href="/cases/languiru/" aria-label="Ver case Languiru (Cooperativa & Laticínios)">
+          <picture>
+            <source srcset="/assets/images/clients/logo-languiru-v2.webp" type="image/webp">
+            <img
+              src="/assets/images/clients/logo-languiru-v2.png"
+              alt="Logotipo oficial Languiru"
+              width="243"
+              height="76"
+              loading="lazy"
+              decoding="async">
+          </picture>
+        </a>
+        <a class="compact-brand-tile" href="/cases/instituto-galo/" aria-label="Ver case Instituto Galo (Iniciativas Sociais & Cidadania)">
+          <picture>
+            <source srcset="/assets/images/clients/logo-instituto-galo-v2.webp" type="image/webp">
+            <img
+              src="/assets/images/clients/logo-instituto-galo-v2.png"
+              alt="Logotipo oficial Instituto Galo"
+              width="67"
+              height="76"
+              loading="lazy"
+              decoding="async">
+          </picture>
+        </a>
       </div>
     </div>
   </section>
 
-    <!-- Proposta Explícita: Campanhas Coletivas Regulamentadas -->
-    <section class="section surface-warm collective-spotlight" id="campanhas-coletivas-destaque">
-      <div class="container collective-spotlight__grid">
-        <div>
-          <h2>Campanhas coletivas: estrutura de grande rede investindo menos que o prêmio</h2>
-          <p class="lead">
-            Sua empresa divide premiação, taxas SPA/MF e tecnologia com outros participantes, entrando no próximo ciclo sem burocracia.
-          </p>
-
-          <ul class="collective-benefits-list">
-            <li class="collective-benefit-item">
-              <span class="benefit-icon-badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
-              <div>
-                <strong>Homologação SPA/MF inclusa</strong>
-                <span>Regulamento, taxas e prestação de contas sob a Lei nº 5.768/71.</span>
-              </div>
-            </li>
-            <li class="collective-benefit-item">
-              <span class="benefit-icon-badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20 14v7"/><path d="M14 20h3"/></svg></span>
-              <div>
-                <strong>QR Code e página /SUALOJA</strong>
-                <span>Captura de cupons no celular sem instalar sistemas no caixa.</span>
-              </div>
-            </li>
-            <li class="collective-benefit-item">
-              <span class="benefit-icon-badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></span>
-              <div>
-                <strong>Custo rateado abaixo do prêmio</strong>
-                <span>Você divide o investimento total e ativa rápido no balcão.</span>
-              </div>
-            </li>
-            <li class="collective-benefit-item">
-              <span class="benefit-icon-badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
-              <div>
-                <strong>Validação antifraude em tempo real</strong>
-                <span>Conferência automatizada de NFC-e, NF-e e CF-e-SAT.</span>
-              </div>
-            </li>
-          </ul>
-
-          <div class="cta-group">
-            <a href="/contato/?perfil=Lojista&amp;assunto=Campanha+Coletiva" class="btn btn--primary" data-track="home_coletiva_cta">
-              Solicitar adesão coletiva <span aria-hidden="true">→</span>
-            </a>
-            <a href="#roi-calculator-app" class="btn btn--outline">Simular ROI ↓</a>
-            <a href="/servicos/campanhas-coletivas/" class="btn btn--outline">Saiba mais</a>
-          </div>
-        </div>
-
-        <div class="collective-spotlight__side">
-          <div class="collective-compare-card" role="region" aria-label="Comparativo entre fazer promoção sozinho e Campanha Coletiva PromoClicks">
-            <div class="collective-compare-head">
-              <strong>Fazer sozinho vs. Campanha Coletiva</strong>
-              <span>Economia real e segurança jurídica no rateio</span>
-            </div>
-
-            <div class="collective-compare-row">
-              <div class="collective-compare-col collective-compare-col--alone">
-                <span>Fazer sozinho</span>
-                <strong>Paga 100% do prêmio e taxas</strong>
-              </div>
-              <div class="collective-compare-col collective-compare-col--promo">
-                <span>Coletiva PromoClicks</span>
-                <strong>Custo rateado menor que o prêmio</strong>
-              </div>
-            </div>
-
-            <div class="collective-compare-row">
-              <div class="collective-compare-col collective-compare-col--alone">
-                <span>Fazer sozinho</span>
-                <strong>Burocracia SPA/MF por sua conta</strong>
-              </div>
-              <div class="collective-compare-col collective-compare-col--promo">
-                <span>Coletiva PromoClicks</span>
-                <strong>Homologação e auditoria prontas</strong>
-              </div>
-            </div>
-
-            <div class="collective-compare-row">
-              <div class="collective-compare-col collective-compare-col--alone">
-                <span>Fazer sozinho</span>
-                <strong>Contratar site, OCR e antifraude</strong>
-              </div>
-              <div class="collective-compare-col collective-compare-col--promo">
-                <span>Coletiva PromoClicks</span>
-                <strong>Página /SUALOJA e QR Code ativos</strong>
-              </div>
-            </div>
-
-            <div class="collective-compare-row">
-              <div class="collective-compare-col collective-compare-col--alone">
-                <span>Fazer sozinho</span>
-                <strong>Meses de projeto antes de lançar</strong>
-              </div>
-              <div class="collective-compare-col collective-compare-col--promo">
-                <span>Coletiva PromoClicks</span>
-                <strong>Entrada rápida no próximo ciclo</strong>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Apresentação das Soluções (Hub de Serviços) -->
-    <section class="section surface-light">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <h2>Escolha o formato ideal para sua meta comercial</h2>
-          </div>
-          <p>
-            Da adesão rápida para lojistas locais a projetos nacionais sob medida para marcas e redes.
-          </p>
-        </div>
-
-        <div class="cards-grid cards-grid--3 mobile-swipe-row">
-          
-          <article class="card card--featured">
-            <div class="card-media"><figure class="media-card media-card--light">
-    <picture>
-      <source
-        type="image/webp"
-        srcset="/assets/images/editorial/servicos-coletivas-comercio-local-480w.webp 480w, /assets/images/editorial/servicos-coletivas-comercio-local-800w.webp 800w, /assets/images/editorial/servicos-coletivas-comercio-local-1200w.webp 1200w"
-        sizes="(max-width: 640px) 85vw, (max-width: 960px) 50vw, 33vw">
-      <img
-        src="/assets/images/editorial/servicos-coletivas-comercio-local.jpg"
-        alt="Galeria comercial com lojistas locais e clientes participando de campanha promocional coletiva"
-        width="1200"
-        height="670"
-        loading="lazy" decoding="async">
-    </picture>
-  </figure></div>
-            <h3>Campanhas Coletivas</h3>
-            <p>Seu estabelecimento participa de uma promoção compartilhada legalizada. Custos legais, impostos, burocracia e premiação são rateados, com investimento menor que o próprio prêmio.</p>
-            <a class="card-link" href="/servicos/campanhas-coletivas/" data-track="service_card_click" data-track-label="Campanhas Coletivas">
-              Explorar campanhas coletivas <span aria-hidden="true">→</span>
-            </a>
-          </article>
-          <article class="card ">
-            <div class="card-media"><figure class="media-card media-card--light">
-    <picture>
-      <source
-        type="image/webp"
-        srcset="/assets/images/editorial/servicos-exclusivas-flagship-store-480w.webp 480w, /assets/images/editorial/servicos-exclusivas-flagship-store-800w.webp 800w, /assets/images/editorial/servicos-exclusivas-flagship-store-1200w.webp 1200w"
-        sizes="(max-width: 640px) 85vw, (max-width: 960px) 50vw, 33vw">
-      <img
-        src="/assets/images/editorial/servicos-exclusivas-flagship-store.jpg"
-        alt="Loja flagship com atendimento consultivo e campanha promocional exclusiva para grande marca"
-        width="1200"
-        height="670"
-        loading="lazy" decoding="async">
-    </picture>
-  </figure></div>
-            <h3>Campanhas Exclusivas para Marcas e Indústrias</h3>
-            <p>Ações desenhadas sob medida para indústrias, redes de varejo, marcas e centros comerciais, com modelos de participação inovadores e alcance de objetivos estratégicos avançados.</p>
-            <a class="card-link" href="/servicos/campanhas-exclusivas/" data-track="service_card_click" data-track-label="Campanhas Exclusivas para Marcas e Indústrias">
-              Conhecer campanhas exclusivas <span aria-hidden="true">→</span>
-            </a>
-          </article>
-          <article class="card ">
-            <div class="card-media"><figure class="media-card media-card--light">
-    <picture>
-      <source
-        type="image/webp"
-        srcset="/assets/images/editorial/servicos-dados-analytics-varejo-480w.webp 480w, /assets/images/editorial/servicos-dados-analytics-varejo-800w.webp 800w, /assets/images/editorial/servicos-dados-analytics-varejo-1200w.webp 1200w"
-        sizes="(max-width: 640px) 85vw, (max-width: 960px) 50vw, 33vw">
-      <img
-        src="/assets/images/editorial/servicos-dados-analytics-varejo.jpg"
-        alt="Painel analítico com métricas de participação, cadastro de cupons e ticket médio no varejo"
-        width="1200"
-        height="670"
-        loading="lazy" decoding="async">
-    </picture>
-  </figure></div>
-            <h3>Inteligência de Dados Aplicada</h3>
-            <p>Transforme registros de participação em insumos estratégicos. Indicadores de alcance, cadastro, adesão e aprendizados para orientar decisões comerciais e recompra.</p>
-            <a class="card-link" href="/servicos/inteligencia-de-dados/" data-track="service_card_click" data-track-label="Inteligência de Dados Aplicada">
-              Ver inteligência de dados <span aria-hidden="true">→</span>
-            </a>
-          </article>
-        </div>
-
-        <div class="cta-group" style="margin-top: 2rem;">
-          <a href="/servicos/" class="btn btn--outline">Comparar modalidades de serviço</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Pilares de Execução -->
-    <section class="section surface-warm">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <h2>Por que grandes redes e comércios escolhem a <span class="brand-name"><span class="brand-promo">Promo</span><span class="brand-clicks">Clicks</span></span></h2>
-          </div>
-          <p>
-            Estrutura profissional no PDV sem atrito para o caixa e com conformidade integral.
-          </p>
-        </div>
-
-        <div class="cards-grid cards-grid--4 mobile-swipe-row">
-          <article class="card">
-            <div class="card-icon-top"><span class="benefit-icon-badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span></div>
-            <h3>Estímulo real à compra</h3>
-            <p>Motivo imediato para o cliente fechar o carrinho na sua loja e elevar o ticket médio.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon-top"><span class="benefit-icon-badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20 14v7"/><path d="M14 20h3"/></svg></span></div>
-            <h3>Identidade da sua loja</h3>
-            <p>Endereço próprio (<code>/SUALOJA</code>) e peças de balcão prontas para divulgar no PDV.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon-top"><span class="benefit-icon-badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></span></div>
-            <h3>Rateio acessível</h3>
-            <p>Taxas, prêmios e tecnologia divididos, custando menos que o próprio prêmio.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon-top"><span class="benefit-icon-badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span></div>
-            <h3>Segurança jurídica SPA/MF</h3>
-            <p>Autorização oficial pela Lei nº 5.768/71 com validação antifraude e suporte LGPD.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Como Funciona na Prática (Fluxo Visual Intuitivo: Lojista → Cliente → Escala) -->
-    <section class="section surface-light" id="como-funciona">
+    <!-- 2. Como Funciona na Prática (3 etapas visuais) -->
+    <section class="section surface-warm" id="como-funciona">
       <div class="container">
         <div class="section-header section-header--centered">
           <div>
             <h2>Como funciona em 3 etapas simples</h2>
           </div>
           <p class="section-lede">
-            Você ativa seu plano, entrega um benefício oficial no caixa e escala recorrência e faturamento.
+            Você ativa a campanha da sua loja, entrega um benefício oficial no comprovante de compra e acompanha participação e recompra sem integração no caixa.
           </p>
         </div>
 
@@ -1130,21 +568,21 @@
     <div class="ps-equation-bar">
       <div class="ps-equation-item">
         <span class="ps-equation-icon" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/><path d="M10 20v-5h4v5"/></svg>
         </span>
         <span>Plano acessível para a loja</span>
       </div>
       <span class="ps-equation-op" aria-hidden="true">+</span>
       <div class="ps-equation-item">
         <span class="ps-equation-icon" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>
         </span>
-        <span>Benefício real para o cliente no caixa</span>
+        <span>Benefício real no comprovante do cliente</span>
       </div>
       <span class="ps-equation-op" aria-hidden="true">=</span>
       <div class="ps-equation-item">
         <span class="ps-equation-icon" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
         </span>
         <span>Maior taxa de compra e escala contínua</span>
       </div>
@@ -1152,14 +590,188 @@
   </div>
 
         <div class="cta-group" style="justify-content: center; margin-top: 2rem;">
-          <a href="https://wa.me/551532471698?text=Ol%C3%A1!%20Quero%20ativar%20o%20m%C3%AAs%20gr%C3%A1tis%20de%20teste%20da%20PromoClicks%20v%C3%A1lido%20at%C3%A9%20Janeiro%20de%202027." target="_blank" rel="noopener noreferrer" class="btn btn--primary" data-track="hiw_visual_cta">
-            Testar grátis em Janeiro no WhatsApp <span aria-hidden="true">↗</span>
+          <a href="/contato/?perfil=Lojista&amp;assunto=Campanha+Coletiva" class="btn btn--primary" data-track="commercial_cta_click" data-track-label="home_hiw_proposta">
+            Planejar minha campanha <span aria-hidden="true">→</span>
           </a>
-          <a href="#roi-calculator-app" class="btn btn--outline" data-track="hiw_roi_cta">Simular ROI da minha loja ↓</a>
+          <a href="#roi-calculator-app" class="btn btn--outline" data-track="commercial_cta_click" data-track-label="home_hiw_roi">
+            Simular cenário de ROI <span aria-hidden="true">↓</span>
+          </a>
         </div>
       </div>
     </section>
 
+    <!-- 3. Comparação de Modelos: Coletivas vs. Exclusivas -->
+    <section class="section surface-light collective-spotlight" id="campanhas-coletivas-destaque">
+      <div class="container">
+        <div class="collective-spotlight__grid">
+          <div>
+            <h2>Campanhas coletivas vs. exclusivas: escolha o modelo ideal</h2>
+            <p class="lead">
+              Na modalidade <strong>coletiva</strong>, a estrutura jurídica, tecnológica e a premiação são compartilhadas entre as empresas participantes — com investimento abaixo do valor do prêmio. Na <strong>exclusiva</strong>, desenhamos mecânica e identidade 100% dedicadas para sua rede ou indústria.
+            </p>
+
+            <ul class="collective-benefits-list">
+              <li class="collective-benefit-item">
+                <span class="benefit-icon-badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg></span>
+                <div>
+                  <strong>Homologação SPA/MF inclusa</strong>
+                  <span>Regulamento, taxas de fiscalização e prestação de contas sob a Lei nº 5.768/71.</span>
+                </div>
+              </li>
+              <li class="collective-benefit-item">
+                <span class="benefit-icon-badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20 14v7"/><path d="M14 20h3"/></svg></span>
+                <div>
+                  <strong>QR Code e página /SUALOJA</strong>
+                  <span>Captura de comprovantes no celular sem instalar software no caixa.</span>
+                </div>
+              </li>
+              <li class="collective-benefit-item">
+                <span class="benefit-icon-badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/><path d="M10 20v-5h4v5"/></svg></span>
+                <div>
+                  <strong>Estrutura compartilhada ou exclusiva</strong>
+                  <span>Comece em ciclos coletivos acessíveis ou crie um projeto proprietário nacional.</span>
+                </div>
+              </li>
+              <li class="collective-benefit-item">
+                <span class="benefit-icon-badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg></span>
+                <div>
+                  <strong>Validação antifraude de comprovantes</strong>
+                  <span>Conferência automatizada de NFC-e, NF-e, CF-e-SAT e comprovantes elegíveis.</span>
+                </div>
+              </li>
+            </ul>
+
+            <div class="cta-group">
+              <a href="/servicos/" class="btn btn--primary" data-track="commercial_cta_click" data-track-label="home_compare_servicos">
+                Comparar modelos em Serviços <span aria-hidden="true">→</span>
+              </a>
+              <a href="/servicos/campanhas-coletivas/" class="btn btn--outline">Campanhas Coletivas <span aria-hidden="true">→</span></a>
+              <a href="/servicos/campanhas-exclusivas/" class="btn btn--outline">Campanhas Exclusivas <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+
+          <div class="collective-spotlight__side">
+            <div class="collective-compare-card" role="region" aria-label="Comparativo entre fazer sozinho, Campanha Coletiva e Campanha Exclusiva">
+              <div class="collective-compare-head">
+                <strong>Fazer sozinho vs. Coletiva PromoClicks</strong>
+                <span>A estrutura e a premiação são compartilhadas entre as empresas participantes</span>
+              </div>
+
+              <div class="collective-compare-row">
+                <div class="collective-compare-col collective-compare-col--alone">
+                  <span>Fazer sozinho</span>
+                  <strong>Arque com 100% do prêmio e taxas</strong>
+                </div>
+                <div class="collective-compare-col collective-compare-col--promo">
+                  <span>Coletiva PromoClicks</span>
+                  <strong>Cota compartilhada abaixo do prêmio</strong>
+                </div>
+              </div>
+
+              <div class="collective-compare-row">
+                <div class="collective-compare-col collective-compare-col--alone">
+                  <span>Fazer sozinho</span>
+                  <strong>Protocolo SCPC / SPA por sua conta</strong>
+                </div>
+                <div class="collective-compare-col collective-compare-col--promo">
+                  <span>Coletiva PromoClicks</span>
+                  <strong>Autorização e auditoria já conduzidas</strong>
+                </div>
+              </div>
+
+              <div class="collective-compare-row">
+                <div class="collective-compare-col collective-compare-col--alone">
+                  <span>Fazer sozinho</span>
+                  <strong>Desenvolver hotsite e antifraude</strong>
+                </div>
+                <div class="collective-compare-col collective-compare-col--promo">
+                  <span>Coletiva PromoClicks</span>
+                  <strong>Página /SUALOJA e QR Code prontos</strong>
+                </div>
+              </div>
+
+              <div class="collective-compare-row">
+                <div class="collective-compare-col collective-compare-col--alone">
+                  <span>Fazer sozinho</span>
+                  <strong>40 a 60 dias antes da ativação</strong>
+                </div>
+                <div class="collective-compare-col collective-compare-col--promo">
+                  <span>Coletiva PromoClicks</span>
+                  <strong>Entrada ágil no próximo ciclo aberto</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Três Cases em Destaque (Demais 18 marcas preservadas no catálogo /cases/) -->
+    <section class="section surface-warm" id="cases-destaque">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Três operações de referência para avaliar nossa entrega</h2>
+          </div>
+          <p>
+            Separamos claramente os cases com <strong>métricas operacionais documentadas</strong> de projetos com foco em <strong>arquitetura tecnológica</strong>. O portfólio completo com 21 marcas está no catálogo.
+          </p>
+        </div>
+
+        <div class="cards-grid cards-grid--3">
+          <article class="card card--featured">
+            <span class="client-evidence-badge client-evidence-badge--metrics">Métricas documentadas · 3 meses</span>
+            <h3 style="margin-top: 0.65rem;">Urbano Alimentos</h3>
+            <p>
+              <strong>180 mil usuários únicos</strong> no ambiente digital e <strong>91 mil cadastros concluídos</strong> em janela de 3 meses, unindo lives digitais e divulgação na embalagem.
+            </p>
+            <p style="font-size: 0.88rem; color: var(--color-text-muted);">
+              Solução aplicada: Campanhas Exclusivas · Usuários únicos e cadastros medidos separadamente.
+            </p>
+            <a class="card-link" href="/cases/urbano-alimentos/" data-track="home_case_click" data-track-label="urbano-alimentos">
+              Ler análise do case Urbano <span aria-hidden="true">→</span>
+            </a>
+          </article>
+
+          <article class="card">
+            <span class="client-evidence-badge client-evidence-badge--metrics">Métricas documentadas · 3 meses</span>
+            <h3 style="margin-top: 0.65rem;">Ultrafarma</h3>
+            <p>
+              <strong>163 mil acessos</strong> ao ambiente promocional e <strong>101 mil clientes cadastrados</strong> em 3 meses com mecânica gamificada de roleta digital em lojas e e-commerce.
+            </p>
+            <p style="font-size: 0.88rem; color: var(--color-text-muted);">
+              Solução aplicada: Campanhas Exclusivas · Acessos (sessões) e cadastros reportados de forma independente.
+            </p>
+            <a class="card-link" href="/cases/ultrafarma/" data-track="home_case_click" data-track-label="ultrafarma">
+              Ler análise do case Ultrafarma <span aria-hidden="true">→</span>
+            </a>
+          </article>
+
+          <article class="card">
+            <span class="client-evidence-badge">Arquitetura e mecânica</span>
+            <h3 style="margin-top: 0.65rem;">SIG Combibloc</h3>
+            <p>
+              Integração da plataforma PromoClicks ao sistema de <strong>rastreamento unitário de embalagens longa vida</strong> por código único, do ponto de venda até a casa do consumidor.
+            </p>
+            <p style="font-size: 0.88rem; color: var(--color-text-muted);">
+              Solução aplicada: Inteligência de Dados · Validação ponta a ponta contra duplicidade sob LGPD e SPA/MF.
+            </p>
+            <a class="card-link" href="/cases/sig-combibloc/" data-track="home_case_click" data-track-label="sig-combibloc">
+              Ler análise do case SIG <span aria-hidden="true">→</span>
+            </a>
+          </article>
+        </div>
+
+        <div class="cta-group" style="margin-top: 2rem;">
+          <a href="/cases/" class="btn btn--primary" data-track="commercial_cta_click" data-track-label="home_cases_catalog">
+            Explorar catálogo completo (21 cases com filtros) <span aria-hidden="true">→</span>
+          </a>
+          <a href="/na-midia/" class="btn btn--outline">Ver PromoClicks na Mídia <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Simulação (Calculadora Interativa de ROI) -->
     
     <!-- Simulador Interativo de ROI -->
     <section class="section surface-warm" id="roi-calculator-app">
@@ -1285,15 +897,22 @@
                 <span class="roi-live-dot" aria-hidden="true"></span>
                 <span>Simulação ao vivo · <strong id="roi-out-segment-name">Minimercado / Mercearia</strong></span>
               </div>
-              <h3>Impacto estimado em vendas e ROI</h3>
+              <div class="roi-results-heading">
+                <span class="benefit-icon-badge benefit-icon-badge--dark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8.01" y2="10"/><line x1="12" y1="10" x2="12.01" y2="10"/><line x1="16" y1="10" x2="16.01" y2="10"/><line x1="8" y1="14" x2="8.01" y2="14"/><line x1="12" y1="14" x2="12.01" y2="14"/><line x1="16" y1="14" x2="16.01" y2="14"/><line x1="8" y1="18" x2="12" y2="18"/><line x1="16" y1="18" x2="16.01" y2="18"/></svg></span>
+                <h3>Impacto estimado em vendas, margem e ROI líquido</h3>
+              </div>
 
               <div class="roi-highlight-box">
                 <div>
-                  <span class="roi-highlight-label">ROI Estimado sobre o Investimento</span>
-                  <span class="roi-multiple-pill" id="roi-out-multiple">3,8x retorno sobre o plano</span>
+                  <span class="roi-highlight-label">ROI líquido estimado</span>
+                  <span class="roi-multiple-pill" id="roi-out-multiple">R$ 3,75 de margem adicional para cada R$ 1 investido</span>
                 </div>
                 <strong class="roi-highlight-value" id="roi-out-roi-pct">275%</strong>
               </div>
+
+              <p class="roi-formula-box" id="roi-out-formula">
+                Cálculo do ROI líquido: (R$ 1.500 − R$ 400) ÷ R$ 400 = 275% (incremento líquido estimado: R$ 1.100).
+              </p>
 
               <div class="roi-visual-bars" aria-label="Comparativo proporcional entre investimento, margem extra e faturamento adicional">
                 <div class="roi-bar-row">
@@ -1307,7 +926,7 @@
                 </div>
                 <div class="roi-bar-row">
                   <div class="roi-bar-head">
-                    <span>Margem extra estimada</span>
+                    <span>Margem adicional estimada</span>
                     <strong id="roi-bar-margin-val">R$ 1.500</strong>
                   </div>
                   <div class="roi-bar-track">
@@ -1325,24 +944,32 @@
                 </div>
               </div>
 
-              <div class="roi-kpi-grid">
+              <div class="roi-kpi-grid roi-kpi-grid--4">
                 <div class="roi-kpi-item">
                   <span class="roi-kpi-label">Aumento de faturamento</span>
                   <strong class="roi-kpi-val" id="roi-out-revenue-increase">R$ 5.000</strong>
                 </div>
                 <div class="roi-kpi-item">
-                  <span class="roi-kpi-label">Margem extra estimada</span>
+                  <span class="roi-kpi-label">Margem adicional</span>
                   <strong class="roi-kpi-val" id="roi-out-extra-margin">R$ 1.500</strong>
                 </div>
                 <div class="roi-kpi-item">
                   <span class="roi-kpi-label">Investimento simulado</span>
                   <strong class="roi-kpi-val" id="roi-out-plan-cost">R$ 400</strong>
                 </div>
+                <div class="roi-kpi-item">
+                  <span class="roi-kpi-label">Incremento líquido</span>
+                  <strong class="roi-kpi-val" id="roi-out-net-increment">R$ 1.100</strong>
+                </div>
               </div>
+
+              <p class="roi-scenario-note">
+                Cenário ilustrativo baseado exclusivamente nas premissas acima — não é previsão nem garantia de vendas.
+              </p>
             </div>
 
             <div class="roi-results-card roi-results-card--ticket">
-              <h3>Impacto adicional no ticket médio</h3>
+              <h3>Simulação isolada de efeito no ticket médio</h3>
 
               <div class="roi-kpi-grid roi-kpi-grid--2">
                 <div class="roi-kpi-item roi-kpi-item--light">
@@ -1358,19 +985,18 @@
                   <strong class="roi-kpi-val roi-kpi-val--dark" id="roi-out-ticket-increment">R$ 2</strong>
                 </div>
                 <div class="roi-kpi-item roi-kpi-item--light">
-                  <span class="roi-kpi-label roi-kpi-label--dark">Aumento extra no faturamento</span>
+                  <span class="roi-kpi-label roi-kpi-label--dark">Receita estimada pelo efeito ticket</span>
                   <strong class="roi-kpi-val roi-kpi-val--dark" id="roi-out-ticket-extra-rev">R$ 500</strong>
                 </div>
               </div>
 
               <div class="roi-combined-banner">
-                <span>Potencial combinado (vendas + alavanca de ticket):</span>
-                <strong id="roi-out-total-combined">R$ 5.500</strong>
+                <span><strong>Nota metodológica:</strong> não some este efeito ao aumento geral de vendas acima se o ganho de ticket já estiver contemplado no percentual de alta das vendas.</span>
               </div>
             </div>
 
             <div class="cta-group">
-              <a href="/contato/?perfil=Lojista&amp;assunto=Campanha+Coletiva" class="btn btn--primary" data-track="roi_cta_contato">
+              <a href="/contato/?perfil=Lojista&amp;assunto=Campanha+Coletiva" class="btn btn--primary" data-track="commercial_cta_click" data-track-label="roi_cta_contato">
                 Solicitar proposta para minha loja <span aria-hidden="true">→</span>
               </a>
               <a href="/calculadora-roi/" class="btn btn--outline" data-track="home_roi_table_cta">Ver tabela completa dos 24 segmentos <span aria-hidden="true">→</span></a>
@@ -1380,54 +1006,14 @@
       </div>
     </section>
 
-    <!-- Destaque Comercial: Campanha Natal Premiado 2026 -->
-    <section class="section surface-dark">
-      <div class="container split-layout">
-        <div>
-          <h2>Natal Premiado 2026: 14 empresas participantes e cadastro ativo.</h2>
-          <p class="lead">
-            Compras a partir de R$ 50,00 até <strong>25/12/2026</strong> concorrem ao <span class="badge-prize">Cartão Pré-Pago de R$ 1.000,00</span> (sem saque ou transferência) + Prêmio Extra do regulamento.
-          </p>
-          <div class="notice-banner notice-banner--dark" role="note" style="margin-bottom: 1.5rem;">
-            <strong>Status Oficial (Certificado de Autorização SPA/MF nº 04.054723/2026):</strong>
-            Adesão de empresas encerrada. Consumidores cadastram comprovantes de <strong>01 a 25 de dezembro de 2026</strong>; extração pela Loteria Federal em <strong>30/12/2026</strong> e apuração em <strong>04/01/2027 às 18h00</strong>. Confira o <a href="https://natalpremiado.promoclicks.com.br/regulamento" target="_blank" rel="noopener noreferrer" style="color: #fff; text-decoration: underline;">regulamento oficial</a>.
-          </div>
-          <div class="cta-group">
-            <a href="/natal-premiado/" class="btn btn--primary" data-track="home_natal_cta" data-track-label="Home: Ver Natal Premiado 2026">
-              Ver Natal Premiado 2026 <span aria-hidden="true">→</span>
-            </a>
-            <a href="https://natalpremiado.promoclicks.com.br/regulamento" target="_blank" rel="noopener noreferrer" class="btn btn--secondary" data-track="home_natal_regulamento" data-track-label="Home: Regulamento oficial Natal Premiado">
-              Regulamento oficial <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </div>
-        <div>
-          <figure class="media-card">
-    <picture>
-      <source
-        type="image/webp"
-        srcset="/assets/images/editorial/home-natal-destaque-vitrine-480w.webp 480w, /assets/images/editorial/home-natal-destaque-vitrine-800w.webp 800w, /assets/images/editorial/home-natal-destaque-vitrine-1200w.webp 1200w"
-        sizes="(max-width: 920px) 100vw, 50vw">
-      <img
-        src="/assets/images/editorial/home-natal-destaque-vitrine.jpg"
-        alt="Vitrine iluminada de loja elegante com decoração festiva de fim de ano atraindo consumidores no varejo"
-        width="1200"
-        height="670"
-        loading="lazy" decoding="async">
-    </picture>
-  </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- PromoClicks na Mídia (Autoridade Editorial Verificada) -->
+    <!-- 6. Imprensa & Guias Técnicos -->
     <section class="section surface-warm home-press-strip">
       <div class="container">
         <div class="section-header">
           <div>
-            <h2>PromoClicks na Mídia</h2>
+            <h2>PromoClicks na Mídia e Guias Práticos</h2>
           </div>
-          <p>Reportagens recentes sobre como democratizamos promoções comerciais regulamentadas para PMEs brasileiras.</p>
+          <p>Cobertura na imprensa brasileira e artigos técnicos sobre legislação SPA/MF, campanhas coletivas e aplicações por setor.</p>
         </div>
 
         <div class="home-press-grid">
@@ -1461,7 +1047,7 @@
         </h3>
         <p class="press-preview-snippet">Segundo a reportagem, a PromoClicks permite que pequenas e médias empresas operem campanhas com sorteios legalizados e estrutura compartilhada para impulsionar vendas, fidelização e adimplência.</p>
         <a href="https://www.ovigilanteonline.com.br/site/2026/12/14/plataforma-campanhas-promocionais-vendas-fidelizacao-pmes-ovg/" target="_blank" rel="noopener noreferrer" class="home-press-card__link" data-track="home_press_click" data-track-label="o-vigilante-online">
-          Ler prévia e matéria completa no O Vigilante Online <span aria-hidden="true">↗</span>
+          Ler matéria completa no O Vigilante Online <span aria-hidden="true">↗</span>
         </a>
       </div>
     </article>
@@ -1495,7 +1081,7 @@
         </h3>
         <p class="press-preview-snippet">A coluna apresenta o modelo coletivo da PromoClicks — com o Natal Premiado 2026 como exemplo prático de sorteio regulamentado no Ministério da Fazenda com adesão acessível aos lojistas.</p>
         <a href="https://www.araraquaranews.com.br/coluna/plataforma-democratiza-acesso-de-pequenos-e-medios-negocios-a-campanhas-promocionais" target="_blank" rel="noopener noreferrer" class="home-press-card__link" data-track="home_press_click" data-track-label="araraquara-news">
-          Ler prévia e matéria completa no Araraquara News <span aria-hidden="true">↗</span>
+          Ler matéria completa no Araraquara News <span aria-hidden="true">↗</span>
         </a>
       </div>
     </article>
@@ -1506,217 +1092,17 @@
           <a href="/na-midia/" class="btn btn--outline" data-track="home_press_page_cta">
             Ver página PromoClicks na Mídia <span aria-hidden="true">→</span>
           </a>
+          <a href="/blog/" class="btn btn--outline">
+            Ler os 15 guias do Blog <span aria-hidden="true">→</span>
+          </a>
+          <a href="/glossario/" class="btn btn--outline">
+            Glossário SPA/MF (20 termos) <span aria-hidden="true">→</span>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- Conteúdo Editorial e Guias Práticos (Blog) -->
-    <section class="section surface-light home-blog-section">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <h2>Guias práticos de estratégia promocional</h2>
-          </div>
-          <p>
-            Legislação SPA/MF, campanhas coletivas, adimplência premiada e aplicações por setor do varejo.
-          </p>
-        </div>
-
-        <div class="home-blog-grid mobile-swipe-row">
-          
-          <article class="home-blog-card">
-            <a href="/blog/como-funciona-regulamentacao-spa-campanhas-promocionais/" class="card-media card-media--compact" tabindex="-1" aria-hidden="true">
-              <figure class="media-card media-card--light">
-    <picture>
-      <source
-        type="image/webp"
-        srcset="/assets/images/editorial/blog-regulamentacao-spa-compliance-480w.webp 480w, /assets/images/editorial/blog-regulamentacao-spa-compliance-800w.webp 800w, /assets/images/editorial/blog-regulamentacao-spa-compliance-1200w.webp 1200w"
-        sizes="(max-width: 768px) 85vw, 50vw">
-      <img
-        src="/assets/images/editorial/blog-regulamentacao-spa-compliance.jpg"
-        alt="Mesa corporativa de governança e auditoria fiscal em São Paulo analisando conformidade jurídica de campanhas comerciais na SPA/MF"
-        width="1200"
-        height="670"
-        loading="lazy" decoding="async">
-    </picture>
-  </figure>
-            </a>
-            <div class="home-blog-meta">
-              <span>Legislação & Compliance SPA</span>
-              <span>10 min de leitura</span>
-            </div>
-            <h3><a href="/blog/como-funciona-regulamentacao-spa-campanhas-promocionais/">Regulamentação SPA/MF: Promoções sem Risco Jurídico</a></h3>
-            <p>Guia técnico atualizado sobre a Lei Federal nº 5.768/71, Decreto nº 70.951/72, tabela GRU da SPA/MF, checklist documental SCPC, prestação de contas e modelo coletivo com custos rateados.</p>
-            <a href="/blog/como-funciona-regulamentacao-spa-campanhas-promocionais/" class="card-link" data-track="home_blog_click" data-track-label="como-funciona-regulamentacao-spa-campanhas-promocionais">
-              Ler guia completo <span aria-hidden="true">→</span>
-            </a>
-          </article>
-          <article class="home-blog-card">
-            <a href="/blog/o-que-e-secretaria-de-premios-e-apostas-spa-mf/" class="card-media card-media--compact" tabindex="-1" aria-hidden="true">
-              <figure class="media-card media-card--light">
-    <picture>
-      <source
-        type="image/webp"
-        srcset="/assets/images/editorial/hero-glossario-480w.webp 480w, /assets/images/editorial/hero-glossario-800w.webp 800w, /assets/images/editorial/hero-glossario-1200w.webp 1200w"
-        sizes="(max-width: 768px) 85vw, 50vw">
-      <img
-        src="/assets/images/editorial/hero-glossario.jpg"
-        alt="Ambiente executivo de compliance e governança regulatória analisando documentos da Secretaria de Prêmios e Apostas do Ministério da Fazenda"
-        width="1200"
-        height="670"
-        loading="lazy" decoding="async">
-    </picture>
-  </figure>
-            </a>
-            <div class="home-blog-meta">
-              <span>Legislação & Compliance SPA</span>
-              <span>10 min de leitura</span>
-            </div>
-            <h3><a href="/blog/o-que-e-secretaria-de-premios-e-apostas-spa-mf/">O que é a Secretaria de Prêmios e Apostas (SPA/MF)?</a></h3>
-            <p>Explicação clara para dúvidas comuns da SERP: quem é a SPA/MF, diferença entre bets (Lei 14.790/23) e promoções de varejo (Lei 5.768/71), papel do SCPC, multas e caminho legal sem burocracia.</p>
-            <a href="/blog/o-que-e-secretaria-de-premios-e-apostas-spa-mf/" class="card-link" data-track="home_blog_click" data-track-label="o-que-e-secretaria-de-premios-e-apostas-spa-mf">
-              Ler guia completo <span aria-hidden="true">→</span>
-            </a>
-          </article>
-          <article class="home-blog-card">
-            <a href="/blog/campanhas-comunitarias-e-coletivas-no-varejo/" class="card-media card-media--compact" tabindex="-1" aria-hidden="true">
-              <figure class="media-card media-card--light">
-    <picture>
-      <source
-        type="image/webp"
-        srcset="/assets/images/editorial/servicos-coletivas-comercio-local-480w.webp 480w, /assets/images/editorial/servicos-coletivas-comercio-local-800w.webp 800w, /assets/images/editorial/servicos-coletivas-comercio-local-1200w.webp 1200w"
-        sizes="(max-width: 768px) 85vw, 50vw">
-      <img
-        src="/assets/images/editorial/servicos-coletivas-comercio-local.jpg"
-        alt="Rua comercial movimentada com lojistas locais atendendo moradores em campanha promocional comunitária regulamentada"
-        width="1200"
-        height="670"
-        loading="lazy" decoding="async">
-    </picture>
-  </figure>
-            </a>
-            <div class="home-blog-meta">
-              <span>Estratégia Promocional B2B</span>
-              <span>9 min de leitura</span>
-            </div>
-            <h3><a href="/blog/campanhas-comunitarias-e-coletivas-no-varejo/">Campanhas Comunitárias e Coletivas no Comércio Local</a></h3>
-            <p>Entenda como funcionam campanhas comunitárias e coletivas: retenção do consumo local, governança única SPA/MF, URL própria por loja e guia de aplicação prática em datas sazonais.</p>
-            <a href="/blog/campanhas-comunitarias-e-coletivas-no-varejo/" class="card-link" data-track="home_blog_click" data-track-label="campanhas-comunitarias-e-coletivas-no-varejo">
-              Ler guia completo <span aria-hidden="true">→</span>
-            </a>
-          </article>
-          <article class="home-blog-card">
-            <a href="/blog/promocoes-comerciais-aplicadas-por-segmento-varejo/" class="card-media card-media--compact" tabindex="-1" aria-hidden="true">
-              <figure class="media-card media-card--light">
-    <picture>
-      <source
-        type="image/webp"
-        srcset="/assets/images/editorial/hero-varejo-inteligencia-promocional-480w.webp 480w, /assets/images/editorial/hero-varejo-inteligencia-promocional-800w.webp 800w, /assets/images/editorial/hero-varejo-inteligencia-promocional-1200w.webp 1200w"
-        sizes="(max-width: 768px) 85vw, 50vw">
-      <img
-        src="/assets/images/editorial/hero-varejo-inteligencia-promocional.jpg"
-        alt="Ecossistema integrado de lojas, farmácias, mercados e consumidores conectados a campanhas promocionais multissetoriais"
-        width="1200"
-        height="670"
-        loading="lazy" decoding="async">
-    </picture>
-  </figure>
-            </a>
-            <div class="home-blog-meta">
-              <span>Aplicação por Segmento</span>
-              <span>11 min de leitura</span>
-            </div>
-            <h3><a href="/blog/promocoes-comerciais-aplicadas-por-segmento-varejo/">Promoções Comerciais por Segmento: 8 Nichos</a></h3>
-            <p>Guia prático de aplicação setorial em 8 segmentos comerciais (conectado aos 24 nichos da Calculadora de ROI): gatilho no caixa, formato coletivo vs. exclusivo e referências de cases.</p>
-            <a href="/blog/promocoes-comerciais-aplicadas-por-segmento-varejo/" class="card-link" data-track="home_blog_click" data-track-label="promocoes-comerciais-aplicadas-por-segmento-varejo">
-              Ler guia completo <span aria-hidden="true">→</span>
-            </a>
-          </article>
-        </div>
-
-        <div class="cta-group" style="margin-top: 2rem;">
-          <a href="/blog/" class="btn btn--outline">Ver todos os 15 artigos <span aria-hidden="true">→</span></a>
-          <a href="/glossario/" class="btn btn--secondary">Glossário SPA/MF (20 termos)</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Bifurcação de Jornadas: Lojistas vs. Consumidores -->
-    <section class="section surface-warm">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <h2>Qual é o seu objetivo hoje?</h2>
-          </div>
-          <p>
-            Acesse o fluxo ideal para cadastrar sua empresa em campanhas ou registrar um cupom de compra.
-          </p>
-        </div>
-
-        <div class="cards-grid cards-grid--2">
-          <article class="card card--featured">
-            <div class="card-media card-media--compact">
-              <figure class="media-card media-card--light">
-    <picture>
-      <source
-        type="image/webp"
-        srcset="/assets/images/editorial/blog-campanhas-coletivas-vs-exclusivas-480w.webp 480w, /assets/images/editorial/blog-campanhas-coletivas-vs-exclusivas-800w.webp 800w, /assets/images/editorial/blog-campanhas-coletivas-vs-exclusivas-1200w.webp 1200w"
-        sizes="(max-width: 768px) 100vw, 50vw">
-      <img
-        src="/assets/images/editorial/blog-campanhas-coletivas-vs-exclusivas.jpg"
-        alt="Gestores de varejo e indústria avaliando formatos de campanha promocional coletiva e exclusiva"
-        width="1200"
-        height="670"
-        loading="lazy" decoding="async">
-    </picture>
-  </figure>
-            </div>
-            <div class="card-icon-top"><span class="benefit-icon-badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span></div>
-            <h3>Sou Lojista, Gestor ou Indústria</h3>
-            <p>
-              Quero testar 1 mês grátis em Janeiro ou estruturar uma campanha promocional regulamentada para minha rede.
-            </p>
-            <div class="cta-group">
-              <a href="https://wa.me/551532471698?text=Ol%C3%A1!%20Quero%20ativar%20o%20m%C3%AAs%20gr%C3%A1tis%20de%20teste%20da%20PromoClicks%20v%C3%A1lido%20at%C3%A9%20Janeiro%20de%202027." target="_blank" rel="noopener noreferrer" class="btn btn--primary" data-track="home_fork_lojista" data-track-label="Home Fork: WhatsApp Lojista">
-                Falar no WhatsApp <span aria-hidden="true">↗</span>
-              </a>
-              <a href="/participe/#lojista" class="btn btn--outline">Passo a passo para empresas</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card-media card-media--compact">
-              <figure class="media-card media-card--light">
-    <picture>
-      <source
-        type="image/webp"
-        srcset="/assets/images/editorial/participe-jornada-mobile-comprovante-480w.webp 480w, /assets/images/editorial/participe-jornada-mobile-comprovante-800w.webp 800w, /assets/images/editorial/participe-jornada-mobile-comprovante-1200w.webp 1200w"
-        sizes="(max-width: 768px) 100vw, 50vw">
-      <img
-        src="/assets/images/editorial/participe-jornada-mobile-comprovante.jpg"
-        alt="Consumidor fotografando cupom fiscal pelo celular para cadastrar participação em promoção"
-        width="1200"
-        height="670"
-        loading="lazy" decoding="async">
-    </picture>
-  </figure>
-            </div>
-            <div class="card-icon-top"><span class="benefit-icon-badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></span></div>
-            <h3>Sou Consumidor Participante</h3>
-            <p>
-              Comprei a partir de R$ 50,00 em uma loja aderente ao Natal Premiado 2026 (Certificado de Autorização SPA/MF nº 04.054723/2026) e quero cadastrar meu cupom.
-            </p>
-            <div class="cta-group">
-              <a href="https://natalpremiado.promoclicks.com.br/novo-cadastro" target="_blank" rel="noopener noreferrer" class="btn btn--primary" data-track="home_fork_consumidor" data-track-label="Home Fork: Cadastrar comprovante">
-                Cadastrar comprovante <span aria-hidden="true">↗</span>
-              </a>
-              <a href="/participe/#consumidor" class="btn btn--outline">Regras e suporte</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
+    <!-- 7. Perguntas Frequentes (FAQ com Schema.org FAQPage) -->
     
     <!-- Perguntas Frequentes (FAQ com Schema.org FAQPage) -->
     <section class="section surface-light faq-section" id="perguntas-frequentes" aria-labelledby="faq-heading">
@@ -1785,8 +1171,73 @@
       </div>
     </section>
   
+
+    <!-- 8. Contato Comercial vs. Acesso do Consumidor (Separação Clara) -->
+    <section class="section surface-warm" id="contato-e-participacao">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Próximo passo: empresa ou participante?</h2>
+          </div>
+          <p>
+            Escolha o canal correspondente ao seu objetivo para evitar redirecionamentos desnecessários.
+          </p>
+        </div>
+
+        <div class="cards-grid cards-grid--2">
+          <article class="card card--featured">
+            <div class="card-icon-top"><span class="benefit-icon-badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/><path d="M10 20v-5h4v5"/></svg></span></div>
+            <h3>Para Empresas, Lojistas e Marcas</h3>
+            <p>
+              Solicite uma proposta para a próxima campanha coletiva, um projeto exclusivo sob medida ou ative a condição de 1 mês grátis de teste (solicitações até 31/01/2027; contratação opcional após o teste).
+            </p>
+            <div class="cta-group">
+              <a href="/contato/?perfil=Lojista&amp;assunto=Campanha+Coletiva" class="btn btn--primary" data-track="commercial_cta_click" data-track-label="home_footer_fork_proposta">
+                Solicitar proposta <span aria-hidden="true">→</span>
+              </a>
+              <a href="https://wa.me/551532471698?text=Ol%C3%A1!%20Quero%20solicitar%20o%20m%C3%AAs%20gr%C3%A1tis%20de%20teste%20da%20PromoClicks%20(condi%C3%A7%C3%A3o%20de%20Janeiro%2F2027)." target="_blank" rel="noopener noreferrer" class="btn btn--outline" data-track="whatsapp_click" data-track-label="home_footer_fork_whatsapp">
+                WhatsApp comercial <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-icon-top"><span class="benefit-icon-badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg></span></div>
+            <h3>Para Consumidores (Natal Premiado 2026)</h3>
+            <p>
+              Comprou a partir de R$ 50,00 em uma das 14 empresas participantes até 25/12/2026 às 23h59 (Certificado de Autorização SPA/MF nº 04.054723/2026)? Cadastre sua compra no portal oficial.
+            </p>
+            <div class="cta-group">
+              <a href="https://natalpremiado.promoclicks.com.br/novo-cadastro" target="_blank" rel="noopener noreferrer" class="btn btn--primary" data-track="portal_access_click" data-track-label="home_footer_fork_consumidor">
+                Cadastrar minha compra <span aria-hidden="true">↗</span>
+              </a>
+              <a href="/natal-premiado/" class="btn btn--outline">Ver regulamento e prazos <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
   
   </main>
+  
+  <aside class="inline-whatsapp-strip" aria-label="Atendimento direto pelo WhatsApp">
+    <div class="container inline-whatsapp-strip__inner">
+      <div class="inline-whatsapp-strip__copy">
+        <strong>Prefere conversar pelo WhatsApp?</strong>
+        <span>Atendimento comercial de segunda a sexta, das 09h às 18h (Brasília) · +55 (15) 3247-1698.</span>
+      </div>
+      <div class="inline-whatsapp-strip__actions">
+        <a href="https://wa.me/551532471698?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20PromoClicks%20e%20gostaria%20de%20atendimento%20comercial." target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp btn--sm" data-track="whatsapp_click" data-track-label="inline_footer_whatsapp">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span>Falar no WhatsApp</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a href="/contato/?perfil=Lojista&amp;assunto=Campanha+Coletiva" class="btn btn--outline btn--sm" data-track="commercial_cta_click" data-track-label="inline_footer_proposta">
+          Solicitar proposta <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </aside>
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
@@ -1798,8 +1249,8 @@
             </picture>
           </a>
           <p>Estratégia para incentivar a próxima compra. Campanhas promocionais legalizadas, método operacional e inteligência de dados a serviço de empresas que buscam vender mais com segurança jurídica e clareza regulatória perante a SPA/MF.</p>
-          <a href="/contato/?perfil=Lojista&amp;assunto=Quero+incluir+minha+empresa+/+loja+em+uma+campanha" class="btn btn--primary" data-track="cta_footer_click" data-track-label="Footer: Falar com a PromoClicks">
-            Falar com a PromoClicks <span aria-hidden="true">↗</span>
+          <a href="/contato/?perfil=Lojista&amp;assunto=Quero+incluir+minha+empresa+/+loja+em+uma+campanha" class="btn btn--primary" data-track="commercial_cta_click" data-track-label="Footer: Falar com a PromoClicks">
+            Falar com a PromoClicks <span aria-hidden="true">→</span>
           </a>
         </div>
 
@@ -1840,12 +1291,12 @@
               <li><a href="/politica-de-privacidade/">Política de Privacidade (LGPD)</a></li>
               <li><a href="/termos-de-uso/">Termos de Uso</a></li>
               <li><button type="button" class="footer-cookie-btn" data-open-cookie-prefs>Gerenciar preferências de cookies</button></li>
-              <li><a href="https://natalpremiado.promoclicks.com.br/regulamento" target="_blank" rel="noopener noreferrer">Regulamento Oficial (04.054723/2026)</a></li>
+              <li><a href="https://natalpremiado.promoclicks.com.br/regulamento" target="_blank" rel="noopener noreferrer" data-track="portal_access_click" data-track-label="footer_regulamento">Regulamento Oficial (04.054723/2026) ↗</a></li>
               <li><a href="/regulamento/">Resumo e Documentos da Campanha</a></li>
-              <li><a href="mailto:contato@promoclicks.com.br">Comercial: contato@promoclicks.com.br</a></li>
-              <li><a href="https://wa.me/551532471698?text=Ol%C3%A1!%20Vim%20pelo%20rodap%C3%A9%20da%20PromoClicks%20e%20gostaria%20de%20atendimento%20comercial." target="_blank" rel="noopener noreferrer">WhatsApp Comercial: +55 (15) 3247-1698</a></li>
-              <li><a href="mailto:natalpremiado@promoclicks.com.br">Suporte ao consumidor: natalpremiado@promoclicks.com.br</a></li>
-              <li><a href="https://www.instagram.com/promoclicks.oficial/" target="_blank" rel="noopener noreferrer">Instagram: @promoclicks.oficial</a></li>
+              <li><a href="mailto:contato@promoclicks.com.br" data-track="mailto_proposal_click" data-track-label="footer_email">Comercial: contato@promoclicks.com.br ↗</a></li>
+              <li><a href="https://wa.me/551532471698?text=Ol%C3%A1!%20Vim%20pelo%20rodap%C3%A9%20da%20PromoClicks%20e%20gostaria%20de%20atendimento%20comercial." target="_blank" rel="noopener noreferrer" data-track="whatsapp_click" data-track-label="footer_whatsapp">WhatsApp Comercial: +55 (15) 3247-1698 ↗</a></li>
+              <li><a href="mailto:natalpremiado@promoclicks.com.br">Suporte ao consumidor: natalpremiado@promoclicks.com.br ↗</a></li>
+              <li><a href="https://www.instagram.com/promoclicks.oficial/" target="_blank" rel="noopener noreferrer">Instagram: @promoclicks.oficial ↗</a></li>
             </ul>
           </div>
         </div>
@@ -1864,10 +1315,10 @@
       </div>
     </div>
   </footer>
-  <a href="https://wa.me/551532471698?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20PromoClicks%20e%20quero%20testar%20o%20m%C3%AAs%20gr%C3%A1tis%20em%20Janeiro." target="_blank" rel="noopener noreferrer" class="floating-whatsapp-btn" id="floating-whatsapp-btn" aria-label="Falar com a PromoClicks no WhatsApp" data-track="floating_whatsapp_click">
+  <a href="https://wa.me/551532471698?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20PromoClicks%20e%20quero%20testar%20o%20m%C3%AAs%20gr%C3%A1tis%20em%20Janeiro." target="_blank" rel="noopener noreferrer" class="floating-whatsapp-btn" id="floating-whatsapp-btn" aria-label="Falar com a PromoClicks no WhatsApp" data-track="whatsapp_click" data-track-label="floating_whatsapp_desktop">
     <span class="floating-whatsapp-btn__icon" aria-hidden="true">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.81 14.07c-.24.68-1.42 1.31-1.97 1.39-.51.08-1.15.11-1.85-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.18-.31.4-.44.54-.15.15-.3.31-.13.61.17.3.76 1.26 1.64 2.04 1.13 1 2.08 1.31 2.38 1.46.3.15.47.12.64-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.34.07.12.07.69-.17 1.37z"/>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
       </svg>
     </span>
     <span class="floating-whatsapp-btn__label">WhatsApp</span>
@@ -1922,10 +1373,10 @@
       <button type="button" class="exit-modal__close" id="exit-modal-close" aria-label="Fechar oferta especial">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
-      <span class="exit-modal__badge">Oferta Especial de Janeiro · Expira em Fevereiro de 2027</span>
+      <span class="exit-modal__badge">Oferta Especial · Solicitações até 31/01/2027 (Expira em Fevereiro de 2027)</span>
       <p class="exit-modal__title" id="exit-modal-title">Antes de sair: experimente a PromoClicks de graça em Janeiro!</p>
       <p class="exit-modal__desc">
-        Garanta a condição gratuita de experimentação para validar sua próxima campanha promocional regulamentada sem compromisso inicial. Promoção válida em Janeiro e que expira em Fevereiro de 2027.
+        Solicite até 31/01/2027 (expira em Fevereiro de 2027) para utilizar 1 mês gratuito de teste na plataforma em campanha coletiva regulamentada. Após o período de teste, a contratação de planos regulares é opcional, sem cobrança automática.
       </p>
       <ul class="exit-modal__list">
         <li>Conformidade jurídica completa na SPA/MF (Lei nº 5.768/71)</li>
@@ -1933,15 +1384,15 @@
         <li>Zero integração com ERP ou frente de caixa (PDV)</li>
       </ul>
       <div class="exit-modal__actions">
-        <a href="https://wa.me/551532471698?text=Ol%C3%A1!%20Vi%20a%20oferta%20especial%20de%20Janeiro%20e%20quero%20ativar%20meu%20m%C3%AAs%20gr%C3%A1tis%20de%20teste%20na%20PromoClicks." target="_blank" rel="noopener noreferrer" class="btn btn--primary" data-track="exit_modal_cta_free">Testar grátis no WhatsApp <span aria-hidden="true">↗</span></a>
-        <a href="/calculadora-roi/" class="btn btn--outline" data-track="exit_modal_cta_roi">Simular ROI da minha loja</a>
+        <a href="https://wa.me/551532471698?text=Ol%C3%A1!%20Vi%20a%20oferta%20especial%20de%20Janeiro%20e%20quero%20ativar%20meu%20m%C3%AAs%20gr%C3%A1tis%20de%20teste%20na%20PromoClicks." target="_blank" rel="noopener noreferrer" class="btn btn--primary" data-track="whatsapp_click" data-track-label="exit_modal_cta_free">Testar grátis no WhatsApp <span aria-hidden="true">↗</span></a>
+        <a href="/calculadora-roi/" class="btn btn--outline" data-track="commercial_cta_click" data-track-label="exit_modal_cta_roi">Simular ROI da minha loja <span aria-hidden="true">→</span></a>
       </div>
       <button type="button" class="exit-modal__dismiss" data-exit-dismiss>Agora não, continuar navegando</button>
     </div>
   </div>
 
-  <script src="/assets/js/analytics.js" defer></script>
-  <script src="/assets/js/main.js?v=3.9" defer></script>
-  <script src="/assets/js/roi-calculator.js?v=2.0" defer></script>
+  <script src="/assets/js/analytics.js?v=2.0" defer></script>
+  <script src="/assets/js/main.js?v=4.0" defer></script>
+  <script src="/assets/js/roi-calculator.js?v=2.1" defer></script>
 </body>
 </html>
