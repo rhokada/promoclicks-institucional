@@ -1694,10 +1694,17 @@ export function getNatalPremiadoContent() {
     <!-- Regras Oficiais, Status e Acesso para Consumidores e Empresas -->
     <section class="section surface-light">
       <div class="container">
-        <div class="notice-banner" role="region" aria-label="Status oficial do Natal Premiado 2026" style="margin-bottom: 2rem;">
+        <div class="notice-banner" role="region" aria-label="Status oficial do Natal Premiado 2026" style="margin-bottom: 1.75rem;">
           <strong>${phase.badgeLabel}:</strong>
           A edição 2026 já teve a adesão de estabelecimentos encerrada (${NATAL_PREMIADO_2026.participatingCompaniesCount} empresas participantes). Para consumidores, as compras elegíveis e o cadastro de comprovantes acontecem de <strong>${NATAL_PREMIADO_2026.dates.purchaseAndRegistrationLabel}</strong> sob o <strong>${NATAL_PREMIADO_2026.certificateFull}</strong>.
         </div>
+
+        <figure class="natal-official-banner">
+          <picture>
+            <source srcset="/assets/images/cases/banner-natal-premiado-2026-480w.webp 480w, /assets/images/cases/banner-natal-premiado-2026-800w.webp 800w, /assets/images/cases/banner-natal-premiado-2026-1200w.webp 1200w" sizes="(max-width: 760px) 100vw, 1000px" type="image/webp">
+            <img src="/assets/images/cases/banner-natal-premiado-2026.jpg" alt="Banner oficial da campanha coletiva Natal Premiado 2026 operada pela PromoClicks" width="1000" height="616" loading="lazy" decoding="async" class="natal-official-banner__img">
+          </picture>
+        </figure>
 
         <div class="cards-grid cards-grid--2">
           <article class="card card--featured">
@@ -1779,7 +1786,7 @@ export function getCasesContent() {
     <!-- Faixa de Marcas -->
     ${renderClientLogosTrustStrip({
       title: 'Marcas e Redes com Operações Realizadas',
-      subtitle: 'Grandes marcas e cooperativas como Urbano Alimentos, Ultrafarma, L\'Oréal Paris, Seara, SIG Combibloc, TCL, Sococo, Sicoob, Broto Legal, Quatá Alimentos, Instituto Galo e Nissin Foods.',
+      subtitle: 'Grandes marcas, cooperativas e redes como Urbano Alimentos, Ultrafarma, L\'Oréal Paris, Seara, SIG Combibloc, TCL, Sococo, Sicoob, Broto Legal, Quatá Alimentos, Colorama, Glória, Languiru, Editora Moderna, Grupo Vamos, Grau Técnico, CAAL Arroz Saboroso, Sabor Máximo, Dermaclub, Instituto Galo e Nissin Foods.',
       light: true
     })}
 
@@ -1903,34 +1910,45 @@ export function getCasesContent() {
       </div>
     </section>
 
-    <!-- Índice Completo dos 12 Cases Individuais -->
+    <!-- Índice Completo dos Cases Individuais -->
     <section class="section surface-light">
       <div class="container">
         <div class="section-header">
           <div>
-            <h2>Explore os 12 cases individuais por marca</h2>
+            <h2>Explore os ${CASES_CATALOG.length} cases individuais por marca</h2>
           </div>
           <p class="section-lede">
-            Acesse a página dedicada de cada empresa para conhecer o segmento atendido, a solução PromoClicks aplicada e os critérios de governança regulatória.
+            Acesse a página dedicada de cada empresa para conhecer o segmento atendido, os banners oficiais das campanhas, a solução PromoClicks aplicada e os critérios de governança regulatória.
           </p>
         </div>
 
         <div class="case-portfolio-grid">
-          ${CASES_CATALOG.map((item) => `
+          ${CASES_CATALOG.map((item) => {
+            const thumb = item.banners && item.banners[0];
+            return `
           <article class="case-portfolio-card">
-            <div class="case-portfolio-logo">
+            ${thumb ? `<div class="case-portfolio-thumb">
               <picture>
-                <source srcset="${item.logoImage}" type="image/webp">
-                <img src="${item.logoImage.replace('.webp', '.png')}" alt="Logotipo ${item.brandName}" width="${item.logoWidth}" height="${item.logoHeight}" loading="lazy" decoding="async">
+                <source srcset="/assets/images/cases/${thumb.slug}-480w.webp 480w, /assets/images/cases/${thumb.slug}-800w.webp 800w" sizes="(max-width: 720px) 100vw, 340px" type="image/webp">
+                <img src="/assets/images/cases/${thumb.slug}.jpg" alt="${thumb.alt}" width="${thumb.width}" height="${thumb.height}" loading="lazy" decoding="async" class="case-portfolio-thumb__img">
               </picture>
+            </div>` : ''}
+            <div class="case-portfolio-body">
+              <div class="case-portfolio-logo">
+                <picture>
+                  <source srcset="${item.logoImage}" type="image/webp">
+                  <img src="${item.logoImage.replace('.webp', '.png')}" alt="Logotipo ${item.brandName}" width="${item.logoWidth}" height="${item.logoHeight}" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <h3>${item.brandName}</h3>
+              <p class="case-portfolio-segment">${item.segment}</p>
+              <p>${item.markdownSummary}</p>
+              <a href="/cases/${item.slug}/" class="card-link" data-track="case_portfolio_click" data-track-label="${item.brandName}">
+                Abrir página do case <span aria-hidden="true">→</span>
+              </a>
             </div>
-            <h3>${item.brandName}</h3>
-            <p class="case-portfolio-segment">${item.segment}</p>
-            <p>${item.markdownSummary}</p>
-            <a href="/cases/${item.slug}/" class="card-link" data-track="case_portfolio_click" data-track-label="${item.brandName}">
-              Abrir página do case <span aria-hidden="true">→</span>
-            </a>
-          </article>`).join('')}
+          </article>`;
+          }).join('')}
         </div>
       </div>
     </section>
@@ -3264,6 +3282,8 @@ export function getCasePageContent(slug) {
   const nextCase = CASES_CATALOG[(currentIdx + 1) % CASES_CATALOG.length];
   const relatedCases = [1, 2, 3].map((offset) => CASES_CATALOG[(currentIdx + offset) % CASES_CATALOG.length]);
   const metricIcons = ['layers', 'target', 'shield'];
+  const banners = Array.isArray(item.banners) ? item.banners : [];
+  const hasBanners = banners.length > 0;
 
   return `
     <section class="page-hero">
@@ -3326,7 +3346,41 @@ export function getCasePageContent(slug) {
       </div>
     </section>
 
-    <section class="section surface-light">
+    ${hasBanners ? `<section class="section surface-light case-banners-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Peças e Banners Promocionais da Campanha</h2>
+          </div>
+          <p class="section-lede">
+            Material promocional aplicado na divulgação da campanha da <strong>${item.brandName}</strong>, acompanhado do desafio comercial e dos resultados alcançados em operação.
+          </p>
+        </div>
+
+        <div class="case-banners-grid${banners.length === 1 ? ' case-banners-grid--single' : ''}">
+          ${banners
+            .map(
+              (banner) => `
+          <article class="case-banner-card">
+            <div class="case-banner-card__media">
+              <picture>
+                <source srcset="/assets/images/cases/${banner.slug}-480w.webp 480w, /assets/images/cases/${banner.slug}-800w.webp 800w, /assets/images/cases/${banner.slug}-1200w.webp 1200w" sizes="(max-width: 760px) 100vw, ${banners.length === 1 ? '920px' : '560px'}" type="image/webp">
+                <img src="/assets/images/cases/${banner.slug}.jpg" alt="${banner.alt}" width="${banner.width}" height="${banner.height}" loading="lazy" decoding="async" class="case-banner-card__img">
+              </picture>
+            </div>
+            <div class="case-banner-card__body">
+              <h3 class="case-banner-card__title">${banner.title}</h3>
+              <p class="case-banner-card__detail"><strong>Desafio:</strong> ${banner.challenge}</p>
+              <p class="case-banner-card__detail"><strong>Resultados:</strong> ${banner.result}</p>
+            </div>
+          </article>`
+            )
+            .join('')}
+        </div>
+      </div>
+    </section>` : ''}
+
+    <section class="section ${hasBanners ? 'surface-warm' : 'surface-light'}">
       <div class="container">
         <div class="cards-grid cards-grid--2">
           <article class="card card--featured">
@@ -3352,7 +3406,7 @@ export function getCasePageContent(slug) {
       </div>
     </section>
 
-    <section class="section surface-warm">
+    <section class="section ${hasBanners ? 'surface-light' : 'surface-warm'}">
       <div class="container">
         <div class="section-header">
           <div>

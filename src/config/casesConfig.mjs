@@ -1,6 +1,6 @@
 /**
- * PromoClicks — Catálogo Estruturado dos 12 Cases Individuais por Marca
- * Centraliza metadados SEO, rotas, evidências operacionais e limites metodológicos.
+ * PromoClicks — Catálogo Estruturado dos 21 Cases Individuais por Marca
+ * Centraliza metadados SEO, rotas, banners promocionais, evidências operacionais e limites metodológicos.
  */
 
 export const CASES_CATALOG = [
@@ -31,16 +31,37 @@ export const CASES_CATALOG = [
     ],
     challengeTitle: 'Operação remota em grande escala',
     challengeItems: [
-      '<strong>Desafio:</strong> realizar uma promoção comercial de alcance nacional durante o período de restrições da pandemia de COVID-19.',
+      '<strong>Desafio:</strong> aumentar as vendas e a exposição da marca em todas as regiões do Brasil durante o período de restrições da pandemia de COVID-19 e integrar a celebração de 65 anos da companhia.',
       '<strong>Período de referência:</strong> janela operacional de 3 meses.',
-      '<strong>Execução:</strong> integração do ambiente digital de cadastro com ativações de mídia, lives e transmissões digitais para orientar os consumidores ao registro online.',
+      '<strong>Execução:</strong> integração do ambiente digital de cadastro com mídias sociais, transmissões ao vivo (lives) e ativações diretamente nas embalagens dos produtos.',
       '<strong>Serviço associado:</strong> <a href="/servicos/campanhas-exclusivas/" style="text-decoration: underline;">Campanhas Exclusivas para Marcas e Indústrias</a>.'
     ],
     evidenceTitle: 'Totais comprovados e escopo de leitura',
     evidenceItems: [
       '<strong>Usuários únicos registrados:</strong> 180 mil usuários únicos no ambiente digital ao longo de 3 meses.',
-      '<strong>Cadastros concluídos:</strong> 91 mil cadastros de participação no período.',
+      '<strong>Cadastros concluídos:</strong> 91 mil cadastros de participação no período, com altas taxas de acesso e conversão em lives.',
+      '<strong>Maior campanha dos 65 anos:</strong> uso estratégico da embalagem como mídia proprietária de divulgação nacional.',
       '<strong>Limites metodológicos:</strong> usuários únicos e cadastros correspondem a camadas distintas do funil; não é publicada uma taxa percentual única sem detalhamento de base e critérios de sessões por usuário.'
+    ],
+    banners: [
+      {
+        slug: 'banner-urbano-1',
+        width: 551,
+        height: 350,
+        title: 'Campanha Nacional Urbano (Período COVID)',
+        challenge: 'Aumentar as vendas e a exposição da marca em todas as regiões do Brasil durante o período da COVID.',
+        result: 'Aumento expressivo nas vendas e exposição nas redes sociais, principalmente nas lives, obtendo altas taxas de acesso e conversão.',
+        alt: 'Banner promocional nacional da Urbano Alimentos com ativações digitais e lives operadas pela PromoClicks'
+      },
+      {
+        slug: 'banner-urbano-2',
+        width: 483,
+        height: 350,
+        title: 'Promoção Urbano 65 Anos na Embalagem',
+        challenge: 'Aumentar as vendas e a exposição da marca juntando com a comemoração de 65 anos da Urbano.',
+        result: 'Aumento nas vendas e exposição da marca usando a embalagem como meio de propaganda. Maior campanha realizada pela Urbano.',
+        alt: 'Banner promocional comemorativo dos 65 anos da Urbano Alimentos com exposição na embalagem'
+      }
     ],
     markdownSummary:
       'Janela observada de 3 meses com 180 mil usuários únicos no ambiente digital e 91 mil cadastros concluídos (serviço: Campanhas Exclusivas).'
@@ -72,16 +93,45 @@ export const CASES_CATALOG = [
     ],
     challengeTitle: 'Gamificação aplicada ao varejo digital',
     challengeItems: [
-      '<strong>Desafio:</strong> ampliar a participação promocional e o engajamento dos consumidores nos canais digitais de compra.',
+      '<strong>Desafio:</strong> aumentar as vendas e a exposição da marca em todas as regiões do Brasil, tanto nas lojas físicas quanto na farmácia online.',
       '<strong>Período de referência:</strong> janela operacional de 3 meses.',
-      '<strong>Execução:</strong> implementação de roleta digital interativa integrada à jornada de cadastro e verificação de participação.',
+      '<strong>Execução:</strong> implementação de roleta digital interativa e gamificação integrada à jornada de cadastro e verificação de participação.',
       '<strong>Serviço associado:</strong> <a href="/servicos/campanhas-exclusivas/" style="text-decoration: underline;">Campanhas Exclusivas para Marcas e Indústrias</a>.'
     ],
     evidenceTitle: 'Acessos e cadastros separados',
     evidenceItems: [
       '<strong>Acessos registrados:</strong> 163 mil acessos ao ambiente digital da ação em 3 meses.',
-      '<strong>Clientes cadastrados:</strong> 101 mil participantes cadastrados na mesma janela de 3 meses.',
+      '<strong>Clientes cadastrados:</strong> 101 mil participantes cadastrados na mesma janela de 3 meses, impulsionando a participação na farmácia online via gamificação.',
       '<strong>Limites metodológicos:</strong> acessos refletem eventos de tráfego e não se confundem com usuários únicos ou pedidos faturados; variações percentuais de vendas dependem de conciliação interna de base, período comparativo e canal.'
+    ],
+    banners: [
+      {
+        slug: 'banner-ultrafarma-1',
+        width: 685,
+        height: 350,
+        title: 'Campanha Ultrafarma — Lojas Físicas & Farmácia Online',
+        challenge: 'Aumentar as vendas e a exposição da marca em todas as regiões do Brasil tanto nas lojas físicas quanto na farmácia online.',
+        result: 'Aumento expressivo nas vendas online usando gamificação (163 mil acessos e 101 mil clientes cadastrados em 3 meses).',
+        alt: 'Banner promocional da campanha Ultrafarma para lojas físicas e e-commerce farmacêutico'
+      },
+      {
+        slug: 'banner-ultrafarma-2',
+        width: 679,
+        height: 350,
+        title: 'Roleta Digital e Engajamento no Checkout',
+        challenge: 'Conectar a experiência de compra digital a uma mecânica lúdica com feedback imediato para o cliente.',
+        result: 'Alta recorrência de participação por meio de gamificação interativa e cadastro simplificado.',
+        alt: 'Peça promocional da campanha gamificada Ultrafarma com foco no canal digital'
+      },
+      {
+        slug: 'banner-ultrafarma-3',
+        width: 1000,
+        height: 346,
+        title: 'Desdobramento Omnichannel Ultrafarma',
+        challenge: 'Manter identidade visual uniforme em formatos horizontais de mídia e portal promocional.',
+        result: 'Sustentação omnichannel com auditoria automatizada de comprovantes e adesão em larga escala.',
+        alt: 'Banner horizontal da campanha omnichannel Ultrafarma operada pela PromoClicks'
+      }
     ],
     markdownSummary:
       'Janela observada de 3 meses com roleta digital interativa, 163 mil acessos ao ambiente digital e 101 mil clientes cadastrados.'
@@ -152,14 +202,35 @@ export const CASES_CATALOG = [
     ],
     challengeTitle: 'Experiência refinada de marca com controle regulatório',
     challengeItems: [
-      '<strong>Objetivo operacional:</strong> engajar consumidoras no varejo físico e digital preservando integralmente os padrões visuais e editoriais da marca.',
-      '<strong>Execução PromoClicks:</strong> desenvolvimento de hotsite responsivo dedicado, fluxo ágil de envio de comprovantes fiscais e verificação automatizada contra duplicidades.',
+      '<strong>Desafio:</strong> aumentar a exposição da marca em todas as regiões do Brasil, preservando os padrões visuais e editoriais do portfólio.',
+      '<strong>Execução PromoClicks:</strong> desenvolvimento de hotsites responsivos dedicados (como L\'Oréal Paris Verão e Passaporte Revitalift), fluxo ágil de envio de comprovantes fiscais e verificação automatizada contra duplicidades.',
       '<strong>Serviço associado:</strong> <a href="/servicos/campanhas-exclusivas/" style="text-decoration: underline;">Campanhas Exclusivas para Marcas e Indústrias</a>.'
     ],
-    evidenceTitle: 'Escopo atendido e transparência comercial',
+    evidenceTitle: 'Escopo atendido e resultados de visibilidade',
     evidenceItems: [
-      '<strong>Operação realizada:</strong> condução ponta a ponta de ambiente promocional, validação de comprovantes participantes e suporte jurídico-regulatório.',
+      '<strong>Resultados registrados:</strong> aumento da exposição da marca nas redes sociais aliado ao reconhecimento e mapeamento dos PDVs finais participantes.',
+      '<strong>Operação realizada:</strong> condução ponta a ponta do ambiente promocional, validação de comprovantes e suporte jurídico-regulatório.',
       '<strong>Governança de divulgação:</strong> métricas volumétricas de sell-out, acessos e investimento permanecem confidenciais sob acordo comercial com o anunciante.'
+    ],
+    banners: [
+      {
+        slug: 'banner-loreal-verao',
+        width: 497,
+        height: 349,
+        title: "Campanha L'Oréal Paris Verão",
+        challenge: 'Aumentar a exposição da marca em todas as regiões do Brasil.',
+        result: 'Aumento da exposição da marca nas redes sociais e reconhecimento com mapeamento dos PDVs finais.',
+        alt: "Banner promocional da campanha L'Oréal Paris Verão com mecânica digital PromoClicks"
+      },
+      {
+        slug: 'banner-loreal-revitalift',
+        width: 679,
+        height: 350,
+        title: 'Promoção Passaporte Revitalift',
+        challenge: 'Ampliar a visibilidade nacional da linha Revitalift e engajar consumidoras nos pontos de venda.',
+        result: 'Aumento da exposição nas redes sociais e reconhecimento com mapeamento detalhado dos PDVs finais.',
+        alt: "Banner promocional Passaporte Revitalift de L'Oréal Paris"
+      }
     ],
     markdownSummary:
       "Operação promocional exclusiva para L'Oréal Paris no setor de cosméticos com jornada mobile dedicada e governança regulatória SPA/MF."
@@ -191,14 +262,25 @@ export const CASES_CATALOG = [
     ],
     challengeTitle: 'Conversão no checkout de supermercados e atacarejos',
     challengeItems: [
-      '<strong>Objetivo operacional:</strong> estimular a preferência pela linha participante no momento da decisão de compra em canais alimentares.',
-      '<strong>Execução PromoClicks:</strong> captura simplificada de comprovantes via celular, sem necessidade de instalação de aplicativos pelo consumidor.',
+      '<strong>Desafio:</strong> aumentar as vendas e a exposição da marca em todas as regiões do Brasil e difundir o programa Mestre do Sabor.',
+      '<strong>Execução PromoClicks:</strong> captura simplificada de comprovantes via celular no momento da compra, sem necessidade de instalação de aplicativos pelo consumidor.',
       '<strong>Serviço associado:</strong> <a href="/servicos/campanhas-exclusivas/" style="text-decoration: underline;">Campanhas Exclusivas para Marcas e Indústrias</a>.'
     ],
-    evidenceTitle: 'Entregáveis e política de confidencialidade',
+    evidenceTitle: 'Resultados observados e confidencialidade',
     evidenceItems: [
-      '<strong>Operação realizada:</strong> infraestrutura de cadastro mobile, regras de participação claras e controle de integridade documental dos comprovantes.',
+      '<strong>Resultados registrados:</strong> aumento da exposição da marca nas redes sociais, somado ao reconhecimento e mapeamento dos PDVs finais onde os consumidores efetuaram as compras.',
       '<strong>Governança de divulgação:</strong> totais absolutos de notas cadastradas e variações de sell-out não são publicados sem autorização expressa do cliente.'
+    ],
+    banners: [
+      {
+        slug: 'banner-seara',
+        width: 682,
+        height: 350,
+        title: 'Seara — Marca Oficial Mestre do Sabor',
+        challenge: 'Aumentar as vendas e exposição da marca em todas as regiões do Brasil e difundir o programa Mestre do Sabor.',
+        result: 'Aumento da exposição da marca nas redes sociais e reconhecimento com mapeamento dos PDVs finais.',
+        alt: 'Banner promocional da Seara vinculado ao programa Mestre do Sabor'
+      }
     ],
     markdownSummary:
       'Ativação promocional no ponto de venda para a Seara com validação digital de comprovantes fiscais e conformidade legal.'
@@ -230,14 +312,34 @@ export const CASES_CATALOG = [
     ],
     challengeTitle: 'Diferenciação em categoria de alta recorrência',
     challengeItems: [
-      '<strong>Objetivo operacional:</strong> criar um benefício concreto no ponto de venda para estimular a escolha dos produtos participantes em cestas recorrentes.',
-      '<strong>Execução PromoClicks:</strong> hotsite responsivo de baixa fricção com leitura clara de regulamento e geração auditável de participações.',
+      '<strong>Desafio:</strong> reforçar a marca no estado de São Paulo e aumentar vendas e recorrência de compra nas cestas de supermercado.',
+      '<strong>Execução PromoClicks:</strong> hotsites responsivos com implantação de valor mínimo em compras, controle de saldos acumulado pelo consumidor e exposição promocional nas embalagens.',
       '<strong>Serviço associado:</strong> <a href="/servicos/campanhas-exclusivas/" style="text-decoration: underline;">Campanhas Exclusivas para Marcas e Indústrias</a>.'
     ],
-    evidenceTitle: 'Escopo operacional e limites de divulgação',
+    evidenceTitle: 'Resultados alcançados e limites de divulgação',
     evidenceItems: [
-      '<strong>Operação realizada:</strong> entrega tecnológica e regulatória completa para participação de consumidores no varejo alimentar.',
+      '<strong>Resultados registrados:</strong> aumento da exposição da marca nas mídias sociais, maior recorrência com controle de saldos (campanha 30 anos Broto Legal & Daniel) e maior ativação de vendas pela exposição na embalagem.',
       '<strong>Governança de divulgação:</strong> dados internos de volume de vendas e base participante seguem sob sigilo comercial contratual.'
+    ],
+    banners: [
+      {
+        slug: 'banner-broto-legal-1',
+        width: 504,
+        height: 350,
+        title: '30 Anos Broto Legal & 40 Anos Daniel',
+        challenge: 'Reforçar a marca no estado de São Paulo e aumentar a recorrência de compra.',
+        result: 'Aumento da exposição nas mídias sociais em função da campanha e maior recorrência através da implantação de valor mínimo em compras e controle de saldos.',
+        alt: 'Banner promocional 30 Anos Broto Legal com mecânica de controle de saldos'
+      },
+      {
+        slug: 'banner-broto-legal-2',
+        width: 604,
+        height: 350,
+        title: 'Promoção Broto Legal Cozinha Completa',
+        challenge: 'Reforçar a marca no estado de São Paulo e aumentar em vendas.',
+        result: 'Campanha com maior ativação e vendas em função da exposição da promoção diretamente na embalagem.',
+        alt: 'Banner da campanha Broto Legal Cozinha Completa divulgada na embalagem'
+      }
     ],
     markdownSummary:
       'Campanha de aceleração e fidelização no varejo alimentar para a Broto Legal com jornada mobile simplificada e auditoria fiscal.'
@@ -269,14 +371,34 @@ export const CASES_CATALOG = [
     ],
     challengeTitle: 'Agilidade promocional em mix diversificado de laticínios',
     challengeItems: [
-      '<strong>Objetivo operacional:</strong> incentivar a experimentação e a recompra de produtos lácteos nas redes supermercadistas parceiras.',
-      '<strong>Execução PromoClicks:</strong> motor de recebimento e validação de comprovantes preparado para múltiplos SKUs participantes em regulamento.',
+      '<strong>Desafio:</strong> aumentar a exposição de novos lançamentos — Quatá Kids com Luccas Neto e Quatazinho com personagens da Era do Gelo — em todas as regiões do Brasil.',
+      '<strong>Execução PromoClicks:</strong> motor de recebimento e validação de comprovantes preparado para múltiplos SKUs participantes integrados às campanhas licenciadas.',
       '<strong>Serviço associado:</strong> <a href="/servicos/campanhas-exclusivas/" style="text-decoration: underline;">Campanhas Exclusivas para Marcas e Indústrias</a>.'
     ],
-    evidenceTitle: 'Escopo atendido e sigilo de indicadores',
+    evidenceTitle: 'Resultados observados e sigilo de indicadores',
     evidenceItems: [
-      '<strong>Operação realizada:</strong> sustentação tecnológica do ambiente de participação, tratamento LGPD e geração de relatórios de campanha.',
+      '<strong>Resultados registrados:</strong> aumento expressivo da exposição dos novos lançamentos da linha Quatá em diversas mídias e pontos de venda pelo Brasil.',
       '<strong>Governança de divulgação:</strong> resultados internos de giro de estoque e faturamento pertencem exclusivamente à promotora.'
+    ],
+    banners: [
+      {
+        slug: 'banner-quata-kids',
+        width: 668,
+        height: 350,
+        title: 'Lançamento Quatá Kids com Luccas Neto',
+        challenge: 'Aumentar a exposição do novo lançamento do produto com Luccas Neto em todas as regiões do Brasil.',
+        result: 'Aumento da exposição dos produtos em diversas mídias e PDVs.',
+        alt: 'Banner promocional do lançamento Quatá Kids com Luccas Neto'
+      },
+      {
+        slug: 'banner-quata-quatazinho',
+        width: 753,
+        height: 350,
+        title: 'Lançamento Quatazinho Era do Gelo',
+        challenge: 'Aumentar a exposição do novo lançamento do produto com os personagens da Era do Gelo em todas as regiões do Brasil.',
+        result: 'Aumento da exposição dos produtos em diversas mídias e PDVs.',
+        alt: 'Banner promocional Quatazinho Era do Gelo para Quatá Alimentos'
+      }
     ],
     markdownSummary:
       'Operação promocional no grande varejo para a Quatá Alimentos com validação multi-SKU de comprovantes e governança SPA/MF.'
@@ -317,6 +439,17 @@ export const CASES_CATALOG = [
       '<strong>Operação realizada:</strong> entrega do ambiente digital de cadastro, verificação de elegibilidade de compras e organização de dados com consentimento LGPD.',
       '<strong>Governança de divulgação:</strong> volumes de vendas por linha de produto e métricas financeiras seguem protegidos por confidencialidade empresarial.'
     ],
+    banners: [
+      {
+        slug: 'banner-tcl',
+        width: 1000,
+        height: 625,
+        title: 'Campanha Promocional Nacional TCL',
+        challenge: 'Impulsionar vendas no varejo físico e digital de eletrônicos com rigorosa auditoria de notas fiscais de alto ticket.',
+        result: 'Jornada ágil para comprovação de modelos elegíveis, controle antifraude e segurança jurídica SPA/MF.',
+        alt: 'Banner oficial da campanha promocional TCL para o varejo de eletrônicos'
+      }
+    ],
     markdownSummary:
       'Campanha exclusiva para a marca global TCL no varejo eletroeletrônico com auditoria documental para notas fiscais de alto ticket.'
   },
@@ -355,6 +488,17 @@ export const CASES_CATALOG = [
     evidenceItems: [
       '<strong>Operação realizada:</strong> suporte tecnológico integral de captura, prevenção à duplicidade e organização analítica de registros consentidos.',
       '<strong>Governança de divulgação:</strong> totais comerciais de volume e share por região são mantidos sob sigilo contratual.'
+    ],
+    banners: [
+      {
+        slug: 'banner-sococo',
+        width: 1000,
+        height: 575,
+        title: 'Campanha Promocional Sococo no Autosserviço',
+        challenge: 'Estimular a participação do shopper nos canais alimentares com cadastro rápido sem instalação de aplicativo.',
+        result: 'Ativação direta em gôndola e ambiente digital fluido com conferência automatizada de comprovantes fiscais.',
+        alt: 'Banner oficial da campanha promocional Sococo no varejo alimentar'
+      }
     ],
     markdownSummary:
       'Ativação promocional para a Sococo nos canais de autosserviço alimentar com cadastro mobile sem aplicativo.'
@@ -395,6 +539,17 @@ export const CASES_CATALOG = [
       '<strong>Operação realizada:</strong> condução tecnológica com controles de segurança, transparência de regulamento e apuração estruturada.',
       '<strong>Governança de divulgação:</strong> quantitativos de cooperados, contratos e transações financeiras permanecem estritamente confidenciais.'
     ],
+    banners: [
+      {
+        slug: 'banner-sicoob',
+        width: 1000,
+        height: 541,
+        title: 'Promoção Poupança Premiada Sicoob 2026',
+        challenge: 'Incentivar a poupança e a fidelização de cooperados atendendo a rigorosos padrões de compliance financeiro e LGPD.',
+        result: 'Infraestrutura auditável para geração e conferência de números da sorte com clareza institucional.',
+        alt: 'Banner oficial da Promoção Poupança Premiada Sicoob 2026'
+      }
+    ],
     markdownSummary:
       'Campanhas de relacionamento e incentivo no ecossistema Sicoob com rigor regulatório SPA/MF e segurança de dados LGPD.'
   },
@@ -434,6 +589,17 @@ export const CASES_CATALOG = [
       '<strong>Operação realizada:</strong> suporte operacional e tecnológico para cadastro seguro, organização de participações e prestação de contas transparente.',
       '<strong>Governança de divulgação:</strong> dados individuais de participantes e valores de arrecadação seguem protegidos pela LGPD e governança institucional.'
     ],
+    banners: [
+      {
+        slug: 'banner-instituto-galo',
+        width: 1000,
+        height: 612,
+        title: 'Campanha Promocional Instituto Galo',
+        challenge: 'Garantir experiência simples e resiliente a grandes picos de acesso em mobilização social de amplo alcance.',
+        result: 'Ambiente auditável e transparente na validação de participações e conferência de contemplados.',
+        alt: 'Banner oficial da campanha promocional do Instituto Galo'
+      }
+    ],
     markdownSummary:
       'Ação promocional transparente para o Instituto Galo com infraestrutura resiliente a picos de acesso e conformidade SPA/MF.'
   },
@@ -464,17 +630,477 @@ export const CASES_CATALOG = [
     ],
     challengeTitle: 'Sustentação técnica para alto giro e distribuição capilar',
     challengeItems: [
-      '<strong>Objetivo operacional:</strong> atender consumidores em todo o território nacional com uma mecânica de sorteio envolvente e ágil no ponto de venda.',
-      '<strong>Execução PromoClicks:</strong> infraestrutura em nuvem dimensionada para picos de acesso, validação de chaves fiscais e governança LGPD.',
+      '<strong>Desafio:</strong> aumentar a exposição da marca Nissin em todas as regiões do Brasil com forte presença no ponto de venda.',
+      '<strong>Execução PromoClicks:</strong> infraestrutura em nuvem dimensionada para picos de acesso, validação de chaves fiscais e inteligência de dados aplicada aos comprovantes capturados.',
       '<strong>Serviço associado:</strong> <a href="/servicos/campanhas-exclusivas/" style="text-decoration: underline;">Campanhas Exclusivas para Marcas e Indústrias</a>.'
     ],
-    evidenceTitle: 'Capacidade técnica e sigilo contratual',
+    evidenceTitle: 'Resultados documentados e inteligência de PDV',
     evidenceItems: [
-      '<strong>Operação realizada:</strong> gerenciamento tecnológico da jornada de participação, checagem antifraude e suporte documental à promotora.',
+      '<strong>Resultados registrados:</strong> aumento da exposição nas redes sociais, reconhecimento e mapeamento dos PDVs finais e análise de preços dos produtos NISSIN e concorrentes praticados em cada ponto de venda.',
       '<strong>Governança de divulgação:</strong> indicadores proprietários de volume de cadastros, regiões e vendas não são divulgados sem autorização prévia.'
     ],
+    banners: [
+      {
+        slug: 'banner-nissin',
+        width: 602,
+        height: 350,
+        title: 'Promoção Nissin — 1 Ano de Compras Grátis',
+        challenge: 'Aumentar a exposição da marca em todas as regiões do Brasil.',
+        result: 'Aumento da exposição nas redes sociais, reconhecimento e mapeamento dos PDVs finais e análise de preços dos produtos NISSIN e dos concorrentes praticados em cada PDV.',
+        alt: 'Banner oficial da promoção Nissin 1 Ano de Compras Grátis'
+      }
+    ],
     markdownSummary:
-      'Campanha promocional para Nissin Foods com infraestrutura resiliente ao consumo massivo no varejo e auditoria de cupons.'
+      'Campanha promocional para Nissin Foods com exposição nacional, mapeamento dos PDVs finais e análise de preços competitivos.'
+  },
+  {
+    slug: 'sabor-maximo',
+    clientId: 'sabor-maximo',
+    brandName: 'Sabor Máximo',
+    segment: 'Alimentos & Grãos Nobres',
+    badgeLabel: 'Case 13 · Alimentos & Ativação Regional (RJ)',
+    logoImage: '/assets/images/clients/logo-sabor-maximo-v2.webp',
+    logoWidth: 132,
+    logoHeight: 76,
+    heroImageSlug: 'servicos-coletivas-comercio-local',
+    heroImageAlt: 'Ativação promocional no varejo alimentar para o Arroz Sabor Máximo no estado do Rio de Janeiro',
+    serviceName: 'Campanhas Exclusivas',
+    servicePath: '/servicos/campanhas-exclusivas/',
+    title: 'Case Sabor Máximo: Campanha com Embalagem no RJ – PromoClicks',
+    description:
+      'Campanha promocional para Arroz Sabor Máximo no estado do Rio de Janeiro utilizando embalagem promocional e validação de compras pela PromoClicks.',
+    h1: 'Case Sabor Máximo: ativação regional no RJ e vendas impulsionadas pela embalagem.',
+    lead: 'Campanha promocional operada para a marca <strong>Sabor Máximo</strong> (Sua Cozinha é o Máximo), transformando a própria embalagem em mídia de conversão para acelerar o giro no varejo fluminense.',
+    primaryKeyword: 'case Sabor Máximo promoção arroz RJ',
+    secondaryKeywords: ['promoção na embalagem alimentos', 'campanha promocional regional varejo'],
+    featuredMetrics: [
+      { label: 'Praça Foco', value: 'Rio de Janeiro', note: 'Reforço regional de presença e preferência no PDV' },
+      { label: 'Mídia Própria', value: 'Embalagem', note: 'Chamada promocional direta no pacote aumentando a ativação' },
+      { label: 'Validação', value: 'Cupom + SPA', note: 'Cadastro digital simplificado com segurança regulatória' }
+    ],
+    challengeTitle: 'Fortalecimento de presença regional e conversão na gôndola',
+    challengeItems: [
+      '<strong>Desafio:</strong> reforçar a marca Sabor Máximo no estado do Rio de Janeiro e ampliar o volume de vendas nos canais alimentares.',
+      '<strong>Execução PromoClicks:</strong> estrutura digital de cadastro acessível por QR Code impresso nas embalagens e auditoria automatizada de notas fiscais.',
+      '<strong>Serviço associado:</strong> <a href="/servicos/campanhas-exclusivas/" style="text-decoration: underline;">Campanhas Exclusivas para Marcas e Indústrias</a>.'
+    ],
+    evidenceTitle: 'Resultados alcançados e governança de divulgação',
+    evidenceItems: [
+      '<strong>Resultados registrados:</strong> campanha com maior ativação e crescimento em vendas em função da exposição direta da promoção na embalagem.',
+      '<strong>Governança de divulgação:</strong> dados volumétricos absolutos de tiragem e sell-out regional permanecem confidenciais sob acordo com a marca.'
+    ],
+    banners: [
+      {
+        slug: 'banner-sabor-maximo',
+        width: 564,
+        height: 350,
+        title: 'Promoção Sua Cozinha é o Máximo',
+        challenge: 'Reforçar a marca no estado do Rio de Janeiro e aumentar as vendas.',
+        result: 'Campanha com maior ativação e vendas em função da exposição da promoção na embalagem.',
+        alt: 'Banner promocional Sua Cozinha é o Máximo da marca Arroz Sabor Máximo'
+      }
+    ],
+    markdownSummary:
+      'Campanha promocional para Arroz Sabor Máximo no RJ unindo divulgação direta na embalagem e validação digital de cupons.'
+  },
+  {
+    slug: 'colorama',
+    clientId: 'colorama',
+    brandName: 'Colorama',
+    segment: 'Beleza, Esmaltes & Cosméticos',
+    badgeLabel: 'Case 14 · Beleza & Mapeamento Nacional de PDVs',
+    logoImage: '/assets/images/clients/logo-colorama-v2.webp',
+    logoWidth: 150,
+    logoHeight: 76,
+    heroImageSlug: 'servicos-exclusivas-flagship-store',
+    heroImageAlt: 'Operação promocional nacional para a marca de beleza e esmaltes Colorama',
+    serviceName: 'Campanhas Exclusivas',
+    servicePath: '/servicos/campanhas-exclusivas/',
+    title: 'Case Colorama: Campanha Nacional e Mapeamento de PDV – PromoClicks',
+    description:
+      'Operação promocional nacional Colorama Dá Sorte com ativação em redes sociais, reconhecimento de lojas e mapeamento dos PDVs finais pela PromoClicks.',
+    h1: 'Case Colorama: exposição nacional em redes sociais e mapeamento dos PDVs finais.',
+    lead: 'Estrutura promocional operada para a campanha <strong>Colorama Dá Sorte</strong>, unindo alcance digital em todo o Brasil à identificação detalhada dos pontos de venda finais onde ocorreram as compras.',
+    primaryKeyword: 'case Colorama promoção nacional cosméticos',
+    secondaryKeywords: ['mapeamento PDV campanha promocional', 'campanha redes sociais beleza'],
+    featuredMetrics: [
+      { label: 'Cobertura', value: 'Todo o Brasil', note: 'Campanha nacional para perfumarias, farmácias e varejo' },
+      { label: 'Visibilidade', value: 'Redes Sociais', note: 'Ampliação orgânica e engajamento digital da campanha' },
+      { label: 'Inteligência', value: 'Mapeamento PDV', note: 'Reconhecimento e identificação dos PDVs finais nos cupons' }
+    ],
+    challengeTitle: 'Capilaridade nacional e visibilidade sobre o varejo final',
+    challengeItems: [
+      '<strong>Desafio:</strong> aumentar a exposição da marca Colorama em todas as regiões do Brasil com mecânica de participação acessível para compras de beleza.',
+      '<strong>Execução PromoClicks:</strong> hotsite mobile-first para registro ágil de comprovantes e leitura automatizada dos CNPJs emissores no varejo nacional.',
+      '<strong>Serviço associado:</strong> <a href="/servicos/campanhas-exclusivas/" style="text-decoration: underline;">Campanhas Exclusivas para Marcas e Indústrias</a>.'
+    ],
+    evidenceTitle: 'Resultados alcançados e escopo analítico',
+    evidenceItems: [
+      '<strong>Resultados registrados:</strong> aumento da exposição da marca nas redes sociais, somado ao reconhecimento e mapeamento preciso dos PDVs finais.',
+      '<strong>Governança de divulgação:</strong> indicadores proprietários de volume de participação por rede varejista seguem sob sigilo comercial.'
+    ],
+    banners: [
+      {
+        slug: 'banner-colorama',
+        width: 672,
+        height: 348,
+        title: 'Promoção Colorama Dá Sorte',
+        challenge: 'Aumentar a exposição da marca em todas as regiões do Brasil.',
+        result: 'Aumento da exposição da marca nas redes sociais e reconhecimento e mapeamento dos PDVs finais.',
+        alt: 'Banner promocional da campanha nacional Colorama Dá Sorte'
+      }
+    ],
+    markdownSummary:
+      'Operação nacional Colorama Dá Sorte com ampliação de exposição nas redes sociais e mapeamento dos PDVs finais via cupons fiscais.'
+  },
+  {
+    slug: 'gloria',
+    clientId: 'gloria',
+    brandName: 'Glória',
+    segment: 'Laticínios & Alimentos',
+    badgeLabel: 'Case 15 · Laticínios & Primeira Promoção Nacional',
+    logoImage: '/assets/images/clients/logo-gloria-v2.webp',
+    logoWidth: 95,
+    logoHeight: 76,
+    heroImageSlug: 'servicos-ecossistema-campanhas-varejo',
+    heroImageAlt: 'Primeira promoção de sorteio nacional realizada pela marca alimentícia Glória',
+    serviceName: 'Campanhas Exclusivas',
+    servicePath: '/servicos/campanhas-exclusivas/',
+    title: 'Case Glória: Primeira Promoção de Sorteio Nacional – PromoClicks',
+    description:
+      'Como a PromoClicks estruturou a primeira promoção de sorteio nacional da marca Glória com presença nas redes sociais e mapeamento dos PDVs finais.',
+    h1: 'Case Glória: estreia nacional em sorteios regulamentados com inteligência de PDV.',
+    lead: 'Projeto inaugural da <strong>Glória</strong> no formato de sorteio promocional regulamentado (Sua Vida Mais Gostosa), conduzido pela PromoClicks da modelagem jurídica à inteligência sobre os pontos de venda finais.',
+    primaryKeyword: 'case Glória promoção de sorteio laticínios',
+    secondaryKeywords: ['primeira promoção comercial SPA/MF', 'mapeamento PDV indústria láctea'],
+    featuredMetrics: [
+      { label: 'Marco', value: '1ª Promoção', note: 'Primeiro sorteio comercial regulamentado realizado pela empresa' },
+      { label: 'Presença', value: 'Redes Sociais', note: 'Expansão da exposição digital da marca em todo o país' },
+      { label: 'Dados PDV', value: 'Mapeamento Final', note: 'Identificação dos estabelecimentos varejistas compradores' }
+    ],
+    challengeTitle: 'Estruturação segura da primeira promoção nacional da empresa',
+    challengeItems: [
+      '<strong>Desafio:</strong> aumentar a exposição da marca em todas as regiões do Brasil conduzindo com segurança jurídica a primeira promoção de sorteio realizada pela empresa.',
+      '<strong>Execução PromoClicks:</strong> assessoria completa na jornada regulamentada, validação eletrônica de notas e extração de dados de distribuição nos comprovantes.',
+      '<strong>Serviço associado:</strong> <a href="/servicos/campanhas-exclusivas/" style="text-decoration: underline;">Campanhas Exclusivas para Marcas e Indústrias</a>.'
+    ],
+    evidenceTitle: 'Resultados alcançados e visibilidade de canal',
+    evidenceItems: [
+      '<strong>Resultados registrados:</strong> aumento da exposição da marca nas redes sociais junto com reconhecimento e mapeamento dos PDVs finais em todo o Brasil.',
+      '<strong>Governança de divulgação:</strong> métricas financeiras e volumes absolutos de sell-out pertencem exclusivamente à promotora.'
+    ],
+    banners: [
+      {
+        slug: 'banner-gloria',
+        width: 626,
+        height: 350,
+        title: 'Promoção Glória — Sua Vida Mais Gostosa',
+        challenge: 'Aumentar a exposição da marca em todas as regiões do Brasil na primeira promoção de sorteio realizada pela empresa.',
+        result: 'Aumento da exposição da marca nas redes sociais e reconhecimento e mapeamento dos PDVs finais.',
+        alt: 'Banner promocional da primeira campanha de sorteio da Glória — Sua Vida Mais Gostosa'
+      }
+    ],
+    markdownSummary:
+      'Primeira promoção de sorteio nacional da marca Glória com ganho de exposição digital e mapeamento dos PDVs finais.'
+  },
+  {
+    slug: 'languiru',
+    clientId: 'languiru',
+    brandName: 'Languiru',
+    segment: 'Cooperativa & Laticínios',
+    badgeLabel: 'Case 16 · Cooperativa & Tecnologia QR Code Único',
+    logoImage: '/assets/images/clients/logo-languiru-v2.webp',
+    logoWidth: 243,
+    logoHeight: 76,
+    heroImageSlug: 'quem-somos-governanca-estrategia-dados',
+    heroImageAlt: 'Tecnologia de rastreabilidade por QR Code único aplicada à campanha Languiru Origem',
+    serviceName: 'Inteligência de Dados',
+    servicePath: '/servicos/inteligencia-de-dados/',
+    title: 'Case Languiru: QR Code Único e Sorteio na Região Sul – PromoClicks',
+    description:
+      'Campanha Languiru Origem integrando nova tecnologia de rastreamento via QR Code único à promoção de sorteio na região Sul com suporte PromoClicks.',
+    h1: 'Case Languiru: rastreamento por QR Code único integrado ao sorteio na região Sul.',
+    lead: 'Projeto tecnológico pioneiro para a cooperativa <strong>Languiru</strong> (Languiru Origem), unificando a educação do consumidor sobre rastreabilidade de origem via QR Code único a uma mecânica envolvente de sorteio.',
+    primaryKeyword: 'case Languiru promoção QR Code único',
+    secondaryKeywords: ['rastreabilidade QR code promoção', 'campanha cooperativa região Sul'],
+    featuredMetrics: [
+      { label: 'Região Foco', value: 'Região Sul', note: 'Reforço de marca e inovação junto ao público sulista' },
+      { label: 'Tecnologia', value: 'QR Code Único', note: 'Rastreamento de origem integrado ao fluxo promocional' },
+      { label: 'Percepção', value: 'Inovação', note: 'Reconhecimento direto do consumidor pela utilidade da tecnologia' }
+    ],
+    challengeTitle: 'Popularização tecnológica unindo rastreabilidade e benefício direto',
+    challengeItems: [
+      '<strong>Desafio:</strong> aumentar a exposição da marca na região Sul e difundir a nova tecnologia de rastreamento do produto via QR Code único através da promoção de sorteio.',
+      '<strong>Execução PromoClicks:</strong> integração entre a leitura do código impresso para rastreio e a geração de números da sorte em ambiente único e fluido.',
+      '<strong>Serviço associado:</strong> <a href="/servicos/inteligencia-de-dados/" style="text-decoration: underline;">Inteligência de Dados e Rastreamento</a>.'
+    ],
+    evidenceTitle: 'Adoção tecnológica e privacidade de indicadores',
+    evidenceItems: [
+      '<strong>Resultados registrados:</strong> inovação reconhecida pelos consumidores ao unificar o QR Code de rastreamento do produto diretamente com a participação na promoção.',
+      '<strong>Governança de divulgação:</strong> volumes produtivos de lotes rastreados e dados individuais seguem sob sigilo contratual.'
+    ],
+    banners: [
+      {
+        slug: 'banner-languiru',
+        width: 461,
+        height: 350,
+        title: 'Promoção Languiru Origem — Rastreabilidade & Sorteio',
+        challenge: 'Aumentar a exposição da marca na região Sul e difundir nova tecnologia de rastreamento do produto via QR Code único através da promoção de sorteio.',
+        result: 'Inovação reconhecida pelos consumidores unificando o QR Code de rastreamento com a promoção.',
+        alt: 'Banner promocional da campanha Languiru Origem com tecnologia de QR Code único'
+      }
+    ],
+    markdownSummary:
+      'Integração tecnológica para a cooperativa Languiru unindo rastreamento de produto por QR Code único e sorteio na região Sul.'
+  },
+  {
+    slug: 'editora-moderna',
+    clientId: 'editora-moderna',
+    brandName: 'Editora Moderna',
+    segment: 'Educação & Mercado Editorial',
+    badgeLabel: 'Case 17 · Educação & Promoções Integradas',
+    logoImage: '/assets/images/clients/logo-editora-moderna-v2.webp',
+    logoWidth: 285,
+    logoHeight: 76,
+    heroImageSlug: 'blog-campanhas-coletivas-vs-exclusivas',
+    heroImageAlt: 'Campanha promocional educacional integrada da Editora Moderna com escolas parceiras',
+    serviceName: 'Campanhas Exclusivas',
+    servicePath: '/servicos/campanhas-exclusivas/',
+    title: 'Case Editora Moderna: Promoções Integradas B2B e B2C – PromoClicks',
+    description:
+      'Promoções simultâneas e integradas da Editora Moderna conectando pais de alunos e diretores de escolas para impulsionar vendas de livros.',
+    h1: 'Case Editora Moderna: duas promoções simultâneas conectando pais e escolas.',
+    lead: 'Arquitetura promocional dupla estruturada para a <strong>Editora Moderna</strong> (Quanto Mais Compartilha, Melhor), sincronizando incentivos para diretores escolares e famílias de estudantes em uma única jornada.',
+    primaryKeyword: 'case Editora Moderna promoção livros escolas',
+    secondaryKeywords: ['campanha B2B e B2C integrada', 'promoção comercial mercado editorial'],
+    featuredMetrics: [
+      { label: 'Arquitetura', value: '2 em 1 Integrada', note: 'Duas promoções simultâneas conectadas na mesma base' },
+      { label: 'Públicos', value: 'Pais + Diretores', note: 'Estímulo coordenado para decisão institucional e compra final' },
+      { label: 'Impacto', value: 'Venda de Livros', note: 'Aceleração de pedidos em parceria com escolas de todo o país' }
+    ],
+    challengeTitle: 'Sincronização simultânea entre instituição de ensino e famílias',
+    challengeItems: [
+      '<strong>Desafio:</strong> aumentar as vendas de livros em parceria com diversas escolas utilizando uma mecânica que envolvesse toda a comunidade escolar.',
+      '<strong>Execução PromoClicks:</strong> desenvolvimento de regras e fluxos simultâneos ligando a participação de pais de alunos e diretores de escolas com rastreamento compartilhado.',
+      '<strong>Serviço associado:</strong> <a href="/servicos/campanhas-exclusivas/" style="text-decoration: underline;">Campanhas Exclusivas para Marcas e Indústrias</a>.'
+    ],
+    evidenceTitle: 'Resultados alcançados e governança',
+    evidenceItems: [
+      '<strong>Resultados registrados:</strong> aumento de vendas por meio de 2 promoções simultâneas e integradas entre pais de alunos e diretores de escolas.',
+      '<strong>Governança de divulgação:</strong> dados específicos das instituições parceiras e volumes financeiros são protegidos pela LGPD e por sigilo contratual.'
+    ],
+    banners: [
+      {
+        slug: 'banner-editora-moderna',
+        width: 623,
+        height: 350,
+        title: 'Promoção Quanto Mais Compartilha, Melhor',
+        challenge: 'Aumentar as vendas de livros em parceria com diversas escolas.',
+        result: 'Aumento de vendas através de 2 promoções simultâneas e integradas entre pais de alunos e diretores de escolas.',
+        alt: 'Banner da campanha integrada Quanto Mais Compartilha Melhor da Editora Moderna'
+      }
+    ],
+    markdownSummary:
+      'Campanha editorial da Editora Moderna com duas promoções simultâneas e integradas envolvendo pais de alunos e diretores de escolas.'
+  },
+  {
+    slug: 'caal-arroz-saboroso',
+    clientId: 'caal',
+    brandName: 'CAAL — Arroz Saboroso',
+    segment: 'Cooperativa & Alimentos',
+    badgeLabel: 'Case 18 · Cooperativa & Alimentos Essenciais',
+    logoImage: '/assets/images/clients/logo-caal-v2.webp',
+    logoWidth: 195,
+    logoHeight: 76,
+    heroImageSlug: 'servicos-coletivas-comercio-local',
+    heroImageAlt: 'Operação promocional no varejo alimentar para Arroz Saboroso da cooperativa CAAL',
+    serviceName: 'Campanhas Exclusivas',
+    servicePath: '/servicos/campanhas-exclusivas/',
+    title: 'Case Arroz Saboroso (CAAL): Promoção no Varejo – PromoClicks',
+    description:
+      'Operação promocional regulamentada SPA/MF para Arroz Saboroso da cooperativa CAAL com cadastro mobile ágil e controle antifraude de notas fiscais.',
+    h1: 'Case Arroz Saboroso (CAAL): ativação promocional e giro em cesta básica no varejo.',
+    lead: 'Solução promocional conduzida pela PromoClicks para a linha <strong>Arroz Saboroso</strong> da cooperativa <strong>CAAL</strong>, estimulando preferência de compra no ponto de venda com cadastro digital prático e respaldo legal.',
+    primaryKeyword: 'case CAAL Arroz Saboroso promoção comercial',
+    secondaryKeywords: ['promoção cooperativa arroz varejo', 'cadastro cupom fiscal cesta básica'],
+    featuredMetrics: [
+      { label: 'Categoria', value: 'Cesta Essencial', note: 'Diferenciação competitiva na gôndola supermercadista' },
+      { label: 'Acesso', value: 'Web Mobile', note: 'Cadastro ágil de comprovantes sem baixar aplicativo' },
+      { label: 'Auditoria', value: 'Antifraude + SPA', note: 'Verificação documental contra duplicidade de chaves fiscais' }
+    ],
+    challengeTitle: 'Diferenciação na gôndola para produto de alta frequência',
+    challengeItems: [
+      '<strong>Objetivo operacional:</strong> ampliar a atratividade da marca Arroz Saboroso junto aos consumidores no momento da compra e fortalecer a presença da CAAL nos canais alimentares.',
+      '<strong>Execução PromoClicks:</strong> hotsite responsivo de participação simplificada, leitura estruturada de cupons e conformidade documental completa.',
+      '<strong>Serviço associado:</strong> <a href="/servicos/campanhas-exclusivas/" style="text-decoration: underline;">Campanhas Exclusivas para Marcas e Indústrias</a>.'
+    ],
+    evidenceTitle: 'Escopo atendido e sigilo comercial',
+    evidenceItems: [
+      '<strong>Operação realizada:</strong> entrega completa do motor de participação, proteção antifraude por cupom fiscal e relatórios gerenciais em conformidade LGPD.',
+      '<strong>Governança de divulgação:</strong> métricas volumétricas de sell-out e participação pertencem exclusivamente à promotora cooperativa.'
+    ],
+    banners: [
+      {
+        slug: 'banner-caal-arroz-saboroso',
+        width: 1000,
+        height: 435,
+        title: 'Campanha Promocional Arroz Saboroso — CAAL',
+        challenge: 'Aumentar a atratividade do Arroz Saboroso na gôndola e aproximar a cooperativa CAAL dos consumidores no varejo alimentar.',
+        result: 'Operação digital ágil com auditoria antifraude de notas fiscais e total conformidade jurídica SPA/MF.',
+        alt: 'Banner promocional oficial da campanha Arroz Saboroso da cooperativa CAAL'
+      }
+    ],
+    markdownSummary:
+      'Campanha promocional para Arroz Saboroso (CAAL) no varejo alimentar com cadastro mobile sem aplicativo e auditoria fiscal SPA/MF.'
+  },
+  {
+    slug: 'grupo-vamos',
+    clientId: 'grupo-vamos',
+    brandName: 'Grupo Vamos',
+    segment: 'Logística, Caminhões & B2B',
+    badgeLabel: 'Case 19 · Logística & Segmento Automotivo B2B',
+    logoImage: '/assets/images/clients/logo-grupo-vamos-v2.webp',
+    logoWidth: 310,
+    logoHeight: 62,
+    heroImageSlug: 'quem-somos-governanca-estrategia-dados',
+    heroImageAlt: 'Operações promocionais B2B e rede de atendimento para o Grupo Vamos',
+    serviceName: 'Campanhas Exclusivas',
+    servicePath: '/servicos/campanhas-exclusivas/',
+    title: 'Case Grupo Vamos: Campanha B2B de Frotas e Peças – PromoClicks',
+    description:
+      'Campanhas promocionais para o Grupo Vamos voltadas a clientes B2B, frotistas e rede de concessionárias com governança SPA/MF pela PromoClicks.',
+    h1: 'Case Grupo Vamos: campanhas B2B para rede de caminhões, frotas e serviços.',
+    lead: 'Ciclos promocionais operados pela PromoClicks para o <strong>Grupo Vamos</strong>, estruturando incentivos comerciais para clientes frotistas e parceiros da rede automotiva pesada com rastreabilidade rigorosa.',
+    primaryKeyword: 'case Grupo Vamos campanha promocional B2B',
+    secondaryKeywords: ['promoção comercial concessionárias caminhões', 'fidelização B2B logística'],
+    featuredMetrics: [
+      { label: 'Perfil', value: 'B2B & Frotas', note: 'Mecânicas adaptadas a CNPJ, notas de serviço e peças' },
+      { label: 'Operação', value: 'Múltiplas Edições', note: 'Estrutura escalável para campanhas recorrentes na rede' },
+      { label: 'Conformidade', value: 'SPA/MF + LGPD', note: 'Regras transparentes e apuração auditável pela Loteria Federal' }
+    ],
+    challengeTitle: 'Governança promocional para negócios B2B de alto valor unitário',
+    challengeItems: [
+      '<strong>Objetivo operacional:</strong> engajar frotistas e compradores corporativos na rede de concessionárias e serviços do Grupo Vamos por meio de promoções regulamentadas.',
+      '<strong>Execução PromoClicks:</strong> fluxos digitais dedicados para validação de documentos comerciais e acompanhamento gerencial por unidade participante.',
+      '<strong>Serviço associado:</strong> <a href="/servicos/campanhas-exclusivas/" style="text-decoration: underline;">Campanhas Exclusivas para Marcas e Indústrias</a>.'
+    ],
+    evidenceTitle: 'Escopo atendido e sigilo empresarial',
+    evidenceItems: [
+      '<strong>Operação realizada:</strong> entrega das plataformas promocionais das diferentes edições da campanha com auditoria contra duplicidades e suporte regulatório.',
+      '<strong>Governança de divulgação:</strong> métricas contratuais, contratos de frota e volumes de receita seguem estritamente confidenciais.'
+    ],
+    banners: [
+      {
+        slug: 'banner-grupo-vamos-1',
+        width: 1000,
+        height: 432,
+        title: 'Campanha Grupo Vamos — Ativação Comercial (Edição 1)',
+        challenge: 'Engajar clientes corporativos e frotistas em toda a rede com jornada documental segura e auditável.',
+        result: 'Plataforma promocional personalizada com conferência eletrônica de registros e total respaldo jurídico.',
+        alt: 'Banner promocional oficial da primeira campanha do Grupo Vamos operada pela PromoClicks'
+      },
+      {
+        slug: 'banner-grupo-vamos-2',
+        width: 1000,
+        height: 499,
+        title: 'Campanha Grupo Vamos — Expansão na Rede (Edição 2)',
+        challenge: 'Dar continuidade estratégica às ações de incentivo para peças, locação e serviços na rede nacional.',
+        result: 'Experiência unificada para participantes e relatórios gerenciais estruturados por praça.',
+        alt: 'Segundo banner oficial das campanhas promocionais operadas para o Grupo Vamos'
+      }
+    ],
+    markdownSummary:
+      'Operações promocionais B2B em múltiplas edições para o Grupo Vamos conectando frotistas e concessionárias com governança SPA/MF.'
+  },
+  {
+    slug: 'grau-tecnico',
+    clientId: 'grau-tecnico',
+    brandName: 'Grau Técnico',
+    segment: 'Educação Técnica & Ensino',
+    badgeLabel: 'Case 20 · Educação Técnica & Rede Nacional',
+    logoImage: '/assets/images/clients/logo-grau-tecnico-v2.webp',
+    logoWidth: 183,
+    logoHeight: 76,
+    heroImageSlug: 'blog-natal-premiado-estrategia-lojistas',
+    heroImageAlt: 'Campanha promocional nacional Missão Grau Técnico para rede de ensino profissionalizante',
+    serviceName: 'Campanhas Exclusivas',
+    servicePath: '/servicos/campanhas-exclusivas/',
+    title: 'Case Grau Técnico: Campanha em Rede Educacional – PromoClicks',
+    description:
+      'Estrutura promocional Missão Grau Técnico conectando matrículas e engajamento de alunos em rede de ensino técnica com governança SPA/MF.',
+    h1: 'Case Grau Técnico: mobilização promocional nacional em rede de ensino técnico.',
+    lead: 'Operação da campanha <strong>Missão Grau Técnico</strong> estruturada pela PromoClicks para apoiar o engajamento de estudantes e potenciais alunos em unidades de todo o país com regras claras e auditáveis.',
+    primaryKeyword: 'case Grau Técnico campanha promocional educação',
+    secondaryKeywords: ['promoção comercial rede de ensino', 'campanha franchising educação'],
+    featuredMetrics: [
+      { label: 'Rede', value: 'Educação Técnica', note: 'Campanha padronizada para múltiplas unidades no país' },
+      { label: 'Jornada', value: 'Mobile Rápida', note: 'Cadastro direto por smartphone em campanha nacional' },
+      { label: 'Auditoria', value: 'SPA/MF + LGPD', note: 'Rastreabilidade completa de participações e regulamento' }
+    ],
+    challengeTitle: 'Padronização promocional em rede educacional pulverizada',
+    challengeItems: [
+      '<strong>Objetivo operacional:</strong> impulsionar o engajamento em torno da campanha Missão Grau Técnico em múltiplas unidades com governança centralizada.',
+      '<strong>Execução PromoClicks:</strong> ambiente web de cadastro leve e auditável, garantindo transparência integral para estudantes participantes e franqueados.',
+      '<strong>Serviço associado:</strong> <a href="/servicos/campanhas-exclusivas/" style="text-decoration: underline;">Campanhas Exclusivas para Marcas e Indústrias</a>.'
+    ],
+    evidenceTitle: 'Condução tecnológica e proteção de dados',
+    evidenceItems: [
+      '<strong>Operação realizada:</strong> entrega da jornada digital promocional, controle de elegibilidade e tratamento rigoroso de dados conforme a LGPD.',
+      '<strong>Governança de divulgação:</strong> dados individuais de alunos e metas comerciais por unidade seguem protegidos por sigilo contratual.'
+    ],
+    banners: [
+      {
+        slug: 'banner-grau-tecnico',
+        width: 1000,
+        height: 642,
+        title: 'Campanha Missão Grau Técnico',
+        challenge: 'Integrar estudantes e unidades de ensino técnico em todo o Brasil sob uma campanha promocional única.',
+        result: 'Plataforma mobile ágil com regras transparentes, controle centralizado e conformidade regulatória integral.',
+        alt: 'Banner oficial da campanha promocional Missão Grau Técnico operada pela PromoClicks'
+      }
+    ],
+    markdownSummary:
+      'Campanha nacional Missão Grau Técnico com cadastro mobile unificado e governança SPA/MF para rede de ensino técnico.'
+  },
+  {
+    slug: 'dermaclub',
+    clientId: 'dermaclub',
+    brandName: 'Dermaclub',
+    segment: 'Dermocosméticos & Fidelidade Digital',
+    badgeLabel: 'Case 21 · Dermocosméticos & Clube de Vantagens',
+    logoImage: '/assets/images/clients/logo-dermaclub-v2.webp',
+    logoWidth: 310,
+    logoHeight: 37,
+    heroImageSlug: 'servicos-dados-analytics-varejo',
+    heroImageAlt: 'Plataforma de engajamento promocional para clube de dermocosméticos Dermaclub',
+    serviceName: 'Campanhas Exclusivas',
+    servicePath: '/servicos/campanhas-exclusivas/',
+    title: 'Case Dermaclub: Engajamento em Clube de Dermocosméticos – PromoClicks',
+    description:
+      'Operação promocional para Dermaclub unindo fidelização digital no setor de dermocosméticos, auditoria fiscal e conformidade jurídica SPA/MF.',
+    h1: 'Case Dermaclub: ações promocionais de relacionamento em dermocosméticos.',
+    lead: 'Solução promocional conduzida pela PromoClicks para o ecossistema <strong>Dermaclub</strong>, somando mecânicas regulamentadas de incentivo e engajamento recorrente para consumidores do mercado dermocosmético.',
+    primaryKeyword: 'case Dermaclub promoção dermocosméticos',
+    secondaryKeywords: ['clube de vantagens promoção comercial', 'campanha fidelização farmácia beleza'],
+    featuredMetrics: [
+      { label: 'Ecossistema', value: 'Clube Digital', note: 'Sinergia entre programa de fidelidade e sorteios legais' },
+      { label: 'Setor', value: 'Dermocosméticos', note: 'Jornada refinada alinhada ao público de beleza e saúde' },
+      { label: 'Governança', value: 'SPA/MF + LGPD', note: 'Consentimento transparente e apuração auditável' }
+    ],
+    challengeTitle: 'Sinergia entre programa de relacionamento e promoções regulamentadas',
+    challengeItems: [
+      '<strong>Objetivo operacional:</strong> ampliar o engajamento da base de membros em ativações promocionais sazonais com validação segura e experiência fluida.',
+      '<strong>Execução PromoClicks:</strong> estrutura digital alinhada às exigências da SPA/MF e ao tratamento rigoroso de dados pessoais pela LGPD.',
+      '<strong>Serviço associado:</strong> <a href="/servicos/campanhas-exclusivas/" style="text-decoration: underline;">Campanhas Exclusivas para Marcas e Indústrias</a>.'
+    ],
+    evidenceTitle: 'Escopo atendido e sigilo de métricas',
+    evidenceItems: [
+      '<strong>Operação realizada:</strong> suporte tecnológico de mecânicas promocionais com conferência eletrônica e relatórios de conformidade.',
+      '<strong>Governança de divulgação:</strong> dados de base de membros, recompra e indicadores comerciais são confidenciais conforme política do programa.'
+    ],
+    banners: [],
+    markdownSummary:
+      'Solução promocional regulamentada para o clube de vantagens Dermaclub no setor de dermocosméticos com foco em fidelização.'
   }
 ];
 

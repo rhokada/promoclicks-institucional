@@ -265,14 +265,44 @@ function runTests() {
     assert.equal(glossarioHtml.includes(`id="${term.id}"`), true, `Glossário deve conter âncora id="${term.id}"`);
   }
 
-  assert.equal(CASES_CATALOG.length, 12, 'Catálogo de cases deve conter exatamente 12 marcas');
+  assert.equal(CASES_CATALOG.length, 21, 'Catálogo de cases deve conter exatamente 21 marcas');
   for (const item of CASES_CATALOG) {
     const casePath = join(DIST, 'cases', item.slug, 'index.html');
     assert.equal(existsSync(casePath), true, `Página do case /cases/${item.slug}/ deve existir em dist/`);
     const caseHtml = readFileSync(casePath, 'utf8');
     assert.equal(caseHtml.includes(item.brandName), true, `Case ${item.slug} deve conter o nome da marca`);
     assert.equal(caseHtml.includes('"CreativeWork"'), true, `Case ${item.slug} deve emitir JSON-LD CreativeWork`);
+    const logoWebpPath = join(DIST, item.logoImage.replace(/^\//, ''));
+    assert.equal(existsSync(logoWebpPath), true, `Logotipo WebP do case ${item.slug} deve existir em dist/`);
+    if (Array.isArray(item.banners) && item.banners.length > 0) {
+      assert.equal(caseHtml.includes('case-banners-section'), true, `Case ${item.slug} deve renderizar seção de banners`);
+      for (const banner of item.banners) {
+        assert.equal(caseHtml.includes(banner.slug), true, `Case ${item.slug} deve renderizar banner ${banner.slug}`);
+        assert.equal(
+          existsSync(join(DIST, 'assets', 'images', 'cases', `${banner.slug}-800w.webp`)),
+          true,
+          `Arquivo WebP do banner ${banner.slug} deve existir em dist/`
+        );
+        assert.equal(
+          existsSync(join(DIST, 'assets', 'images', 'cases', `${banner.slug}.jpg`)),
+          true,
+          `Arquivo JPG do banner ${banner.slug} deve existir em dist/`
+        );
+      }
+    }
   }
+
+  const natalHtml = readFileSync(join(DIST, 'natal-premiado', 'index.html'), 'utf8');
+  assert.equal(
+    natalHtml.includes('banner-natal-premiado-2026'),
+    true,
+    'Página /natal-premiado/ deve exibir banner oficial banner-natal-premiado-2026'
+  );
+  assert.equal(
+    existsSync(join(DIST, 'assets', 'images', 'cases', 'banner-natal-premiado-2026-800w.webp')),
+    true,
+    'Banner oficial Natal Premiado 2026 deve existir em dist/assets/images/cases/'
+  );
 
   const faqEntries = Object.entries(PAGE_FAQS);
   assert.equal(faqEntries.length, 5, 'PAGE_FAQS deve cobrir Home e 4 páginas de serviços');

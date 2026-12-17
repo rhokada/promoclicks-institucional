@@ -144,6 +144,96 @@ export const CLIENT_LOGOS = [
     width: 151,
     height: 76,
     quote: 'Ações promocionais massivas com mecânicas de sorteio e alto engajamento no PDV.'
+  },
+  {
+    id: 'sabor-maximo',
+    casePath: '/cases/sabor-maximo/',
+    name: 'Sabor Máximo',
+    segment: 'Alimentos & Grãos Nobres',
+    image: '/assets/images/clients/logo-sabor-maximo-v2.webp',
+    width: 132,
+    height: 76,
+    quote: 'Ativação regional no Rio de Janeiro com foco na exposição promocional diretamente na embalagem.'
+  },
+  {
+    id: 'colorama',
+    casePath: '/cases/colorama/',
+    name: 'Colorama',
+    segment: 'Beleza, Esmaltes & Cosméticos',
+    image: '/assets/images/clients/logo-colorama-v2.webp',
+    width: 150,
+    height: 76,
+    quote: 'Aumento de exposição nacional em redes sociais e mapeamento inteligente dos PDVs finais.'
+  },
+  {
+    id: 'gloria',
+    casePath: '/cases/gloria/',
+    name: 'Glória',
+    segment: 'Laticínios & Alimentos',
+    image: '/assets/images/clients/logo-gloria-v2.webp',
+    width: 95,
+    height: 76,
+    quote: 'Primeira promoção de sorteio nacional da marca com presença digital e mapeamento de PDVs.'
+  },
+  {
+    id: 'languiru',
+    casePath: '/cases/languiru/',
+    name: 'Languiru',
+    segment: 'Cooperativa & Laticínios',
+    image: '/assets/images/clients/logo-languiru-v2.webp',
+    width: 243,
+    height: 76,
+    quote: 'Unificação inovadora entre rastreamento por QR Code único e promoção na região Sul.'
+  },
+  {
+    id: 'editora-moderna',
+    casePath: '/cases/editora-moderna/',
+    name: 'Editora Moderna',
+    segment: 'Educação & Mercado Editorial',
+    image: '/assets/images/clients/logo-editora-moderna-v2.webp',
+    width: 285,
+    height: 76,
+    quote: 'Duas promoções simultâneas integrando pais de alunos e diretores escolares para venda de livros.'
+  },
+  {
+    id: 'caal',
+    casePath: '/cases/caal-arroz-saboroso/',
+    name: 'CAAL — Arroz Saboroso',
+    segment: 'Cooperativa & Alimentos',
+    image: '/assets/images/clients/logo-caal-v2.webp',
+    width: 195,
+    height: 76,
+    quote: 'Ativação promocional para categoria de cesta essencial com auditoria fiscal simplificada.'
+  },
+  {
+    id: 'grupo-vamos',
+    casePath: '/cases/grupo-vamos/',
+    name: 'Grupo Vamos',
+    segment: 'Logística, Caminhões & B2B',
+    image: '/assets/images/clients/logo-grupo-vamos-v2.webp',
+    width: 310,
+    height: 62,
+    quote: 'Campanhas B2B recorrentes para frotistas, peças e rede de concessionárias com governança SPA.'
+  },
+  {
+    id: 'grau-tecnico',
+    casePath: '/cases/grau-tecnico/',
+    name: 'Grau Técnico',
+    segment: 'Educação Técnica & Ensino',
+    image: '/assets/images/clients/logo-grau-tecnico-v2.webp',
+    width: 183,
+    height: 76,
+    quote: 'Mobilização promocional nacional padronizada para rede de ensino profissionalizante.'
+  },
+  {
+    id: 'dermaclub',
+    casePath: '/cases/dermaclub/',
+    name: 'Dermaclub',
+    segment: 'Dermocosméticos & Fidelidade Digital',
+    image: '/assets/images/clients/logo-dermaclub-v2.webp',
+    width: 310,
+    height: 37,
+    quote: 'Ações promocionais regulamentadas integradas à fidelização em dermocosméticos.'
   }
 ];
 
