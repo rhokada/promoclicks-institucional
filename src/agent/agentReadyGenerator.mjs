@@ -20,6 +20,7 @@ import { NATAL_PREMIADO_2026, getCampaignPhase } from '../config/campaignConfig.
 import { CASES_CATALOG } from '../config/casesConfig.mjs';
 import { BLOG_POSTS } from '../config/blogConfig.mjs';
 import { GLOSSARY_TERMS } from '../config/glossaryConfig.mjs';
+import { PRESS_ARTICLES } from '../config/pressConfig.mjs';
 
 export function generateAgentReadyArtifacts() {
   const baseUrl = SITE_CONFIG.baseUrl;
@@ -440,6 +441,7 @@ Este documento define as diretrizes de descoberta e interação para agentes de 
 - [Cases e Resultados](${baseUrl}/cases/)
 ${CASES_CATALOG.map((c) => `- [Case ${c.brandName}](${baseUrl}/cases/${c.slug}/)`).join('\n')}
 - [Sobre a PromoClicks e Liderança](${baseUrl}/quem-somos/)
+- [PromoClicks na Mídia (Reportagens e Imprensa)](${baseUrl}/na-midia/)
 - [Roberto Okada — Fundador e CEO](${baseUrl}/blog/autor/roberto-okada/)
 - [Blog de Inteligência Promocional](${baseUrl}/blog/)
 - [Glossário de Promoções Comerciais e SPA/MF (${GLOSSARY_TERMS.length} entidades)](${baseUrl}/glossario/)
@@ -540,9 +542,23 @@ Sua empresa pode compartilhar custos em uma campanha coletiva ou criar uma açã
 - **Portal e Regulamento Oficial:** ${campaign.portalUrl} | ${campaign.regulationUrl}
 
 ## Contato Oficial
-- Comercial (B2B): ${channels.commercialEmail} (${baseUrl}/contato/)
+- Comercial (B2B): ${channels.commercialEmail} | WhatsApp: ${channels.whatsappCommercialDisplay} (${baseUrl}/contato/)
 - Consumidor (Natal Premiado 2026): ${campaign.consumerSupportEmail} (${campaign.consumerSupportUrl})
 `;
+
+  // Rota PromoClicks na Mídia (/na-midia/)
+  routeMarkdownMap['na-midia/index.md'] = `# PromoClicks na Mídia | Reportagens e Imprensa
+
+> Cobertura de imprensa sobre como a PromoClicks democratiza campanhas promocionais regulamentadas pela SPA/MF para pequenas e médias empresas brasileiras.
+
+${PRESS_ARTICLES.map((item) => `## ${item.outlet} (${item.publishedLabel})
+- **Título:** ${item.title}
+- **Local:** ${item.location}
+- **Resumo:** ${item.summary}
+- **Citação:** "${item.quote}" — ${item.quoteAuthor}
+- **Link oficial:** ${item.url}
+`).join('\n')}`;
+  routeMarkdownMap['na-midia.md'] = routeMarkdownMap['na-midia/index.md'];
 
   // Rota Natal Premiado (/natal-premiado/)
   routeMarkdownMap['natal-premiado/index.md'] = `# Natal Premiado 2026 — PromoClicks

@@ -29,8 +29,10 @@ export const SITE_CONFIG = {
     consumerRegulationPdfUrl: NATAL_PREMIADO_2026.regulationPdfUrl,
     consumerSupportUrl: NATAL_PREMIADO_2026.consumerSupportUrl,
     consumerSupportEmail: NATAL_PREMIADO_2026.consumerSupportEmail,
-    // Números 5511998765432 (placeholder), (31) 98409-5406 (não validado) e 5511971596496 (titularidade não confirmada) mantidos fora do fluxo ativo
-    whatsappCommercialVerified: null
+    // Número comercial autorizado pelo proprietário para homologação em Dezembro/2026.
+    // Números 5511998765432 (placeholder) e (31) 98409-5406 (não validado) mantidos fora do fluxo ativo.
+    whatsappCommercialVerified: '5511971596496',
+    whatsappCommercialDisplay: '+55 (11) 97159-6496'
   },
 
   ceo: {
@@ -64,6 +66,7 @@ export const SITE_CONFIG = {
     { label: 'Serviços', path: '/servicos/' },
     { label: 'Natal Premiado', path: '/natal-premiado/' },
     { label: 'Cases', path: '/cases/' },
+    { label: 'Na Mídia', path: '/na-midia/' },
     { label: 'Blog', path: '/blog/' },
     { label: 'Participe', path: '/participe/' },
     { label: 'Contato', path: '/contato/' }
@@ -320,6 +323,29 @@ export const SITE_CONFIG = {
       ]
     },
     ...CASE_ROUTES_MAP,
+    '/na-midia/': {
+      path: '/na-midia/',
+      outputFile: 'na-midia/index.html',
+      title: 'PromoClicks na Mídia | Reportagens e Imprensa',
+      description:
+        'Confira reportagens sobre a PromoClicks no O Vigilante Online e Araraquara News sobre campanhas promocionais regulamentadas pela SPA/MF para PMEs.',
+      robots: 'index, follow',
+      lastModified: '2026-12-16',
+      ogImage: '/assets/images/editorial/quem-somos-governanca-estrategia-dados-1200w.webp',
+      ogImageAlt: 'PromoClicks na mídia — reportagens e entrevistas sobre campanhas promocionais regulamentadas',
+      h1: 'PromoClicks na Mídia: nossa presença na imprensa brasileira',
+      searchIntent: 'Institucional e Prova Social de Imprensa (Reportagens, entrevistas e cobertura editorial)',
+      primaryKeyword: 'PromoClicks na mídia',
+      secondaryKeywords: [
+        'PromoClicks O Vigilante Online',
+        'PromoClicks Araraquara News',
+        'campanhas promocionais PMEs imprensa'
+      ],
+      breadcrumbs: [
+        { name: 'Início', path: '/' },
+        { name: 'Na Mídia', path: '/na-midia/' }
+      ]
+    },
     '/participe/': {
       path: '/participe/',
       outputFile: 'participe/index.html',
@@ -571,3 +597,11 @@ export const SITE_CONFIG = {
 
   inactiveRoutes: {}
 };
+
+export function getCommercialWhatsappUrl(
+  message = 'Olá! Quero saber mais sobre o mês grátis de teste da PromoClicks em Janeiro.'
+) {
+  const phone = SITE_CONFIG.channels.whatsappCommercialVerified;
+  if (!phone) return '/contato/';
+  return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+}

@@ -1374,4 +1374,50 @@
       }, { passive: true });
     }
   }
+
+  /* ==========================================================================
+     Scroll-Spy para Menu Sticky dos Artigos do Blog
+     ========================================================================== */
+  const stickyTocLinks = $$('[data-sticky-toc-link]');
+  if (stickyTocLinks.length && 'IntersectionObserver' in window) {
+    const linkById = new Map();
+    const targetSections = [];
+    stickyTocLinks.forEach((link) => {
+      const targetId = link.getAttribute('data-sticky-toc-link');
+      if (!targetId) return;
+      const el = document.getElementById(targetId);
+      if (el) {
+        linkById.set(targetId, link);
+        targetSections.push(el);
+      }
+    });
+
+    if (targetSections.length) {
+      const setActiveTocLink = (id) => {
+        stickyTocLinks.forEach((link) => {
+          const active = link.getAttribute('data-sticky-toc-link') === id;
+          link.classList.toggle('is-active', active);
+          if (active) link.setAttribute('aria-current', 'true');
+          else link.removeAttribute('aria-current');
+        });
+      };
+
+      const tocObserver = new IntersectionObserver(
+        (entries) => {
+          const visible = entries
+            .filter((entry) => entry.isIntersecting)
+            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+          if (visible.length > 0) {
+            setActiveTocLink(visible[0].target.id);
+          }
+        },
+        {
+          rootMargin: '-18% 0px -65% 0px',
+          threshold: [0, 0.25]
+        }
+      );
+
+      targetSections.forEach((sec) => tocObserver.observe(sec));
+    }
+  }
 })();

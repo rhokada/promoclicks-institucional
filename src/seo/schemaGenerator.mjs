@@ -11,6 +11,7 @@ import { SITE_CONFIG } from '../config/siteConfig.mjs';
 import { BLOG_POSTS, CLIENT_LOGOS } from '../config/blogConfig.mjs';
 import { GLOSSARY_TERMS, GLOSSARY_FAQS } from '../config/glossaryConfig.mjs';
 import { CASES_CATALOG } from '../config/casesConfig.mjs';
+import { PRESS_ARTICLES } from '../config/pressConfig.mjs';
 
 export function getOrganizationSchema() {
   return {
@@ -254,6 +255,37 @@ export function generateJsonLdForRoute(routeKey, customRoute = null) {
         name: route.h1,
         description: route.description,
         creator: { '@id': `${SITE_CONFIG.baseUrl}/#organization` }
+      }
+    });
+  } else if (routeKey === '/na-midia/') {
+    graph.push(getOrganizationSchema());
+    graph.push({
+      '@type': 'CollectionPage',
+      '@id': `${canonicalUrl}#collectionpage`,
+      url: canonicalUrl,
+      name: route.title,
+      description: route.description,
+      inLanguage: SITE_CONFIG.locale,
+      about: { '@id': `${SITE_CONFIG.baseUrl}/#organization` },
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: PRESS_ARTICLES.map((item, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          item: {
+            '@type': 'NewsArticle',
+            headline: item.title,
+            url: item.url,
+            datePublished: item.publishedAt,
+            articleSection: item.category,
+            description: item.summary,
+            publisher: {
+              '@type': 'Organization',
+              name: item.outlet
+            },
+            about: { '@id': `${SITE_CONFIG.baseUrl}/#organization` }
+          }
+        }))
       }
     });
   } else if (routeKey === '/participe/') {

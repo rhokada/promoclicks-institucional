@@ -3,7 +3,8 @@
  * Rigorosamente alinhado ao Manual de Marca (Documento 1) e à Textualização (Documento 2).
  */
 
-import { SITE_CONFIG } from '../config/siteConfig.mjs';
+import { SITE_CONFIG, getCommercialWhatsappUrl } from '../config/siteConfig.mjs';
+import { PRESS_ARTICLES } from '../config/pressConfig.mjs';
 import { NATAL_PREMIADO_2026, getCampaignPhase } from '../config/campaignConfig.mjs';
 import { ROI_DEFAULTS, ROI_SEGMENTS, calculateRoiScenario } from '../config/roiCalculatorConfig.mjs';
 import { BLOG_CATEGORIES, BLOG_POSTS, CLIENT_LOGOS, getBlogPostBySlug } from '../config/blogConfig.mjs';
@@ -308,83 +309,71 @@ export function renderRoiSimulatorSection({ isHome = false } = {}) {
 
 export function getHomeContent() {
   const h1 = SITE_CONFIG.routes['/'].h1;
+  const offerWhatsappUrl = getCommercialWhatsappUrl(
+    'Olá! Quero ativar o mês grátis de teste da PromoClicks válido até Janeiro de 2027.'
+  );
+  const homeWhatsappHeroUrl = getCommercialWhatsappUrl(
+    'Olá! Quero planejar minha campanha e aproveitar o mês grátis de teste da PromoClicks em Janeiro.'
+  );
+
+  const pressCardsHtml = PRESS_ARTICLES.map((item) => `
+    <article class="home-press-card">
+      <div class="home-press-card__meta">
+        <span class="home-press-card__outlet">${item.outlet}</span>
+        <span class="home-press-card__date">${item.publishedLabel}</span>
+      </div>
+      <h3 class="home-press-card__title">
+        <a href="${item.url}" target="_blank" rel="noopener noreferrer">${item.title}</a>
+      </h3>
+      <p>${item.summary}</p>
+      <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="home-press-card__link" data-track="home_press_click" data-track-label="${item.id}">
+        Ler matéria original <span aria-hidden="true">↗</span>
+      </a>
+    </article>
+  `).join('');
+
   return `
-    <!-- Banner Rotativo de Oferta Promocional na Home -->
-    <section class="promo-banner-rotator" aria-roledescription="carousel" aria-label="Ofertas e destaques PromoClicks" data-promo-rotator>
-      <div class="container promo-rotator__shell">
-        <div class="promo-rotator__track">
-          <div class="promo-rotator__slide is-active" data-rotator-slide="0" aria-hidden="false">
-            <span class="promo-rotator__badge">Oferta Especial</span>
-            <div class="promo-rotator__content">
-              <p class="promo-rotator__title">
-                <strong>Experimente a PromoClicks de graça!</strong>
-                <span class="promo-rotator__validity">Válido até Janeiro de 2027</span>
-              </p>
-              <p class="promo-rotator__desc">Teste nossa estrutura de campanhas comerciais legalizadas perante a SPA/MF sem compromisso inicial.</p>
-            </div>
-            <a href="/contato/?perfil=Lojista&amp;assunto=Experimente+Gratis" class="promo-rotator__cta" data-track="banner_rotator_cta_free">
-              Quero experimentar grátis <span aria-hidden="true">→</span>
-            </a>
-          </div>
-
-          <div class="promo-rotator__slide" data-rotator-slide="1" aria-hidden="true">
-            <span class="promo-rotator__badge">Simulador de ROI</span>
-            <div class="promo-rotator__content">
-              <p class="promo-rotator__title">
-                <strong>Projete o retorno da campanha em 24 segmentos do varejo</strong>
-                <span class="promo-rotator__validity">Simulação em tempo real</span>
-              </p>
-              <p class="promo-rotator__desc">Ajuste faturamento, ticket médio e margem diretamente na Home e veja a projeção do seu negócio.</p>
-            </div>
-            <a href="#roi-calculator-app" class="promo-rotator__cta" data-track="banner_rotator_cta_roi">
-              Simular ROI agora <span aria-hidden="true">↓</span>
-            </a>
-          </div>
-
-          <div class="promo-rotator__slide" data-rotator-slide="2" aria-hidden="true">
-            <span class="promo-rotator__badge">12 Cases Reais</span>
-            <div class="promo-rotator__content">
-              <p class="promo-rotator__title">
-                <strong>Páginas individuais dos 12 cases operados pela PromoClicks</strong>
-                <span class="promo-rotator__validity">Varejo, Indústria &amp; Cooperativas</span>
-              </p>
-              <p class="promo-rotator__desc">Explore como Urbano Alimentos, Ultrafarma, SIG, TCL, Sococo, Sicoob e outras marcas estruturam suas campanhas.</p>
-            </div>
-            <a href="/cases/" class="promo-rotator__cta" data-track="banner_rotator_cta_cases">
-              Ver todos os cases <span aria-hidden="true">→</span>
-            </a>
-          </div>
+    <!-- Banner de Topo: Foco Exclusivo no Mês Grátis de Teste -->
+    <section class="home-offer-banner" aria-label="Oferta especial de mês grátis de teste">
+      <div class="container home-offer-banner__inner">
+        <div class="home-offer-banner__copy">
+          <span class="home-offer-banner__badge">Mês grátis de teste · Válido até Janeiro de 2027</span>
+          <p class="home-offer-banner__title">
+            <strong>Experimente a PromoClicks de graça!</strong>
+          </p>
+          <p class="home-offer-banner__desc">
+            Valide 1 mês grátis em campanha regulamentada pela SPA/MF, com página própria e QR Code sem integração com ERP.
+          </p>
         </div>
-
-        <div class="promo-rotator__controls">
-          <button type="button" class="promo-rotator__nav-btn" data-rotator-prev aria-label="Oferta anterior">‹</button>
-          <div class="promo-rotator__dots" role="tablist" aria-label="Selecionar destaque do banner">
-            <button type="button" class="promo-rotator__dot is-active" data-rotator-dot="0" aria-label="Exibir oferta 1" aria-current="true"></button>
-            <button type="button" class="promo-rotator__dot" data-rotator-dot="1" aria-label="Exibir oferta 2" aria-current="false"></button>
-            <button type="button" class="promo-rotator__dot" data-rotator-dot="2" aria-label="Exibir oferta 3" aria-current="false"></button>
-          </div>
-          <button type="button" class="promo-rotator__nav-btn" data-rotator-next aria-label="Próxima oferta">›</button>
-        </div>
+        <a href="${offerWhatsappUrl}" target="_blank" rel="noopener noreferrer" class="home-offer-banner__cta" data-track="banner_top_whatsapp_free">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.81 14.07c-.24.68-1.42 1.31-1.97 1.39-.51.08-1.15.11-1.85-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.18-.31.4-.44.54-.15.15-.3.31-.13.61.17.3.76 1.26 1.64 2.04 1.13 1 2.08 1.31 2.38 1.46.3.15.47.12.64-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.34.07.12.07.69-.17 1.37z"/>
+          </svg>
+          <span>Garantir mês grátis no WhatsApp</span>
+          <span aria-hidden="true">→</span>
+        </a>
       </div>
     </section>
 
-    <!-- Hero Principal Centralizado (Superfície Escura — Governança e Inteligência) -->
+    <!-- Hero Principal Enxuto e Mobile-First -->
     <section class="hero-section hero-section--centered">
       <div class="container hero-centered-stack">
         <div class="hero-centered-copy">
           <h1>${h1}</h1>
           <p class="lead">
-            Participe de <strong>campanhas coletivas regulamentadas pela SPA/MF</strong> e ofereça sorteios oficiais com investimento menor que o valor do próprio prêmio — ou contrate uma campanha exclusiva sob medida para sua marca.
+            Participe de <strong>campanhas coletivas regulamentadas pela SPA/MF</strong> investindo menos que o próprio prêmio — com regulamento, QR Code da loja e auditoria de cupons prontos para ativar no caixa.
           </p>
-          <p class="lead">
-            Na modalidade coletiva, lojistas e empresas dividem os custos da premiação, das taxas e da homologação jurídica pela Lei nº 5.768/71. A PromoClicks cuida do regulamento, do QR Code da sua loja e da validação antifraude dos cupons fiscais.
-          </p>
+          <div class="hero-quick-chips" role="list" aria-label="Destaques operacionais">
+            <span class="hero-quick-chip" role="listitem">✓ Autorizado SPA/MF</span>
+            <span class="hero-quick-chip" role="listitem">✓ QR Code da sua loja</span>
+            <span class="hero-quick-chip" role="listitem">✓ Zero integração ERP</span>
+          </div>
           <div class="cta-group cta-group--centered">
-            <a href="/contato/?perfil=Lojista&amp;assunto=Campanha+Coletiva" class="btn btn--primary" data-track="hero_cta_primary" data-track-label="Home Hero: Planejar uma campanha">
-              Planejar uma campanha <span aria-hidden="true">→</span>
+            <a href="${homeWhatsappHeroUrl}" target="_blank" rel="noopener noreferrer" class="btn btn--primary" data-track="hero_cta_whatsapp" data-track-label="Home Hero: Testar 1 mês grátis no WhatsApp">
+              Testar 1 mês grátis no WhatsApp <span aria-hidden="true">↗</span>
             </a>
             <a href="/participe/#consumidor" class="btn btn--secondary" data-track="hero_cta_secondary" data-track-label="Home Hero: Participar de uma promoção">
-              Participar de uma promoção (Natal Premiado 2026)
+              Participar (Natal Premiado 2026)
             </a>
           </div>
         </div>
@@ -393,22 +382,22 @@ export function getHomeContent() {
           <div class="trust-pill trust-pill--icon" role="listitem">
             ${renderBenefitIcon('trending', { dark: true })}
             <div>
-              <strong>Foco em Receita e Giro</strong>
-              <span>Mecânicas atreladas a compras reais e aumento de ticket médio</span>
+              <strong>Mais Giro e Ticket Médio</strong>
+              <span>Incentivo direto em cada compra fiscal</span>
             </div>
           </div>
           <div class="trust-pill trust-pill--icon" role="listitem">
             ${renderBenefitIcon('store', { dark: true })}
             <div>
-              <strong>Com a Cara do seu Negócio</strong>
-              <span>Página customizada da sua loja, QR Code próprio e materiais personalizados</span>
+              <strong>Página Própria da Loja</strong>
+              <span>Link /SUALOJA e QR Code de balcão</span>
             </div>
           </div>
           <div class="trust-pill trust-pill--icon" role="listitem">
             ${renderBenefitIcon('shield', { dark: true })}
             <div>
-              <strong>Segurança e Legalidade</strong>
-              <span>Campanhas legalizadas e autorizadas perante a SPA/MF com gestão documental completa</span>
+              <strong>100% Legalizado SPA/MF</strong>
+              <span>Lei nº 5.768/71 e prestação de contas</span>
             </div>
           </div>
         </div>
@@ -428,7 +417,7 @@ export function getHomeContent() {
     <!-- Faixa de Autoridade e Marcas com Operações Realizadas -->
     ${renderClientLogosTrustStrip({
       title: 'Marcas e Redes com Operações Realizadas',
-      subtitle: 'Operações conduzidas em bens de consumo, varejo farmacêutico, embalagens e alimentos com foco em mecânicas regulamentadas e dados.',
+      subtitle: 'Operações conduzidas em grandes marcas do varejo, indústria e cooperativas.',
       light: true
     })}
 
@@ -436,56 +425,56 @@ export function getHomeContent() {
     <section class="section surface-warm collective-spotlight" id="campanhas-coletivas-destaque">
       <div class="container collective-spotlight__grid">
         <div>
-          <h2>Campanhas coletivas regulamentadas: estrutura de grande rede com investimento menor que o prêmio</h2>
+          <h2>Campanhas coletivas: estrutura de grande rede investindo menos que o prêmio</h2>
           <p class="lead">
-            Em vez de arcar sozinho com premiação, assessoria jurídica, taxa governamental e tecnologia, seu negócio entra em uma promoção oficial compartilhada — autorizada perante a SPA/MF e vinculada à Loteria Federal.
+            Sua empresa divide premiação, taxas SPA/MF e tecnologia com outros participantes, entrando no próximo ciclo sem burocracia.
           </p>
 
           <ul class="collective-benefits-list">
             <li class="collective-benefit-item">
               ${renderBenefitIcon('shield')}
               <div>
-                <strong>Homologação SPA/MF resolvida de ponta a ponta</strong>
-                <span>Operação amparada pela Lei nº 5.768/71, com certificado oficial, regulamento pronto e prestação de contas centralizada.</span>
+                <strong>Homologação SPA/MF inclusa</strong>
+                <span>Regulamento, taxas e prestação de contas sob a Lei nº 5.768/71.</span>
               </div>
             </li>
             <li class="collective-benefit-item">
               ${renderBenefitIcon('qr')}
               <div>
-                <strong>Página personalizada da loja e QR Code próprio</strong>
-                <span>Sua empresa ganha endereço exclusivo (ex.: <code>/SUALOJA</code>) e peças de balcão para divulgar sem depender de terceiros.</span>
+                <strong>QR Code e página /SUALOJA</strong>
+                <span>Captura de cupons no celular sem instalar sistemas no caixa.</span>
               </div>
             </li>
             <li class="collective-benefit-item">
               ${renderBenefitIcon('percent')}
               <div>
-                <strong>Investimento menor que o próprio prêmio</strong>
-                <span>Premiação, taxas do SCPC e plataforma tecnológica são rateadas entre os estabelecimentos participantes.</span>
+                <strong>Custo rateado abaixo do prêmio</strong>
+                <span>Você divide o investimento total e ativa rápido no balcão.</span>
               </div>
             </li>
             <li class="collective-benefit-item">
               ${renderBenefitIcon('store')}
               <div>
-                <strong>Ativação rápida sem integração com ERP ou TI</strong>
-                <span>O cliente lê o QR Code na hora do pagamento, fotografa o cupom fiscal pelo navegador do celular e já concorre.</span>
+                <strong>Validação antifraude em tempo real</strong>
+                <span>Conferência automatizada de NFC-e, NF-e e CF-e-SAT.</span>
               </div>
             </li>
           </ul>
 
           <div class="cta-group">
             <a href="/contato/?perfil=Lojista&amp;assunto=Campanha+Coletiva" class="btn btn--primary" data-track="home_coletiva_cta">
-              Quero participar da próxima campanha coletiva <span aria-hidden="true">→</span>
+              Solicitar adesão coletiva <span aria-hidden="true">→</span>
             </a>
-            <a href="#roi-calculator-app" class="btn btn--outline">Simular ROI da minha loja ↓</a>
-            <a href="/servicos/campanhas-coletivas/" class="btn btn--outline">Detalhes das campanhas coletivas</a>
+            <a href="#roi-calculator-app" class="btn btn--outline">Simular ROI ↓</a>
+            <a href="/servicos/campanhas-coletivas/" class="btn btn--outline">Saiba mais</a>
           </div>
         </div>
 
         <div class="collective-spotlight__side">
           <div class="collective-compare-card" role="region" aria-label="Comparativo entre fazer promoção sozinho e Campanha Coletiva PromoClicks">
             <div class="collective-compare-head">
-              <strong>Fazer sozinho vs. Campanha Coletiva PromoClicks</strong>
-              <span>Por que o rateio reduz custos e risco jurídico</span>
+              <strong>Fazer sozinho vs. Campanha Coletiva</strong>
+              <span>Economia real e segurança jurídica no rateio</span>
             </div>
 
             <div class="collective-compare-row">
@@ -532,16 +521,6 @@ export function getHomeContent() {
               </div>
             </div>
           </div>
-
-          <div class="card-media card-media--compact" style="margin-top: 1.25rem; margin-bottom: 0;">
-            ${renderResponsiveImage({
-              slug: 'servicos-coletivas-comercio-local',
-              alt: 'Lojistas participantes de campanha coletiva regulamentada com QR Code e comunicação visual integrada',
-              priority: false,
-              lightCard: true,
-              sizes: '(max-width: 960px) 100vw, 480px'
-            })}
-          </div>
         </div>
       </div>
     </section>
@@ -551,14 +530,14 @@ export function getHomeContent() {
       <div class="container">
         <div class="section-header">
           <div>
-            <h2>Escolha a campanha pelo que seu negócio precisa alcançar.</h2>
+            <h2>Escolha o formato ideal para sua meta comercial</h2>
           </div>
           <p>
-            Atendemos desde comércios locais que buscam aderir a campanhas sazonais compartilhadas até indústrias e marcas que demandam projetos exclusivos sob medida.
+            Da adesão rápida para lojistas locais a projetos nacionais sob medida para marcas e redes.
           </p>
         </div>
 
-        <div class="cards-grid cards-grid--3">
+        <div class="cards-grid cards-grid--3 mobile-swipe-row">
           ${SITE_CONFIG.serviceItems
             .map((srv) => {
               const media = SERVICE_CARD_MEDIA[srv.slug];
@@ -568,7 +547,7 @@ export function getHomeContent() {
                     alt: media.alt,
                     priority: false,
                     lightCard: true,
-                    sizes: '(max-width: 640px) 100vw, (max-width: 960px) 50vw, 33vw'
+                    sizes: '(max-width: 640px) 85vw, (max-width: 960px) 50vw, 33vw'
                   })}</div>`
                 : '';
               return `
@@ -585,77 +564,43 @@ export function getHomeContent() {
         </div>
 
         <div class="cta-group" style="margin-top: 2rem;">
-          <a href="/servicos/" class="btn btn--outline">Comparar todas as modalidades de serviço</a>
+          <a href="/servicos/" class="btn btn--outline">Comparar modalidades de serviço</a>
         </div>
       </div>
     </section>
 
-    <!-- Proposta de Valor e Pilares de Execução -->
+    <!-- Pilares de Execução -->
     <section class="section surface-warm">
       <div class="container">
         <div class="section-header">
           <div>
-            <h2>Mais que visibilidade: incentivo direto à compra e conformidade legal.</h2>
+            <h2>Por que grandes redes e comércios escolhem a ${BRAND_HTML}</h2>
           </div>
           <p>
-            Grandes redes investem valores expressivos em campanhas promocionais. A ${BRAND_HTML} disponibiliza essa mesma expertise para empresas de diversos portes e segmentos, com custos rateados e processos simplificados.
+            Estrutura profissional no PDV sem atrito para o caixa e com conformidade integral.
           </p>
         </div>
 
-        <div class="cards-grid cards-grid--4">
+        <div class="cards-grid cards-grid--4 mobile-swipe-row">
           <article class="card">
             <div class="card-icon-top">${renderBenefitIcon('target')}</div>
             <h3>Estímulo real à compra</h3>
-            <p>Criamos um motivo concreto para o consumidor escolher o seu estabelecimento, antecipar decisões de compra e elevar o ticket médio por comprovante fiscal.</p>
+            <p>Motivo imediato para o cliente fechar o carrinho na sua loja e elevar o ticket médio.</p>
           </article>
           <article class="card">
             <div class="card-icon-top">${renderBenefitIcon('qr')}</div>
-            <h3>Com a cara da sua loja</h3>
-            <p>Sua empresa ganha uma página exclusiva da campanha (ex.: <code>natalpremiado.promoclicks.com.br/SUALOJA</code>), materiais personalizados e QR Code próprio.</p>
+            <h3>Identidade da sua loja</h3>
+            <p>Endereço próprio (<code>/SUALOJA</code>) e peças de balcão prontas para divulgar no PDV.</p>
           </article>
           <article class="card">
             <div class="card-icon-top">${renderBenefitIcon('percent')}</div>
-            <h3>Excelente relação custo-benefício e alto alcance</h3>
-            <p>Custos legais, impostos e burocracia são rateados entre os participantes, com investimento menor que o valor do próprio prêmio.</p>
+            <h3>Rateio acessível</h3>
+            <p>Taxas, prêmios e tecnologia divididos, custando menos que o próprio prêmio.</p>
           </article>
           <article class="card">
             <div class="card-icon-top">${renderBenefitIcon('shield')}</div>
-            <h3>100% de conformidade legal</h3>
-            <p>Processos homologados perante a SPA (Secretaria de Prêmios e Apostas do Ministério da Fazenda), garantindo total tranquilidade jurídica para o seu negócio.</p>
-          </article>
-        </div>
-
-        <div class="editorial-duo-grid">
-          <article class="editorial-visual-card">
-            <div class="card-media">
-              ${renderResponsiveImage({
-                slug: 'blog-gamificacao-pdv-ticket-medio',
-                alt: 'Consumidor realizando registro promocional via smartphone no ponto de venda com incentivo de ticket médio',
-                priority: false,
-                lightCard: true,
-                sizes: '(max-width: 768px) 100vw, 50vw'
-              })}
-            </div>
-            <div class="editorial-visual-card__body">
-              <h3>Experiência sem atrito que estimula o aumento do ticket médio</h3>
-              <p>O cliente escaneia o QR Code da sua loja no checkout, envia a foto do comprovante fiscal e passa a preferir o seu estabelecimento nas compras seguintes.</p>
-            </div>
-          </article>
-
-          <article class="editorial-visual-card">
-            <div class="card-media">
-              ${renderResponsiveImage({
-                slug: 'blog-regulamentacao-spa-compliance',
-                alt: 'Documentação e governança regulatória de promoções comerciais autorizadas pela SPA/MF',
-                priority: false,
-                lightCard: true,
-                sizes: '(max-width: 768px) 100vw, 50vw'
-              })}
-            </div>
-            <div class="editorial-visual-card__body">
-              <h3>Auditoria completa de cupons e respaldo legal de ponta a ponta</h3>
-              <p>Assumimos redação do regulamento, protocolo perante a SPA/MF, validação antifraude dos documentos fiscais e prestação de contas final da campanha.</p>
-            </div>
+            <h3>Segurança jurídica SPA/MF</h3>
+            <p>Autorização oficial pela Lei nº 5.768/71 com validação antifraude e suporte LGPD.</p>
           </article>
         </div>
       </div>
@@ -666,21 +611,20 @@ export function getHomeContent() {
       <div class="container">
         <div class="section-header section-header--centered">
           <div>
-            <h2>Você contrata um plano, oferece um benefício real ao seu cliente e escala suas vendas.</h2>
+            <h2>Como funciona em 3 etapas simples</h2>
           </div>
           <p class="section-lede">
-            Conectamos a adesão acessível da sua empresa ao estímulo direto no ponto de venda para gerar maior taxa de compra, aumento de ticket médio e base qualificada de clientes.
+            Você ativa seu plano, entrega um benefício oficial no caixa e escala recorrência e faturamento.
           </p>
         </div>
 
         ${renderVisualHowItWorks()}
 
         <div class="cta-group" style="justify-content: center; margin-top: 2rem;">
-          <a href="/contato/?perfil=Lojista&amp;assunto=Campanha+Coletiva" class="btn btn--primary" data-track="hiw_visual_cta">
-            Planejar campanha para minha empresa <span aria-hidden="true">→</span>
+          <a href="${offerWhatsappUrl}" target="_blank" rel="noopener noreferrer" class="btn btn--primary" data-track="hiw_visual_cta">
+            Testar grátis em Janeiro no WhatsApp <span aria-hidden="true">↗</span>
           </a>
           <a href="#roi-calculator-app" class="btn btn--outline" data-track="hiw_roi_cta">Simular ROI da minha loja ↓</a>
-          <a href="/natal-premiado/" class="btn btn--outline">Ver campanha Natal Premiado 2026</a>
         </div>
       </div>
     </section>
@@ -691,20 +635,20 @@ export function getHomeContent() {
     <section class="section surface-dark">
       <div class="container split-layout">
         <div>
-          <h2>Natal Premiado 2026: ${NATAL_PREMIADO_2026.participatingCompaniesCount} empresas participantes e cadastro ativo de comprovantes.</h2>
+          <h2>Natal Premiado 2026: ${NATAL_PREMIADO_2026.participatingCompaniesCount} empresas participantes e cadastro ativo.</h2>
           <p class="lead">
-            Consumidores realizam compras a partir de ${NATAL_PREMIADO_2026.rules.minimumPurchaseValue} em uma das ${NATAL_PREMIADO_2026.participatingCompaniesCount} empresas aderentes, cadastram o comprovante pelo celular até <strong>25/12/2026</strong> e concorrem ao prêmio principal em <span class="badge-prize">Cartão Pré-Pago de ${NATAL_PREMIADO_2026.prizes.mainPrizeValue}</span> (sem saque ou transferência), além do Prêmio Extra previsto no regulamento.
+            Compras a partir de ${NATAL_PREMIADO_2026.rules.minimumPurchaseValue} até <strong>25/12/2026</strong> concorrem ao <span class="badge-prize">Cartão Pré-Pago de ${NATAL_PREMIADO_2026.prizes.mainPrizeValue}</span> (sem saque ou transferência) + Prêmio Extra do regulamento.
           </p>
           <div class="notice-banner notice-banner--dark" role="note" style="margin-bottom: 1.5rem;">
             <strong>Status Oficial (${NATAL_PREMIADO_2026.certificateFull}):</strong>
-            Adesão de empresas encerrada para 2026. Participação de consumidores aberta de <strong>${NATAL_PREMIADO_2026.dates.purchaseShortLabel}</strong>, com extração pela Loteria Federal em <strong>30/12/2026</strong> e apuração em <strong>04/01/2027 às 18h00</strong>. Confira todos os detalhes no <a href="${NATAL_PREMIADO_2026.regulationUrl}" target="_blank" rel="noopener noreferrer" style="color: #fff; text-decoration: underline;">regulamento oficial no portal</a>.
+            Adesão de empresas encerrada. Consumidores cadastram comprovantes de <strong>${NATAL_PREMIADO_2026.dates.purchaseShortLabel}</strong>; extração pela Loteria Federal em <strong>30/12/2026</strong> e apuração em <strong>04/01/2027 às 18h00</strong>. Confira o <a href="${NATAL_PREMIADO_2026.regulationUrl}" target="_blank" rel="noopener noreferrer" style="color: #fff; text-decoration: underline;">regulamento oficial</a>.
           </div>
           <div class="cta-group">
             <a href="/natal-premiado/" class="btn btn--primary" data-track="home_natal_cta" data-track-label="Home: Ver Natal Premiado 2026">
-              Ver detalhes do Natal Premiado 2026 <span aria-hidden="true">→</span>
+              Ver Natal Premiado 2026 <span aria-hidden="true">→</span>
             </a>
             <a href="${NATAL_PREMIADO_2026.regulationUrl}" target="_blank" rel="noopener noreferrer" class="btn btn--secondary" data-track="home_natal_regulamento" data-track-label="Home: Regulamento oficial Natal Premiado">
-              Acessar regulamento oficial <span aria-hidden="true">↗</span>
+              Regulamento oficial <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
@@ -718,19 +662,41 @@ export function getHomeContent() {
       </div>
     </section>
 
+    <!-- PromoClicks na Mídia (Autoridade Editorial Verificada) -->
+    <section class="section surface-warm home-press-strip">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>PromoClicks na Mídia</h2>
+          </div>
+          <p>Reportagens recentes sobre como democratizamos promoções comerciais regulamentadas para PMEs brasileiras.</p>
+        </div>
+
+        <div class="home-press-grid">
+          ${pressCardsHtml}
+        </div>
+
+        <div class="cta-group" style="margin-top: 1.75rem;">
+          <a href="/na-midia/" class="btn btn--outline" data-track="home_press_page_cta">
+            Ver página PromoClicks na Mídia <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- Conteúdo Editorial e Guias Práticos (Blog) -->
     <section class="section surface-light home-blog-section">
       <div class="container">
         <div class="section-header">
           <div>
-            <h2>Guias práticos para planejar e regulamentar sua campanha</h2>
+            <h2>Guias práticos de estratégia promocional</h2>
           </div>
           <p>
-            Aprofunde-se na legislação da SPA/MF, compare campanhas coletivas e exclusivas e veja como ativar sua equipe de caixa para aumentar o ticket médio.
+            Legislação SPA/MF, campanhas coletivas, adimplência premiada e aplicações por setor do varejo.
           </p>
         </div>
 
-        <div class="home-blog-grid">
+        <div class="home-blog-grid mobile-swipe-row">
           ${[BLOG_POSTS[0], BLOG_POSTS[4], BLOG_POSTS[5], BLOG_POSTS[8]].map((post) => `
           <article class="home-blog-card">
             <a href="${post.path}" class="card-media card-media--compact" tabindex="-1" aria-hidden="true">
@@ -739,7 +705,7 @@ export function getHomeContent() {
                 alt: post.coverImage.alt,
                 priority: false,
                 lightCard: true,
-                sizes: '(max-width: 768px) 100vw, 50vw'
+                sizes: '(max-width: 768px) 85vw, 50vw'
               })}
             </a>
             <div class="home-blog-meta">
@@ -755,8 +721,8 @@ export function getHomeContent() {
         </div>
 
         <div class="cta-group" style="margin-top: 2rem;">
-          <a href="/blog/" class="btn btn--outline">Ver todos os ${BLOG_POSTS.length} artigos do blog <span aria-hidden="true">→</span></a>
-          <a href="/glossario/" class="btn btn--secondary">Consultar Glossário SPA/MF (${GLOSSARY_TERMS.length} termos)</a>
+          <a href="/blog/" class="btn btn--outline">Ver todos os ${BLOG_POSTS.length} artigos <span aria-hidden="true">→</span></a>
+          <a href="/glossario/" class="btn btn--secondary">Glossário SPA/MF (${GLOSSARY_TERMS.length} termos)</a>
         </div>
       </div>
     </section>
@@ -766,10 +732,10 @@ export function getHomeContent() {
       <div class="container">
         <div class="section-header">
           <div>
-            <h2>Direcionamento rápido para empresas e consumidores.</h2>
+            <h2>Qual é o seu objetivo hoje?</h2>
           </div>
           <p>
-            Selecione o seu perfil para acessar as orientações operacionais, regras oficiais e canais de atendimento adequados.
+            Acesse o fluxo ideal para cadastrar sua empresa em campanhas ou registrar um cupom de compra.
           </p>
         </div>
 
@@ -785,15 +751,15 @@ export function getHomeContent() {
               })}
             </div>
             <div class="card-icon-top">${renderBenefitIcon('store')}</div>
-            <h3>Sou Lojista, Gestor Comercial ou Indústria</h3>
+            <h3>Sou Lojista, Gestor ou Indústria</h3>
             <p>
-              Quero planejar uma próxima campanha coletiva compartilhada ou estruturar uma promoção comercial exclusiva sob medida para minha loja, rede ou indústria.
+              Quero testar 1 mês grátis em Janeiro ou estruturar uma campanha promocional regulamentada para minha rede.
             </p>
             <div class="cta-group">
-              <a href="/participe/#lojista" class="btn btn--primary" data-track="home_fork_lojista" data-track-label="Home Fork: Jornada da Empresa">
-                Ver passo a passo para empresas <span aria-hidden="true">→</span>
+              <a href="${offerWhatsappUrl}" target="_blank" rel="noopener noreferrer" class="btn btn--primary" data-track="home_fork_lojista" data-track-label="Home Fork: WhatsApp Lojista">
+                Falar no WhatsApp <span aria-hidden="true">↗</span>
               </a>
-              <a href="/contato/?perfil=Lojista&amp;assunto=Campanha+Coletiva" class="btn btn--outline">Solicitar proposta comercial</a>
+              <a href="/participe/#lojista" class="btn btn--outline">Passo a passo para empresas</a>
             </div>
           </article>
 
@@ -810,13 +776,13 @@ export function getHomeContent() {
             <div class="card-icon-top">${renderBenefitIcon('gift')}</div>
             <h3>Sou Consumidor Participante</h3>
             <p>
-              Realizei uma compra a partir de ${NATAL_PREMIADO_2026.rules.minimumPurchaseValue} em uma empresa participante e quero cadastrar meu comprovante fiscal ou consultar o regulamento (${NATAL_PREMIADO_2026.certificateFull}).
+              Comprei a partir de ${NATAL_PREMIADO_2026.rules.minimumPurchaseValue} em uma loja aderente ao Natal Premiado 2026 (${NATAL_PREMIADO_2026.certificateFull}) e quero cadastrar meu cupom.
             </p>
             <div class="cta-group">
               <a href="${NATAL_PREMIADO_2026.registrationUrl}" target="_blank" rel="noopener noreferrer" class="btn btn--primary" data-track="home_fork_consumidor" data-track-label="Home Fork: Cadastrar comprovante">
-                Cadastrar comprovante no portal <span aria-hidden="true">↗</span>
+                Cadastrar comprovante <span aria-hidden="true">↗</span>
               </a>
-              <a href="/participe/#consumidor" class="btn btn--outline">Ver regras e suporte ao consumidor</a>
+              <a href="/participe/#consumidor" class="btn btn--outline">Regras e suporte</a>
             </div>
           </article>
         </div>
@@ -1037,6 +1003,7 @@ export function getQuemSomosContent() {
         <div class="cta-group" style="margin-top: 2.5rem;">
           <a href="/natal-premiado/" class="btn btn--primary">Ver aplicação prática no Natal Premiado 2026 <span aria-hidden="true">→</span></a>
           <a href="/cases/" class="btn btn--outline">Consultar indicadores e referências de campanhas</a>
+          <a href="/na-midia/" class="btn btn--outline">PromoClicks na Mídia</a>
         </div>
       </div>
     </section>
@@ -2788,10 +2755,82 @@ function renderArticleComments(post) {
   `;
 }
 
+function extractArticleSections(contentHtml) {
+  const sections = [];
+  const matches = contentHtml.matchAll(/<h2\b([^>]*)>([\s\S]*?)<\/h2>/gi);
+  for (const m of matches) {
+    const attrs = m[1] || '';
+    const idMatch = attrs.match(/\bid="([^"]+)"/i);
+    if (!idMatch) continue;
+    const rawLabel = (m[2] || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+    if (rawLabel) {
+      sections.push({ id: idMatch[1], label: rawLabel });
+    }
+  }
+  return sections;
+}
+
+function renderArticleStickySidebar(post, sections) {
+  const hasRefs = Array.isArray(post.externalReferences) && post.externalReferences.length > 0;
+  const navItems = [
+    ...sections,
+    ...(hasRefs ? [{ id: 'referencias-oficiais', label: 'Fontes oficiais e referências' }] : []),
+    { id: 'comentarios', label: 'Comentários e dúvidas' }
+  ];
+
+  const listHtml = navItems
+    .map(
+      (item, idx) => `
+      <li>
+        <a href="#${item.id}" class="article-sticky-toc__link${idx === 0 ? ' is-active' : ''}" data-sticky-toc-link="${item.id}">
+          ${item.label}
+        </a>
+      </li>`
+    )
+    .join('');
+
+  const waUrl = getCommercialWhatsappUrl(
+    `Olá! Estava lendo o artigo "${post.h1}" no blog e quero experimentar a PromoClicks de graça em Janeiro.`
+  );
+
+  return `
+    <aside class="blog-article-sidebar" aria-label="Navegação do artigo e oferta especial">
+      <div class="blog-article-sidebar__sticky">
+        <nav class="article-sticky-toc" aria-label="Sumário rápido do artigo">
+          <p class="article-sticky-toc__title">Neste artigo</p>
+          <ol class="article-sticky-toc__list">
+            ${listHtml}
+          </ol>
+          <div class="article-sticky-toc__footer">
+            <a href="/blog/" class="article-sticky-toc__back">← Todos os artigos</a>
+            <a href="/glossario/" class="article-sticky-toc__back">Glossário SPA/MF</a>
+          </div>
+        </nav>
+
+        <div class="article-sticky-promo">
+          <span class="article-sticky-promo__badge">Oferta de Janeiro · Grátis</span>
+          <p class="article-sticky-promo__title">Experimente a PromoClicks de graça em Janeiro!</p>
+          <p class="article-sticky-promo__desc">
+            Valide 1 mês grátis em campanha regulamentada pela SPA/MF, com página /SUALOJA e QR Code pronto. Expira em Fevereiro de 2027.
+          </p>
+          <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="article-sticky-promo__cta" data-track="blog_sidebar_whatsapp_cta" data-track-label="${post.slug}">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.81 14.07c-.24.68-1.42 1.31-1.97 1.39-.51.08-1.15.11-1.85-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.18-.31.4-.44.54-.15.15-.3.31-.13.61.17.3.76 1.26 1.64 2.04 1.13 1 2.08 1.31 2.38 1.46.3.15.47.12.64-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.34.07.12.07.69-.17 1.37z"/>
+            </svg>
+            <span>Garantir grátis no WhatsApp</span>
+          </a>
+          <span class="article-sticky-promo__meta">WhatsApp comercial · ${SITE_CONFIG.channels.whatsappCommercialDisplay}</span>
+        </div>
+      </div>
+    </aside>
+  `;
+}
+
 export function getBlogPostContent(slug) {
   const post = getBlogPostBySlug(slug);
   if (!post) throw new Error(`Artigo de blog não encontrado para o slug: ${slug}`);
 
+  const sections = extractArticleSections(post.contentHtml || '');
   const relatedPosts = BLOG_POSTS.filter((p) => p.slug !== slug).slice(0, 3);
   const relatedCardsHtml = relatedPosts.map((rel) => `
     <article class="blog-card blog-card--compact">
@@ -2852,32 +2891,36 @@ export function getBlogPostContent(slug) {
         </div>
       </header>
 
-      <!-- Conteúdo do Artigo -->
+      <!-- Conteúdo do Artigo com Menu Sticky e Banner Lateral -->
       <section class="section surface-light">
-        <div class="container">
-          ${renderAiSummaryBar(post)}
-          ${renderArticleEntitiesStrip(post)}
-          ${post.contentHtml}
-          ${renderArticleExternalReferences(post)}
-          ${renderArticleShareBox(post)}
+        <div class="container blog-article-layout">
+          <div class="blog-article-main">
+            ${renderAiSummaryBar(post)}
+            ${renderArticleEntitiesStrip(post)}
+            ${post.contentHtml}
+            ${renderArticleExternalReferences(post)}
+            ${renderArticleShareBox(post)}
 
-          <aside class="article-author-box" aria-label="Sobre o autor do artigo">
-            <picture>
-              <source srcset="${SITE_CONFIG.ceo.photoWebp}" type="image/webp">
-              <img src="${SITE_CONFIG.ceo.photoJpg}" alt="${SITE_CONFIG.ceo.name} — ${SITE_CONFIG.ceo.jobTitle}" width="${SITE_CONFIG.ceo.photoWidth}" height="${SITE_CONFIG.ceo.photoHeight}" loading="lazy" decoding="async" class="article-author-avatar">
-            </picture>
-            <div class="article-author-body">
-              <strong>Escrito por ${SITE_CONFIG.ceo.name} · ${SITE_CONFIG.ceo.jobTitle} da PromoClicks</strong>
-              <p>${SITE_CONFIG.ceo.shortBio}</p>
-              <div class="cta-group" style="margin-top: 0.75rem;">
-                <a href="${SITE_CONFIG.ceo.authorPath}" class="btn btn--outline btn--sm">Ver perfil e artigos do autor</a>
-                <a href="${SITE_CONFIG.ceo.linkedinUrl}" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">LinkedIn ↗</a>
+            <aside class="article-author-box" aria-label="Sobre o autor do artigo">
+              <picture>
+                <source srcset="${SITE_CONFIG.ceo.photoWebp}" type="image/webp">
+                <img src="${SITE_CONFIG.ceo.photoJpg}" alt="${SITE_CONFIG.ceo.name} — ${SITE_CONFIG.ceo.jobTitle}" width="${SITE_CONFIG.ceo.photoWidth}" height="${SITE_CONFIG.ceo.photoHeight}" loading="lazy" decoding="async" class="article-author-avatar">
+              </picture>
+              <div class="article-author-body">
+                <strong>Escrito por ${SITE_CONFIG.ceo.name} · ${SITE_CONFIG.ceo.jobTitle} da PromoClicks</strong>
+                <p>${SITE_CONFIG.ceo.shortBio}</p>
+                <div class="cta-group" style="margin-top: 0.75rem;">
+                  <a href="${SITE_CONFIG.ceo.authorPath}" class="btn btn--outline btn--sm">Ver perfil e artigos do autor</a>
+                  <a href="${SITE_CONFIG.ceo.linkedinUrl}" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">LinkedIn ↗</a>
+                </div>
               </div>
-            </div>
-          </aside>
+            </aside>
 
-          ${renderArticlePagination(slug)}
-          ${renderArticleComments(post)}
+            ${renderArticlePagination(slug)}
+            ${renderArticleComments(post)}
+          </div>
+
+          ${renderArticleStickySidebar(post, sections)}
         </div>
       </section>
 
@@ -3358,9 +3401,134 @@ export function getCalculadoraRoiContent() {
   `;
 }
 
+export function getNaMidiaContent() {
+  const h1 = SITE_CONFIG.routes['/na-midia/'].h1;
+  const pressWaUrl = getCommercialWhatsappUrl(
+    'Olá! Vi as reportagens da PromoClicks na Mídia e gostaria de conversar com a equipe.'
+  );
+
+  const pressCardsHtml = PRESS_ARTICLES.map((item) => `
+    <article class="press-card">
+      <div class="press-card__head">
+        <div>
+          <span class="press-card__outlet">${item.outlet}</span>
+          <span class="press-card__location">${item.location}</span>
+        </div>
+        <div class="press-card__meta">
+          <span class="press-card__category">${item.category}</span>
+          <time class="press-card__date" datetime="${item.publishedAt}">${item.publishedLabel}</time>
+        </div>
+      </div>
+
+      <h3 class="press-card__title">
+        <a href="${item.url}" target="_blank" rel="noopener noreferrer">${item.title}</a>
+      </h3>
+
+      <p class="press-card__summary">${item.summary}</p>
+
+      <blockquote class="press-card__quote">
+        “${item.quote}”
+        <footer class="press-card__quote-author">— ${item.quoteAuthor}</footer>
+      </blockquote>
+
+      <ul class="press-card__highlights">
+        ${item.highlights.map((h) => `<li>${h}</li>`).join('')}
+      </ul>
+
+      <div class="press-card__actions">
+        <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm" data-track="press_external_click" data-track-label="${item.id}">
+          Ler reportagem completa no ${item.outlet} <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </article>
+  `).join('');
+
+  return `
+    <!-- Hero Institucional: PromoClicks na Mídia -->
+    <section class="page-hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>${h1}</h1>
+          <p class="lead">
+            Acompanhe matérias, entrevistas e colunas publicadas na imprensa regional e nacional sobre como a ${BRAND_HTML} democratiza campanhas promocionais regulamentadas pela SPA/MF para pequenas e médias empresas brasileiras.
+          </p>
+          <div class="cta-group">
+            <a href="${pressWaUrl}" target="_blank" rel="noopener noreferrer" class="btn btn--primary" data-track="press_hero_whatsapp">
+              Falar no WhatsApp <span aria-hidden="true">↗</span>
+            </a>
+            <a href="/quem-somos/" class="btn btn--secondary">Conhecer a PromoClicks</a>
+          </div>
+        </div>
+        <div>
+          ${renderResponsiveImage({
+            slug: 'quem-somos-governanca-estrategia-dados',
+            alt: 'Executivo e equipe da PromoClicks analisando resultados de campanhas promocionais e cobertura de imprensa',
+            priority: true,
+            lightCard: false
+          })}
+        </div>
+      </div>
+    </section>
+
+    <!-- Reportagens Publicadas -->
+    <section class="section surface-light">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Reportagens e entrevistas publicadas</h2>
+          </div>
+          <p>
+            Publicações independentes com citações oficiais sobre campanhas coletivas, adimplência premiada e regulamentação pela Lei nº 5.768/71.
+          </p>
+        </div>
+
+        <div class="press-grid">
+          ${pressCardsHtml}
+        </div>
+      </div>
+    </section>
+
+    <!-- Assessoria de Imprensa e Referências Oficiais -->
+    <section class="section surface-warm">
+      <div class="container">
+        <div class="press-kit-card">
+          <div class="press-kit-grid">
+            <div>
+              <h2>Assessoria de imprensa e informações institucionais</h2>
+              <p>
+                Jornalistas, colunistas e veículos de comunicação interessados em dados sobre o mercado de promoções comerciais legalizadas (SPA/MF), campanhas coletivas para PMEs ou entrevistas com o fundador e CEO <strong>${SITE_CONFIG.ceo.name}</strong> podem utilizar nossos canais oficiais.
+              </p>
+              <div class="cta-group" style="margin-top: 1.5rem;">
+                <a href="mailto:${SITE_CONFIG.channels.commercialEmail}?subject=Imprensa%20e%20Entrevistas%20-%20PromoClicks" class="btn btn--primary">
+                  Enviar e-mail para imprensa
+                </a>
+                <a href="${SITE_CONFIG.ceo.authorPath}" class="btn btn--outline">Biografia de ${SITE_CONFIG.ceo.name}</a>
+                <a href="/cases/" class="btn btn--outline">Cases operacionais</a>
+              </div>
+            </div>
+            <div>
+              <article class="card">
+                <h3>Dados corporativos verificados</h3>
+                <ul class="press-card__highlights">
+                  <li><strong>Marca:</strong> PromoClicks (BIG DATA HELIX TECNOLOGIA LTDA)</li>
+                  <li><strong>CNPJ:</strong> 26.702.873/0001-30 · Fundada em 2016</li>
+                  <li><strong>Porta-voz oficial:</strong> ${SITE_CONFIG.ceo.name} (${SITE_CONFIG.ceo.jobTitle})</li>
+                  <li><strong>E-mail oficial:</strong> ${SITE_CONFIG.channels.commercialEmail}</li>
+                  <li><strong>WhatsApp comercial:</strong> ${SITE_CONFIG.channels.whatsappCommercialDisplay}</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
 export const PAGE_RENDERERS = {
   '/': getHomeContent,
   '/quem-somos/': getQuemSomosContent,
+  '/na-midia/': getNaMidiaContent,
   '/blog/autor/roberto-okada/': getAuthorRobertoOkadaContent,
   '/servicos/': getServicosContent,
   '/servicos/campanhas-coletivas/': getServicoColetivasContent,

@@ -3,7 +3,7 @@
  * Header global, Breadcrumbs, Imagens Responsivas (WebP + srcset), Planos e Footer Global
  */
 
-import { SITE_CONFIG } from '../config/siteConfig.mjs';
+import { SITE_CONFIG, getCommercialWhatsappUrl } from '../config/siteConfig.mjs';
 import { NATAL_PREMIADO_2026 } from '../config/campaignConfig.mjs';
 import { CLIENT_LOGOS, BLOG_POSTS } from '../config/blogConfig.mjs';
 import { CASES_CATALOG } from '../config/casesConfig.mjs';
@@ -27,6 +27,7 @@ const ROUTE_LCP_IMAGES = {
   '/natal-premiado/': 'natal-premiado-experiencia-varejo-sazonal',
   '/cases/': 'cases-sucesso-crescimento-comercial',
   ...CASE_LCP_MAP,
+  '/na-midia/': 'quem-somos-governanca-estrategia-dados',
   '/blog/': 'blog-regulamentacao-spa-compliance',
   ...BLOG_LCP_MAP,
   '/participe/': 'participe-jornada-mobile-comprovante'
@@ -127,7 +128,7 @@ ${blogPost.keywords.slice(0, 5).map((kw) => `  <meta property="article:tag" cont
 
   <link rel="preload" as="image" href="/assets/images/brand/promoclicks-logo-horizontal-light.webp" type="image/webp" fetchpriority="high">${lcpPreload}
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=4.0">
+  <link rel="stylesheet" href="/assets/css/main.css?v=4.1">
   <!-- Descoberta de Agentes de IA e Catálogos de Recursos (RFC 8288, RFC 9727, ARD & llmstxt.org) -->
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Documentation">
   <link rel="api-catalog" href="/.well-known/api-catalog" type="application/linkset+json">
@@ -238,27 +239,32 @@ export function renderHeader(currentPath) {
             <span>Cases</span>
           </a>
 
+          <!-- Na Mídia -->
+          <a class="nav-link${isCurrent('/na-midia/') ? ' nav-link--active' : ''}" href="/na-midia/" ${isCurrent('/na-midia/') ? 'aria-current="page"' : ''} style="--nav-i: 6">
+            <span>Na Mídia</span>
+          </a>
+
           <!-- Blog -->
-          <a class="nav-link${isBlog ? ' nav-link--active' : ''}" href="/blog/" ${isBlog ? 'aria-current="page"' : ''} style="--nav-i: 6">
+          <a class="nav-link${isBlog ? ' nav-link--active' : ''}" href="/blog/" ${isBlog ? 'aria-current="page"' : ''} style="--nav-i: 7">
             <span>Blog</span>
           </a>
 
           <!-- Participe -->
-          <a class="nav-link${isCurrent('/participe/') ? ' nav-link--active' : ''}" href="/participe/" ${isCurrent('/participe/') ? 'aria-current="page"' : ''} style="--nav-i: 7">
+          <a class="nav-link${isCurrent('/participe/') ? ' nav-link--active' : ''}" href="/participe/" ${isCurrent('/participe/') ? 'aria-current="page"' : ''} style="--nav-i: 8">
             <span>Participe</span>
           </a>
 
           <!-- Contato -->
-          <a class="nav-link${isCurrent('/contato/') ? ' nav-link--active' : ''}" href="/contato/" ${isCurrent('/contato/') ? 'aria-current="page"' : ''} style="--nav-i: 8">
+          <a class="nav-link${isCurrent('/contato/') ? ' nav-link--active' : ''}" href="/contato/" ${isCurrent('/contato/') ? 'aria-current="page"' : ''} style="--nav-i: 9">
             <span>Contato</span>
           </a>
         </div>
 
         <!-- Rodapé Comercial do Drawer Mobile -->
         <div class="site-nav-drawer-footer">
-          <a href="${SITE_CONFIG.channels.consumerRegistrationUrl}" target="_blank" rel="noopener noreferrer" class="drawer-contact-pill" data-track="cta_drawer_portal">
+          <a href="${getCommercialWhatsappUrl('Olá! Vim pelo menu mobile da PromoClicks e quero saber sobre o mês grátis de teste em Janeiro.')}" target="_blank" rel="noopener noreferrer" class="drawer-contact-pill" data-track="cta_drawer_whatsapp">
             <span class="status-dot-pulse" aria-hidden="true"></span>
-            <span class="drawer-contact-text">Portal Natal Premiado 2026</span>
+            <span class="drawer-contact-text">WhatsApp · Mês Grátis Janeiro</span>
             <span class="pill-arrow" aria-hidden="true">↗</span>
           </a>
           <a href="/contato/?assunto=Quero+planejar+uma+campanha" class="btn btn--primary btn--full drawer-cta-btn" data-track="cta_mobile_drawer_click">
@@ -414,6 +420,7 @@ export function renderFooter(currentPath = '') {
               <li><a href="/servicos/">Nossas soluções</a></li>
               <li><a href="/natal-premiado/">Natal Premiado 2026</a></li>
               <li><a href="/cases/">Cases e indicadores</a></li>
+              <li><a href="/na-midia/">PromoClicks na Mídia</a></li>
               <li><a href="/blog/">Blog e guias SPA/MF</a></li>
               <li><a href="/glossario/">Glossário promocional (SPA/MF)</a></li>
               <li><a href="/participe/">Como participar</a></li>
@@ -442,6 +449,7 @@ export function renderFooter(currentPath = '') {
               <li><a href="${NATAL_PREMIADO_2026.regulationUrl}" target="_blank" rel="noopener noreferrer">Regulamento Oficial (${NATAL_PREMIADO_2026.certificateNumber})</a></li>
               <li><a href="/regulamento/">Resumo e Documentos da Campanha</a></li>
               <li><a href="mailto:${SITE_CONFIG.channels.commercialEmail}">Comercial: ${SITE_CONFIG.channels.commercialEmail}</a></li>
+              <li><a href="${getCommercialWhatsappUrl('Olá! Vim pelo rodapé da PromoClicks e gostaria de atendimento comercial.')}" target="_blank" rel="noopener noreferrer">WhatsApp Comercial: ${SITE_CONFIG.channels.whatsappCommercialDisplay}</a></li>
               <li><a href="mailto:${NATAL_PREMIADO_2026.consumerSupportEmail}">Suporte ao consumidor: ${NATAL_PREMIADO_2026.consumerSupportEmail}</a></li>
               <li><a href="${SITE_CONFIG.socialInstagramUrl}" target="_blank" rel="noopener noreferrer">Instagram: ${SITE_CONFIG.socialInstagram}</a></li>
             </ul>
@@ -462,13 +470,14 @@ export function renderFooter(currentPath = '') {
       </div>
     </div>
   </footer>
-  <aside class="floating-mobile-bar" aria-label="Ações rápidas de contato">
-    <a href="/contato/?perfil=Lojista&amp;assunto=Quero+incluir+minha+empresa+/+loja+em+uma+campanha" class="floating-cta-btn" data-track="cta_floating_click">
-      <svg class="floating-cta-icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-      <span class="floating-cta-text">Falar com Especialista</span>
-      <span class="floating-cta-arrow" aria-hidden="true">→</span>
-    </a>
-  </aside>
+  <a href="${getCommercialWhatsappUrl('Olá! Vim pelo site da PromoClicks e quero testar o mês grátis em Janeiro.')}" target="_blank" rel="noopener noreferrer" class="floating-whatsapp-btn" id="floating-whatsapp-btn" aria-label="Falar com a PromoClicks no WhatsApp" data-track="floating_whatsapp_click">
+    <span class="floating-whatsapp-btn__icon" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.81 14.07c-.24.68-1.42 1.31-1.97 1.39-.51.08-1.15.11-1.85-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.18-.31.4-.44.54-.15.15-.3.31-.13.61.17.3.76 1.26 1.64 2.04 1.13 1 2.08 1.31 2.38 1.46.3.15.47.12.64-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.34.07.12.07.69-.17 1.37z"/>
+      </svg>
+    </span>
+    <span class="floating-whatsapp-btn__label">WhatsApp</span>
+  </a>
   <aside class="cookie-banner" id="cookie-consent-banner" role="dialog" aria-modal="false" aria-labelledby="cookie-banner-title" hidden>
     <div class="cookie-banner__inner">
       <div class="cookie-banner__head">
@@ -530,7 +539,7 @@ export function renderFooter(currentPath = '') {
         <li>Zero integração com ERP ou frente de caixa (PDV)</li>
       </ul>
       <div class="exit-modal__actions">
-        <a href="/contato/?perfil=Lojista&amp;assunto=Teste+Gratuito+Janeiro" class="btn btn--primary" data-track="exit_modal_cta_free">Quero testar grátis em Janeiro <span aria-hidden="true">→</span></a>
+        <a href="${getCommercialWhatsappUrl('Olá! Vi a oferta especial de Janeiro e quero ativar meu mês grátis de teste na PromoClicks.')}" target="_blank" rel="noopener noreferrer" class="btn btn--primary" data-track="exit_modal_cta_free">Testar grátis no WhatsApp <span aria-hidden="true">↗</span></a>
         <a href="/calculadora-roi/" class="btn btn--outline" data-track="exit_modal_cta_roi">Simular ROI da minha loja</a>
       </div>
       <button type="button" class="exit-modal__dismiss" data-exit-dismiss>Agora não, continuar navegando</button>
@@ -538,7 +547,7 @@ export function renderFooter(currentPath = '') {
   </div>
 
   <script src="/assets/js/analytics.js" defer></script>
-  <script src="/assets/js/main.js?v=3.5" defer></script>${roiScriptTag}`;
+  <script src="/assets/js/main.js?v=3.6" defer></script>${roiScriptTag}`;
 }
 
 export function renderPageLayout(routeKey, mainContentHtml, customRoute = null) {

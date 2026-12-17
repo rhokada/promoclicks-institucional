@@ -12,6 +12,7 @@ import { ROI_DEFAULTS, ROI_SEGMENTS, calculateRoiScenario } from '../src/config/
 import { CASES_CATALOG } from '../src/config/casesConfig.mjs';
 import { BLOG_POSTS } from '../src/config/blogConfig.mjs';
 import { GLOSSARY_TERMS } from '../src/config/glossaryConfig.mjs';
+import { PRESS_ARTICLES } from '../src/config/pressConfig.mjs';
 import { validateInternalHref } from './seoValidators.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -68,6 +69,7 @@ function runTests() {
   assert.equal(sitemap.includes('/regulamento/'), false, '/regulamento/ (noindex) não pode constar no sitemap.xml');
   assert.equal(sitemap.includes('/blog/'), true, 'Hub /blog/ ativo deve constar no sitemap.xml');
   assert.equal(sitemap.includes('/glossario/'), true, 'Glossário /glossario/ deve constar no sitemap.xml');
+  assert.equal(sitemap.includes('/na-midia/'), true, 'Página /na-midia/ deve constar no sitemap.xml');
   for (const post of BLOG_POSTS) {
     assert.equal(sitemap.includes(post.path), true, `Artigo ${post.path} deve constar no sitemap.xml`);
   }
@@ -75,7 +77,6 @@ function runTests() {
   // 4. Varredura negativa de regressões em artefatos públicos compilados
   const forbiddenPatterns = [
     /998765432/,
-    /971596496/,
     /98409-5406/,
     /#planos\b/,
     /prêmios em dinheiro/i,
@@ -167,9 +168,12 @@ function runTests() {
   assert.equal(homeHtml.includes('roi-sales-lift-range'), true, 'Simulador de ROI deve exibir controle deslizante de vendas');
   assert.equal(homeHtml.includes('hero-section--centered'), true, 'Hero da Home deve usar classe centralizada');
   assert.equal(homeHtml.includes('benefit-icon-badge'), true, 'Benefícios devem exibir ícones padronizados');
-  assert.equal(homeHtml.includes('Experimente a PromoClicks de graça!'), true, 'Banner rotativo deve exibir oferta na Home');
-  assert.equal(homeHtml.includes('Janeiro de 2027'), true, 'Banner rotativo deve exibir validade até Janeiro de 2027');
-  assert.equal(homeHtml.includes('data-promo-rotator'), true, 'Banner rotativo deve incluir atributo data-promo-rotator');
+  assert.equal(homeHtml.includes('home-offer-banner'), true, 'Banner de topo deve usar home-offer-banner focado no mês grátis');
+  assert.equal(homeHtml.includes('Experimente a PromoClicks de graça!'), true, 'Banner de topo deve exibir oferta na Home');
+  assert.equal(homeHtml.includes('Janeiro de 2027'), true, 'Banner de topo deve exibir validade até Janeiro de 2027');
+  assert.equal(homeHtml.includes('wa.me/5511971596496'), true, 'Home deve incluir link WhatsApp comercial autorizado');
+  assert.equal(homeHtml.includes('floating-whatsapp-btn'), true, 'Botão flutuante de WhatsApp deve estar no canto direito');
+  assert.equal(homeHtml.includes('href="/na-midia/"'), true, 'Navegação e Home devem linkar para /na-midia/');
   assert.equal(homeHtml.includes('process-storyboard'), true, 'Home deve conter o novo bloco visual Como Funciona (process-storyboard)');
   assert.equal(homeHtml.includes('class="eyebrow'), false, 'Home não deve conter spans eyebrow acima dos títulos');
   assert.equal(homeHtml.includes('id="campanhas-coletivas-destaque"'), true, 'Home deve destacar explicitamente campanhas coletivas regulamentadas');
@@ -214,6 +218,21 @@ function runTests() {
     assert.equal(postHtml.includes('data-share-copy'), true, `Artigo ${post.slug} deve conter botão Copiar link`);
     assert.equal(postHtml.includes('id="comentarios"'), true, `Artigo ${post.slug} deve conter seção de comentários`);
     assert.equal(postHtml.includes('data-comment-form'), true, `Artigo ${post.slug} deve conter formulário de comentários`);
+    assert.equal(postHtml.includes('blog-article-sidebar'), true, `Artigo ${post.slug} deve conter sidebar sticky`);
+    assert.equal(postHtml.includes('article-sticky-toc'), true, `Artigo ${post.slug} deve conter menu sticky de sumário`);
+    assert.equal(postHtml.includes('article-sticky-promo'), true, `Artigo ${post.slug} deve conter banner lateral de oferta grátis em Janeiro`);
+    assert.equal(postHtml.includes('wa.me/5511971596496'), true, `Artigo ${post.slug} deve redirecionar oferta lateral para WhatsApp`);
+  }
+
+  assert.equal(PRESS_ARTICLES.length, 2, 'Catálogo Na Mídia deve conter as 2 reportagens verificadas');
+  const naMidiaPath = join(DIST, 'na-midia', 'index.html');
+  assert.equal(existsSync(naMidiaPath), true, 'Página /na-midia/ deve existir em dist/');
+  const naMidiaHtml = readFileSync(naMidiaPath, 'utf8');
+  assert.equal(naMidiaHtml.includes('O Vigilante Online'), true, 'Página /na-midia/ deve incluir O Vigilante Online');
+  assert.equal(naMidiaHtml.includes('Araraquara News'), true, 'Página /na-midia/ deve incluir Araraquara News');
+  assert.equal(naMidiaHtml.includes('"NewsArticle"'), true, 'Página /na-midia/ deve emitir JSON-LD NewsArticle');
+  for (const item of PRESS_ARTICLES) {
+    assert.equal(naMidiaHtml.includes(item.url), true, `Página /na-midia/ deve conter URL oficial de ${item.outlet}`);
   }
 
   assert.equal(GLOSSARY_TERMS.length, 20, 'Glossário deve conter exatamente 20 entidades');
