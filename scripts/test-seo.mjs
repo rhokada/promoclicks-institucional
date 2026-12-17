@@ -328,6 +328,22 @@ function runTests() {
     }
   }
 
+  const cssText = readFileSync(join(ROOT, 'assets', 'css', 'main.css'), 'utf8');
+  assert.equal(
+    cssText.includes('.has-reveal .reveal-stagger.is-revealed > *'),
+    true,
+    'CSS deve conter regra genérica .has-reveal .reveal-stagger.is-revealed > * para grids com mais de 12 itens'
+  );
+  const prodHeadersPath = join(DIST, '_headers');
+  if (existsSync(prodHeadersPath)) {
+    const prodHeadersText = readFileSync(prodHeadersPath, 'utf8');
+    assert.equal(
+      /noindex/i.test(prodHeadersText),
+      false,
+      'dist/_headers no repositório de produção não deve conter noindex'
+    );
+  }
+
   console.log('✔ Suíte scripts/test-seo.mjs concluída com sucesso (todos os assertions passaram).');
 }
 

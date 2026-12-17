@@ -16702,7 +16702,13 @@ body.nav-lock {
 
 
 
-.has-reveal .reveal-stagger.is-revealed > *:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: 0.04s; }
+.has-reveal .reveal-stagger.is-revealed > * {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.24s;
+}
+
+.has-reveal .reveal-stagger.is-revealed > *:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: 0.03s; }
 
 
 
@@ -16718,35 +16724,35 @@ body.nav-lock {
 
 
 
-.has-reveal .reveal-stagger.is-revealed > *:nth-child(5) { opacity: 1; transform: translateY(0); transition-delay: 0.28s; }
+.has-reveal .reveal-stagger.is-revealed > *:nth-child(5) { opacity: 1; transform: translateY(0); transition-delay: 0.14s; }
 
 
 
-.has-reveal .reveal-stagger.is-revealed > *:nth-child(6) { opacity: 1; transform: translateY(0); transition-delay: 0.34s; }
+.has-reveal .reveal-stagger.is-revealed > *:nth-child(6) { opacity: 1; transform: translateY(0); transition-delay: 0.16s; }
 
 
 
-.has-reveal .reveal-stagger.is-revealed > *:nth-child(7) { opacity: 1; transform: translateY(0); transition-delay: 0.40s; }
+.has-reveal .reveal-stagger.is-revealed > *:nth-child(7) { opacity: 1; transform: translateY(0); transition-delay: 0.18s; }
 
 
 
-.has-reveal .reveal-stagger.is-revealed > *:nth-child(8) { opacity: 1; transform: translateY(0); transition-delay: 0.46s; }
+.has-reveal .reveal-stagger.is-revealed > *:nth-child(8) { opacity: 1; transform: translateY(0); transition-delay: 0.20s; }
 
 
 
-.has-reveal .reveal-stagger.is-revealed > *:nth-child(9) { opacity: 1; transform: translateY(0); transition-delay: 0.52s; }
+.has-reveal .reveal-stagger.is-revealed > *:nth-child(9) { opacity: 1; transform: translateY(0); transition-delay: 0.21s; }
 
 
 
-.has-reveal .reveal-stagger.is-revealed > *:nth-child(10) { opacity: 1; transform: translateY(0); transition-delay: 0.58s; }
+.has-reveal .reveal-stagger.is-revealed > *:nth-child(10) { opacity: 1; transform: translateY(0); transition-delay: 0.22s; }
 
 
 
-.has-reveal .reveal-stagger.is-revealed > *:nth-child(11) { opacity: 1; transform: translateY(0); transition-delay: 0.64s; }
+.has-reveal .reveal-stagger.is-revealed > *:nth-child(11) { opacity: 1; transform: translateY(0); transition-delay: 0.23s; }
 
 
 
-.has-reveal .reveal-stagger.is-revealed > *:nth-child(12) { opacity: 1; transform: translateY(0); transition-delay: 0.70s; }
+.has-reveal .reveal-stagger.is-revealed > *:nth-child(12) { opacity: 1; transform: translateY(0); transition-delay: 0.24s; }
 
 
 
@@ -17885,7 +17891,7 @@ body.nav-lock {
   }
 }
 
-/* 3. Grid simétrico de 12 logotipos de prova social e equilíbrio óptico */
+/* 3. Grid simétrico de logotipos de prova social e equilíbrio óptico (21 marcas) */
 .clients-grid {
   grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
   gap: 1rem;
@@ -17903,6 +17909,14 @@ body.nav-lock {
   padding: 4px 8px;
 }
 
+.client-logo-img-wrap picture {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
 .client-logo-img-wrap img {
   max-height: 40px;
   max-width: 142px;
@@ -17914,7 +17928,11 @@ body.nav-lock {
 .client-logo-card[data-client="ultrafarma"] .client-logo-img-wrap img,
 .client-logo-card[data-client="loreal"] .client-logo-img-wrap img,
 .client-logo-card[data-client="sococo"] .client-logo-img-wrap img,
-.client-logo-card[data-client="sicoob"] .client-logo-img-wrap img {
+.client-logo-card[data-client="sicoob"] .client-logo-img-wrap img,
+.client-logo-card[data-client="dermaclub"] .client-logo-img-wrap img,
+.client-logo-card[data-client="grupo-vamos"] .client-logo-img-wrap img,
+.client-logo-card[data-client="editora-moderna"] .client-logo-img-wrap img,
+.client-logo-card[data-client="languiru"] .client-logo-img-wrap img {
   max-width: 150px;
   max-height: 34px;
 }
@@ -17922,9 +17940,12 @@ body.nav-lock {
 .client-logo-card[data-client="instituto-galo"] .client-logo-img-wrap img,
 .client-logo-card[data-client="broto-legal"] .client-logo-img-wrap img,
 .client-logo-card[data-client="sig"] .client-logo-img-wrap img,
-.client-logo-card[data-client="seara"] .client-logo-img-wrap img {
+.client-logo-card[data-client="seara"] .client-logo-img-wrap img,
+.client-logo-card[data-client="gloria"] .client-logo-img-wrap img,
+.client-logo-card[data-client="sabor-maximo"] .client-logo-img-wrap img,
+.client-logo-card[data-client="colorama"] .client-logo-img-wrap img {
   max-height: 44px;
-  max-width: 108px;
+  max-width: 118px;
 }
 
 .client-logo-name {
@@ -17961,9 +17982,22 @@ body.nav-lock {
     padding: 2px 4px;
   }
 
-  .client-logo-img-wrap img {
+  .client-logo-img-wrap img,
+  .client-logo-card[data-client] .client-logo-img-wrap img {
     max-height: 34px;
-    max-width: 112px;
+    max-width: 100%;
+  }
+
+  .client-logo-card[data-client="ultrafarma"] .client-logo-img-wrap img,
+  .client-logo-card[data-client="loreal"] .client-logo-img-wrap img,
+  .client-logo-card[data-client="sococo"] .client-logo-img-wrap img,
+  .client-logo-card[data-client="sicoob"] .client-logo-img-wrap img,
+  .client-logo-card[data-client="dermaclub"] .client-logo-img-wrap img,
+  .client-logo-card[data-client="grupo-vamos"] .client-logo-img-wrap img,
+  .client-logo-card[data-client="editora-moderna"] .client-logo-img-wrap img,
+  .client-logo-card[data-client="languiru"] .client-logo-img-wrap img {
+    max-height: 28px;
+    max-width: 100%;
   }
 
   .client-logo-name {
