@@ -11,6 +11,16 @@ export const PRESS_ARTICLES = [
     publishedAt: '2026-12-14',
     publishedLabel: '14/12/2026',
     category: 'Varejo & PMEs',
+    logoWebp: '/assets/images/press/logo-o-vigilante-online.webp',
+    logoFallback: '/assets/images/press/logo-o-vigilante-online.png',
+    logoWidth: 418,
+    logoHeight: 80,
+    logoAlt: 'Logotipo oficial do portal O Vigilante Online',
+    logoTheme: 'dark',
+    previewSlug: 'preview-o-vigilante-online',
+    previewAlt: 'Imagem de destaque da reportagem no O Vigilante Online sobre campanhas promocionais para PMEs',
+    previewExcerpt:
+      'Segundo a reportagem, a PromoClicks permite que pequenas e médias empresas operem campanhas com sorteios legalizados e estrutura compartilhada para impulsionar vendas, fidelização e adimplência.',
     title: 'Plataforma brasileira amplia oportunidades de vendas e fidelização para pequenas e médias empresas',
     url: 'https://www.ovigilanteonline.com.br/site/2026/12/14/plataforma-campanhas-promocionais-vendas-fidelizacao-pmes-ovg/',
     summary:
@@ -31,6 +41,16 @@ export const PRESS_ARTICLES = [
     publishedAt: '2026-12-12',
     publishedLabel: '12/12/2026',
     category: 'Campanhas Coletivas',
+    logoWebp: '/assets/images/press/logo-araraquara-news.webp',
+    logoFallback: '/assets/images/press/logo-araraquara-news.png',
+    logoWidth: 248,
+    logoHeight: 80,
+    logoAlt: 'Logotipo oficial do portal Araraquara News',
+    logoTheme: 'light',
+    previewSlug: 'preview-araraquara-news',
+    previewAlt: 'Imagem de destaque da coluna no Araraquara News sobre democratização de promoções comerciais',
+    previewExcerpt:
+      'A coluna apresenta o modelo coletivo da PromoClicks — com o Natal Premiado 2026 como exemplo prático de sorteio regulamentado no Ministério da Fazenda com adesão acessível aos lojistas.',
     title: 'Plataforma democratiza acesso de pequenos e médios negócios a campanhas promocionais',
     url: 'https://www.araraquaranews.com.br/coluna/plataforma-democratiza-acesso-de-pequenos-e-medios-negocios-a-campanhas-promocionais',
     summary:

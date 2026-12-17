@@ -307,6 +307,32 @@ export function renderRoiSimulatorSection({ isHome = false } = {}) {
     </section>`;
 }
 
+function renderPressPreviewMedia(item, trackContext) {
+  const logoBadgeClass =
+    item.logoTheme === 'dark'
+      ? 'press-logo-badge press-logo-badge--dark'
+      : 'press-logo-badge press-logo-badge--light';
+
+  return `
+    <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="press-preview-media" aria-label="Prévia da matéria no ${item.outlet}: ${item.title}" data-track="${trackContext}" data-track-label="${item.id}-media">
+      <picture>
+        <source type="image/webp" srcset="/assets/images/press/${item.previewSlug}-480w.webp 480w, /assets/images/press/${item.previewSlug}-800w.webp 800w" sizes="(max-width: 900px) 100vw, 50vw">
+        <img src="/assets/images/press/${item.previewSlug}.jpg" alt="${item.previewAlt}" width="800" height="450" loading="lazy" decoding="async" class="press-preview-media__img">
+      </picture>
+      <div class="press-preview-media__overlay" aria-hidden="true"></div>
+      <div class="press-preview-media__meta">
+        <span class="press-preview-media__badge">${item.category} · ${item.publishedLabel}</span>
+      </div>
+      <div class="${logoBadgeClass}">
+        <picture>
+          <source type="image/webp" srcset="${item.logoWebp}">
+          <img src="${item.logoFallback}" alt="${item.logoAlt}" width="${item.logoWidth}" height="${item.logoHeight}" loading="lazy" decoding="async" class="press-logo-badge__img">
+        </picture>
+      </div>
+    </a>
+  `;
+}
+
 export function getHomeContent() {
   const h1 = SITE_CONFIG.routes['/'].h1;
   const offerWhatsappUrl = getCommercialWhatsappUrl(
@@ -318,17 +344,20 @@ export function getHomeContent() {
 
   const pressCardsHtml = PRESS_ARTICLES.map((item) => `
     <article class="home-press-card">
-      <div class="home-press-card__meta">
-        <span class="home-press-card__outlet">${item.outlet}</span>
-        <span class="home-press-card__date">${item.publishedLabel}</span>
+      ${renderPressPreviewMedia(item, 'home_press_click')}
+      <div class="home-press-card__body">
+        <div class="home-press-card__meta">
+          <span class="home-press-card__outlet">${item.outlet} · ${item.location}</span>
+          <span class="home-press-card__date">${item.publishedLabel}</span>
+        </div>
+        <h3 class="home-press-card__title">
+          <a href="${item.url}" target="_blank" rel="noopener noreferrer">${item.title}</a>
+        </h3>
+        <p class="press-preview-snippet">${item.previewExcerpt}</p>
+        <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="home-press-card__link" data-track="home_press_click" data-track-label="${item.id}">
+          Ler prévia e matéria completa no ${item.outlet} <span aria-hidden="true">↗</span>
+        </a>
       </div>
-      <h3 class="home-press-card__title">
-        <a href="${item.url}" target="_blank" rel="noopener noreferrer">${item.title}</a>
-      </h3>
-      <p>${item.summary}</p>
-      <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="home-press-card__link" data-track="home_press_click" data-track-label="${item.id}">
-        Ler matéria original <span aria-hidden="true">↗</span>
-      </a>
     </article>
   `).join('');
 
@@ -355,8 +384,16 @@ export function getHomeContent() {
       </div>
     </section>
 
-    <!-- Hero Principal Enxuto e Mobile-First -->
+    <!-- Hero Principal Enxuto com Fundo Editorial Fotográfico -->
     <section class="hero-section hero-section--centered">
+      <div class="hero-bg-media" aria-hidden="true">
+        <picture>
+          <source type="image/webp" srcset="/assets/images/editorial/hero-bg-promoclicks-480w.webp 480w, /assets/images/editorial/hero-bg-promoclicks-800w.webp 800w, /assets/images/editorial/hero-bg-promoclicks-1200w.webp 1200w, /assets/images/editorial/hero-bg-promoclicks-1600w.webp 1600w" sizes="100vw">
+          <img src="/assets/images/editorial/hero-bg-promoclicks.jpg" alt="Interior moderno de shopping brasileiro ao entardecer com iluminação ambiente para campanhas promocionais no varejo" width="1600" height="900" loading="eager" fetchpriority="high" class="hero-bg-media__img">
+        </picture>
+        <div class="hero-bg-scrim"></div>
+      </div>
+
       <div class="container hero-centered-stack">
         <div class="hero-centered-copy">
           <h1>${h1}</h1>
@@ -400,16 +437,6 @@ export function getHomeContent() {
               <span>Lei nº 5.768/71 e prestação de contas</span>
             </div>
           </div>
-        </div>
-
-        <div class="hero-visual-stage">
-          ${renderResponsiveImage({
-            slug: 'hero-varejo-inteligencia-promocional',
-            alt: 'Ambiente de varejo moderno com cliente interagindo via smartphone no ponto de venda após realizar compra elegível',
-            priority: true,
-            lightCard: false,
-            sizes: '(max-width: 920px) 100vw, 960px'
-          })}
         </div>
       </div>
     </section>
@@ -3409,36 +3436,40 @@ export function getNaMidiaContent() {
 
   const pressCardsHtml = PRESS_ARTICLES.map((item) => `
     <article class="press-card">
-      <div class="press-card__head">
-        <div>
-          <span class="press-card__outlet">${item.outlet}</span>
-          <span class="press-card__location">${item.location}</span>
+      ${renderPressPreviewMedia(item, 'press_external_click')}
+      <div class="press-card__body">
+        <div class="press-card__head">
+          <div>
+            <span class="press-card__outlet">${item.outlet}</span>
+            <span class="press-card__location">${item.location}</span>
+          </div>
+          <div class="press-card__meta">
+            <span class="press-card__category">${item.category}</span>
+            <time class="press-card__date" datetime="${item.publishedAt}">${item.publishedLabel}</time>
+          </div>
         </div>
-        <div class="press-card__meta">
-          <span class="press-card__category">${item.category}</span>
-          <time class="press-card__date" datetime="${item.publishedAt}">${item.publishedLabel}</time>
+
+        <h3 class="press-card__title">
+          <a href="${item.url}" target="_blank" rel="noopener noreferrer">${item.title}</a>
+        </h3>
+
+        <p class="press-card__summary">${item.summary}</p>
+        <p class="press-preview-snippet"><strong>Prévia da matéria:</strong> ${item.previewExcerpt}</p>
+
+        <blockquote class="press-card__quote">
+          “${item.quote}”
+          <footer class="press-card__quote-author">— ${item.quoteAuthor}</footer>
+        </blockquote>
+
+        <ul class="press-card__highlights">
+          ${item.highlights.map((h) => `<li>${h}</li>`).join('')}
+        </ul>
+
+        <div class="press-card__actions">
+          <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm" data-track="press_external_click" data-track-label="${item.id}">
+            Ler reportagem completa no ${item.outlet} <span aria-hidden="true">↗</span>
+          </a>
         </div>
-      </div>
-
-      <h3 class="press-card__title">
-        <a href="${item.url}" target="_blank" rel="noopener noreferrer">${item.title}</a>
-      </h3>
-
-      <p class="press-card__summary">${item.summary}</p>
-
-      <blockquote class="press-card__quote">
-        “${item.quote}”
-        <footer class="press-card__quote-author">— ${item.quoteAuthor}</footer>
-      </blockquote>
-
-      <ul class="press-card__highlights">
-        ${item.highlights.map((h) => `<li>${h}</li>`).join('')}
-      </ul>
-
-      <div class="press-card__actions">
-        <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm" data-track="press_external_click" data-track-label="${item.id}">
-          Ler reportagem completa no ${item.outlet} <span aria-hidden="true">↗</span>
-        </a>
       </div>
     </article>
   `).join('');

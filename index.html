@@ -71,9 +71,9 @@
 
   <link rel="preload" as="image" href="/assets/images/brand/promoclicks-logo-horizontal-light.webp" type="image/webp" fetchpriority="high">
   <!-- Preload da Imagem LCP (PageSpeed Insights Mobile & Desktop) -->
-  <link rel="preload" as="image" href="/assets/images/editorial/hero-varejo-inteligencia-promocional-480w.webp" imagesrcset="/assets/images/editorial/hero-varejo-inteligencia-promocional-480w.webp 480w, /assets/images/editorial/hero-varejo-inteligencia-promocional-800w.webp 800w, /assets/images/editorial/hero-varejo-inteligencia-promocional-1200w.webp 1200w" imagesizes="(max-width: 920px) 100vw, 50vw" fetchpriority="high">
+  <link rel="preload" as="image" href="/assets/images/editorial/hero-bg-promoclicks-480w.webp" imagesrcset="/assets/images/editorial/hero-bg-promoclicks-480w.webp 480w, /assets/images/editorial/hero-bg-promoclicks-800w.webp 800w, /assets/images/editorial/hero-bg-promoclicks-1200w.webp 1200w" imagesizes="(max-width: 920px) 100vw, 50vw" fetchpriority="high">
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=4.2">
+  <link rel="stylesheet" href="/assets/css/main.css?v=4.3">
   <!-- Descoberta de Agentes de IA e Catálogos de Recursos (RFC 8288, RFC 9727, ARD & llmstxt.org) -->
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Documentation">
   <link rel="api-catalog" href="/.well-known/api-catalog" type="application/linkset+json">
@@ -256,8 +256,16 @@
       </div>
     </section>
 
-    <!-- Hero Principal Enxuto e Mobile-First -->
+    <!-- Hero Principal Enxuto com Fundo Editorial Fotográfico -->
     <section class="hero-section hero-section--centered">
+      <div class="hero-bg-media" aria-hidden="true">
+        <picture>
+          <source type="image/webp" srcset="/assets/images/editorial/hero-bg-promoclicks-480w.webp 480w, /assets/images/editorial/hero-bg-promoclicks-800w.webp 800w, /assets/images/editorial/hero-bg-promoclicks-1200w.webp 1200w, /assets/images/editorial/hero-bg-promoclicks-1600w.webp 1600w" sizes="100vw">
+          <img src="/assets/images/editorial/hero-bg-promoclicks.jpg" alt="Interior moderno de shopping brasileiro ao entardecer com iluminação ambiente para campanhas promocionais no varejo" width="1600" height="900" loading="eager" fetchpriority="high" class="hero-bg-media__img">
+        </picture>
+        <div class="hero-bg-scrim"></div>
+      </div>
+
       <div class="container hero-centered-stack">
         <div class="hero-centered-copy">
           <h1>Promoções comerciais e sorteios legalizados para empresas</h1>
@@ -301,23 +309,6 @@
               <span>Lei nº 5.768/71 e prestação de contas</span>
             </div>
           </div>
-        </div>
-
-        <div class="hero-visual-stage">
-          <figure class="media-card">
-    <picture>
-      <source
-        type="image/webp"
-        srcset="/assets/images/editorial/hero-varejo-inteligencia-promocional-480w.webp 480w, /assets/images/editorial/hero-varejo-inteligencia-promocional-800w.webp 800w, /assets/images/editorial/hero-varejo-inteligencia-promocional-1200w.webp 1200w"
-        sizes="(max-width: 920px) 100vw, 960px">
-      <img
-        src="/assets/images/editorial/hero-varejo-inteligencia-promocional.jpg"
-        alt="Ambiente de varejo moderno com cliente interagindo via smartphone no ponto de venda após realizar compra elegível"
-        width="1200"
-        height="670"
-        loading="eager" fetchpriority="high">
-    </picture>
-  </figure>
         </div>
       </div>
     </section>
@@ -1210,31 +1201,71 @@
         <div class="home-press-grid">
           
     <article class="home-press-card">
-      <div class="home-press-card__meta">
-        <span class="home-press-card__outlet">O Vigilante Online</span>
-        <span class="home-press-card__date">14/12/2026</span>
+      
+    <a href="https://www.ovigilanteonline.com.br/site/2026/12/14/plataforma-campanhas-promocionais-vendas-fidelizacao-pmes-ovg/" target="_blank" rel="noopener noreferrer" class="press-preview-media" aria-label="Prévia da matéria no O Vigilante Online: Plataforma brasileira amplia oportunidades de vendas e fidelização para pequenas e médias empresas" data-track="home_press_click" data-track-label="o-vigilante-online-media">
+      <picture>
+        <source type="image/webp" srcset="/assets/images/press/preview-o-vigilante-online-480w.webp 480w, /assets/images/press/preview-o-vigilante-online-800w.webp 800w" sizes="(max-width: 900px) 100vw, 50vw">
+        <img src="/assets/images/press/preview-o-vigilante-online.jpg" alt="Imagem de destaque da reportagem no O Vigilante Online sobre campanhas promocionais para PMEs" width="800" height="450" loading="lazy" decoding="async" class="press-preview-media__img">
+      </picture>
+      <div class="press-preview-media__overlay" aria-hidden="true"></div>
+      <div class="press-preview-media__meta">
+        <span class="press-preview-media__badge">Varejo & PMEs · 14/12/2026</span>
       </div>
-      <h3 class="home-press-card__title">
-        <a href="https://www.ovigilanteonline.com.br/site/2026/12/14/plataforma-campanhas-promocionais-vendas-fidelizacao-pmes-ovg/" target="_blank" rel="noopener noreferrer">Plataforma brasileira amplia oportunidades de vendas e fidelização para pequenas e médias empresas</a>
-      </h3>
-      <p>Reportagem destaca como a PromoClicks democratiza o acesso de pequenas e médias empresas brasileiras a campanhas promocionais regulamentadas com foco em vendas, fidelização e incentivo à adimplência, contextualizada pela pesquisa Panorama da Fidelização no Brasil 2026 (ABEMF/TSI).</p>
-      <a href="https://www.ovigilanteonline.com.br/site/2026/12/14/plataforma-campanhas-promocionais-vendas-fidelizacao-pmes-ovg/" target="_blank" rel="noopener noreferrer" class="home-press-card__link" data-track="home_press_click" data-track-label="o-vigilante-online">
-        Ler matéria original <span aria-hidden="true">↗</span>
-      </a>
+      <div class="press-logo-badge press-logo-badge--dark">
+        <picture>
+          <source type="image/webp" srcset="/assets/images/press/logo-o-vigilante-online.webp">
+          <img src="/assets/images/press/logo-o-vigilante-online.png" alt="Logotipo oficial do portal O Vigilante Online" width="418" height="80" loading="lazy" decoding="async" class="press-logo-badge__img">
+        </picture>
+      </div>
+    </a>
+  
+      <div class="home-press-card__body">
+        <div class="home-press-card__meta">
+          <span class="home-press-card__outlet">O Vigilante Online · Leopoldina, MG</span>
+          <span class="home-press-card__date">14/12/2026</span>
+        </div>
+        <h3 class="home-press-card__title">
+          <a href="https://www.ovigilanteonline.com.br/site/2026/12/14/plataforma-campanhas-promocionais-vendas-fidelizacao-pmes-ovg/" target="_blank" rel="noopener noreferrer">Plataforma brasileira amplia oportunidades de vendas e fidelização para pequenas e médias empresas</a>
+        </h3>
+        <p class="press-preview-snippet">Segundo a reportagem, a PromoClicks permite que pequenas e médias empresas operem campanhas com sorteios legalizados e estrutura compartilhada para impulsionar vendas, fidelização e adimplência.</p>
+        <a href="https://www.ovigilanteonline.com.br/site/2026/12/14/plataforma-campanhas-promocionais-vendas-fidelizacao-pmes-ovg/" target="_blank" rel="noopener noreferrer" class="home-press-card__link" data-track="home_press_click" data-track-label="o-vigilante-online">
+          Ler prévia e matéria completa no O Vigilante Online <span aria-hidden="true">↗</span>
+        </a>
+      </div>
     </article>
   
     <article class="home-press-card">
-      <div class="home-press-card__meta">
-        <span class="home-press-card__outlet">Araraquara News</span>
-        <span class="home-press-card__date">12/12/2026</span>
+      
+    <a href="https://www.araraquaranews.com.br/coluna/plataforma-democratiza-acesso-de-pequenos-e-medios-negocios-a-campanhas-promocionais" target="_blank" rel="noopener noreferrer" class="press-preview-media" aria-label="Prévia da matéria no Araraquara News: Plataforma democratiza acesso de pequenos e médios negócios a campanhas promocionais" data-track="home_press_click" data-track-label="araraquara-news-media">
+      <picture>
+        <source type="image/webp" srcset="/assets/images/press/preview-araraquara-news-480w.webp 480w, /assets/images/press/preview-araraquara-news-800w.webp 800w" sizes="(max-width: 900px) 100vw, 50vw">
+        <img src="/assets/images/press/preview-araraquara-news.jpg" alt="Imagem de destaque da coluna no Araraquara News sobre democratização de promoções comerciais" width="800" height="450" loading="lazy" decoding="async" class="press-preview-media__img">
+      </picture>
+      <div class="press-preview-media__overlay" aria-hidden="true"></div>
+      <div class="press-preview-media__meta">
+        <span class="press-preview-media__badge">Campanhas Coletivas · 12/12/2026</span>
       </div>
-      <h3 class="home-press-card__title">
-        <a href="https://www.araraquaranews.com.br/coluna/plataforma-democratiza-acesso-de-pequenos-e-medios-negocios-a-campanhas-promocionais" target="_blank" rel="noopener noreferrer">Plataforma democratiza acesso de pequenos e médios negócios a campanhas promocionais</a>
-      </h3>
-      <p>Coluna editorial detalha o modelo de atuação coletiva da PromoClicks, que permite a comerciantes de qualquer porte participar de sorteios regulamentados pelo Ministério da Fazenda com custo de adesão inferior ao próprio prêmio, citando o Natal Premiado 2026.</p>
-      <a href="https://www.araraquaranews.com.br/coluna/plataforma-democratiza-acesso-de-pequenos-e-medios-negocios-a-campanhas-promocionais" target="_blank" rel="noopener noreferrer" class="home-press-card__link" data-track="home_press_click" data-track-label="araraquara-news">
-        Ler matéria original <span aria-hidden="true">↗</span>
-      </a>
+      <div class="press-logo-badge press-logo-badge--light">
+        <picture>
+          <source type="image/webp" srcset="/assets/images/press/logo-araraquara-news.webp">
+          <img src="/assets/images/press/logo-araraquara-news.png" alt="Logotipo oficial do portal Araraquara News" width="248" height="80" loading="lazy" decoding="async" class="press-logo-badge__img">
+        </picture>
+      </div>
+    </a>
+  
+      <div class="home-press-card__body">
+        <div class="home-press-card__meta">
+          <span class="home-press-card__outlet">Araraquara News · Araraquara, SP</span>
+          <span class="home-press-card__date">12/12/2026</span>
+        </div>
+        <h3 class="home-press-card__title">
+          <a href="https://www.araraquaranews.com.br/coluna/plataforma-democratiza-acesso-de-pequenos-e-medios-negocios-a-campanhas-promocionais" target="_blank" rel="noopener noreferrer">Plataforma democratiza acesso de pequenos e médios negócios a campanhas promocionais</a>
+        </h3>
+        <p class="press-preview-snippet">A coluna apresenta o modelo coletivo da PromoClicks — com o Natal Premiado 2026 como exemplo prático de sorteio regulamentado no Ministério da Fazenda com adesão acessível aos lojistas.</p>
+        <a href="https://www.araraquaranews.com.br/coluna/plataforma-democratiza-acesso-de-pequenos-e-medios-negocios-a-campanhas-promocionais" target="_blank" rel="noopener noreferrer" class="home-press-card__link" data-track="home_press_click" data-track-label="araraquara-news">
+          Ler prévia e matéria completa no Araraquara News <span aria-hidden="true">↗</span>
+        </a>
+      </div>
     </article>
   
         </div>

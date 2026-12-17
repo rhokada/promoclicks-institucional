@@ -18,7 +18,7 @@ const BLOG_LCP_MAP = Object.fromEntries(
 );
 
 const ROUTE_LCP_IMAGES = {
-  '/': 'hero-varejo-inteligencia-promocional',
+  '/': 'hero-bg-promoclicks',
   '/quem-somos/': 'quem-somos-governanca-estrategia-dados',
   '/servicos/': 'servicos-ecossistema-campanhas-varejo',
   '/servicos/campanhas-coletivas/': 'servicos-coletivas-comercio-local',
@@ -128,7 +128,7 @@ ${blogPost.keywords.slice(0, 5).map((kw) => `  <meta property="article:tag" cont
 
   <link rel="preload" as="image" href="/assets/images/brand/promoclicks-logo-horizontal-light.webp" type="image/webp" fetchpriority="high">${lcpPreload}
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=4.2">
+  <link rel="stylesheet" href="/assets/css/main.css?v=4.3">
   <!-- Descoberta de Agentes de IA e Catálogos de Recursos (RFC 8288, RFC 9727, ARD & llmstxt.org) -->
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Documentation">
   <link rel="api-catalog" href="/.well-known/api-catalog" type="application/linkset+json">

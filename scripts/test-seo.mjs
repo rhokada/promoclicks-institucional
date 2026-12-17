@@ -174,6 +174,12 @@ function runTests() {
   assert.equal(homeHtml.includes('wa.me/5511971596496'), true, 'Home deve incluir link WhatsApp comercial autorizado');
   assert.equal(homeHtml.includes('floating-whatsapp-btn'), true, 'Botão flutuante de WhatsApp deve estar no canto direito');
   assert.equal(homeHtml.includes('href="/na-midia/"'), true, 'Navegação e Home devem linkar para /na-midia/');
+  assert.equal(homeHtml.includes('hero-bg-media'), true, 'Hero deve usar novo container de fundo hero-bg-media');
+  assert.equal(homeHtml.includes('hero-bg-promoclicks'), true, 'Hero deve usar nova imagem de fundo hero-bg-promoclicks');
+  assert.equal(homeHtml.includes('preview-o-vigilante-online'), true, 'Home deve exibir prévia de O Vigilante Online');
+  assert.equal(homeHtml.includes('preview-araraquara-news'), true, 'Home deve exibir prévia de Araraquara News');
+  assert.equal(homeHtml.includes('logo-o-vigilante-online'), true, 'Home deve exibir logo de O Vigilante Online');
+  assert.equal(homeHtml.includes('logo-araraquara-news'), true, 'Home deve exibir logo de Araraquara News');
   assert.equal(homeHtml.includes('process-storyboard'), true, 'Home deve conter o novo bloco visual Como Funciona (process-storyboard)');
   assert.equal(homeHtml.includes('class="eyebrow'), false, 'Home não deve conter spans eyebrow acima dos títulos');
   assert.equal(homeHtml.includes('id="campanhas-coletivas-destaque"'), true, 'Home deve destacar explicitamente campanhas coletivas regulamentadas');
@@ -230,6 +236,10 @@ function runTests() {
   const naMidiaHtml = readFileSync(naMidiaPath, 'utf8');
   assert.equal(naMidiaHtml.includes('O Vigilante Online'), true, 'Página /na-midia/ deve incluir O Vigilante Online');
   assert.equal(naMidiaHtml.includes('Araraquara News'), true, 'Página /na-midia/ deve incluir Araraquara News');
+  assert.equal(naMidiaHtml.includes('preview-o-vigilante-online'), true, 'Página /na-midia/ deve exibir prévia de O Vigilante Online');
+  assert.equal(naMidiaHtml.includes('preview-araraquara-news'), true, 'Página /na-midia/ deve exibir prévia de Araraquara News');
+  assert.equal(naMidiaHtml.includes('logo-o-vigilante-online'), true, 'Página /na-midia/ deve exibir logo de O Vigilante Online');
+  assert.equal(naMidiaHtml.includes('logo-araraquara-news'), true, 'Página /na-midia/ deve exibir logo de Araraquara News');
   assert.equal(naMidiaHtml.includes('"NewsArticle"'), true, 'Página /na-midia/ deve emitir JSON-LD NewsArticle');
   for (const item of PRESS_ARTICLES) {
     assert.equal(naMidiaHtml.includes(item.url), true, `Página /na-midia/ deve conter URL oficial de ${item.outlet}`);
