@@ -2646,7 +2646,7 @@ export function get404Content() {
         <div class="cta-group cta-group--centered">
           <a href="/" class="btn btn--primary">Voltar para a Página Inicial <span aria-hidden="true">→</span></a>
           <a href="/natal-premiado/" class="btn btn--secondary">Ver Natal Premiado 2026</a>
-          <a href="/contato/" class="btn btn--outline" style="color: #fff; border-color: rgba(255,255,255,0.3);">Falar com a PromoClicks</a>
+          <a href="/contato/" class="btn btn--outline">Falar com a PromoClicks <span aria-hidden="true">→</span></a>
         </div>`
     })}
   `;

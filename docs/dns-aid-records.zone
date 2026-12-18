@@ -1,8 +1,44 @@
-; DNS for AI Discovery (DNS-AID) records for promoclicks.com.br
-; RFC 9460 / draft-mozleywilliams-dnsop-dnsaid
-; Import via Cloudflare Dashboard -> promoclicks.com.br -> DNS -> Records -> Import and Export
-; After importing, enable DNSSEC in Cloudflare DNS -> Settings and add the DS record at Registro.br.
+; =============================================================================
+; DNS for AI Discovery (DNS-AID) — promoclicks.com.br
+; Especificação: draft-mozleywilliams-dawn-dnsaid + RFC 9460 (SVCB)
+; =============================================================================
+;
+; COMO APLICAR NA CLOUDFLARE (zona promoclicks.com.br):
+;   1. Acesse Cloudflare Dashboard -> promoclicks.com.br -> DNS -> Records
+;   2. Clique em "Import and Export" -> importe este arquivo .zone (ou adicione
+;      os 5 registros abaixo manualmente como "DNS only").
+;   3. Em Cloudflare Dashboard -> promoclicks.com.br -> DNS -> Settings:
+;      ative DNSSEC e cadastre o registro DS gerado no Registro.br.
+;   4. Valide após a propagação (1–5 min) com:
+;      curl -s "https://cloudflare-dns.com/dns-query?name=_index._agents.promoclicks.com.br&type=SVCB&do=1" -H "Accept: application/dns-json"
+;      curl -s "https://cloudflare-dns.com/dns-query?name=_mcp._agents.promoclicks.com.br&type=SVCB&do=1" -H "Accept: application/dns-json"
+;      curl -s "https://cloudflare-dns.com/dns-query?name=_a2a._agents.promoclicks.com.br&type=SVCB&do=1" -H "Accept: application/dns-json"
+;
+; REGRAS DA ESPECIFICAÇÃO ATUAL (draft-mozleywilliams-dawn-dnsaid):
+;   - `alpn` carrega apenas versões HTTP (`alpn="h2,h3"`), NUNCA nomes de protocolo de agente (`mcp`/`a2a`).
+;   - Não incluir chaves draft em `mandatory` até a alocação definitiva pela IANA.
+;   - `_index._agents.promoclicks.com.br.` usa TargetName de hostname real (`promoclicks.com.br.`), nunca `.` nem underscores.
+;   - Não criar registro CNAME no mesmo nome de `agent.promoclicks.com.br.` (RFC 1034 proíbe CNAME + SVCB no mesmo owner).
+; =============================================================================
 
-_index._agents.promoclicks.com.br. 3600 IN SVCB 1 promoclicks.com.br. alpn="h2" port=443 mandatory=alpn,port
-_mcp._agents.promoclicks.com.br.   3600 IN SVCB 1 promoclicks.com.br. alpn="mcp" port=443 mandatory=alpn,port
-_index._agents.promoclicks.com.br. 3600 IN TXT  "v=dns-aid1; mcp=_mcp._agents.promoclicks.com.br; catalog=https://promoclicks.com.br/.well-known/ai-catalog.json"
+; -----------------------------------------------------------------------------
+; BLOCO 1 — PRONTO PARA IMPORTAÇÃO DIRETA NA CLOUDFLARE DNS (RFC 9460 padrão)
+; (Usa TargetName=promoclicks.com.br. para evitar conflito CNAME+SVCB e apenas
+; SvcParamKeys já aceitas pelo parser atual da Cloudflare DNS)
+; -----------------------------------------------------------------------------
+agent.promoclicks.com.br.          3600 IN SVCB 1 promoclicks.com.br. alpn="h2,h3" port=443
+_a2a._agents.promoclicks.com.br.   3600 IN SVCB 0 agent.promoclicks.com.br.
+_mcp._agents.promoclicks.com.br.   3600 IN SVCB 0 agent.promoclicks.com.br.
+_index._agents.promoclicks.com.br. 3600 IN SVCB 1 promoclicks.com.br. alpn="h2,h3" port=443
+_index._agents.promoclicks.com.br. 3600 IN TXT  "v=dns-aid1; a2a=_a2a._agents.promoclicks.com.br; mcp=_mcp._agents.promoclicks.com.br; catalog=https://promoclicks.com.br/.well-known/ai-catalog.json"
+
+; -----------------------------------------------------------------------------
+; BLOCO 2 — REFERÊNCIA COMPLETA COM CHAVES DRAFT (quando a Cloudflare/IANA
+; habilitar nomes `proto`, `path` e `well-known` no SVCB; substituir as linhas
+; de `agent.` e `_index._agents.` acima por estas)
+; -----------------------------------------------------------------------------
+; agent.promoclicks.com.br.          3600 IN SVCB 1 promoclicks.com.br. alpn=h2,h3 proto=a2a well-known=agent-card.json
+; agent.promoclicks.com.br.          3600 IN SVCB 2 promoclicks.com.br. alpn=h2,h3 proto=mcp path=/mcp
+; _a2a._agents.promoclicks.com.br.   3600 IN SVCB 0 agent.promoclicks.com.br.
+; _mcp._agents.promoclicks.com.br.   3600 IN SVCB 0 agent.promoclicks.com.br.
+; _index._agents.promoclicks.com.br. 3600 IN SVCB 1 promoclicks.com.br. alpn=h2,h3 well-known=ard.json

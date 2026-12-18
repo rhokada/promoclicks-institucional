@@ -23409,14 +23409,26 @@ html {
   color: #ffffff;
 }
 
-.inline-whatsapp-strip .btn--outline {
+.inline-whatsapp-strip .btn--outline,
+.page-hero .btn--outline,
+.hero .btn--outline,
+.surface-dark > .container .cta-group > .btn--outline {
+  background-color: transparent;
+  background: transparent;
   color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.32);
+  border-color: rgba(255, 255, 255, 0.45);
 }
 
 .inline-whatsapp-strip .btn--outline:hover,
-.inline-whatsapp-strip .btn--outline:focus-visible {
-  background: rgba(255, 255, 255, 0.1);
+.inline-whatsapp-strip .btn--outline:focus-visible,
+.page-hero .btn--outline:hover,
+.page-hero .btn--outline:focus-visible,
+.hero .btn--outline:hover,
+.hero .btn--outline:focus-visible,
+.surface-dark > .container .cta-group > .btn--outline:hover,
+.surface-dark > .container .cta-group > .btn--outline:focus-visible {
+  background-color: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.14);
   border-color: #ffffff;
   color: #ffffff;
 }

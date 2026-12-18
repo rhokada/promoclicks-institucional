@@ -486,6 +486,15 @@ function runTests() {
   assert.equal(casesIndexHtml.includes('data-cases-catalog-sync'), true, '/cases/ deve sincronizar o catálogo detalhado com os filtros');
   assert.equal(casesIndexHtml.includes('class="case-portfolio-card" data-case-filters='), true, 'Cards do catálogo detalhado em /cases/ devem possuir data-case-filters e data-case-sector');
 
+  const distMainCss = readFileSync(join(DIST, 'assets', 'css', 'main.css'), 'utf8');
+  assert.equal(
+    /\.inline-whatsapp-strip\s+\.btn--outline[\s\S]{0,240}background-color:\s*transparent/m.test(distMainCss),
+    true,
+    '.inline-whatsapp-strip .btn--outline deve definir background-color: transparent para manter contraste AA/AAA no fundo escuro'
+  );
+  assert.equal(existsSync(join(DIST, '.well-known', 'agent-card.json')), true, '/.well-known/agent-card.json deve existir em dist/');
+  assert.equal(existsSync(join(DIST, '.well-known', 'ard.json')), true, '/.well-known/ard.json deve existir em dist/');
+
   console.log('✔ Suíte scripts/test-seo.mjs concluída com sucesso (todos os assertions passaram).');
 }
 

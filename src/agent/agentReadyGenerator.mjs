@@ -2,7 +2,7 @@
  * PromoClicks — Gerador de Padrões e Descoberta para Agentes de IA
  * Em estrita conformidade com:
  * 1. RFC 8288 (Link Response Headers)
- * 2. DNS-AID (draft-mozleywilliams-dnsop-dnsaid & RFC 9460)
+ * 2. DNS-AID (draft-mozleywilliams-dawn-dnsaid & RFC 9460)
  * 3. Content Negotiation (Accept: text/markdown & llmstxt.org)
  * 4. Content Signals (contentsignals.org & draft-romm-aipref-contentsignals)
  * 5. RFC 9727 (API Catalog / Linkset RFC 9264)
@@ -827,10 +827,58 @@ Hub oficial de acesso rápido da **PromoClicks** (${SITE_CONFIG.socialInstagram}
   routeMarkdownMap['participe.md'] = routeMarkdownMap['participe/index.md'];
   routeMarkdownMap['contato.md'] = routeMarkdownMap['contato/index.md'];
 
+  // =========================================================================
+  // 4b. A2A Agent Card (/.well-known/agent-card.json)
+  // =========================================================================
+  const a2aAgentCard = {
+    name: 'PromoClicks Agent',
+    description:
+      'Agente oficial da PromoClicks para consulta de campanhas promocionais regulamentadas SPA/MF (Lei nº 5.768/71), status do Natal Premiado 2026 e preparo de propostas comerciais.',
+    url: baseUrl,
+    version: '1.0.0',
+    documentationUrl: `${baseUrl}/auth.md`,
+    provider: {
+      organization: campaign.promoterLegalName,
+      url: baseUrl
+    },
+    capabilities: {
+      streaming: false,
+      pushNotifications: false,
+      stateTransitionHistory: false
+    },
+    defaultInputModes: ['text/plain', 'application/json'],
+    defaultOutputModes: ['text/plain', 'text/markdown', 'application/json'],
+    skills: [
+      {
+        id: 'consultar-campanha-natal-premiado',
+        name: 'Consultar Natal Premiado 2026',
+        description: `Retorna dados oficiais verificados da campanha coletiva Natal Premiado 2026 (${campaign.certificateFull}): período, regras, premiação e portal oficial.`,
+        tags: ['natal-premiado', 'spa-mf', 'regulamento', 'promocao-comercial'],
+        examples: [
+          'Quais são as datas e o certificado SPA/MF do Natal Premiado 2026?',
+          'Como o consumidor cadastra o cupom fiscal no Natal Premiado 2026?'
+        ]
+      },
+      {
+        id: 'solicitar-proposta-campanha',
+        name: 'Preparar Proposta Comercial B2B',
+        description:
+          'Orienta lojistas, marcas e redes na comparação entre campanhas coletivas e exclusivas e na preparação de briefing comercial.',
+        tags: ['campanhas-coletivas', 'campanhas-exclusivas', 'roi', 'varejo'],
+        examples: [
+          'Qual a diferença entre campanha coletiva e exclusiva na PromoClicks?',
+          'Quais dados são necessários para solicitar proposta comercial?'
+        ]
+      }
+    ]
+  };
+
   // Compilação do dicionário com todos os arquivos
   const artifacts = {
     '.well-known/api-catalog': JSON.stringify(apiCatalog, null, 2),
     '.well-known/ai-catalog.json': JSON.stringify(aiCatalog, null, 2),
+    '.well-known/ard.json': JSON.stringify(aiCatalog, null, 2),
+    '.well-known/agent-card.json': JSON.stringify(a2aAgentCard, null, 2),
     '.well-known/mcp/server-card.json': JSON.stringify(mcpServerCard, null, 2),
     '.well-known/agent-skills/index.json': JSON.stringify(agentSkillsIndex, null, 2),
     '.well-known/agent-skills/consultar-campanha-natal-premiado/SKILL.md': skillNatalMd,

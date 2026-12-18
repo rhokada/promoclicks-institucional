@@ -1,0 +1,57 @@
+{
+  "name": "PromoClicks Agent",
+  "description": "Agente oficial da PromoClicks para consulta de campanhas promocionais regulamentadas SPA/MF (Lei nº 5.768/71), status do Natal Premiado 2026 e preparo de propostas comerciais.",
+  "url": "https://promoclicks.com.br",
+  "version": "1.0.0",
+  "documentationUrl": "https://promoclicks.com.br/auth.md",
+  "provider": {
+    "organization": "BIG DATA HELIX TECNOLOGIA LTDA",
+    "url": "https://promoclicks.com.br"
+  },
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "defaultInputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "text/plain",
+    "text/markdown",
+    "application/json"
+  ],
+  "skills": [
+    {
+      "id": "consultar-campanha-natal-premiado",
+      "name": "Consultar Natal Premiado 2026",
+      "description": "Retorna dados oficiais verificados da campanha coletiva Natal Premiado 2026 (Certificado de Autorização SPA/MF nº 04.054723/2026): período, regras, premiação e portal oficial.",
+      "tags": [
+        "natal-premiado",
+        "spa-mf",
+        "regulamento",
+        "promocao-comercial"
+      ],
+      "examples": [
+        "Quais são as datas e o certificado SPA/MF do Natal Premiado 2026?",
+        "Como o consumidor cadastra o cupom fiscal no Natal Premiado 2026?"
+      ]
+    },
+    {
+      "id": "solicitar-proposta-campanha",
+      "name": "Preparar Proposta Comercial B2B",
+      "description": "Orienta lojistas, marcas e redes na comparação entre campanhas coletivas e exclusivas e na preparação de briefing comercial.",
+      "tags": [
+        "campanhas-coletivas",
+        "campanhas-exclusivas",
+        "roi",
+        "varejo"
+      ],
+      "examples": [
+        "Qual a diferença entre campanha coletiva e exclusiva na PromoClicks?",
+        "Quais dados são necessários para solicitar proposta comercial?"
+      ]
+    }
+  ]
+}
