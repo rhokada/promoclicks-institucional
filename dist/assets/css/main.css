@@ -18,6 +18,7 @@
 
 
 
+@import url("./fonts.css");
 @import url("./tokens.css");
 
 
@@ -23454,5 +23455,122 @@ html {
 @media (max-width: 1399px) {
   .floating-whatsapp-btn {
     display: none !important;
+  }
+}
+
+/* Metadados de publicação/atualização (<time datetime>) em Blog, Glossário e Cases */
+.content-date-meta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem 0.7rem;
+  margin: 0.85rem auto 1.25rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.content-date-meta time {
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* Glossário aprofundado (base legal, exemplo prático e páginas dedicadas) */
+.glossary-card__legal,
+.glossary-card__example {
+  margin: 0.55rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--pc-text-secondary);
+}
+
+.glossary-card__legal {
+  padding: 0.55rem 0.75rem;
+  border-left: 3px solid var(--pc-red);
+  background: var(--pc-surface-cream);
+  border-radius: 0 8px 8px 0;
+}
+
+.glossary-card__example {
+  padding: 0.55rem 0.75rem;
+  border-left: 3px solid var(--pc-orange-accessible);
+  background: var(--pc-surface-warm);
+  border-radius: 0 8px 8px 0;
+}
+
+.glossary-dedicated-link {
+  color: var(--pc-red);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.glossary-pillar-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.glossary-pillar-card:hover,
+.glossary-pillar-card:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--pc-red);
+  box-shadow: var(--shadow-sm);
+}
+
+.glossary-pillar-card h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--pc-text-primary);
+}
+
+.glossary-pillar-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--pc-text-secondary);
+  flex: 1 1 auto;
+}
+
+.glossary-term-container {
+  max-width: 880px;
+}
+
+.article-prose h2 {
+  margin: 2rem 0 0.75rem;
+  font-size: var(--text-xl);
+  color: var(--pc-text-primary);
+}
+
+.article-prose p {
+  margin: 0 0 1.05rem;
+  line-height: 1.72;
+  color: var(--pc-text-secondary);
+}
+
+.article-prose a {
+  color: var(--pc-red);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Tabela de Resultados e Dados Operacionais nos 21 Cases */
+.case-results-table th[scope="row"] {
+  font-weight: 700;
+  color: var(--pc-text-primary);
+  white-space: nowrap;
+  width: 24%;
+}
+
+@media (max-width: 720px) {
+  .case-results-table th[scope="row"] {
+    white-space: normal;
+    width: auto;
   }
 }

@@ -9,8 +9,20 @@ import { PAGE_FAQS } from '../config/faqConfig.mjs';
 import { NATAL_PREMIADO_2026, getCampaignPhase } from '../config/campaignConfig.mjs';
 import { ROI_DEFAULTS, ROI_SEGMENTS, calculateRoiScenario } from '../config/roiCalculatorConfig.mjs';
 import { BLOG_CATEGORIES, BLOG_POSTS, CLIENT_LOGOS, getBlogPostBySlug } from '../config/blogConfig.mjs';
-import { GLOSSARY_TERMS, GLOSSARY_FAQS } from '../config/glossaryConfig.mjs';
-import { CASES_CATALOG, getCaseBySlug } from '../config/casesConfig.mjs';
+import {
+  GLOSSARY_TERMS,
+  GLOSSARY_FAQS,
+  GLOSSARY_PUBLISHED_AT,
+  GLOSSARY_UPDATED_AT,
+  GLOSSARY_DEDICATED_TERMS,
+  getDedicatedGlossaryTermBySlug
+} from '../config/glossaryConfig.mjs';
+import {
+  CASES_CATALOG,
+  getCaseBySlug,
+  getCaseDates,
+  getCaseResultsTableRows
+} from '../config/casesConfig.mjs';
 import { CASE_DECISION_NOTES } from '../config/casesGovernance.mjs';
 import { BLOG_SUPPLEMENTS } from '../config/blogSupplements.mjs';
 import {
@@ -30,6 +42,22 @@ import {
 } from '../components/interactiveComponents.mjs';
 
 export const BRAND_HTML = '<span class="brand-name"><span class="brand-promo">Promo</span><span class="brand-clicks">Clicks</span></span>';
+
+function formatIsoDatePtBr(isoDate) {
+  if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return isoDate || '';
+  const [y, m, d] = isoDate.split('-');
+  return `${d}/${m}/${y}`;
+}
+
+function renderTimeStampBar(publishedAt, updatedAt, extraHtml = '') {
+  const pubFormatted = formatIsoDatePtBr(publishedAt);
+  const updFormatted = formatIsoDatePtBr(updatedAt || publishedAt);
+  return `<div class="content-date-meta">
+            <span>Publicado em <time datetime="${publishedAt}">${pubFormatted}</time></span>
+            <span aria-hidden="true">·</span>
+            <span>Atualizado em <time datetime="${updatedAt || publishedAt}">${updFormatted}</time></span>${extraHtml ? `\n            <span aria-hidden="true">·</span>\n            <span>${extraHtml}</span>` : ''}
+          </div>`;
+}
 
 const SERVICE_CARD_MEDIA = {
   'campanhas-coletivas': {
@@ -3159,8 +3187,12 @@ export function getBlogPostContent(slug) {
               <span>${post.category}</span>
             </div>
             <div>
-              <span>Leitura e atualização: </span>
-              <strong>${post.readingTime} · ${post.updatedAt.split('-').reverse().join('/')}</strong>
+              <span>Publicado em: </span>
+              <strong><time datetime="${post.publishedAt}">${formatIsoDatePtBr(post.publishedAt)}</time></strong>
+            </div>
+            <div>
+              <span>Atualizado em: </span>
+              <strong><time datetime="${post.updatedAt}">${formatIsoDatePtBr(post.updatedAt)}</time> · ${post.readingTime}</strong>
             </div>
           </div>`
       })}
@@ -3228,22 +3260,36 @@ export function getGlossarioContent() {
   const letters = [...new Set(GLOSSARY_TERMS.map((t) => t.letter))];
 
   const cardsHtml = GLOSSARY_TERMS.map((item) => `
-    <article id="${item.id}" class="glossary-card" data-glossary-letter="${item.letter}" data-glossary-term="${item.term} ${item.category} ${item.shortDefinition} ${item.detailedDefinition}">
+    <article id="${item.id}" class="glossary-card" data-glossary-letter="${item.letter}" data-glossary-term="${item.term} ${item.category} ${item.shortDefinition} ${item.legalBasis || ''} ${item.detailedDefinition} ${item.retailExample || ''}">
       <div class="glossary-card__head">
         <span class="glossary-card__cat">${item.category}</span>
-        <button type="button" class="glossary-copy-anchor" data-glossary-copy="${SITE_CONFIG.baseUrl}/glossario/#${item.id}" aria-label="Copiar link direto para o termo ${item.term}"># Link direto</button>
+        <button type="button" class="glossary-copy-anchor" data-glossary-copy="${SITE_CONFIG.baseUrl}${item.dedicatedPath || `/glossario/#${item.id}`}" aria-label="Copiar link direto para o termo ${item.term}"># Link direto</button>
       </div>
-      <h2 class="glossary-card__term"><a href="#${item.id}" class="glossary-term-anchor">${item.term}</a></h2>
+      <h2 class="glossary-card__term"><a href="${item.dedicatedPath || `#${item.id}`}" class="glossary-term-anchor">${item.term}</a></h2>
       <p class="glossary-card__short">${item.shortDefinition}</p>
+      ${item.legalBasis ? `<p class="glossary-card__legal"><strong>Base legal:</strong> ${item.legalBasis}</p>` : ''}
       <p class="glossary-card__detail">${item.detailedDefinition}</p>
+      ${item.retailExample ? `<p class="glossary-card__example"><strong>Exemplo prático no varejo:</strong> ${item.retailExample}</p>` : ''}
       <div class="glossary-card__links">
         <span class="glossary-links-label">Aplicação prática:</span>
+        ${item.dedicatedPath ? `<a href="${item.dedicatedPath}" class="glossary-dedicated-link"><strong>Guia completo do termo →</strong></a>` : ''}
         <a href="${item.relatedArticlePath}">${item.relatedArticleLabel} →</a>
         <a href="${item.relatedServicePath}">${item.relatedServiceLabel} →</a>
         ${item.externalUrl ? `<a href="${item.externalUrl}" target="_blank" rel="noopener noreferrer">Fonte oficial ↗</a>` : ''}
       </div>
     </article>
   `).join('');
+
+  const featuredTermsHtml = GLOSSARY_DEDICATED_TERMS.map((tp) => {
+    const base = GLOSSARY_TERMS.find((t) => t.id === tp.termId);
+    return `
+      <a href="${tp.path}" class="card glossary-pillar-card">
+        <span class="glossary-card__cat">Página dedicada</span>
+        <h3>${base ? base.term : tp.h1}</h3>
+        <p>${base ? base.shortDefinition : tp.description}</p>
+        <span class="card-link">Ler definição aprofundada <span aria-hidden="true">→</span></span>
+      </a>`;
+  }).join('');
 
   return `
     ${renderEditorialHero({
@@ -3253,8 +3299,9 @@ export function getGlossarioContent() {
       bodyHtml: `
         <h1>${h1}</h1>
         <p class="lead">
-          Definições diretas e fundamentadas para as dúvidas mais pesquisadas sobre Secretaria de Prêmios e Apostas (SPA/MF), Lei nº 5.768/71, SCPC, campanhas coletivas, comunitárias, gamificação ética no PDV e adimplência premiada.
+          Definições técnicas completas, fundamentação na Lei nº 5.768/71 e exemplos práticos no varejo sobre Secretaria de Prêmios e Apostas (SPA/MF), Taxa GRU, SCPC, campanhas coletivas, comunitárias, gamificação no PDV e adimplência premiada.
         </p>
+        ${renderTimeStampBar(GLOSSARY_PUBLISHED_AT, GLOSSARY_UPDATED_AT, `${GLOSSARY_TERMS.length} termos aprofundados`)}
         <div class="glossary-search-bar">
           <label for="glossary-search" class="sr-only">Buscar conceito no glossário</label>
           <input type="search" id="glossary-search" class="glossary-search-input" data-glossary-search placeholder="Buscar termo (ex.: SPA/MF, GRU, Comunitária, Adimplência, LGPD)...">
@@ -3264,6 +3311,20 @@ export function getGlossarioContent() {
           ${letters.map((l) => `<button type="button" class="glossary-alpha-link" data-glossary-alpha="${l}" aria-pressed="false">${l}</button>`).join('')}
         </div>`
     })}
+
+    <section class="section surface-warm" aria-labelledby="termos-mais-buscados-titulo">
+      <div class="container">
+        <div class="section-header" style="margin-bottom: 1.5rem;">
+          <div>
+            <h2 id="termos-mais-buscados-titulo">Guias individuais dos 4 termos mais buscados</h2>
+          </div>
+          <p class="section-lede">Páginas dedicadas com base legal detalhada, checklists práticos e perguntas frequentes sobre as principais dúvidas da regulamentação promocional.</p>
+        </div>
+        <div class="cards-grid cards-grid--2">
+          ${featuredTermsHtml}
+        </div>
+      </div>
+    </section>
 
     <section class="section surface-light">
       <div class="container">
@@ -3306,6 +3367,93 @@ export function getGlossarioContent() {
       subtitle: 'Operações conduzidas com rigor documental e validação antifraude.',
       light: true
     })}
+  `;
+}
+
+export function getGlossaryTermPageContent(slug) {
+  const termPage = getDedicatedGlossaryTermBySlug(slug);
+  if (!termPage) return '';
+  const termData = GLOSSARY_TERMS.find((t) => t.id === termPage.termId);
+  const siblingTerms = GLOSSARY_DEDICATED_TERMS.filter((t) => t.slug !== slug);
+
+  return `
+    ${renderEditorialHero({
+      slug: 'hero-glossario',
+      alt: `Guia de referência do Glossário PromoClicks sobre ${termData ? termData.term : termPage.h1}`,
+      extraClasses: 'glossary-hero',
+      bodyHtml: `
+        <h1>${termPage.h1}</h1>
+        <p class="lead">${termPage.lead}</p>
+        ${renderTimeStampBar(termPage.publishedAt, termPage.updatedAt, `Revisão editorial: ${SITE_CONFIG.ceo.name}`)}
+        <div class="cta-group cta-group--centered">
+          <a href="${termData ? termData.relatedArticlePath : '/blog/'}" class="btn btn--primary">${termData ? termData.relatedArticleLabel : 'Ler artigos do Blog'} <span aria-hidden="true">→</span></a>
+          <a href="/glossario/" class="btn btn--secondary">Ver todos os ${GLOSSARY_TERMS.length} termos</a>
+        </div>`
+    })}
+
+    <section class="section surface-light">
+      <div class="container glossary-term-container">
+        <div class="article-takeaways">
+          <h2>Definição direta e base legal</h2>
+          <p><strong>${termData ? termData.shortDefinition : termPage.description}</strong></p>
+          ${termData && termData.legalBasis ? `<p><strong>Base legal:</strong> ${termData.legalBasis}</p>` : ''}
+          ${termData && termData.detailedDefinition ? `<p>${termData.detailedDefinition}</p>` : ''}
+          ${termData && termData.retailExample ? `<p><strong>Exemplo prático no varejo:</strong> ${termData.retailExample}</p>` : ''}
+        </div>
+
+        <div class="card" style="margin-bottom: 2rem;">
+          <h2>Pontos essenciais para gestores e lojistas</h2>
+          <ul class="check-list">
+            ${termPage.checklist.map((item) => `<li>${item}</li>`).join('\n            ')}
+          </ul>
+        </div>
+
+        <div class="article-prose">
+          ${termPage.sections
+            .map(
+              (sec) => `
+          <h2>${sec.heading}</h2>
+          ${sec.bodyHtml}`
+            )
+            .join('\n')}
+        </div>
+
+        <div class="glossary-faq-wrap" style="margin-top: 2.25rem;">
+          <h2>Perguntas frequentes sobre ${termData ? termData.term : termPage.h1}</h2>
+          <div class="article-faq">
+            ${termPage.faqs
+              .map(
+                (faq) => `
+              <div class="article-faq-item">
+                <h3>${faq.question}</h3>
+                <p>${faq.answer}</p>
+              </div>`
+              )
+              .join('')}
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 2rem;">
+          <h2>Outros termos aprofundados no Glossário PromoClicks</h2>
+          <div class="cta-group" style="margin-top: 1rem;">
+            ${siblingTerms
+              .map((s) => `<a href="${s.path}" class="btn btn--outline btn--sm">${s.slug === 'spa-mf' ? 'SPA/MF' : s.slug === 'taxa-gru' ? 'Taxa GRU' : s.slug === 'scpc' ? 'SCPC' : 'Adimplência Premiada'} <span aria-hidden="true">→</span></a>`)
+              .join('\n            ')}
+            <a href="/glossario/" class="btn btn--outline btn--sm">← Glossário completo (${GLOSSARY_TERMS.length} termos)</a>
+            ${termData && termData.externalUrl ? `<a href="${termData.externalUrl}" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">Consultar fonte oficial ↗</a>` : ''}
+          </div>
+        </div>
+
+        <div class="article-cta-box" style="margin: 2.25rem auto 0;">
+          <h2>Precisa estruturar sua promoção dentro da Lei nº 5.768/71?</h2>
+          <p>Compare modelos coletivos e exclusivos ou simule o retorno estimado na Calculadora de ROI da PromoClicks.</p>
+          <div class="cta-group">
+            <a href="/contato/?assunto=Planejar+Campanha" class="btn btn--primary">Solicitar proposta comercial <span aria-hidden="true">→</span></a>
+            <a href="/calculadora-roi/" class="btn btn--outline">Abrir Calculadora de ROI <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
   `;
 }
 
@@ -3464,6 +3612,8 @@ export function getCasePageContent(slug) {
   const metricIcons = ['layers', 'target', 'shield'];
   const banners = Array.isArray(item.banners) ? item.banners : [];
   const hasBanners = banners.length > 0;
+  const caseDates = getCaseDates(slug);
+  const resultsRows = getCaseResultsTableRows(item);
   const decision = CASE_DECISION_NOTES[slug] || null;
   const decisionSectionHtml = decision
     ? `
@@ -3521,11 +3671,49 @@ export function getCasePageContent(slug) {
           </div>
           <h1>${item.h1}</h1>
           <p class="lead">${item.lead}</p>
+          ${renderTimeStampBar(caseDates.publishedAt, caseDates.updatedAt, `${item.segment} · ${item.serviceName}`)}
           <div class="cta-group cta-group--centered">
             <a href="/contato/?perfil=Marca+ou+Rede&amp;assunto=Campanha+Exclusiva" class="btn btn--primary">Solicitar proposta para minha marca <span aria-hidden="true">→</span></a>
             <a href="${item.servicePath}" class="btn btn--secondary">Conhecer ${item.serviceName}</a>
           </div>`
     })}
+
+    <section class="section surface-light" id="resultados-em-numeros" aria-labelledby="resultados-numeros-titulo">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="resultados-numeros-titulo">Resultados e dados operacionais em números — ${item.brandName}</h2>
+          </div>
+          <p class="section-lede">
+            Síntese estruturada da operação promocional para <strong>${item.brandName}</strong>, separando indicadores quantitativos públicos, entregáveis operacionais e limites de confidencialidade (NDA).
+          </p>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="comparison-table case-results-table">
+            <thead>
+              <tr>
+                <th scope="col">Dimensão da Operação</th>
+                <th scope="col">Dado / Entregável Documentado</th>
+                <th scope="col">Contexto e Limite Metodológico</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${resultsRows
+                .map(
+                  (r) => `
+              <tr>
+                <th scope="row">${r.indicator}</th>
+                <td><strong>${r.value}</strong></td>
+                <td>${r.detail}</td>
+              </tr>`
+                )
+                .join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
 
     <section class="section surface-warm">
       <div class="container">
@@ -4199,6 +4387,7 @@ export const PAGE_RENDERERS = {
   '/links/': getLinksBioContent,
   '/blog/': getBlogHubContent,
   '/glossario/': getGlossarioContent,
+  ...Object.fromEntries(GLOSSARY_DEDICATED_TERMS.map((t) => [t.path, () => getGlossaryTermPageContent(t.slug)])),
   ...Object.fromEntries(BLOG_POSTS.map((post) => [post.path, () => getBlogPostContent(post.slug)])),
   '/politica-de-privacidade/': getPoliticaPrivacidadeContent,
   '/termos-de-uso/': getTermosUsoContent,

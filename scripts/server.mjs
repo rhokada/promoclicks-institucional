@@ -48,7 +48,7 @@ createServer(async (req, res) => {
         'Content-Type': 'text/markdown; charset=utf-8',
         'x-markdown-tokens': String(tokenCount),
         'Vary': 'Accept',
-        'Content-Signal': 'ai-train=no, search=yes, ai-input=no',
+        'Content-Signal': 'ai-train=no, search=yes, ai-input=yes',
         'Link': LINK_HEADER,
         'Access-Control-Allow-Origin': '*'
       });
@@ -62,7 +62,7 @@ createServer(async (req, res) => {
           'Content-Type': 'text/markdown; charset=utf-8',
           'x-markdown-tokens': String(Math.ceil(content.length / 4)),
           'Vary': 'Accept',
-          'Content-Signal': 'ai-train=no, search=yes, ai-input=no',
+          'Content-Signal': 'ai-train=no, search=yes, ai-input=yes',
           'Link': LINK_HEADER,
           'Access-Control-Allow-Origin': '*'
         });
@@ -97,7 +97,7 @@ createServer(async (req, res) => {
     const headers = {
       'Content-Type': contentType,
       'Vary': 'Accept',
-      'Content-Signal': 'ai-train=no, search=yes, ai-input=no',
+      'Content-Signal': 'ai-train=no, search=yes, ai-input=yes',
       'Access-Control-Allow-Origin': '*'
     };
 

@@ -6,7 +6,7 @@
 
 const LINK_HEADER =
   '</.well-known/api-catalog>; rel="api-catalog", </.well-known/ai-catalog.json>; rel="service-desc", </auth.md>; rel="service-doc"';
-const CONTENT_SIGNAL = 'ai-train=no, search=yes, ai-input=no';
+const CONTENT_SIGNAL = 'ai-train=no, search=yes, ai-input=yes';
 
 function resolveMarkdownCandidates(pathname) {
   const candidates = [];

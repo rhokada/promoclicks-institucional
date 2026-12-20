@@ -32,6 +32,10 @@ const ROUTE_LCP_IMAGES = {
   '/blog/': 'hero-varejo-inteligencia-promocional',
   '/blog/autor/roberto-okada/': 'hero-contato',
   '/glossario/': 'hero-glossario',
+  '/glossario/spa-mf/': 'hero-glossario',
+  '/glossario/taxa-gru/': 'hero-glossario',
+  '/glossario/scpc/': 'hero-glossario',
+  '/glossario/adimplencia-premiada/': 'hero-glossario',
   ...BLOG_LCP_MAP,
   '/participe/': 'participe-jornada-mobile-comprovante',
   '/contato/': 'hero-contato',
@@ -123,20 +127,15 @@ ${blogPost.keywords.slice(0, 5).map((kw) => `  <meta property="article:tag" cont
   <meta name="twitter:image" content="${ogImageUrl}">
   <meta name="twitter:image:alt" content="${ogImageAlt}">
 
-  <!-- Tipografia Oficial do Manual: Alegreya Sans + Poppins (Otimizada para PageSpeed com carregamento assíncrono não-bloqueante) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
-  <link rel="dns-prefetch" href="https://fonts.gstatic.com">
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
-  <noscript>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap">
-  </noscript>
+  <!-- Tipografia Oficial do Manual: Alegreya Sans + Poppins Auto-Hospedadas (WOFF2 local com subset latin e preload, zero requisições a terceiros) -->
+  <link rel="preload" as="font" href="/assets/fonts/alegreya-sans-800-latin.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="/assets/fonts/poppins-400-latin.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="/assets/fonts/poppins-600-latin.woff2" type="font/woff2" crossorigin>
 
   <link rel="preload" as="image" href="/assets/images/brand/promoclicks-logo-horizontal-light.webp" type="image/webp" fetchpriority="high">${lcpPreload}
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=5.4">
+  <link rel="stylesheet" href="/assets/css/main.css?v=5.5">
+  <link rel="alternate" type="application/rss+xml" title="Blog PromoClicks — RSS" href="${SITE_CONFIG.baseUrl}/feed.xml">
   <!-- Descoberta de Agentes de IA e Catálogos de Recursos (RFC 8288, RFC 9727, ARD & llmstxt.org) -->
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Documentation">
   <link rel="api-catalog" href="/.well-known/api-catalog" type="application/linkset+json">

@@ -314,7 +314,7 @@ export const BLOG_POSTS = [
     slug: 'como-funciona-regulamentacao-spa-campanhas-promocionais',
     path: '/blog/como-funciona-regulamentacao-spa-campanhas-promocionais/',
     outputFile: 'blog/como-funciona-regulamentacao-spa-campanhas-promocionais/index.html',
-    title: 'Como Solicitar Autorização SPA/MF para Promoções | PromoClicks',
+    title: 'Autorização SPA/MF para Promoções Comerciais | PromoClicks',
     description:
       'Entenda como solicitar autorização na SPA/MF: prazos no SCPC, taxas de fiscalização (GRU), regras da Lei nº 5.768/71 e sorteios pela Loteria Federal.',
     category: 'Legislação & Compliance SPA',
@@ -1047,7 +1047,7 @@ export const BLOG_POSTS = [
     slug: 'o-que-e-secretaria-de-premios-e-apostas-spa-mf',
     path: '/blog/o-que-e-secretaria-de-premios-e-apostas-spa-mf/',
     outputFile: 'blog/o-que-e-secretaria-de-premios-e-apostas-spa-mf/index.html',
-    title: 'O que é a Secretaria de Prêmios e Apostas (SPA/MF)? | PromoClicks',
+    title: 'O que é a Secretaria de Prêmios (SPA/MF)? | PromoClicks',
     description:
       'Entenda o que é a SPA/MF, como o Decreto nº 11.907/2024 regula apostas e promoções comerciais (Lei 5.768/71) e como homologar campanhas no SCPC.',
     category: 'Legislação & Compliance SPA',

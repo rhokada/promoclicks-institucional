@@ -151,7 +151,7 @@ for (const nonPublic of Object.values(nonPublicRoutes)) {
 }
 
 // robots.txt & Content-Signal em worker.mjs / _headers
-const EXPECTED_CONTENT_SIGNAL = 'Content-Signal: ai-train=no, search=yes, ai-input=no';
+const EXPECTED_CONTENT_SIGNAL = 'Content-Signal: ai-train=no, search=yes, ai-input=yes';
 if (!existsSync(join(DIST, 'robots.txt'))) {
   err('robots.txt', 'ausente');
 } else {
@@ -160,8 +160,8 @@ if (!existsSync(join(DIST, 'robots.txt'))) {
   if (!robots.includes('Sitemap:')) err('robots.txt', 'Sitemap ausente');
 }
 const workerSrc = readFileSync(join(ROOT, 'src/worker.mjs'), 'utf8');
-if (!workerSrc.includes("ai-train=no, search=yes, ai-input=no")) {
-  err('worker.mjs', 'Content-Signal ai-input=no ausente no worker');
+if (!workerSrc.includes("ai-train=no, search=yes, ai-input=yes")) {
+  err('worker.mjs', 'Content-Signal ai-input=yes ausente no worker');
 }
 
 // Cobertura de classes CSS (toda classe usada no HTML precisa existir na folha de estilo)

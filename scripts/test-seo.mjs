@@ -272,8 +272,19 @@ function runTests() {
   assert.equal(glossarioHtml.includes('"DefinedTermSet"'), true, 'Glossário deve emitir JSON-LD DefinedTermSet');
   assert.equal(glossarioHtml.includes('"DefinedTerm"'), true, 'Glossário deve emitir JSON-LD DefinedTerm');
   assert.equal(glossarioHtml.includes('"FAQPage"'), true, 'Glossário deve emitir JSON-LD FAQPage');
+  assert.equal(glossarioHtml.includes('<time datetime="'), true, 'Glossário deve exibir datas visíveis com <time datetime>');
   for (const term of GLOSSARY_TERMS) {
     assert.equal(glossarioHtml.includes(`id="${term.id}"`), true, `Glossário deve conter âncora id="${term.id}"`);
+    const wordCount = [term.shortDefinition, term.legalBasis, term.detailedDefinition, term.retailExample].join(' ').trim().split(/\s+/).length;
+    assert.equal(wordCount >= 80, true, `Termo ${term.id} deve ter pelo menos 80 palavras (${wordCount})`);
+  }
+  for (const slug of ['spa-mf', 'taxa-gru', 'scpc', 'adimplencia-premiada']) {
+    const termPath = join(DIST, 'glossario', slug, 'index.html');
+    assert.equal(existsSync(termPath), true, `Página dedicada /glossario/${slug}/ deve existir em dist/`);
+    const termHtml = readFileSync(termPath, 'utf8');
+    assert.equal(termHtml.includes('"DefinedTerm"'), true, `/glossario/${slug}/ deve emitir JSON-LD DefinedTerm`);
+    assert.equal(termHtml.includes('"FAQPage"'), true, `/glossario/${slug}/ deve emitir JSON-LD FAQPage`);
+    assert.equal(termHtml.includes('<time datetime="'), true, `/glossario/${slug}/ deve conter <time datetime>`);
   }
 
   assert.equal(CASES_CATALOG.length, 21, 'Catálogo de cases deve conter exatamente 21 marcas');
@@ -282,7 +293,11 @@ function runTests() {
     assert.equal(existsSync(casePath), true, `Página do case /cases/${item.slug}/ deve existir em dist/`);
     const caseHtml = readFileSync(casePath, 'utf8');
     assert.equal(caseHtml.includes(item.brandName), true, `Case ${item.slug} deve conter o nome da marca`);
-    assert.equal(caseHtml.includes('"CreativeWork"'), true, `Case ${item.slug} deve emitir JSON-LD CreativeWork`);
+    assert.equal(caseHtml.includes('"@type":"Article"'), true, `Case ${item.slug} deve emitir JSON-LD Article`);
+    assert.equal(caseHtml.includes('"about":{"@type":"Organization"'), true, `Case ${item.slug} deve apontar about para a marca cliente`);
+    assert.equal(caseHtml.includes('"mentions":['), true, `Case ${item.slug} deve emitir mentions no Article`);
+    assert.equal(caseHtml.includes('class="comparison-table case-results-table"'), true, `Case ${item.slug} deve conter tabela HTML de resultados`);
+    assert.equal(caseHtml.includes('<time datetime="'), true, `Case ${item.slug} deve conter tags <time datetime>`);
     const logoWebpPath = join(DIST, item.logoImage.replace(/^\//, ''));
     assert.equal(existsSync(logoWebpPath), true, `Logotipo WebP do case ${item.slug} deve existir em dist/`);
     if (Array.isArray(item.banners) && item.banners.length > 0) {
@@ -494,6 +509,37 @@ function runTests() {
   );
   assert.equal(existsSync(join(DIST, '.well-known', 'agent-card.json')), true, '/.well-known/agent-card.json deve existir em dist/');
   assert.equal(existsSync(join(DIST, '.well-known', 'ard.json')), true, '/.well-known/ard.json deve existir em dist/');
+
+  // 7. Regressões GEO & Ajustes Finos (Content-Signal ai-input=yes, llms-full > llms, RSS, <time>, Organization, WOFF2 local, title <= 60 SPA/MF)
+  const robotsDist = readFileSync(join(DIST, 'robots.txt'), 'utf8');
+  assert.equal(robotsDist.includes('Content-Signal: ai-train=no, search=yes, ai-input=yes'), true, 'robots.txt deve permitir ai-input=yes');
+
+  const llmsDist = readFileSync(join(DIST, 'llms.txt'), 'utf8');
+  const llmsFullDist = readFileSync(join(DIST, 'llms-full.txt'), 'utf8');
+  assert.equal(llmsFullDist.length > llmsDist.length * 5, true, `llms-full.txt (${llmsFullDist.length}B) deve ser substancialmente maior que llms.txt (${llmsDist.length}B)`);
+
+  const feedPath = join(DIST, 'feed.xml');
+  assert.equal(existsSync(feedPath), true, '/feed.xml deve existir em dist/');
+  const feedXml = readFileSync(feedPath, 'utf8');
+  assert.equal(feedXml.includes('<rss version="2.0"'), true, '/feed.xml deve ser RSS 2.0 válido');
+  assert.equal((feedXml.match(/<item>/g) || []).length, BLOG_POSTS.length, '/feed.xml deve listar todos os 15 artigos do blog');
+
+  const homeDist = readFileSync(join(DIST, 'index.html'), 'utf8');
+  assert.equal(homeDist.includes('type="application/rss+xml"'), true, 'Home deve declarar link alternate RSS');
+  assert.equal(homeDist.includes('fonts.googleapis.com'), false, 'HTML não deve mais requisitar Google Fonts externo');
+  assert.equal(homeDist.includes('/assets/fonts/alegreya-sans-800-latin.woff2'), true, 'HTML deve pré-carregar fonte WOFF2 local');
+  assert.equal(homeDist.includes('"PostalAddress"'), true, 'Organization JSON-LD deve incluir address (PostalAddress)');
+  assert.equal(homeDist.includes('"areaServed":{"@type":"Country","name":"Brasil"}'), true, 'Organization JSON-LD deve incluir areaServed Brasil');
+
+  for (const post of BLOG_POSTS) {
+    const pHtml = readFileSync(join(DIST, post.outputFile), 'utf8');
+    assert.equal(pHtml.includes(`<time datetime="${post.publishedAt}"`), true, `Artigo ${post.slug} deve renderizar <time datetime> de publicação`);
+    assert.equal(pHtml.includes(`<time datetime="${post.updatedAt}"`), true, `Artigo ${post.slug} deve renderizar <time datetime> de atualização`);
+  }
+  const spaPost = BLOG_POSTS.find((p) => p.slug === 'o-que-e-secretaria-de-premios-e-apostas-spa-mf');
+  assert.equal(spaPost.title.length <= 60, true, `Title do post SPA/MF deve ter <= 60 chars (${spaPost.title.length})`);
+  const regPost = BLOG_POSTS.find((p) => p.slug === 'como-funciona-regulamentacao-spa-campanhas-promocionais');
+  assert.equal(regPost.title.length <= 60, true, `Title do post Regulamentação SPA/MF deve ter <= 60 chars (${regPost.title.length})`);
 
   console.log('✔ Suíte scripts/test-seo.mjs concluída com sucesso (todos os assertions passaram).');
 }

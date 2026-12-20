@@ -58,28 +58,23 @@
   <meta name="twitter:image" content="https://promoclicks.com.br/assets/images/og/og-cases--editora-moderna.jpg">
   <meta name="twitter:image:alt" content="Case Editora Moderna: duas promoções simultâneas conectando pais e escolas. — PromoClicks">
 
-  <!-- Tipografia Oficial do Manual: Alegreya Sans + Poppins (Otimizada para PageSpeed com carregamento assíncrono não-bloqueante) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
-  <link rel="dns-prefetch" href="https://fonts.gstatic.com">
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
-  <noscript>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap">
-  </noscript>
+  <!-- Tipografia Oficial do Manual: Alegreya Sans + Poppins Auto-Hospedadas (WOFF2 local com subset latin e preload, zero requisições a terceiros) -->
+  <link rel="preload" as="font" href="/assets/fonts/alegreya-sans-800-latin.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="/assets/fonts/poppins-400-latin.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="/assets/fonts/poppins-600-latin.woff2" type="font/woff2" crossorigin>
 
   <link rel="preload" as="image" href="/assets/images/brand/promoclicks-logo-horizontal-light.webp" type="image/webp" fetchpriority="high">
   <!-- Preload da Imagem LCP (PageSpeed Insights Mobile & Desktop) -->
   <link rel="preload" as="image" href="/assets/images/editorial/hero-educacao-cooperativas-480w.webp" imagesrcset="/assets/images/editorial/hero-educacao-cooperativas-480w.webp 480w, /assets/images/editorial/hero-educacao-cooperativas-800w.webp 800w, /assets/images/editorial/hero-educacao-cooperativas-1200w.webp 1200w" imagesizes="100vw" fetchpriority="high">
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=5.4">
+  <link rel="stylesheet" href="/assets/css/main.css?v=5.5">
+  <link rel="alternate" type="application/rss+xml" title="Blog PromoClicks — RSS" href="https://promoclicks.com.br/feed.xml">
   <!-- Descoberta de Agentes de IA e Catálogos de Recursos (RFC 8288, RFC 9727, ARD & llmstxt.org) -->
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Documentation">
   <link rel="api-catalog" href="/.well-known/api-catalog" type="application/linkset+json">
   <link rel="service-desc" href="/.well-known/ai-catalog.json" type="application/json">
   <link rel="service-doc" href="/auth.md" type="text/markdown">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://promoclicks.com.br/#organization","name":"PromoClicks","legalName":"BIG DATA HELIX TECNOLOGIA LTDA","taxID":"26.702.873/0001-30","foundingDate":"2016-12-13","url":"https://promoclicks.com.br/","logo":{"@type":"ImageObject","url":"https://promoclicks.com.br/assets/images/brand/promoclicks-logo-horizontal-light.png","width":541,"height":173},"description":"Empresa especializada em promoções comerciais regulamentadas perante a SPA/MF para empresas e redes de diversos portes e segmentos.","knowsAbout":["Marketing Promocional","Promoções Comerciais Regulamentadas","Regulamentação SPA/MF e Lei 5.768/71","Campanhas Promocionais Coletivas e Exclusivas","Sorteios Eletrônicos pela Loteria Federal","Auditoria de Cupons Fiscais e Compliance"],"brand":{"@type":"Brand","name":"PromoClicks"},"founder":{"@id":"https://promoclicks.com.br/blog/autor/roberto-okada/#person"},"telephone":"+55-15-3247-1698","contactPoint":{"@type":"ContactPoint","telephone":"+55-15-3247-1698","email":"contato@promoclicks.com.br","contactType":"sales","areaServed":"BR","availableLanguage":"Portuguese"},"sameAs":["https://www.instagram.com/promoclicks.oficial/"]},{"@type":"WebPage","@id":"https://promoclicks.com.br/cases/editora-moderna/#webpage","url":"https://promoclicks.com.br/cases/editora-moderna/","name":"Case Editora Moderna: Promoções Integradas B2B e B2C – PromoClicks","description":"Promoções simultâneas e integradas da Editora Moderna conectando pais de alunos e diretores de escolas para impulsionar vendas de livros.","inLanguage":"pt-BR","about":{"@id":"https://promoclicks.com.br/#organization"},"mainEntity":{"@type":"CreativeWork","@id":"https://promoclicks.com.br/cases/editora-moderna/#case","name":"Case Editora Moderna: duas promoções simultâneas conectando pais e escolas.","description":"Promoções simultâneas e integradas da Editora Moderna conectando pais de alunos e diretores de escolas para impulsionar vendas de livros.","creator":{"@id":"https://promoclicks.com.br/#organization"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://promoclicks.com.br/"},{"@type":"ListItem","position":2,"name":"Cases de Sucesso","item":"https://promoclicks.com.br/cases/"},{"@type":"ListItem","position":3,"name":"Editora Moderna","item":"https://promoclicks.com.br/cases/editora-moderna/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://promoclicks.com.br/#organization","name":"PromoClicks","legalName":"BIG DATA HELIX TECNOLOGIA LTDA","taxID":"26.702.873/0001-30","foundingDate":"2016-12-13","url":"https://promoclicks.com.br/","logo":{"@type":"ImageObject","url":"https://promoclicks.com.br/assets/images/brand/promoclicks-logo-horizontal-light.png","width":541,"height":173},"description":"Empresa especializada em promoções comerciais regulamentadas perante a SPA/MF para empresas e redes de diversos portes e segmentos.","knowsAbout":["Marketing Promocional","Promoções Comerciais Regulamentadas","Regulamentação SPA/MF e Lei 5.768/71","Campanhas Promocionais Coletivas e Exclusivas","Sorteios Eletrônicos pela Loteria Federal","Auditoria de Cupons Fiscais e Compliance"],"brand":{"@type":"Brand","name":"PromoClicks"},"founder":{"@id":"https://promoclicks.com.br/blog/autor/roberto-okada/#person"},"address":{"@type":"PostalAddress","streetAddress":"Alameda Afonso Schmidt, 264 - Sala 143, Santa Teresinha","addressLocality":"São Paulo","addressRegion":"SP","postalCode":"02450-000","addressCountry":"BR"},"areaServed":{"@type":"Country","name":"Brasil"},"telephone":"+55-15-3247-1698","contactPoint":{"@type":"ContactPoint","telephone":"+55-15-3247-1698","email":"contato@promoclicks.com.br","contactType":"sales","areaServed":"BR","availableLanguage":"Portuguese"},"sameAs":["https://www.instagram.com/promoclicks.oficial/","https://natalpremiado.promoclicks.com.br","https://www.ovigilanteonline.com.br/site/2026/12/14/plataforma-campanhas-promocionais-vendas-fidelizacao-pmes-ovg/","https://www.araraquaranews.com.br/coluna/plataforma-democratiza-acesso-de-pequenos-e-medios-negocios-a-campanhas-promocionais"],"subjectOf":[{"@type":"NewsArticle","headline":"Plataforma brasileira amplia oportunidades de vendas e fidelização para pequenas e médias empresas","url":"https://www.ovigilanteonline.com.br/site/2026/12/14/plataforma-campanhas-promocionais-vendas-fidelizacao-pmes-ovg/","datePublished":"2026-12-14","publisher":{"@type":"Organization","name":"O Vigilante Online"}},{"@type":"NewsArticle","headline":"Plataforma democratiza acesso de pequenos e médios negócios a campanhas promocionais","url":"https://www.araraquaranews.com.br/coluna/plataforma-democratiza-acesso-de-pequenos-e-medios-negocios-a-campanhas-promocionais","datePublished":"2026-12-12","publisher":{"@type":"Organization","name":"Araraquara News"}}]},{"@type":"Person","@id":"https://promoclicks.com.br/blog/autor/roberto-okada/#person","name":"Roberto Okada","alternateName":"Roberto H. Okada","jobTitle":"Fundador e CEO","description":"Fundador e CEO da PromoClicks e da Big Data Helix Tecnologia Ltda. (fundada em 2016 em São Paulo). Especialista em tecnologia aplicada a promoções comerciais legalizadas (SPA/MF), arquitetura de dados (Big Data) e soluções para aceleração de vendas no varejo e na indústria.","url":"https://promoclicks.com.br/blog/autor/roberto-okada/","image":{"@type":"ImageObject","url":"https://promoclicks.com.br/assets/images/team/roberto-okada.jpg","width":400,"height":400},"worksFor":{"@id":"https://promoclicks.com.br/#organization"},"affiliation":{"@id":"https://promoclicks.com.br/#organization"},"address":{"@type":"PostalAddress","addressLocality":"São Paulo","addressRegion":"SP","addressCountry":"BR"},"knowsAbout":["Promoções Comerciais Regulamentadas (Lei nº 5.768/71 e SPA/MF)","Marketing Promocional e Aceleração de Vendas no Varejo","Big Data, Engenharia de Dados e Desenvolvimento de Sistemas","Campanhas Promocionais Coletivas e Exclusivas","Sorteios Eletrônicos pela Loteria Federal e Auditoria de Cupons Fiscais","Governança Regulatória e Conformidade LGPD"],"sameAs":["https://www.linkedin.com/in/robertookada"]},{"@type":"WebPage","@id":"https://promoclicks.com.br/cases/editora-moderna/#webpage","url":"https://promoclicks.com.br/cases/editora-moderna/","name":"Case Editora Moderna: Promoções Integradas B2B e B2C – PromoClicks","description":"Promoções simultâneas e integradas da Editora Moderna conectando pais de alunos e diretores de escolas para impulsionar vendas de livros.","datePublished":"2026-12-15","dateModified":"2026-12-20","inLanguage":"pt-BR","isPartOf":{"@id":"https://promoclicks.com.br/#website"},"mainEntity":{"@id":"https://promoclicks.com.br/cases/editora-moderna/#article"}},{"@type":"Article","@id":"https://promoclicks.com.br/cases/editora-moderna/#article","mainEntityOfPage":{"@id":"https://promoclicks.com.br/cases/editora-moderna/#webpage"},"headline":"Case Editora Moderna: duas promoções simultâneas conectando pais e escolas.","name":"Case Editora Moderna: Promoções Integradas B2B e B2C – PromoClicks","description":"Promoções simultâneas e integradas da Editora Moderna conectando pais de alunos e diretores de escolas para impulsionar vendas de livros.","articleSection":"Cases — Educação & Mercado Editorial","datePublished":"2026-12-15","dateModified":"2026-12-20","inLanguage":"pt-BR","author":{"@id":"https://promoclicks.com.br/blog/autor/roberto-okada/#person"},"publisher":{"@id":"https://promoclicks.com.br/#organization"},"image":{"@type":"ImageObject","url":"https://promoclicks.com.br/assets/images/og/og-cases--editora-moderna.jpg","width":1200,"height":630},"about":{"@type":"Organization","name":"Editora Moderna","description":"Cliente e operação promocional da marca Editora Moderna no segmento de Educação & Mercado Editorial."},"mentions":[{"@type":"GovernmentOrganization","name":"Secretaria de Prêmios e Apostas do Ministério da Fazenda (SPA/MF)","url":"https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas"},{"@type":"Legislation","name":"Lei Federal nº 5.768/1971","url":"https://www.planalto.gov.br/ccivil_03/leis/l5768.htm"},{"@type":"Service","name":"Campanhas Exclusivas","url":"https://promoclicks.com.br/servicos/campanhas-exclusivas/"},{"@type":"Thing","name":"Educação & Mercado Editorial"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://promoclicks.com.br/"},{"@type":"ListItem","position":2,"name":"Cases de Sucesso","item":"https://promoclicks.com.br/cases/"},{"@type":"ListItem","position":3,"name":"Editora Moderna","item":"https://promoclicks.com.br/cases/editora-moderna/"}]}]}</script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
@@ -265,10 +260,75 @@
           </div>
           <h1>Case Editora Moderna: duas promoções simultâneas conectando pais e escolas.</h1>
           <p class="lead">Arquitetura promocional dupla estruturada para a <strong>Editora Moderna</strong> (Quanto Mais Compartilha, Melhor), sincronizando incentivos para diretores escolares e famílias de estudantes em uma única jornada.</p>
+          <div class="content-date-meta">
+            <span>Publicado em <time datetime="2026-12-15">15/12/2026</time></span>
+            <span aria-hidden="true">·</span>
+            <span>Atualizado em <time datetime="2026-12-20">20/12/2026</time></span>
+            <span aria-hidden="true">·</span>
+            <span>Educação & Mercado Editorial · Campanhas Exclusivas</span>
+          </div>
           <div class="cta-group cta-group--centered">
             <a href="/contato/?perfil=Marca+ou+Rede&amp;assunto=Campanha+Exclusiva" class="btn btn--primary">Solicitar proposta para minha marca <span aria-hidden="true">→</span></a>
             <a href="/servicos/campanhas-exclusivas/" class="btn btn--secondary">Conhecer Campanhas Exclusivas</a>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section surface-light" id="resultados-em-numeros" aria-labelledby="resultados-numeros-titulo">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="resultados-numeros-titulo">Resultados e dados operacionais em números — Editora Moderna</h2>
+          </div>
+          <p class="section-lede">
+            Síntese estruturada da operação promocional para <strong>Editora Moderna</strong>, separando indicadores quantitativos públicos, entregáveis operacionais e limites de confidencialidade (NDA).
+          </p>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="comparison-table case-results-table">
+            <thead>
+              <tr>
+                <th scope="col">Dimensão da Operação</th>
+                <th scope="col">Dado / Entregável Documentado</th>
+                <th scope="col">Contexto e Limite Metodológico</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+              <tr>
+                <th scope="row">Marca / Cliente</th>
+                <td><strong>Editora Moderna</strong></td>
+                <td>Educação & Mercado Editorial (Campanhas Exclusivas)</td>
+              </tr>
+              <tr>
+                <th scope="row">Participantes / Alcance</th>
+                <td><strong>2 em 1 Integrada</strong></td>
+                <td>Duas promoções simultâneas conectadas na mesma base (totais volumétricos sob NDA)</td>
+              </tr>
+              <tr>
+                <th scope="row">Cupons / Comprovantes / Cadastros</th>
+                <td><strong>Pais + Diretores</strong></td>
+                <td>Estímulo coordenado para decisão institucional e compra final (volumes internos reservados)</td>
+              </tr>
+              <tr>
+                <th scope="row">Impacto Comercial / Vendas</th>
+                <td><strong>Venda de Livros</strong></td>
+                <td>Aceleração de pedidos em parceria com escolas de todo o país (percentuais comerciais sob sigilo contratual)</td>
+              </tr>
+              <tr>
+                <th scope="row">Prazo / Escopo e Conformidade</th>
+                <td><strong>Case 17 · Educação & Promoções Integradas</strong></td>
+                <td>Conformidade integral com a Lei Federal nº 5.768/71, SPA/MF (SCPC) e LGPD (Lei nº 13.709/18).</td>
+              </tr>
+              <tr>
+                <th scope="row">Resumo técnico da entrega</th>
+                <td><strong>Arquitetura: 2 em 1 Integrada · Públicos: Pais + Diretores · Impacto: Venda de Livros</strong></td>
+                <td>Campanha editorial da Editora Moderna com duas promoções simultâneas e integradas envolvendo pais de alunos e diretores de escolas.</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>

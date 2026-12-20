@@ -8,6 +8,7 @@
 import { NATAL_PREMIADO_2026 } from './campaignConfig.mjs';
 import { CASE_ROUTES_MAP } from './casesConfig.mjs';
 import { BLOG_ROUTES_MAP } from './blogConfig.mjs';
+import { GLOSSARY_TERM_ROUTES_MAP, GLOSSARY_UPDATED_AT } from './glossaryConfig.mjs';
 
 export const SITE_CONFIG = {
   brandName: 'PromoClicks',
@@ -16,6 +17,13 @@ export const SITE_CONFIG = {
   locale: 'pt-BR',
   socialInstagram: '@promoclicks.oficial',
   socialInstagramUrl: 'https://www.instagram.com/promoclicks.oficial/',
+  corporateAddress: {
+    streetAddress: 'Alameda Afonso Schmidt, 264 - Sala 143, Santa Teresinha',
+    addressLocality: 'São Paulo',
+    addressRegion: 'SP',
+    postalCode: '02450-000',
+    addressCountry: 'BR'
+  },
   themeColor: '#141414',
   defaultOgImage: '/assets/images/brand/og-promoclicks-share.jpg',
 
@@ -529,11 +537,11 @@ export const SITE_CONFIG = {
     '/glossario/': {
       path: '/glossario/',
       outputFile: 'glossario/index.html',
-      title: 'Glossário de Promoções Comerciais, SPA/MF e Varejo | PromoClicks',
+      title: 'Glossário de Promoções Comerciais e SPA/MF | PromoClicks',
       description:
-        'Glossário completo com 20 termos sobre SPA/MF, Lei nº 5.768/71, SCPC, taxa GRU, campanhas coletivas, comunitárias, adimplência premiada e LGPD.',
+        'Glossário completo com 20 termos aprofundados sobre SPA/MF, Lei nº 5.768/71, SCPC, taxa GRU, campanhas coletivas, comunitárias, adimplência premiada e LGPD.',
       robots: 'index, follow',
-      lastModified: '2026-12-16',
+      lastModified: GLOSSARY_UPDATED_AT,
       h1: 'Glossário de Promoções Comerciais, SPA/MF e Estratégia Promocional.',
       ogImage: '/assets/images/editorial/quem-somos-governanca-estrategia-dados.jpg',
       ogImageAlt: 'Glossário oficial da PromoClicks sobre legislação SPA/MF e estratégia promocional',
@@ -549,7 +557,8 @@ export const SITE_CONFIG = {
         { name: 'Blog', path: '/blog/' },
         { name: 'Glossário Promocional', path: '/glossario/' }
       ]
-    }
+    },
+    ...GLOSSARY_TERM_ROUTES_MAP
   },
 
   /**

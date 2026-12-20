@@ -17,11 +17,42 @@
 import crypto from 'node:crypto';
 import { SITE_CONFIG } from '../config/siteConfig.mjs';
 import { NATAL_PREMIADO_2026, getCampaignPhase } from '../config/campaignConfig.mjs';
-import { CASES_CATALOG } from '../config/casesConfig.mjs';
+import { CASES_CATALOG, getCaseDates, getCaseResultsTableRows } from '../config/casesConfig.mjs';
 import { BLOG_POSTS } from '../config/blogConfig.mjs';
-import { GLOSSARY_TERMS } from '../config/glossaryConfig.mjs';
+import {
+  GLOSSARY_TERMS,
+  GLOSSARY_FAQS,
+  GLOSSARY_DEDICATED_TERMS,
+  GLOSSARY_PUBLISHED_AT,
+  GLOSSARY_UPDATED_AT
+} from '../config/glossaryConfig.mjs';
 import { PRESS_ARTICLES } from '../config/pressConfig.mjs';
 import { PAGE_FAQS } from '../config/faqConfig.mjs';
+import { ROI_SEGMENTS, ROI_DEFAULTS } from '../config/roiCalculatorConfig.mjs';
+
+function htmlToPlainMarkdown(html) {
+  return String(html || '')
+    .replace(/<script[\s\S]*?<\/script>/gi, '')
+    .replace(/<style[\s\S]*?<\/style>/gi, '')
+    .replace(/<h2[^>]*>([\s\S]*?)<\/h2>/gi, '\n### $1\n')
+    .replace(/<h3[^>]*>([\s\S]*?)<\/h3>/gi, '\n#### $1\n')
+    .replace(/<li[^>]*>([\s\S]*?)<\/li>/gi, '- $1\n')
+    .replace(/<\/tr>/gi, '\n')
+    .replace(/<(?:td|th)[^>]*>([\s\S]*?)<\/(?:td|th)>/gi, '| $1 ')
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/p>/gi, '\n\n')
+    .replace(/<a[^>]+href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi, '$2 ($1)')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/[ \t]+\n/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
 
 export function generateAgentReadyArtifacts() {
   const baseUrl = SITE_CONFIG.baseUrl;
@@ -445,7 +476,9 @@ ${CASES_CATALOG.map((c) => `- [Case ${c.brandName}](${baseUrl}/cases/${c.slug}/)
 - [PromoClicks na Mídia (Reportagens e Imprensa)](${baseUrl}/na-midia/)
 - [Roberto Okada — Fundador e CEO](${baseUrl}/blog/autor/roberto-okada/)
 - [Blog de Inteligência Promocional](${baseUrl}/blog/)
-- [Glossário de Promoções Comerciais e SPA/MF (${GLOSSARY_TERMS.length} entidades)](${baseUrl}/glossario/)
+- [Glossário de Promoções Comerciais e SPA/MF (${GLOSSARY_TERMS.length} termos)](${baseUrl}/glossario/)
+${GLOSSARY_DEDICATED_TERMS.map((t) => `- [Glossário: ${t.h1}](${baseUrl}${t.path})`).join('\n')}
+- [Feed RSS 2.0 do Blog](${baseUrl}/feed.xml)
 ${BLOG_POSTS.map((p) => `- [Artigo: ${p.title.replace(' | PromoClicks', '')}](${baseUrl}${p.path})`).join('\n')}
 - [Contato Comercial e Suporte](${baseUrl}/contato/)
 
@@ -466,43 +499,121 @@ ${BLOG_POSTS.map((p) => `- [Artigo: ${p.title.replace(' | PromoClicks', '')}](${
 `;
 
   // =========================================================================
-  // 14. llms-full.txt
+  // 14. llms-full.txt (Texto Integral Completo: Serviços, Glossário, Cases, Artigos Pilares e FAQs)
   // =========================================================================
-  const llmsFullTxt = `# PromoClicks — Documentação Completa para Modelos de Linguagem e Agentes de IA
+  const allFaqsFullMd = Object.entries(PAGE_FAQS)
+    .map(([routePath, faqObj]) => {
+      if (!faqObj?.items?.length) return '';
+      return `### Perguntas Frequentes — ${routePath}\n${faqObj.items
+        .map((q) => `**${q.question}**\n${q.answer}`)
+        .join('\n\n')}`;
+    })
+    .filter(Boolean)
+    .join('\n\n');
 
-Razão Social: ${campaign.promoterLegalName}
-CNPJ: ${campaign.promoterCnpj}
-Sede: ${campaign.promoterLocation}
-Website Institucional: ${baseUrl}
-Telefone / WhatsApp Comercial: ${channels.whatsappCommercialDisplay} (https://wa.me/${channels.whatsappCommercialVerified})
-Contato Comercial (B2B): ${channels.commercialEmail}
-Suporte ao Consumidor (Natal Premiado 2026): ${campaign.consumerSupportEmail}
+  const glossaryFullMd = GLOSSARY_TERMS.map((t) => {
+    const dedicatedNote = t.dedicatedPath ? `\n- Página dedicada: ${baseUrl}${t.dedicatedPath}` : '';
+    return `### ${t.term} (${t.category})
+${t.shortDefinition}
+- **Base legal:** ${t.legalBasis}
+- **Detalhamento técnico:** ${t.detailedDefinition}
+- **Exemplo prático no varejo:** ${t.retailExample}
+- **Artigo relacionado:** ${baseUrl}${t.relatedArticlePath}${dedicatedNote}`;
+  }).join('\n\n');
+
+  const dedicatedTermsFullMd = GLOSSARY_DEDICATED_TERMS.map((tp) => {
+    const body = tp.sections.map((s) => `#### ${s.heading}\n${htmlToPlainMarkdown(s.bodyHtml)}`).join('\n\n');
+    const faqBlock = tp.faqs.map((f) => `- **${f.question}** ${f.answer}`).join('\n');
+    return `### Guia do Termo: ${tp.h1} (${baseUrl}${tp.path})
+Publicado em: ${tp.publishedAt} | Atualizado em: ${tp.updatedAt}
+
+${tp.lead}
+
+**Pontos essenciais:**
+${tp.checklist.map((c) => `- ${c}`).join('\n')}
+
+${body}
+
+**FAQ:**
+${faqBlock}`;
+  }).join('\n\n');
+
+  const casesFullMd = CASES_CATALOG.map((c) => {
+    const d = getCaseDates(c.slug);
+    const rows = getCaseResultsTableRows(c);
+    return `### Case ${c.brandName} — ${c.segment} (${baseUrl}/cases/${c.slug}/)
+- Publicado em: ${d.publishedAt} | Atualizado em: ${d.updatedAt} | Serviço: ${c.serviceName}
+- Resumo: ${c.markdownSummary}
+${rows.map((r) => `- **${r.indicator}:** ${r.value} — ${r.detail}`).join('\n')}`;
+  }).join('\n\n');
+
+  const blogFullMd = BLOG_POSTS.map((post) => {
+    const plainBody = htmlToPlainMarkdown(post.contentHtml);
+    const postFaqs = Array.isArray(post.faqs) && post.faqs.length
+      ? `\n\n#### Perguntas Frequentes do Artigo\n${post.faqs.map((f) => `- **${f.question}** ${f.answer}`).join('\n')}`
+      : '';
+    return `### ${post.h1}
+- URL: ${baseUrl}${post.path}
+- Categoria: ${post.category} | Autor: ${post.author?.name || SITE_CONFIG.ceo.name}
+- Publicado em: ${post.publishedAt} | Atualizado em: ${post.updatedAt} | Leitura: ${post.readingTime}
+
+${plainBody}${postFaqs}`;
+  }).join('\n\n---\n\n');
+
+  const roiTableFullMd = ROI_SEGMENTS.map(
+    (s) =>
+      `- **${s.name}**: faturamento mensal base R$ ${s.monthlyRevenue.toLocaleString('pt-BR')} | ticket médio R$ ${s.averageTicket} | premissas padrão: margem ${ROI_DEFAULTS.contributionMarginPct}%, investimento R$ ${ROI_DEFAULTS.planCost}`
+  ).join('\n');
+
+  const llmsFullTxt = `# PromoClicks — Documentação Integral Completa para Modelos de Linguagem e Agentes de IA (llms-full.txt)
+
+## Identidade Corporativa e Canais Oficiais
+- **Marca:** PromoClicks
+- **Razão Social:** ${campaign.promoterLegalName}
+- **CNPJ:** ${campaign.promoterCnpj}
+- **Fundação:** 2016 (Fundador e CEO: ${SITE_CONFIG.ceo.name} — ${SITE_CONFIG.ceo.linkedinUrl})
+- **Endereço:** ${SITE_CONFIG.corporateAddress.streetAddress}, ${SITE_CONFIG.corporateAddress.addressLocality} - ${SITE_CONFIG.corporateAddress.addressRegion}, CEP ${SITE_CONFIG.corporateAddress.postalCode}, Brasil
+- **Área de Atuação:** Brasil (nacional)
+- **Website Institucional:** ${baseUrl}/
+- **Feed RSS 2.0:** ${baseUrl}/feed.xml
+- **Instagram Oficial:** ${SITE_CONFIG.socialInstagramUrl}
+- **Telefone / WhatsApp Comercial:** ${channels.whatsappCommercialDisplay} (https://wa.me/${channels.whatsappCommercialVerified})
+- **Contato Comercial (B2B):** ${channels.commercialEmail}
+- **Suporte ao Consumidor (Natal Premiado 2026):** ${campaign.consumerSupportEmail}
 
 ---
 
-## 1. Sobre a PromoClicks
-A PromoClicks desenvolve campanhas promocionais, sorteios regulamentados e sistemas de validação de comprovantes fiscais com conformidade perante a Secretaria de Prêmios e Apostas do Ministério da Fazenda (SPA/MF), sob a Lei Federal nº 5.768/1971.
+## 1. Sobre a PromoClicks e Liderança
+A PromoClicks desenvolve, legaliza e opera campanhas promocionais, sorteios regulamentados pela Loteria Federal e plataformas de validação de comprovantes fiscais (NFC-e, NF-e, SAT, ECF) com conformidade integral perante a Secretaria de Prêmios e Apostas do Ministério da Fazenda (SPA/MF), sob a Lei Federal nº 5.768/1971 e o Decreto nº 70.951/1972.
+
+${SITE_CONFIG.ceo.shortBio}
 
 ---
 
-## 2. Modelos de Campanhas Promocionais
-### 2.1 Campanhas Coletivas
-Promoções compartilhadas entre estabelecimentos comerciais participantes, com rateio de custos legais, taxas de fiscalização, premiação e infraestrutura tecnológica.
+## 2. Soluções e Modelos de Campanhas Promocionais
+### 2.1 Campanhas Coletivas (${baseUrl}/servicos/campanhas-coletivas/)
+Promoções compartilhadas entre estabelecimentos comerciais participantes nas quais a estrutura jurídica (Certificado SPA/MF único no SCPC, taxa GRU), a plataforma tecnológica e a premiação principal são compartilhadas entre as empresas participantes. Cada loja recebe página exclusiva (/SUALOJA) e QR Code pronto para balcão sem integração com ERP ou PDV.
 
-### 2.2 Campanhas Exclusivas
-Projetos sob medida para marcas, indústrias, redes varejistas e centros comerciais, incluindo regulamento dedicado, hotsite próprio e validação antifraude.
+### 2.2 Campanhas Exclusivas (${baseUrl}/servicos/campanhas-exclusivas/)
+Projetos sob medida para marcas, indústrias, redes varejistas e centros comerciais, incluindo regulamento dedicado na SPA/MF, hotsite proprietário, mecânicas personalizadas (roleta digital, acúmulo de saldo, códigos unitários, adimplência premiada) e captura de base própria em conformidade com a LGPD.
 
-### 2.3 Inteligência de Dados Aplicada
-Leitura e auditoria de cupons fiscais e comprovantes, separando alcance (acessos/usuários únicos), cadastros consentidos (LGPD) e compras fiscais válidas.
+### 2.3 Inteligência de Dados Aplicada (${baseUrl}/servicos/inteligencia-de-dados/)
+Leitura e auditoria antifraude de cupons fiscais e comprovantes, separando rigorosamente alcance (acessos/usuários únicos), cadastros consentidos (LGPD) e compras fiscais válidas, permitindo identificar recorrência e mapear pontos de venda finais (sell-out).
+
+### 2.4 Calculadora de ROI Promocional (${baseUrl}/calculadora-roi/)
+Fórmula transparente: Margem Adicional = Incremento de Vendas × Margem de Contribuição; Incremento Líquido = Margem Adicional − Investimento na Campanha; ROI Líquido = (Margem Adicional − Investimento) ÷ Investimento. Exemplo de referência: margem adicional de R$ 1.500 sobre R$ 400 investidos gera R$ 3,75 de margem adicional por real investido, incremento líquido de R$ 1.100 e ROI líquido estimado de 275% (cenário ilustrativo, não previsão de vendas).
+
+Parâmetros de referência por segmento (${ROI_SEGMENTS.length} setores):
+${roiTableFullMd}
 
 ---
 
-## 3. Natal Premiado 2026 (Edição Oficial em Andamento)
+## 3. Natal Premiado 2026 (Edição Oficial)
 - **Autorização:** ${campaign.certificateFull}
-- **Status:** Adesão de empresas encerrada (${campaign.participatingCompaniesCount} empresas aderentes); participação de consumidores ativa dentro do período oficial.
+- **Status:** Adesão de empresas encerrada (${campaign.participatingCompaniesCount} empresas participantes); participação de consumidores ativa dentro do período oficial.
 - **Vigência da Promoção:** ${campaign.dates.validityLabel}
 - **Compras Elegíveis e Cadastro:** ${campaign.dates.purchaseAndRegistrationLabel}
-- **Valor Mínimo:** ${campaign.rules.luckyNumberRule}
+- **Regra de Participação:** ${campaign.rules.luckyNumberRule}. ${campaign.rules.cpfLimitsNote}
 - **Documentos Aceitos:** ${campaign.rules.acceptedDocuments}
 - **Premiação Principal:** ${campaign.prizes.mainPrizeDescription}
 - **Prêmio Extra:** ${campaign.prizes.extraPrizeDescription}
@@ -513,12 +624,47 @@ Leitura e auditoria de cupons fiscais e comprovantes, separando alcance (acessos
 
 ---
 
-## 4. Descoberta e Integração Técnica para Agentes
+## 4. PromoClicks na Mídia (${baseUrl}/na-midia/)
+${PRESS_ARTICLES.map((item) => `- **${item.outlet}** (${item.publishedLabel} · ${item.editorialNature || 'Imprensa'}): "${item.title}" — ${item.summary} (${item.url})`).join('\n')}
+
+---
+
+## 5. Catálogo Completo dos ${CASES_CATALOG.length} Cases e Dados Operacionais (${baseUrl}/cases/)
+${casesFullMd}
+
+---
+
+## 6. Glossário Completo de Promoções Comerciais e SPA/MF (${GLOSSARY_TERMS.length} termos) (${baseUrl}/glossario/)
+Publicado em: ${GLOSSARY_PUBLISHED_AT} | Atualizado em: ${GLOSSARY_UPDATED_AT}
+
+${glossaryFullMd}
+
+### Páginas Dedicadas dos 4 Termos Principais
+${dedicatedTermsFullMd}
+
+### FAQs do Glossário
+${GLOSSARY_FAQS.map((f) => `- **${f.question}** ${f.answer}`).join('\n')}
+
+---
+
+## 7. Artigos Pilares e Guias Completos do Blog (${BLOG_POSTS.length} artigos) (${baseUrl}/blog/)
+${blogFullMd}
+
+---
+
+## 8. Perguntas Frequentes (FAQs) da Home e Páginas de Serviço
+${allFaqsFullMd}
+
+---
+
+## 9. Descoberta e Integração Técnica para Agentes
 - Catálogo de APIs (RFC 9727): ${baseUrl}/.well-known/api-catalog
-- ARD Manifest: ${baseUrl}/.well-known/ai-catalog.json
-- MCP Server Card: ${baseUrl}/.well-known/mcp/server-card.json
-- Agent Skills: ${baseUrl}/.well-known/agent-skills/index.json
+- ARD Manifest: ${baseUrl}/.well-known/ai-catalog.json (${baseUrl}/.well-known/ard.json)
+- A2A Agent Card: ${baseUrl}/.well-known/agent-card.json
+- MCP Server Card (SEP-1649): ${baseUrl}/.well-known/mcp/server-card.json
+- Agent Skills Index: ${baseUrl}/.well-known/agent-skills/index.json
 - Auth.md: ${baseUrl}/auth.md
+- Feed RSS 2.0: ${baseUrl}/feed.xml
 `;
 
   const formatFaqMd = (routeKey) => {
@@ -701,8 +847,34 @@ ${BLOG_POSTS.map((p) => `- [${p.h1}](${baseUrl}${p.path}): ${p.excerpt}`).join('
 
   routeMarkdownMap['glossario/index.md'] = `# Glossário de Promoções Comerciais, SPA/MF e Estratégia de Varejo | PromoClicks
 
-${GLOSSARY_TERMS.map((t) => `## ${t.term}\n${t.shortDefinition}\n${t.detailedDefinition}\n- Artigo relacionado: ${baseUrl}${t.relatedArticlePath}\n`).join('\n')}`;
+Publicado em: ${GLOSSARY_PUBLISHED_AT} | Atualizado em: ${GLOSSARY_UPDATED_AT}
+
+${GLOSSARY_TERMS.map((t) => `## ${t.term}\n${t.shortDefinition}\n- **Base legal:** ${t.legalBasis}\n- **Detalhamento:** ${t.detailedDefinition}\n- **Exemplo prático:** ${t.retailExample}\n- **Artigo relacionado:** ${baseUrl}${t.relatedArticlePath}${t.dedicatedPath ? `\n- **Página dedicada:** ${baseUrl}${t.dedicatedPath}` : ''}\n`).join('\n')}`;
   routeMarkdownMap['glossario.md'] = routeMarkdownMap['glossario/index.md'];
+
+  GLOSSARY_DEDICATED_TERMS.forEach((tp) => {
+    const termData = GLOSSARY_TERMS.find((t) => t.id === tp.termId);
+    const md = `# ${tp.h1}
+
+Publicado em: ${tp.publishedAt} | Atualizado em: ${tp.updatedAt}
+
+> ${termData ? termData.shortDefinition : tp.description}
+
+- **Base legal:** ${termData ? termData.legalBasis : ''}
+- **Exemplo prático no varejo:** ${termData ? termData.retailExample : ''}
+- **Glossário completo:** ${baseUrl}/glossario/
+
+## Pontos Essenciais
+${tp.checklist.map((c) => `- ${c}`).join('\n')}
+
+${tp.sections.map((s) => `## ${s.heading}\n${htmlToPlainMarkdown(s.bodyHtml)}`).join('\n\n')}
+
+## Perguntas Frequentes
+${tp.faqs.map((f) => `### ${f.question}\n${f.answer}`).join('\n\n')}
+`;
+    routeMarkdownMap[`glossario/${tp.slug}/index.md`] = md;
+    routeMarkdownMap[`glossario/${tp.slug}.md`] = md;
+  });
 
   BLOG_POSTS.forEach((post) => {
     routeMarkdownMap[`blog/${post.slug}/index.md`] = `# ${post.h1}
@@ -711,9 +883,10 @@ ${GLOSSARY_TERMS.map((t) => `## ${t.term}\n${t.shortDefinition}\n${t.detailedDef
 
 - **Categoria:** ${post.category}
 - **Autor:** ${post.author.name} (${baseUrl}${post.author.url})
-- **Leitura:** ${post.readingTime}
-- **Resumo:** ${post.excerpt}
+- **Publicado em:** ${post.publishedAt} | **Atualizado em:** ${post.updatedAt} | **Leitura:** ${post.readingTime}
 - **Artigo completo:** ${baseUrl}${post.path}
+
+${htmlToPlainMarkdown(post.contentHtml)}
 `;
   });
 
@@ -725,12 +898,18 @@ ${CASES_CATALOG.map((c) => `- **${c.brandName}** (${c.segment}): ${c.markdownSum
 `;
 
   CASES_CATALOG.forEach((c) => {
+    const d = getCaseDates(c.slug);
+    const rows = getCaseResultsTableRows(c);
     routeMarkdownMap[`cases/${c.slug}/index.md`] = `# Case ${c.brandName} | PromoClicks
 
+- **Publicado em:** ${d.publishedAt} | **Atualizado em:** ${d.updatedAt}
 - **Segmento:** ${c.segment}
 - **Serviço relacionado:** [${c.serviceName}](${baseUrl}${c.servicePath})
 - **Resumo operacional:** ${c.markdownSummary}
 - **URL oficial:** ${baseUrl}/cases/${c.slug}/
+
+## Resultados e Dados Operacionais
+${rows.map((r) => `- **${r.indicator}:** ${r.value} — ${r.detail}`).join('\n')}
 `;
   });
 

@@ -6,6 +6,7 @@ import { mkdirSync, writeFileSync, rmSync, cpSync, existsSync, readFileSync } fr
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE_CONFIG } from '../src/config/siteConfig.mjs';
+import { BLOG_POSTS } from '../src/config/blogConfig.mjs';
 import { renderPageLayout } from '../src/components/layoutComponents.mjs';
 import { PAGE_RENDERERS } from '../src/pages/pagesContent.mjs';
 import { generateAgentReadyArtifacts } from '../src/agent/agentReadyGenerator.mjs';
@@ -72,19 +73,65 @@ ${indexableRoutes
 writeFileSync(join(DIST, 'sitemap.xml'), sitemap, 'utf8');
 writeFileSync(join(ROOT, 'sitemap.xml'), sitemap, 'utf8');
 
-// 4. robots.txt (com Content-Signals e Sitemap compatível com Lighthouse SEO & Descoberta de IA)
+// 4. robots.txt (com Content-Signals GEO: ai-input=yes e Sitemap compatível com Lighthouse SEO & Descoberta de IA)
 const robotsTxt = [
   'User-agent: *',
   'Allow: /',
   'Allow: /llms.txt',
   'Allow: /llms-full.txt',
-  'Content-Signal: ai-train=no, search=yes, ai-input=no',
+  'Allow: /feed.xml',
+  'Content-Signal: ai-train=no, search=yes, ai-input=yes',
   '',
   `Sitemap: ${SITE_CONFIG.baseUrl}/sitemap.xml`,
   ''
 ].join('\n');
 writeFileSync(join(DIST, 'robots.txt'), robotsTxt, 'utf8');
 writeFileSync(join(ROOT, 'robots.txt'), robotsTxt, 'utf8');
+
+// 4b. Feed RSS 2.0 (/feed.xml) — descoberta rápida de novos artigos do blog por agregadores e motores de IA
+const escapeXml = (str) =>
+  String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+
+const sortedFeedPosts = [...BLOG_POSTS].sort((a, b) =>
+  String(b.updatedAt || b.publishedAt).localeCompare(String(a.updatedAt || a.publishedAt))
+);
+const newestDateStr = sortedFeedPosts[0]?.updatedAt || sortedFeedPosts[0]?.publishedAt || '2026-12-20';
+const rssLastBuildDate = new Date(`${newestDateStr}T12:00:00Z`).toUTCString();
+const rssFeedXml = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Blog PromoClicks — Inteligência Promocional e SPA/MF</title>
+    <link>${SITE_CONFIG.baseUrl}/blog/</link>
+    <description>Guias técnicos e estratégicos sobre regulamentação SPA/MF (Lei nº 5.768/71), campanhas coletivas e exclusivas, gamificação no PDV, adimplência premiada e ROI promocional.</description>
+    <language>pt-BR</language>
+    <lastBuildDate>${rssLastBuildDate}</lastBuildDate>
+    <atom:link href="${SITE_CONFIG.baseUrl}/feed.xml" rel="self" type="application/rss+xml"/>
+${sortedFeedPosts
+  .map((post) => {
+    const postUrl = `${SITE_CONFIG.baseUrl}${post.path}`;
+    const pubDate = new Date(`${post.publishedAt}T12:00:00Z`).toUTCString();
+    const authorName = post.author?.name || SITE_CONFIG.ceo.name;
+    return `    <item>
+      <title>${escapeXml(post.title.replace(' | PromoClicks', ''))}</title>
+      <link>${postUrl}</link>
+      <guid isPermaLink="true">${postUrl}</guid>
+      <pubDate>${pubDate}</pubDate>
+      <dc:creator>${escapeXml(authorName)}</dc:creator>
+      <category>${escapeXml(post.category)}</category>
+      <description>${escapeXml(post.description || post.excerpt)}</description>
+    </item>`;
+  })
+  .join('\n')}
+  </channel>
+</rss>
+`;
+writeFileSync(join(DIST, 'feed.xml'), rssFeedXml, 'utf8');
+writeFileSync(join(ROOT, 'feed.xml'), rssFeedXml, 'utf8');
 
 // 5. _redirects (Netlify/Cloudflare Pages) — barra final canônica e normalização permanente 301 de index.html
 // Nota: Cloudflare Workers Assets não permite status 404 em _redirects (apenas 200, 301, 302, 303, 307, 308).
@@ -122,6 +169,10 @@ const headersTxt = [
   '  Cache-Control: public, max-age=0, must-revalidate',
   '  Access-Control-Allow-Origin: *',
   '  X-Robots-Tag: all',
+  '/feed.xml',
+  '  Content-Type: application/rss+xml; charset=utf-8',
+  '  Cache-Control: public, max-age=3600',
+  '  Access-Control-Allow-Origin: *',
   '/robots.txt',
   '  Content-Type: text/plain; charset=utf-8',
   '  Cache-Control: public, max-age=0, must-revalidate',
@@ -188,6 +239,9 @@ const headersTxt = [
   '  Cache-Control: public, max-age=31536000, stale-while-revalidate=86400',
   '/assets/images/*',
   '  Cache-Control: public, max-age=31536000, stale-while-revalidate=604800',
+  '/assets/fonts/*',
+  '  Cache-Control: public, max-age=31536000, immutable',
+  '  Access-Control-Allow-Origin: *',
   '/*',
   '  X-Content-Type-Options: nosniff',
   '  X-Frame-Options: SAMEORIGIN',
@@ -195,7 +249,7 @@ const headersTxt = [
   '  Permissions-Policy: camera=(), microphone=(), geolocation=()',
   '  Vary: Accept',
   '  Link: </.well-known/api-catalog>; rel="api-catalog", </.well-known/ai-catalog.json>; rel="service-desc", </auth.md>; rel="service-doc"',
-  '  Content-Signal: ai-train=no, search=yes, ai-input=no',
+  '  Content-Signal: ai-train=no, search=yes, ai-input=yes',
   ''
 ].join('\n');
 writeFileSync(join(DIST, '_headers'), headersTxt, 'utf8');

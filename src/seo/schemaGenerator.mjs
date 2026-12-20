@@ -7,10 +7,16 @@
  * - Cada rota recebe exatamente os tipos compatíveis com o conteúdo visível na página.
  */
 
-import { SITE_CONFIG } from '../config/siteConfig.mjs';
+import { SITE_CONFIG, getUniqueOgImageForRoute } from '../config/siteConfig.mjs';
 import { BLOG_POSTS, CLIENT_LOGOS } from '../config/blogConfig.mjs';
-import { GLOSSARY_TERMS, GLOSSARY_FAQS } from '../config/glossaryConfig.mjs';
-import { CASES_CATALOG } from '../config/casesConfig.mjs';
+import {
+  GLOSSARY_TERMS,
+  GLOSSARY_FAQS,
+  GLOSSARY_PUBLISHED_AT,
+  GLOSSARY_UPDATED_AT,
+  GLOSSARY_DEDICATED_TERMS
+} from '../config/glossaryConfig.mjs';
+import { CASES_CATALOG, getCaseDates } from '../config/casesConfig.mjs';
 import { PRESS_ARTICLES } from '../config/pressConfig.mjs';
 import { PAGE_FAQS } from '../config/faqConfig.mjs';
 
@@ -46,6 +52,18 @@ export function getOrganizationSchema() {
     founder: {
       '@id': `${SITE_CONFIG.baseUrl}${SITE_CONFIG.ceo.authorPath}#person`
     },
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: SITE_CONFIG.corporateAddress.streetAddress,
+      addressLocality: SITE_CONFIG.corporateAddress.addressLocality,
+      addressRegion: SITE_CONFIG.corporateAddress.addressRegion,
+      postalCode: SITE_CONFIG.corporateAddress.postalCode,
+      addressCountry: SITE_CONFIG.corporateAddress.addressCountry
+    },
+    areaServed: {
+      '@type': 'Country',
+      name: 'Brasil'
+    },
     telephone: '+55-15-3247-1698',
     contactPoint: {
       '@type': 'ContactPoint',
@@ -55,7 +73,21 @@ export function getOrganizationSchema() {
       areaServed: 'BR',
       availableLanguage: 'Portuguese'
     },
-    sameAs: [SITE_CONFIG.socialInstagramUrl]
+    sameAs: [
+      SITE_CONFIG.socialInstagramUrl,
+      SITE_CONFIG.campaignPortalUrl,
+      ...PRESS_ARTICLES.map((p) => p.url)
+    ],
+    subjectOf: PRESS_ARTICLES.map((p) => ({
+      '@type': 'NewsArticle',
+      headline: p.title,
+      url: p.url,
+      datePublished: p.publishedAt,
+      publisher: {
+        '@type': 'Organization',
+        name: p.outlet
+      }
+    }))
   };
 }
 
@@ -267,22 +299,75 @@ export function generateJsonLdForRoute(routeKey, customRoute = null) {
       }))
     });
   } else if (routeKey.startsWith('/cases/')) {
+    const slug = routeKey.replace(/^\/cases\/|\/$/g, '');
+    const caseItem = CASES_CATALOG.find((c) => c.slug === slug);
+    const caseDates = getCaseDates(slug);
+    const ogImgUrl = `${SITE_CONFIG.baseUrl}${getUniqueOgImageForRoute(routeKey)}`;
     graph.push(getOrganizationSchema());
+    graph.push(getCeoPersonSchema());
     graph.push({
       '@type': 'WebPage',
       '@id': `${canonicalUrl}#webpage`,
       url: canonicalUrl,
       name: route.title,
       description: route.description,
+      datePublished: caseDates.publishedAt,
+      dateModified: caseDates.updatedAt,
       inLanguage: SITE_CONFIG.locale,
-      about: { '@id': `${SITE_CONFIG.baseUrl}/#organization` },
-      mainEntity: {
-        '@type': 'CreativeWork',
-        '@id': `${canonicalUrl}#case`,
-        name: route.h1,
-        description: route.description,
-        creator: { '@id': `${SITE_CONFIG.baseUrl}/#organization` }
-      }
+      isPartOf: { '@id': `${SITE_CONFIG.baseUrl}/#website` },
+      mainEntity: { '@id': `${canonicalUrl}#article` }
+    });
+    graph.push({
+      '@type': 'Article',
+      '@id': `${canonicalUrl}#article`,
+      mainEntityOfPage: { '@id': `${canonicalUrl}#webpage` },
+      headline: route.h1,
+      name: route.title,
+      description: route.description,
+      articleSection: caseItem ? `Cases — ${caseItem.segment}` : 'Cases de Sucesso',
+      datePublished: caseDates.publishedAt,
+      dateModified: caseDates.updatedAt,
+      inLanguage: SITE_CONFIG.locale,
+      author: { '@id': `${SITE_CONFIG.baseUrl}${SITE_CONFIG.ceo.authorPath}#person` },
+      publisher: { '@id': `${SITE_CONFIG.baseUrl}/#organization` },
+      image: {
+        '@type': 'ImageObject',
+        url: ogImgUrl,
+        width: 1200,
+        height: 630
+      },
+      about: caseItem
+        ? {
+            '@type': 'Organization',
+            name: caseItem.brandName,
+            description: `Cliente e operação promocional da marca ${caseItem.brandName} no segmento de ${caseItem.segment}.`
+          }
+        : { '@id': `${SITE_CONFIG.baseUrl}/#organization` },
+      mentions: [
+        {
+          '@type': 'GovernmentOrganization',
+          name: 'Secretaria de Prêmios e Apostas do Ministério da Fazenda (SPA/MF)',
+          url: 'https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas'
+        },
+        {
+          '@type': 'Legislation',
+          name: 'Lei Federal nº 5.768/1971',
+          url: 'https://www.planalto.gov.br/ccivil_03/leis/l5768.htm'
+        },
+        ...(caseItem
+          ? [
+              {
+                '@type': 'Service',
+                name: caseItem.serviceName,
+                url: `${SITE_CONFIG.baseUrl}${caseItem.servicePath}`
+              },
+              {
+                '@type': 'Thing',
+                name: caseItem.segment
+              }
+            ]
+          : [])
+      ]
     });
   } else if (routeKey === '/na-midia/') {
     graph.push(getOrganizationSchema());
@@ -460,6 +545,8 @@ export function generateJsonLdForRoute(routeKey, customRoute = null) {
       url: canonicalUrl,
       name: route.title,
       description: route.description,
+      datePublished: GLOSSARY_PUBLISHED_AT,
+      dateModified: GLOSSARY_UPDATED_AT,
       inLanguage: SITE_CONFIG.locale,
       publisher: { '@id': `${SITE_CONFIG.baseUrl}/#organization` }
     });
@@ -474,8 +561,8 @@ export function generateJsonLdForRoute(routeKey, customRoute = null) {
         '@type': 'DefinedTerm',
         '@id': `${canonicalUrl}#${t.id}`,
         name: t.term,
-        description: `${t.shortDefinition} ${t.detailedDefinition}`,
-        url: `${canonicalUrl}#${t.id}`,
+        description: `${t.shortDefinition} Base legal: ${t.legalBasis} ${t.detailedDefinition}`,
+        url: t.dedicatedPath ? `${SITE_CONFIG.baseUrl}${t.dedicatedPath}` : `${canonicalUrl}#${t.id}`,
         inDefinedTermSet: { '@id': `${canonicalUrl}#termset` }
       }))
     });
@@ -491,6 +578,56 @@ export function generateJsonLdForRoute(routeKey, customRoute = null) {
         }
       }))
     });
+  } else if (routeKey.startsWith('/glossario/')) {
+    const termPage = GLOSSARY_DEDICATED_TERMS.find((t) => t.path === routeKey);
+    const termData = termPage ? GLOSSARY_TERMS.find((t) => t.id === termPage.termId) : null;
+    const ogImgUrl = `${SITE_CONFIG.baseUrl}${getUniqueOgImageForRoute(routeKey)}`;
+    graph.push(getOrganizationSchema());
+    graph.push(getCeoPersonSchema());
+    if (termPage && termData) {
+      graph.push({
+        '@type': 'WebPage',
+        '@id': `${canonicalUrl}#webpage`,
+        url: canonicalUrl,
+        name: termPage.title,
+        description: termPage.description,
+        datePublished: termPage.publishedAt,
+        dateModified: termPage.updatedAt,
+        inLanguage: SITE_CONFIG.locale,
+        isPartOf: { '@id': `${SITE_CONFIG.baseUrl}/#website` },
+        mainEntity: { '@id': `${canonicalUrl}#definedterm` }
+      });
+      graph.push({
+        '@type': 'DefinedTerm',
+        '@id': `${canonicalUrl}#definedterm`,
+        name: termData.term,
+        description: `${termData.shortDefinition} Base legal: ${termData.legalBasis} ${termData.detailedDefinition}`,
+        url: canonicalUrl,
+        inDefinedTermSet: { '@id': `${SITE_CONFIG.baseUrl}/glossario/#termset` }
+      });
+      graph.push({
+        '@type': 'Article',
+        '@id': `${canonicalUrl}#article`,
+        mainEntityOfPage: { '@id': `${canonicalUrl}#webpage` },
+        headline: termPage.h1,
+        description: termPage.description,
+        datePublished: termPage.publishedAt,
+        dateModified: termPage.updatedAt,
+        inLanguage: SITE_CONFIG.locale,
+        author: { '@id': `${SITE_CONFIG.baseUrl}${SITE_CONFIG.ceo.authorPath}#person` },
+        publisher: { '@id': `${SITE_CONFIG.baseUrl}/#organization` },
+        image: {
+          '@type': 'ImageObject',
+          url: ogImgUrl,
+          width: 1200,
+          height: 630
+        },
+        about: { '@id': `${canonicalUrl}#definedterm` }
+      });
+      if (Array.isArray(termPage.faqs) && termPage.faqs.length > 0) {
+        graph.push(getFaqPageSchema(canonicalUrl, termPage.faqs));
+      }
+    }
   } else if (routeKey === '/links/') {
     graph.push(getOrganizationSchema());
     graph.push({

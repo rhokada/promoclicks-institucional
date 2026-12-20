@@ -1104,29 +1104,125 @@ export const CASES_CATALOG = [
   }
 ];
 
-const CASE_LAST_MODIFIED_BY_SLUG = {
-  'urbano-alimentos': '2026-12-17',
-  ultrafarma: '2026-12-17',
-  seara: '2026-12-17',
-  'nissin-foods': '2026-12-17',
-  'sig-combibloc': '2026-12-15',
-  'loreal-paris': '2026-12-15',
-  'broto-legal': '2026-12-15',
-  'quata-alimentos': '2026-12-15',
-  tcl: '2026-12-15',
-  sococo: '2026-12-15',
-  sicoob: '2026-12-15',
-  'instituto-galo': '2026-12-15',
-  'sabor-maximo': '2026-12-16',
-  colorama: '2026-12-16',
-  gloria: '2026-12-16',
-  languiru: '2026-12-16',
-  'editora-moderna': '2026-12-16',
-  'caal-arroz-saboroso': '2026-12-16',
-  'grupo-vamos': '2026-12-16',
-  'grau-tecnico': '2026-12-16',
-  dermaclub: '2026-12-16'
+export const CASE_PUBLISHED_AT_BY_SLUG = {
+  'urbano-alimentos': '2026-12-14',
+  ultrafarma: '2026-12-14',
+  'sig-combibloc': '2026-12-14',
+  'loreal-paris': '2026-12-14',
+  seara: '2026-12-14',
+  'broto-legal': '2026-12-14',
+  'quata-alimentos': '2026-12-14',
+  tcl: '2026-12-14',
+  sococo: '2026-12-14',
+  sicoob: '2026-12-14',
+  'instituto-galo': '2026-12-14',
+  'nissin-foods': '2026-12-14',
+  'sabor-maximo': '2026-12-15',
+  colorama: '2026-12-15',
+  gloria: '2026-12-15',
+  languiru: '2026-12-15',
+  'editora-moderna': '2026-12-15',
+  'caal-arroz-saboroso': '2026-12-15',
+  'grupo-vamos': '2026-12-15',
+  'grau-tecnico': '2026-12-15',
+  dermaclub: '2026-12-15'
 };
+
+export const CASE_LAST_MODIFIED_BY_SLUG = {
+  'urbano-alimentos': '2026-12-20',
+  ultrafarma: '2026-12-20',
+  seara: '2026-12-20',
+  'nissin-foods': '2026-12-20',
+  'sig-combibloc': '2026-12-20',
+  'loreal-paris': '2026-12-20',
+  'broto-legal': '2026-12-20',
+  'quata-alimentos': '2026-12-20',
+  tcl: '2026-12-20',
+  sococo: '2026-12-20',
+  sicoob: '2026-12-20',
+  'instituto-galo': '2026-12-20',
+  'sabor-maximo': '2026-12-20',
+  colorama: '2026-12-20',
+  gloria: '2026-12-20',
+  languiru: '2026-12-20',
+  'editora-moderna': '2026-12-20',
+  'caal-arroz-saboroso': '2026-12-20',
+  'grupo-vamos': '2026-12-20',
+  'grau-tecnico': '2026-12-20',
+  dermaclub: '2026-12-20'
+};
+
+export function getCaseDates(slug) {
+  return {
+    publishedAt: CASE_PUBLISHED_AT_BY_SLUG[slug] || '2026-12-14',
+    updatedAt: CASE_LAST_MODIFIED_BY_SLUG[slug] || '2026-12-20'
+  };
+}
+
+export function getCaseResultsTableRows(item) {
+  const bySlug = {
+    'urbano-alimentos': {
+      participantes: '180.000 usuários únicos no ambiente digital (campanha nacional COVID-19)',
+      cupons: '91.000 cadastros concluídos com validação fiscal e consentimento LGPD',
+      vendas: 'Aumento de vendas e maior campanha dos 65 anos da marca (variação percentual interna sob sigilo)',
+      prazo: 'Janela operacional documentada de 3 meses (abrangência nacional)'
+    },
+    ultrafarma: {
+      participantes: '163.000 acessos ao ambiente da roleta digital interativa',
+      cupons: '101.000 clientes cadastrados com verificação de participação (lojas físicas e farmácia online)',
+      vendas: 'Aumento expressivo de participação no e-commerce via gamificação (conciliação de faturamento sob NDA)',
+      prazo: 'Janela operacional documentada de 3 meses (abrangência nacional)'
+    },
+    'sig-combibloc': {
+      participantes: 'Consumidores finais com leitura mobile de código único na embalagem longa vida',
+      cupons: 'Validação ponta a ponta de códigos unitários com bloqueio de duplicidade',
+      vendas: 'Rastreamento da cadeia produtiva do mercado à casa do consumidor (volumes industriais sob NDA)',
+      prazo: 'Ciclo promocional integrado à linha de envase e distribuição'
+    }
+  };
+
+  const specific = bySlug[item.slug];
+  const metricValues = (item.featuredMetrics || []).map((m) => `${m.label}: ${m.value}`).join(' · ');
+
+  return [
+    {
+      indicator: 'Marca / Cliente',
+      value: item.brandName,
+      detail: `${item.segment} (${item.serviceName})`
+    },
+    {
+      indicator: 'Participantes / Alcance',
+      value: specific ? specific.participantes : `${item.featuredMetrics?.[0]?.value || 'Operação dedicada'}`,
+      detail: specific
+        ? 'Totais publicados a partir de registros operacionais da plataforma.'
+        : `${item.featuredMetrics?.[0]?.note || 'Base de participantes identificada com consentimento LGPD.'} (totais volumétricos sob NDA)`
+    },
+    {
+      indicator: 'Cupons / Comprovantes / Cadastros',
+      value: specific ? specific.cupons : `${item.featuredMetrics?.[1]?.value || 'Auditoria eletrônica de comprovantes'}`,
+      detail: specific
+        ? 'Camada de cadastro/comprovante separada do tráfego bruto.'
+        : `${item.featuredMetrics?.[1]?.note || 'Validação antifraude de notas fiscais (NFC-e/NF-e) ou códigos promocionais.'} (volumes internos reservados)`
+    },
+    {
+      indicator: 'Impacto Comercial / Vendas',
+      value: specific ? specific.vendas : `${item.featuredMetrics?.[2]?.value || 'Giro no PDV e mapeamento de lojas'}`,
+      detail: specific
+        ? 'Não publicamos percentuais compostos sem auditoria externa de sell-out.'
+        : `${item.featuredMetrics?.[2]?.note || 'Aceleração de sell-out e visibilidade no varejo.'} (percentuais comerciais sob sigilo contratual)`
+    },
+    {
+      indicator: 'Prazo / Escopo e Conformidade',
+      value: specific ? specific.prazo : `${item.badgeLabel}`,
+      detail: 'Conformidade integral com a Lei Federal nº 5.768/71, SPA/MF (SCPC) e LGPD (Lei nº 13.709/18).'
+    },
+    {
+      indicator: 'Resumo técnico da entrega',
+      value: metricValues || item.serviceName,
+      detail: item.markdownSummary
+    }
+  ];
+}
 
 export const CASE_ROUTES_MAP = Object.fromEntries(
   CASES_CATALOG.map((item) => [
