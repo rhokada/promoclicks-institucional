@@ -9,6 +9,10 @@ Hub oficial de acesso rápido da **PromoClicks** (@promoclicks.oficial) — prom
 - LinkedIn do CEO Roberto Okada: https://www.linkedin.com/in/robertookada
 - E-mail comercial: contato@promoclicks.com.br
 
+## Promoções Ativas Agora
+- TCL Brasil — 3 meses de YouTube Premium (TCL Google TV elegível, válida de 01/11/2026 a 31/12/2026): https://www.instagram.com/p/DgsK4kEiBc-/
+- Hadassa Viagens — Show de Prêmios BackTrip (viagens e cruzeiros, @oficialhadassaviagens): https://www.instagram.com/reels/Dc9siMTtUyE/
+
 ## Para Empresas & Lojistas
 - Simulador / Calculadora de ROI (24 segmentos): https://promoclicks.com.br/calculadora-roi/
 - Campanhas Coletivas Regulamentadas: https://promoclicks.com.br/servicos/campanhas-coletivas/

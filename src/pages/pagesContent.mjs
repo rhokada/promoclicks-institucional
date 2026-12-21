@@ -4424,6 +4424,27 @@ export function getLinksBioContent() {
 
   const groups = [
     {
+      title: 'Promoções Ativas Agora',
+      links: [
+        {
+          href: 'https://www.instagram.com/p/DgsK4kEiBc-/',
+          external: true,
+          icon: 'gift',
+          title: 'TCL Brasil — 3 meses de YouTube Premium',
+          sub: 'Na compra de uma TCL Google TV elegível · Envio da nota até 31/12/2026 (promotcl.com.br)',
+          track: 'bio_promo_ativa_tcl'
+        },
+        {
+          href: 'https://www.instagram.com/reels/Dc9siMTtUyE/',
+          external: true,
+          icon: 'trophy',
+          title: 'Hadassa Viagens — Show de Prêmios BackTrip',
+          sub: 'Benefícios, créditos de viagem e sorteios de viagens e cruzeiros (@oficialhadassaviagens)',
+          track: 'bio_promo_ativa_hadassa'
+        }
+      ]
+    },
+    {
       title: 'Para Empresas & Lojistas',
       links: [
         {

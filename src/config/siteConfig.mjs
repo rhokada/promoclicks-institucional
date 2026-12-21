@@ -427,7 +427,7 @@ export const SITE_CONFIG = {
       description:
         'Acesse os canais oficiais da PromoClicks: cadastro de compras do Natal Premiado 2026, WhatsApp comercial, calculadora de ROI, portfólio de 22 cases e blog.',
       robots: 'index, follow',
-      lastModified: '2026-12-17',
+      lastModified: '2026-12-21',
       h1: 'PromoClicks — Links Oficiais',
       searchIntent: 'Navegacional Social / Link na Bio (Acesso rápido aos canais, soluções, cases e portais oficiais)',
       primaryKeyword: 'links oficiais PromoClicks',

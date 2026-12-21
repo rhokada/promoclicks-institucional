@@ -567,6 +567,11 @@ function runTests() {
   assert.equal(trustHtml.includes('<time datetime="2026-12-21"'), true, 'Página de confiabilidade deve exibir <time datetime>');
   assert.equal(existsSync(join(DIST, 'a-promoclicks-e-confiavel', 'index.md')), true, 'Versão Markdown de /a-promoclicks-e-confiavel/ deve existir');
 
+  const linksDistHtml = readFileSync(join(DIST, 'links', 'index.html'), 'utf8');
+  assert.equal(linksDistHtml.includes('Promoções Ativas Agora'), true, '/links/ deve exibir seção Promoções Ativas Agora');
+  assert.equal(linksDistHtml.includes('https://www.instagram.com/p/DgsK4kEiBc-/'), true, '/links/ deve conter link da promoção ativa TCL Brasil');
+  assert.equal(linksDistHtml.includes('https://www.instagram.com/reels/Dc9siMTtUyE/'), true, '/links/ deve conter link da promoção ativa Hadassa Viagens');
+
   console.log('✔ Suíte scripts/test-seo.mjs concluída com sucesso (todos os assertions passaram).');
 }
 
