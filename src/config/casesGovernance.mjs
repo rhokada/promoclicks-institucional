@@ -1,6 +1,6 @@
 /**
  * PromoClicks — Decisões Operacionais, Separação de Frentes e Critérios de Medição por Case
- * Cobre todos os 21 cases individuais sem inventar métricas não comprovadas ou não autorizadas.
+ * Cobre todos os 22 cases individuais sem inventar métricas não comprovadas ou não autorizadas.
  */
 
 export const CASE_DECISION_NOTES = {

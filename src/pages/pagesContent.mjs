@@ -1873,7 +1873,7 @@ export function getCasesContent() {
 
     <!-- Faixa de Marcas com Filtros Separados por Objetivo e Setor -->
     ${renderClientLogosTrustStrip({
-      title: 'Catálogo completo: 21 marcas e operações realizadas',
+      title: `Catálogo completo: ${CASES_CATALOG.length} marcas e operações realizadas`,
       subtitle: 'Filtre separadamente por objetivo comercial e por setor. Cada card sinaliza se exibe métricas documentadas ou arquitetura e mecânica aplicada.',
       light: true,
       enableFilter: true,

@@ -1,5 +1,5 @@
 /**
- * PromoClicks — Catálogo Estruturado dos 21 Cases Individuais por Marca
+ * PromoClicks — Catálogo Estruturado dos 22 Cases Individuais por Marca
  * Centraliza metadados SEO, rotas, banners promocionais, evidências operacionais e limites metodológicos.
  */
 
