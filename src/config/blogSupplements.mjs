@@ -187,5 +187,15 @@ export const BLOG_SUPPLEMENTS = {
       <li><strong>Consumidor em reforma ou construção própria:</strong> compras distribuídas por etapas (fundação/alvenaria → hidráulica/elétrica → pisos, metais e acabamento, onde estão as melhores margens).</li>
       <li><strong>Acompanhamento por etapa:</strong> ao cadastrar comprovantes ao longo dos meses da obra, a loja identifica em qual fase o cliente está e evita perder os pedidos de acabamento para a concorrência. <a href="/calculadora-roi/?segmento=material-de-construcao">Simular cenário Material de Construção →</a></li>
     </ul>
+  `,
+
+  'case-marksaint-adimplencia-premiada-natal-2026': `
+    <h2 id="leitura-metodologica-marksaint">Contexto, Conformidade e Próximos Passos</h2>
+    <p>Este relato documenta uma aplicação real de campanha coletiva (<a href="/natal-premiado/">Natal Premiado 2026</a>, Certificado SPA/MF nº 04.054723/2026) em uma empresa de serviços B2B. Caso queira comparar essa prática com o arcabouço jurídico e outras frentes de recorrência, avance para:</p>
+    <ul class="article-checklist">
+      <li><a href="/cases/marksaint/"><strong>Ficha completa do Case MarkSaint</strong></a> (tabela de indicadores, limites de confidencialidade e decisões operacionais).</li>
+      <li><a href="/blog/inadimplencia-no-brasil-campanhas-de-adimplencia-premiada/"><strong>Guia de Inadimplência no Brasil e Adimplência Premiada</strong></a> (séries oficiais do Banco Central e comparativo frente a descontos lineares).</li>
+      <li><a href="/glossario/adimplencia-premiada/"><strong>Glossário: Adimplência Premiada</strong></a> (base legal na Lei nº 5.768/71 e cuidados na apuração pela Loteria Federal).</li>
+    </ul>
   `
 };

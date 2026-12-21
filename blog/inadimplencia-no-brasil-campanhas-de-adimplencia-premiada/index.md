@@ -69,7 +69,7 @@ Principais pontos deste guia
 
 ### 5. Setores de Maior Aderência e Exigências SPA/MF + LGPD
 
-        Campanhas para adimplentes e incentivo ao uso recorrente aplicam-se fortemente ao sistema financeiro cooperativo (como observado no case Sicoob (/cases/sicoob/) no portfólio PromoClicks), consórcios, redes regionais com crediário próprio, escolas, academias, provedores regionais de fibra e planos de assistência.
+        Campanhas para adimplentes e incentivo ao uso recorrente aplicam-se fortemente ao sistema financeiro cooperativo (como observado no case Sicoob (/cases/sicoob/) no portfólio PromoClicks), agências e prestadores de serviços B2B (veja o relato real da agência MarkSaint, que reverteu 43% de inadimplência no Natal Premiado 2026 → (/blog/case-marksaint-adimplencia-premiada-natal-2026/)), consórcios, redes regionais com crediário próprio, escolas, academias, provedores regionais de fibra e planos de assistência.
 
         Toda operação deve ser protocolada previamente junto à SPA/MF (https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas) sob a Lei nº 5.768/71 (https://www.planalto.gov.br/ccivil_03/leis/l5768.htm), separando rigorosamente dados de crédito e adimplência conforme a LGPD (Lei nº 13.709/2018) (https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm) e com validação automatizada em nosso módulo de Inteligência de Dados (/servicos/inteligencia-de-dados/).
 

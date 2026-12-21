@@ -358,7 +358,7 @@ export function renderResponsiveImage({
 export function renderCompactBrandsStrip({
   title = 'Marcas atendidas em operações regulamentadas',
   ctaHref = '/cases/',
-  ctaLabel = 'Explorar catálogo completo (21 cases)'
+  ctaLabel = `Explorar catálogo completo (${CLIENT_LOGOS.length} cases)`
 } = {}) {
   const featuredIds = ['urbano', 'ultrafarma', 'loreal', 'seara', 'sig', 'tcl', 'sococo', 'sicoob', 'nissin', 'colorama', 'languiru', 'instituto-galo'];
   const items = featuredIds
@@ -404,7 +404,7 @@ export function getCaseSectorForSegment(segment) {
   return { id: 'industria-varejo', label: 'Indústria, Eletrônicos & B2B' };
 }
 
-export const DOCUMENTED_METRIC_CASE_IDS = new Set(['urbano', 'ultrafarma']);
+export const DOCUMENTED_METRIC_CASE_IDS = new Set(['urbano', 'ultrafarma', 'marksaint']);
 
 export function renderClientLogosTrustStrip({
   title = 'Marcas e Redes com Operações Realizadas',

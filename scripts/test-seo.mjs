@@ -205,7 +205,7 @@ function runTests() {
   assert.equal(mainCss.includes('.nav-link--parent .dropdown-chevron'), true, 'CSS deve ocultar chevron duplicado no drawer mobile');
   assert.equal(mainCss.includes('.hero-bg-media picture'), true, 'CSS deve garantir height: 100% no <picture> da hero no mobile');
 
-  assert.equal(BLOG_POSTS.length, 15, 'Devem existir exatamente 15 artigos no blog');
+  assert.equal(BLOG_POSTS.length, 16, 'Devem existir exatamente 16 artigos no blog');
   for (const post of BLOG_POSTS) {
     const postPath = join(DIST, post.outputFile);
     assert.equal(existsSync(postPath), true, `Artigo ${post.path} deve existir em dist/`);
@@ -287,7 +287,7 @@ function runTests() {
     assert.equal(termHtml.includes('<time datetime="'), true, `/glossario/${slug}/ deve conter <time datetime>`);
   }
 
-  assert.equal(CASES_CATALOG.length, 21, 'Catálogo de cases deve conter exatamente 21 marcas');
+  assert.equal(CASES_CATALOG.length, 22, 'Catálogo de cases deve conter exatamente 22 marcas');
   for (const item of CASES_CATALOG) {
     const casePath = join(DIST, 'cases', item.slug, 'index.html');
     assert.equal(existsSync(casePath), true, `Página do case /cases/${item.slug}/ deve existir em dist/`);
@@ -522,7 +522,7 @@ function runTests() {
   assert.equal(existsSync(feedPath), true, '/feed.xml deve existir em dist/');
   const feedXml = readFileSync(feedPath, 'utf8');
   assert.equal(feedXml.includes('<rss version="2.0"'), true, '/feed.xml deve ser RSS 2.0 válido');
-  assert.equal((feedXml.match(/<item>/g) || []).length, BLOG_POSTS.length, '/feed.xml deve listar todos os 15 artigos do blog');
+  assert.equal((feedXml.match(/<item>/g) || []).length, BLOG_POSTS.length, '/feed.xml deve listar todos os 16 artigos do blog');
 
   const homeDist = readFileSync(join(DIST, 'index.html'), 'utf8');
   assert.equal(homeDist.includes('type="application/rss+xml"'), true, 'Home deve declarar link alternate RSS');
@@ -540,6 +540,13 @@ function runTests() {
   assert.equal(spaPost.title.length <= 60, true, `Title do post SPA/MF deve ter <= 60 chars (${spaPost.title.length})`);
   const regPost = BLOG_POSTS.find((p) => p.slug === 'como-funciona-regulamentacao-spa-campanhas-promocionais');
   assert.equal(regPost.title.length <= 60, true, `Title do post Regulamentação SPA/MF deve ter <= 60 chars (${regPost.title.length})`);
+  const msPost = BLOG_POSTS.find((p) => p.slug === 'case-marksaint-adimplencia-premiada-natal-2026');
+  assert.ok(msPost, 'Artigo Case MarkSaint deve existir em BLOG_POSTS');
+  assert.equal(msPost.title.length <= 60, true, `Title do post Case MarkSaint deve ter <= 60 chars (${msPost.title.length})`);
+  const msCaseHtml = readFileSync(join(DIST, 'cases', 'marksaint', 'index.html'), 'utf8');
+  assert.equal(msCaseHtml.includes('43%'), true, 'Case MarkSaint deve mencionar a inadimplência inicial de 43%');
+  assert.equal(msCaseHtml.includes('Marco Antonio Claro Santos'), true, 'Case MarkSaint deve creditar Marco Antonio Claro Santos');
+  assert.equal(msCaseHtml.includes('Roberto H. Okada'), true, 'Case MarkSaint deve mencionar Roberto H. Okada');
 
   console.log('✔ Suíte scripts/test-seo.mjs concluída com sucesso (todos os assertions passaram).');
 }

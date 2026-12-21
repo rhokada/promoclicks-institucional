@@ -403,7 +403,7 @@ export const SITE_CONFIG = {
       standaloneBio: true,
       title: 'Links Oficiais PromoClicks | Promoções Regulamentadas SPA/MF',
       description:
-        'Acesse os canais oficiais da PromoClicks: cadastro de compras do Natal Premiado 2026, WhatsApp comercial, calculadora de ROI, portfólio de 21 cases e blog.',
+        'Acesse os canais oficiais da PromoClicks: cadastro de compras do Natal Premiado 2026, WhatsApp comercial, calculadora de ROI, portfólio de 22 cases e blog.',
       robots: 'index, follow',
       lastModified: '2026-12-17',
       h1: 'PromoClicks — Links Oficiais',

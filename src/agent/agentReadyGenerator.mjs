@@ -980,7 +980,7 @@ Hub oficial de acesso rápido da **PromoClicks** (${SITE_CONFIG.socialInstagram}
 - Inteligência de Dados e Mapeamento de PDV: ${baseUrl}/servicos/inteligencia-de-dados/
 
 ## Cases, Imprensa & Institucional
-- 21 Cases de Sucesso por Marca: ${baseUrl}/cases/
+- ${CASES_CATALOG.length} Cases de Sucesso por Marca: ${baseUrl}/cases/
 - PromoClicks na Mídia: ${baseUrl}/na-midia/
 - Quem Somos & Governança: ${baseUrl}/quem-somos/
 - CEO Roberto Okada: ${baseUrl}${SITE_CONFIG.ceo.authorPath}

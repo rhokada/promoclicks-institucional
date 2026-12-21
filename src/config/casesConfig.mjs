@@ -1101,6 +1101,53 @@ export const CASES_CATALOG = [
     banners: [],
     markdownSummary:
       'Solução promocional regulamentada para o clube de vantagens Dermaclub no setor de dermocosméticos com foco em fidelização.'
+  },
+  {
+    slug: 'marksaint',
+    clientId: 'marksaint',
+    brandName: 'MarkSaint',
+    segment: 'Marketing Digital, SEO & Serviços B2B',
+    badgeLabel: 'Case 22 · Agência Digital · Natal Premiado 2026',
+    logoImage: '/assets/images/clients/logo-marksaint-v2.webp',
+    logoWidth: 273,
+    logoHeight: 76,
+    heroImageSlug: 'blog-case-marksaint-adimplencia',
+    heroImageAlt: 'Ambiente editorial ilustrativo de uma agência de marketing digital acompanhando a campanha de adimplência premiada no fim de ano',
+    serviceName: 'Campanhas Coletivas',
+    servicePath: '/servicos/campanhas-coletivas/',
+    title: 'Case MarkSaint: 43% de Inadimplência a Quase Zero – PromoClicks',
+    description:
+      'Como a agência MarkSaint, de Marco Antonio Claro Santos, aderiu ao Natal Premiado 2026 da PromoClicks e praticamente zerou uma inadimplência de 43% com reforço positivo.',
+    h1: 'Case MarkSaint: como uma agência digital reverteu 43% de inadimplência no Natal Premiado 2026.',
+    lead: 'Ao aderir à campanha coletiva <strong>Natal Premiado 2026</strong> (SPA/MF nº 04.054723/2026), a agência <strong>MarkSaint</strong> — fundada por <strong>Marco Antonio Claro Santos</strong> — compartilhou seu link oficial da PromoClicks com clientes ativos e em atraso, oferecendo a chance de concorrer a <strong>R$ 1.000,00 em Cartão Pré-Pago</strong> sem saque/transferência para quem contratasse ou pagasse em dia. O gatilho positivo praticamente quitou os devedores e gerou aumento imediato de faturamento e percepção de valor.',
+    primaryKeyword: 'case MarkSaint PromoClicks inadimplência',
+    secondaryKeywords: [
+      'adimplência premiada agência de marketing',
+      'Natal Premiado 2026 MarkSaint',
+      'Marco Antonio Claro Santos PromoClicks'
+    ],
+    featuredMetrics: [
+      { label: 'Inadimplência inicial', value: '43%', note: 'Cenário de faturas em atraso antes da ativação da campanha coletiva' },
+      { label: 'Resultado observado', value: 'Quase zero', note: 'Devedores praticamente quitados apenas com o gatilho positivo do sorteio' },
+      { label: 'Benefício ofertado', value: 'R$ 1.000,00', note: 'Cartão Pré-Pago sem saque/transferência no Certificado SPA/MF nº 04.054723/2026' }
+    ],
+    challengeTitle: 'O peso real de cobrar clientes em dezembro sem desgastar relações',
+    challengeItems: [
+      '<strong>Quem participou:</strong> <a href="https://marksaint.com.br/" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">MarkSaint</a>, agência de marketing digital, SEO técnico e desenvolvimento web fundada por Marco Antonio Claro Santos.',
+      '<strong>Desafio antes da ação:</strong> enfrentar uma taxa de inadimplência de <strong>43%</strong> na carteira — cenário desgastante em que mensagens tradicionais de cobrança raramente destravam o caixa e ainda fragilizam o relacionamento.',
+      '<strong>Estratégia aplicada:</strong> adesão à campanha coletiva <a href="/natal-premiado/" style="text-decoration: underline;">Natal Premiado 2026</a> e envio direto do cupom/link oficial da PromoClicks (<code>/marksaint</code>) aos clientes, vinculando novas contratações e pagamentos em dia à chance de concorrer a R$ 1.000,00 em Cartão Pré-Pago sem função saque/transferência.',
+      '<strong>Serviço associado:</strong> <a href="/servicos/campanhas-coletivas/" style="text-decoration: underline;">Campanhas Coletivas Regulamentadas</a>.'
+    ],
+    evidenceTitle: 'Impacto imediato no caixa e na percepção de valor',
+    evidenceItems: [
+      '<strong>Regularização da carteira:</strong> a partir de 43% de inadimplência, praticamente todos os devedores regularizaram suas pendências apenas com o estímulo positivo da promoção.',
+      '<strong>Efeito no faturamento:</strong> aumento imediato de caixa por meio de quitações e estímulo a novas contratações durante dezembro de 2026.',
+      '<strong>Percepção de valor do produto PromoClicks:</strong> validação prática, em operação real de serviços B2B, do impacto imediato da solução criada por Roberto H. Okada.',
+      '<strong>Relato completo em formato editorial:</strong> <a href="/blog/case-marksaint-adimplencia-premiada-natal-2026/" style="text-decoration: underline;">Leia o artigo humanizado sobre o case MarkSaint →</a>.'
+    ],
+    banners: [],
+    markdownSummary:
+      'Agência digital MarkSaint aderiu ao Natal Premiado 2026 (SPA/MF nº 04.054723/2026); partindo de 43% de inadimplência, praticamente quitou os devedores com o gatilho positivo da campanha, elevando faturamento e percepção de valor.'
   }
 ];
 
@@ -1125,7 +1172,8 @@ export const CASE_PUBLISHED_AT_BY_SLUG = {
   'caal-arroz-saboroso': '2026-12-15',
   'grupo-vamos': '2026-12-15',
   'grau-tecnico': '2026-12-15',
-  dermaclub: '2026-12-15'
+  dermaclub: '2026-12-15',
+  marksaint: '2026-12-21'
 };
 
 export const CASE_LAST_MODIFIED_BY_SLUG = {
@@ -1149,7 +1197,8 @@ export const CASE_LAST_MODIFIED_BY_SLUG = {
   'caal-arroz-saboroso': '2026-12-20',
   'grupo-vamos': '2026-12-20',
   'grau-tecnico': '2026-12-20',
-  dermaclub: '2026-12-20'
+  dermaclub: '2026-12-20',
+  marksaint: '2026-12-21'
 };
 
 export function getCaseDates(slug) {
@@ -1178,6 +1227,12 @@ export function getCaseResultsTableRows(item) {
       cupons: 'Validação ponta a ponta de códigos unitários com bloqueio de duplicidade',
       vendas: 'Rastreamento da cadeia produtiva do mercado à casa do consumidor (volumes industriais sob NDA)',
       prazo: 'Ciclo promocional integrado à linha de envase e distribuição'
+    },
+    marksaint: {
+      participantes: 'Carteira de clientes ativos, novos contratantes e faturas em aberto da agência MarkSaint',
+      cupons: 'Divulgação direta do cupom/link oficial Natal Premiado 2026 (Certificado SPA/MF nº 04.054723/2026)',
+      vendas: 'Partindo de 43% de inadimplência, praticamente todos os devedores quitaram suas pendências, gerando aumento imediato de faturamento',
+      prazo: 'Ativação na edição Natal Premiado 2026 (dezembro de 2026)'
     }
   };
 

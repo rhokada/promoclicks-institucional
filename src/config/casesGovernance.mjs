@@ -273,5 +273,25 @@ export const CASE_DECISION_NOTES = {
       '<strong>Novas inscrições vs. associados existentes:</strong> a estrutura de dados permite separar participantes que ingressaram no clube durante a campanha daqueles que já faziam parte da base e interagiram novamente.',
       '<strong>Acompanhamento pós-ação:</strong> sob consentimento LGPD, os registros estruturados apoiam avaliações de recorrência do anunciante após o encerramento da vigência, mantendo métricas proprietárias sob sigilo comercial.'
     ]
+  },
+  marksaint: {
+    title: 'Por que o gatilho positivo destravou 43% de inadimplência — leitura e limites',
+    intro:
+      'O case da agência MarkSaint (fundada por Marco Antonio Claro Santos) ilustra na prática como uma campanha coletiva regulamentada pela SPA/MF transforma a conversa financeira em um convite positivo:',
+    columns: ['Frente da ação', 'O que foi feito', 'Resultado reportado e limite de leitura'],
+    rows: [
+      [
+        '<strong>Recuperação de inadimplência</strong>',
+        'Envio direto do cupom/link oficial do Natal Premiado 2026 aos clientes com faturas em aberto, substituindo a cobrança dura pelo benefício de concorrer a R$ 1.000,00 em Cartão Pré-Pago sem saque/transferência.',
+        'Partindo de <strong>43% de inadimplência</strong>, praticamente todos os devedores regularizaram suas pendências durante a campanha.'
+      ],
+      [
+        '<strong>Novas contratações e pontualidade</strong>',
+        'Estímulo positivo também para clientes em dia e novos fechamentos de serviços de marketing digital e SEO.',
+        'Aumento imediato de faturamento e percepção tangível de valor do produto da PromoClicks (criado por Roberto H. Okada).'
+      ]
+    ],
+    note:
+      'Nota de transparência: os valores absolutos de faturamento, o tamanho da carteira de clientes e o percentual residual exato pós-campanha permanecem confidenciais sob gestão interna da MarkSaint. A história completa pode ser lida em <a href="/blog/case-marksaint-adimplencia-premiada-natal-2026/">Case MarkSaint no Blog da PromoClicks →</a>.'
   }
 };

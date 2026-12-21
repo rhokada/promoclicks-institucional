@@ -306,6 +306,19 @@ export const CLIENT_LOGOS = [
     achievementNote: 'Engajamento recorrente em dermocosméticos',
     filterTags: ['digital-gamificacao'],
     quote: 'Ações promocionais regulamentadas integradas à fidelização em dermocosméticos.'
+  },
+  {
+    id: 'marksaint',
+    casePath: '/cases/marksaint/',
+    name: 'MarkSaint',
+    segment: 'Marketing Digital, SEO & Serviços B2B',
+    image: '/assets/images/clients/logo-marksaint-v2.webp',
+    width: 273,
+    height: 76,
+    achievementTag: '43% → quase zero inadimplência',
+    achievementNote: 'Natal Premiado 2026 · Agência digital',
+    filterTags: ['digital-gamificacao', 'b2b-redes'],
+    quote: 'De 43% de inadimplência a devedores praticamente quitados com o gatilho positivo da PromoClicks.'
   }
 ];
 
@@ -1679,7 +1692,7 @@ export const BLOG_POSTS = [
         </div>
 
         <h2 id="setores-aplicacao">5. Setores de Maior Aderência e Exigências SPA/MF + LGPD</h2>
-        <p>Campanhas para adimplentes e incentivo ao uso recorrente aplicam-se fortemente ao sistema financeiro cooperativo (como observado no <a href="/cases/sicoob/">case Sicoob</a> no portfólio PromoClicks), consórcios, redes regionais com crediário próprio, escolas, academias, provedores regionais de fibra e planos de assistência.</p>
+        <p>Campanhas para adimplentes e incentivo ao uso recorrente aplicam-se fortemente ao sistema financeiro cooperativo (como observado no <a href="/cases/sicoob/">case Sicoob</a> no portfólio PromoClicks), agências e prestadores de serviços B2B (veja o relato real da agência <a href="/blog/case-marksaint-adimplencia-premiada-natal-2026/">MarkSaint, que reverteu 43% de inadimplência no Natal Premiado 2026 →</a>), consórcios, redes regionais com crediário próprio, escolas, academias, provedores regionais de fibra e planos de assistência.</p>
         <p>Toda operação deve ser protocolada previamente junto à <a href="https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas" target="_blank" rel="noopener noreferrer">SPA/MF</a> sob a <a href="https://www.planalto.gov.br/ccivil_03/leis/l5768.htm" target="_blank" rel="noopener noreferrer">Lei nº 5.768/71</a>, separando rigorosamente dados de crédito e adimplência conforme a <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener noreferrer">LGPD (Lei nº 13.709/2018)</a> e com validação automatizada em nosso módulo de <a href="/servicos/inteligencia-de-dados/">Inteligência de Dados</a>.</p>
 
         <h2 id="faq-inadimplencia">6. Perguntas Frequentes Sobre Campanhas de Adimplência</h2>
@@ -2730,6 +2743,173 @@ export const BLOG_POSTS = [
           <div class="cta-group">
             <a href="/calculadora-roi/?segmento=material-de-construcao" class="btn btn--primary">Simular ROI para Construção <span aria-hidden="true">→</span></a>
             <a href="/contato/?perfil=Lojista&amp;assunto=Campanha+Construcao" class="btn btn--outline">Solicitar Proposta B2B</a>
+          </div>
+        </div>
+      </section>
+    `
+  },
+  {
+    slug: 'case-marksaint-adimplencia-premiada-natal-2026',
+    path: '/blog/case-marksaint-adimplencia-premiada-natal-2026/',
+    outputFile: 'blog/case-marksaint-adimplencia-premiada-natal-2026/index.html',
+    title: 'Case MarkSaint: 43% de Inadimplência a Zero | PromoClicks',
+    description:
+      'Relato real e humanizado de como a agência MarkSaint, de Marco Antonio Claro Santos, usou o Natal Premiado 2026 da PromoClicks para quase zerar 43% de inadimplência.',
+    category: 'Estratégia Promocional B2B',
+    categorySlug: 'estrategia',
+    publishedAt: '2026-12-21',
+    updatedAt: '2026-12-21',
+    readingTime: '6 min de leitura',
+    timeRequired: 'PT6M',
+    breadcrumbLabel: 'Case MarkSaint',
+    searchIntent: 'Estudo de Caso Humanizado B2B (Inadimplência em agência digital e adimplência premiada SPA/MF)',
+    definedEntities: [
+      { id: 'adimplencia-premiada', label: 'Adimplência Premiada' },
+      { id: 'campanha-coletiva', label: 'Campanha Promocional Coletiva' },
+      { id: 'spa-mf', label: 'SPA/MF' },
+      { id: 'cartao-pre-pago-sem-saque', label: 'Cartão Pré-Pago sem Saque' },
+      { id: 'psicologia-da-recompensa', label: 'Psicologia da Recompensa' }
+    ],
+    author: {
+      name: 'Roberto Okada',
+      role: 'Fundador e CEO — PromoClicks',
+      url: '/blog/autor/roberto-okada/'
+    },
+    coverImage: {
+      slug: 'blog-case-marksaint-adimplencia',
+      src: '/assets/images/editorial/blog-case-marksaint-adimplencia.webp',
+      alt: 'Ambiente editorial ilustrativo de uma agência de marketing digital acompanhando o resultado de uma campanha de adimplência premiada no fim de ano',
+      width: 1376,
+      height: 768
+    },
+    h1: 'Como a MarkSaint encarou 43% de inadimplência — e virou o jogo no Natal sem virar um cobrador chato.',
+    lead: 'Quem toca uma agência ou empresa de serviços sabe como dezembro pode ser pesado quando quase metade da carteira está atrasada. Em vez de endurecer o tom no WhatsApp, Marco Antonio Claro Santos colocou a campanha coletiva Natal Premiado 2026 na mesa dos clientes — e viu o gatilho positivo praticamente zerar os atrasos.',
+    excerpt:
+      'História real da agência MarkSaint no Natal Premiado 2026: saindo de 43% de inadimplência para devedores praticamente quitados apenas com o incentivo legalizado da PromoClicks.',
+    keywords: [
+      'case MarkSaint PromoClicks',
+      'Marco Antonio Claro Santos Natal Premiado',
+      'como reduzir inadimplencia agencia marketing',
+      'adimplencia premiada caso real brasil',
+      'campanha coletiva SPA MF prestador servicos',
+      'gatilho positivo pagamento em dia'
+    ],
+    externalReferences: [
+      {
+        label: 'MarkSaint — Agência de SEO Estratégico, Marketing Digital e Desenvolvimento Web',
+        source: 'MarkSaint (marksaint.com.br)',
+        url: 'https://marksaint.com.br/'
+      },
+      {
+        label: 'Regulamento Oficial do Natal Premiado 2026 (Certificado SPA/MF nº 04.054723/2026)',
+        source: 'Portal Natal Premiado PromoClicks',
+        url: 'https://natalpremiado.promoclicks.com.br/regulamento'
+      },
+      {
+        label: 'Lei Federal nº 5.768/1971 — Marco legal de promoções comerciais gratuitas',
+        source: 'Presidência da República (Planalto)',
+        url: 'https://www.planalto.gov.br/ccivil_03/leis/l5768.htm'
+      },
+      {
+        label: 'Secretaria de Prêmios e Apostas (SPA/MF) — Promoções comerciais',
+        source: 'Ministério da Fazenda (gov.br)',
+        url: 'https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas'
+      },
+      {
+        label: 'Banco Central do Brasil — Cidadania Financeira e crédito',
+        source: 'Banco Central do Brasil (bcb.gov.br)',
+        url: 'https://www.bcb.gov.br/cidadaniafinanceira'
+      }
+    ],
+    faqs: [
+      {
+        question: 'Uma agência de marketing digital ou prestadora de serviços pode participar de uma campanha coletiva?',
+        answer: 'Sim. Desde que conste formalmente entre as empresas participantes no Certificado de Autorização da SPA/MF (como ocorreu com a MarkSaint no Natal Premiado 2026, Certificado nº 04.054723/2026), serviços B2B e digitais podem vincular compras ou pagamentos elegíveis aos números da sorte.'
+      },
+      {
+        question: 'Qual foi o prêmio divulgado pela MarkSaint aos seus clientes no Natal Premiado 2026?',
+        answer: 'A chance de concorrer ao prêmio principal oficial da campanha: um Cartão Pré-Pago de R$ 1.000,00 sem função saque e/ou transferência (com validade de 180 dias, conforme previsto na legislação promocional e no regulamento homologado na SPA/MF).'
+      },
+      {
+        question: 'O que mudou na prática quando a MarkSaint começou a enviar o cupom da PromoClicks?',
+        answer: 'Partindo de uma taxa de inadimplência de 43%, Marco Antonio Claro Santos relatou que praticamente todos os devedores quitaram suas pendências apenas por conta do gatilho positivo criado pela promoção — trazendo aumento imediato de faturamento e validação real do valor da plataforma.'
+      }
+    ],
+    contentHtml: `
+      <section class="blog-article__body">
+        <div class="article-takeaways">
+          <p class="article-toc__title">O que aconteceu em resumo</p>
+          <ul class="article-checklist">
+            <li>A <strong>MarkSaint</strong>, agência de marketing digital fundada por <strong>Marco Antonio Claro Santos</strong>, aderiu à campanha coletiva <a href="/natal-premiado/">Natal Premiado 2026</a> (Certificado SPA/MF nº 04.054723/2026).</li>
+            <li>Com uma <strong>inadimplência de 43%</strong>, Marco enviou seu cupom/link da PromoClicks aos clientes, oferecendo a chance de ganhar <strong>R$ 1.000,00 em Cartão Pré-Pago</strong> (sem função saque/transferência) para quem contratasse ou pagasse em dia.</li>
+            <li>Resultado: <strong>praticamente todos os devedores quitaram suas pendências</strong> só com o gatilho positivo da campanha, gerando aumento imediato de faturamento e provando na pele o valor do produto criado por <strong>Roberto H. Okada</strong>.</li>
+          </ul>
+        </div>
+
+        <nav class="article-toc" aria-label="Sumário do artigo Case MarkSaint">
+          <p class="article-toc__title">Nesta história</p>
+          <ol class="article-toc__list">
+            <li><a href="#a-dor-de-cobrar-sem-perder-o-cliente">1. A parte que quase ninguém conta sobre ter uma agência</a></li>
+            <li><a href="#o-momento-da-virada-no-natal">2. Quando cobrar deu lugar a um convite de Natal</a></li>
+            <li><a href="#por-que-um-gatilho-positivo-destravou-tudo">3. Por que um gatilho positivo mexeu em 43% da carteira</a></li>
+            <li><a href="#resultado-caixa-e-valor">4. O efeito no caixa — e na confiança no produto do Roberto</a></li>
+            <li><a href="#o-que-outras-empresas-podem-aprender">5. O que qualquer empresa de serviços pode tirar disso</a></li>
+            <li><a href="#faq-case-marksaint">6. Perguntas frequentes sobre o case MarkSaint</a></li>
+          </ol>
+        </nav>
+
+        <h2 id="a-dor-de-cobrar-sem-perder-o-cliente">1. A parte que quase ninguém conta sobre ter uma agência</h2>
+        <p>Se você empreende no Brasil — especialmente vendendo serviço recorrente, consultoria, SEO ou projeto digital — já sentiu aquele aperto no estômago ao abrir a planilha financeira no fim do ano. O trabalho foi entregue, a equipe se dedicou, os relatórios subiram, mas o dinheiro que deveria ter entrado ficou travado em parcelas em atraso.</p>
+        <p>Na <a href="https://marksaint.com.br/" target="_blank" rel="noopener noreferrer"><strong>MarkSaint</strong></a>, agência de marketing digital e SEO conduzida por <strong>Marco Antonio Claro Santos</strong>, esse problema tinha nome e tamanho bem concretos: uma <strong>taxa de inadimplência de 43%</strong>.</p>
+        <p>E aqui entra o dilema que todo dono de pequeno ou médio negócio conhece de cor. Cobrar demais estraga a relação — o cliente fica na defensiva, evita responder o WhatsApp e, na primeira oportunidade, cancela o contrato. Cobrar de menos sufoca o fluxo de caixa, ainda mais em dezembro, quando todo mundo quer fechar as contas respirando aliviado.</p>
+
+        <h2 id="o-momento-da-virada-no-natal">2. Quando cobrar deu lugar a um convite de Natal</h2>
+        <p>Foi justamente aí que Marco resolveu testar um caminho diferente do roteiro tradicional de "bom dia, só passando para lembrar do boleto". A MarkSaint aderiu à campanha coletiva <a href="/natal-premiado/"><strong>Natal Premiado 2026</strong></a>, estruturada pela PromoClicks sob o <strong>Certificado de Autorização SPA/MF nº 04.054723/2026</strong>.</p>
+        <p>Sem precisar mexer em sistema financeiro, sem contratar advogado para redigir regulamento próprio e sem bancar sozinho um prêmio alto, a agência recebeu seu link personalizado dentro do portal oficial da promoção e começou a divulgar o cupom diretamente para todos os seus clientes.</p>
+        <p>A mensagem era simples, leve e humana: quem contratasse novos serviços ou colocasse os pagamentos em dia dentro das regras do Natal Premiado passava a concorrer ao prêmio oficial de <strong>R$ 1.000,00 em Cartão Pré-Pago</strong> (sem função saque ou transferência, exatamente como exige a regulamentação da <a href="/glossario/spa-mf/">SPA/MF</a>).</p>
+
+        <h2 id="por-que-um-gatilho-positivo-destravou-tudo">3. Por que um gatilho positivo mexeu em 43% da carteira</h2>
+        <p>Olhando de fora, parece curioso que a possibilidade de ganhar um cartão de R$ 1.000,00 tenha destravado uma carteira inteira com 43% de inadimplência. Mas, quando você olha para o comportamento real das pessoas, faz todo sentido.</p>
+        <p>No fim do ano, o cliente que atrasou uma fatura geralmente não sumiu por má-fé — ele está escolhendo em que ordem vai pagar as contas da mesa. Quando todas as mensagens que chegam no celular soam iguais ("evite juros", "regularize sua pendência", "último aviso"), o cérebro empurra o problema para a semana seguinte.</p>
+        <p>O cupom do Natal Premiado mudou o clima da conversa da noite para o dia:</p>
+        <ul class="article-checklist">
+          <li><strong>Saiu o tom de cobrança, entrou o tom de oportunidade:</strong> falar com o cliente deixou de ser constrangedor para os dois lados.</li>
+          <li><strong>Deu um motivo real para priorizar aquela fatura agora:</strong> pagar em dia ou quitar o que estava aberto virou ingresso para algo bom no fim do ano, dentro de um sorteio oficial pela Loteria Federal.</li>
+          <li><strong>Valorizou também quem já pagava certinho:</strong> quem nunca atrasou não ficou se sentindo "bobo" por cumprir o combinado — ao contrário, recebeu um benefício de volta sem exigir desconto que corroesse o preço da agência.</li>
+        </ul>
+        <p>É o mesmo princípio comportamental que explicamos com calma em <a href="/blog/psicologia-dos-jogos-e-recompensa-no-varejo/">Psicologia dos Jogos e Recompensas</a> e em nosso guia de <a href="/glossario/adimplencia-premiada/">Adimplência Premiada</a> — só que, aqui, visto ao vivo na mesa de trabalho de um prestador de serviços.</p>
+
+        <h2 id="resultado-caixa-e-valor">4. O efeito no caixa — e na confiança no produto do Roberto</h2>
+        <p>O desfecho surpreendeu até quem já acompanha promoções há anos. A partir daquela inadimplência inicial de 43%, <strong>Marco conseguiu praticamente quitar todos os seus devedores</strong> usando apenas o gatilho positivo que a campanha gerou.</p>
+        <p>Mais do que aliviar o caixa, o movimento trouxe duas consequências imediatas: <strong>aumento direto de faturamento</strong> em plena reta final do ano e uma <strong>percepção de valor instantânea</strong> sobre o produto idealizado por <strong>Roberto H. Okada</strong> à frente da PromoClicks. Quando o próprio cliente vê o resultado acontecer nas mensagens de WhatsApp e nos comprovantes compensando na conta, o marketing promocional deixa de ser teoria e vira ferramenta de sobrevivência e crescimento.</p>
+        <p>Por respeito à privacidade comercial da agência, não abrimos aqui valores absolutos de receita nem o número exato de contratos da carteira — os fatos registrados são o cenário real relatado de 43% de inadimplência, a quitação praticamente integral dos devedores e o salto imediato na percepção de valor da solução.</p>
+
+        <h2 id="o-que-outras-empresas-podem-aprender">5. O que qualquer empresa de serviços pode tirar disso</h2>
+        <p>Muita gente ainda acha que sorteio legalizado é "coisa de supermercado grande ou marca de alimentos". O case da MarkSaint mostra que não é bem assim. Se a sua empresa fatura com recorrência — seja agência, clínica, escola, provedor, cooperativa, academia ou comércio com crediário —, um incentivo simples e regulamentado na <a href="/glossario/scpc/">SPA/MF/SCPC</a> costuma custar muito menos do que um único mês de boletos parados ou de desconto linear dado na base inteira.</p>
+        <p>Você pode conferir todos os dados estruturados desta operação na <a href="/cases/marksaint/"><strong>página oficial do Case MarkSaint →</strong></a> ou entender como funciona o próximo ciclo das <a href="/servicos/campanhas-coletivas/">campanhas coletivas regulamentadas</a>.</p>
+
+        <h2 id="faq-case-marksaint">6. Perguntas frequentes sobre o case MarkSaint</h2>
+        <div class="article-faq">
+          <div class="article-faq-item">
+            <h3>Uma agência de marketing digital ou prestadora de serviços pode participar de uma campanha coletiva?</h3>
+            <p>Sim. Desde que conste formalmente entre as empresas participantes no Certificado de Autorização da SPA/MF (como ocorreu com a MarkSaint no Natal Premiado 2026, Certificado nº 04.054723/2026), serviços B2B e digitais podem vincular compras ou pagamentos elegíveis aos números da sorte.</p>
+          </div>
+          <div class="article-faq-item">
+            <h3>Qual foi o prêmio divulgado pela MarkSaint aos seus clientes no Natal Premiado 2026?</h3>
+            <p>A chance de concorrer ao prêmio principal oficial da campanha: um Cartão Pré-Pago de R$ 1.000,00 sem função saque e/ou transferência (com validade de 180 dias, conforme previsto na legislação promocional e no regulamento homologado na SPA/MF).</p>
+          </div>
+          <div class="article-faq-item">
+            <h3>O que mudou na prática quando a MarkSaint começou a enviar o cupom da PromoClicks?</h3>
+            <p>Partindo de uma taxa de inadimplência de 43%, Marco Antonio Claro Santos relatou que praticamente todos os devedores quitaram suas pendências apenas por conta do gatilho positivo criado pela promoção — trazendo aumento imediato de faturamento e validação real do valor da plataforma.</p>
+          </div>
+        </div>
+
+        <div class="article-cta-box">
+          <h2>Quer transformar a conversa com seus clientes em caixa em dia no próximo ciclo?</h2>
+          <p>Conheça as campanhas coletivas regulamentadas da PromoClicks ou simule o retorno estimado para o seu negócio na Calculadora de ROI.</p>
+          <div class="cta-group">
+            <a href="/servicos/campanhas-coletivas/" class="btn btn--primary">Conhecer Campanhas Coletivas <span aria-hidden="true">→</span></a>
+            <a href="/cases/marksaint/" class="btn btn--outline">Ver ficha completa do Case MarkSaint</a>
           </div>
         </div>
       </section>

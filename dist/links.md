@@ -16,7 +16,7 @@ Hub oficial de acesso rápido da **PromoClicks** (@promoclicks.oficial) — prom
 - Inteligência de Dados e Mapeamento de PDV: https://promoclicks.com.br/servicos/inteligencia-de-dados/
 
 ## Cases, Imprensa & Institucional
-- 21 Cases de Sucesso por Marca: https://promoclicks.com.br/cases/
+- 22 Cases de Sucesso por Marca: https://promoclicks.com.br/cases/
 - PromoClicks na Mídia: https://promoclicks.com.br/na-midia/
 - Quem Somos & Governança: https://promoclicks.com.br/quem-somos/
 - CEO Roberto Okada: https://promoclicks.com.br/blog/autor/roberto-okada/

@@ -645,7 +645,7 @@ export function generateJsonLdForRoute(routeKey, customRoute = null) {
           { '@type': 'ListItem', position: 1, name: 'Calculadora de ROI Promocional', url: `${SITE_CONFIG.baseUrl}/calculadora-roi/` },
           { '@type': 'ListItem', position: 2, name: 'Campanhas Coletivas Regulamentadas', url: `${SITE_CONFIG.baseUrl}/servicos/campanhas-coletivas/` },
           { '@type': 'ListItem', position: 3, name: 'Campanhas Exclusivas para Marcas', url: `${SITE_CONFIG.baseUrl}/servicos/campanhas-exclusivas/` },
-          { '@type': 'ListItem', position: 4, name: '21 Cases de Sucesso por Marca', url: `${SITE_CONFIG.baseUrl}/cases/` },
+          { '@type': 'ListItem', position: 4, name: `${CASES_CATALOG.length} Cases de Sucesso por Marca`, url: `${SITE_CONFIG.baseUrl}/cases/` },
           { '@type': 'ListItem', position: 5, name: 'Natal Premiado 2026', url: `${SITE_CONFIG.baseUrl}/natal-premiado/` },
           { '@type': 'ListItem', position: 6, name: 'PromoClicks na Mídia', url: `${SITE_CONFIG.baseUrl}/na-midia/` },
           { '@type': 'ListItem', position: 7, name: 'Blog e Guias SPA/MF', url: `${SITE_CONFIG.baseUrl}/blog/` },

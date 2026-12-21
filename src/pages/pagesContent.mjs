@@ -1541,7 +1541,7 @@ export function getServicoExclusivasContent() {
 
         <div class="notice-banner" role="note" style="margin-top: 2.5rem;">
           <strong>Case com mecânica exclusiva documentada:</strong>
-          Na operação <a href="/cases/ultrafarma/" style="color: var(--color-brand-red); font-weight: 700;">Ultrafarma</a> (roleta digital interativa, 163 mil acessos e 101 mil clientes cadastrados em 3 meses) e na <a href="/cases/urbano-alimentos/" style="color: var(--color-brand-red); font-weight: 700;">Urbano Alimentos</a> (180 mil usuários únicos e 91 mil cadastros em 3 meses), a mecânica e o ambiente digital foram desenhados exclusivamente para cada anunciante. Veja também <a href="/cases/" style="color: var(--color-brand-red); font-weight: 700;">todos os 21 cases →</a>.
+          Na operação <a href="/cases/ultrafarma/" style="color: var(--color-brand-red); font-weight: 700;">Ultrafarma</a> (roleta digital interativa, 163 mil acessos e 101 mil clientes cadastrados em 3 meses) e na <a href="/cases/urbano-alimentos/" style="color: var(--color-brand-red); font-weight: 700;">Urbano Alimentos</a> (180 mil usuários únicos e 91 mil cadastros em 3 meses), a mecânica e o ambiente digital foram desenhados exclusivamente para cada anunciante. Veja também <a href="/cases/" style="color: var(--color-brand-red); font-weight: 700;">todos os ${CASES_CATALOG.length} cases →</a>.
         </div>
 
         <div class="cta-group" style="margin-top: 2.5rem;">
