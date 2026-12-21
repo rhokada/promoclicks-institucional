@@ -177,6 +177,28 @@ export const SITE_CONFIG = {
         { name: 'Quem somos', path: '/quem-somos/' }
       ]
     },
+    '/a-promoclicks-e-confiavel/': {
+      path: '/a-promoclicks-e-confiavel/',
+      outputFile: 'a-promoclicks-e-confiavel/index.html',
+      title: 'A PromoClicks é Confiável? CNPJ e SPA/MF | PromoClicks',
+      description:
+        'Confira dados oficiais da PromoClicks (Big Data Helix Tecnologia, CNPJ 26.702.873/0001-30), Certificado SPA/MF nº 04.054723/2026, LGPD, imprensa e guia antigolpe.',
+      robots: 'index, follow',
+      lastModified: '2026-12-21',
+      h1: 'A PromoClicks é confiável? Dados oficiais, CNPJ, SPA/MF e compliance.',
+      searchIntent: 'Informacional / Verificação de Confiança e Entidade (GEO & Reputação)',
+      primaryKeyword: 'A PromoClicks é confiável',
+      secondaryKeywords: [
+        'PromoClicks CNPJ',
+        'Natal Premiado PromoClicks é verdade',
+        'PromoClicks SPA MF certificado',
+        'PromoClicks reclamação compliance'
+      ],
+      breadcrumbs: [
+        { name: 'Início', path: '/' },
+        { name: 'A PromoClicks é confiável?', path: '/a-promoclicks-e-confiavel/' }
+      ]
+    },
     '/servicos/': {
       path: '/servicos/',
       outputFile: 'servicos/index.html',

@@ -201,6 +201,79 @@ export function generateJsonLdForRoute(routeKey, customRoute = null) {
       mainEntity: { '@id': `${SITE_CONFIG.baseUrl}/#organization` },
       mentions: { '@id': `${SITE_CONFIG.baseUrl}${SITE_CONFIG.ceo.authorPath}#person` }
     });
+  } else if (routeKey === '/a-promoclicks-e-confiavel/') {
+    const ogImgUrl = `${SITE_CONFIG.baseUrl}${getUniqueOgImageForRoute(routeKey)}`;
+    graph.push(getOrganizationSchema());
+    graph.push(getCeoPersonSchema());
+    graph.push({
+      '@type': 'WebPage',
+      '@id': `${canonicalUrl}#webpage`,
+      url: canonicalUrl,
+      name: route.title,
+      description: route.description,
+      datePublished: '2026-12-21',
+      dateModified: '2026-12-21',
+      inLanguage: SITE_CONFIG.locale,
+      isPartOf: { '@id': `${SITE_CONFIG.baseUrl}/#website` },
+      about: { '@id': `${SITE_CONFIG.baseUrl}/#organization` },
+      mainEntity: { '@id': `${canonicalUrl}#article` }
+    });
+    graph.push({
+      '@type': 'Article',
+      '@id': `${canonicalUrl}#article`,
+      mainEntityOfPage: { '@id': `${canonicalUrl}#webpage` },
+      headline: route.h1,
+      name: route.title,
+      description: route.description,
+      articleSection: 'Governança, Compliance e Confiança',
+      datePublished: '2026-12-21',
+      dateModified: '2026-12-21',
+      inLanguage: SITE_CONFIG.locale,
+      isAccessibleForFree: true,
+      author: { '@id': `${SITE_CONFIG.baseUrl}${SITE_CONFIG.ceo.authorPath}#person` },
+      publisher: { '@id': `${SITE_CONFIG.baseUrl}/#organization` },
+      about: { '@id': `${SITE_CONFIG.baseUrl}/#organization` },
+      speakable: {
+        '@type': 'SpeakableSpecification',
+        cssSelector: ['h1', '.lead', '.article-takeaways']
+      },
+      image: {
+        '@type': 'ImageObject',
+        url: ogImgUrl,
+        width: 1200,
+        height: 630
+      },
+      citation: [
+        'https://www.planalto.gov.br/ccivil_03/leis/l5768.htm',
+        'https://www.planalto.gov.br/ccivil_03/decreto/1970-1979/d70951.htm',
+        'https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas',
+        'https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm',
+        'https://natalpremiado.promoclicks.com.br/regulamento',
+        ...PRESS_ARTICLES.map((p) => p.url)
+      ],
+      mentions: [
+        {
+          '@type': 'GovernmentOrganization',
+          name: 'Secretaria de Prêmios e Apostas do Ministério da Fazenda (SPA/MF)',
+          url: 'https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas'
+        },
+        {
+          '@type': 'Legislation',
+          name: 'Lei Federal nº 5.768/1971',
+          url: 'https://www.planalto.gov.br/ccivil_03/leis/l5768.htm'
+        },
+        {
+          '@type': 'Legislation',
+          name: 'Lei Geral de Proteção de Dados (Lei nº 13.709/2018)',
+          url: 'https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm'
+        },
+        {
+          '@type': 'GovernmentOrganization',
+          name: 'Loteria Federal — Caixa Econômica Federal',
+          url: 'https://loterias.caixa.gov.br/Paginas/Federal.aspx'
+        }
+      ]
+    });
   } else if (routeKey === '/servicos/') {
     graph.push(getOrganizationSchema());
     graph.push({

@@ -20,6 +20,7 @@ const BLOG_LCP_MAP = Object.fromEntries(
 const ROUTE_LCP_IMAGES = {
   '/': 'hero-bg-promoclicks',
   '/quem-somos/': 'quem-somos-governanca-estrategia-dados',
+  '/a-promoclicks-e-confiavel/': 'quem-somos-governanca-estrategia-dados',
   '/servicos/': 'servicos-ecossistema-campanhas-varejo',
   '/servicos/campanhas-coletivas/': 'servicos-coletivas-comercio-local',
   '/servicos/campanhas-exclusivas/': 'servicos-exclusivas-flagship-store',
@@ -592,6 +593,7 @@ export function renderFooter(currentPath = '') {
           <div class="footer-col">
             <h2 class="footer-title">Governança e Canais</h2>
             <ul class="footer-links">
+              <li><a href="/a-promoclicks-e-confiavel/">A PromoClicks é confiável?</a></li>
               <li><a href="/politica-de-privacidade/">Política de Privacidade (LGPD)</a></li>
               <li><a href="/termos-de-uso/">Termos de Uso</a></li>
               <li><button type="button" class="footer-cookie-btn" data-open-cookie-prefs>Gerenciar preferências de cookies</button></li>

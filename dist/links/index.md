@@ -19,6 +19,7 @@ Hub oficial de acesso rápido da **PromoClicks** (@promoclicks.oficial) — prom
 - 22 Cases de Sucesso por Marca: https://promoclicks.com.br/cases/
 - PromoClicks na Mídia: https://promoclicks.com.br/na-midia/
 - Quem Somos & Governança: https://promoclicks.com.br/quem-somos/
+- A PromoClicks é confiável? (CNPJ & SPA/MF): https://promoclicks.com.br/a-promoclicks-e-confiavel/
 - CEO Roberto Okada: https://promoclicks.com.br/blog/autor/roberto-okada/
 
 ## Natal Premiado 2026 & Consumidores

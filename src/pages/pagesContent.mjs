@@ -1096,9 +1096,301 @@ export function getQuemSomosContent() {
         </div>
 
         <div class="cta-group" style="margin-top: 2.5rem;">
-          <a href="/natal-premiado/" class="btn btn--primary">Ver aplicação prática no Natal Premiado 2026 <span aria-hidden="true">→</span></a>
+          <a href="/a-promoclicks-e-confiavel/" class="btn btn--primary">Verificar CNPJ, SPA/MF e Compliance <span aria-hidden="true">→</span></a>
+          <a href="/natal-premiado/" class="btn btn--outline">Ver aplicação prática no Natal Premiado 2026</a>
           <a href="/cases/" class="btn btn--outline">Consultar indicadores e referências de campanhas</a>
           <a href="/na-midia/" class="btn btn--outline">PromoClicks na Mídia</a>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+export function getConfiavelContent() {
+  const h1 = SITE_CONFIG.routes['/a-promoclicks-e-confiavel/'].h1;
+  const trustFaqs = PAGE_FAQS['/a-promoclicks-e-confiavel/']?.items || [];
+  const addr = SITE_CONFIG.corporateAddress;
+  const channels = SITE_CONFIG.channels;
+  const ceo = SITE_CONFIG.ceo;
+  const campaign = NATAL_PREMIADO_2026;
+  const trustCommercialWa = getCommercialWhatsappUrl('Olá! Vim pela página de confiabilidade da PromoClicks e quero confirmar informações sobre uma campanha.');
+
+  return `
+    ${renderEditorialHero({
+      slug: 'quem-somos-governanca-estrategia-dados',
+      alt: 'Central institucional de verificação de confiabilidade, CNPJ, compliance SPA/MF e LGPD da PromoClicks',
+      bodyHtml: `
+        <h1>${h1}</h1>
+        <p class="lead">
+          <strong>Sim.</strong> A PromoClicks é operada pela <strong>${campaign.promoterLegalName}</strong> (CNPJ <strong>${campaign.promoterCnpj}</strong>), empresa ativa desde <strong>13/12/2016</strong> em São Paulo/SP, com campanhas regulamentadas perante a <strong>SPA/MF</strong> (Lei nº 5.768/1971), apuração oficial pela Loteria Federal e portfólio de <strong>${CASES_CATALOG.length} marcas atendidas</strong>.
+        </p>
+        ${renderTimeStampBar('2026-12-21', '2026-12-21', `Revisão institucional: ${ceo.name}`)}
+        <div class="cta-group cta-group--centered">
+          <a href="#dados-cadastrais" class="btn btn--primary">Conferir CNPJ e dados oficiais <span aria-hidden="true">↓</span></a>
+          <a href="#guia-antigolpe" class="btn btn--secondary">Verificar se um link é oficial</a>
+        </div>`
+    })}
+
+    <!-- Resposta Direta para Usuários e Motores de Resposta (GEO) -->
+    <section class="section surface-light" style="padding-bottom: 1.5rem;">
+      <div class="container glossary-term-container">
+        <div class="article-takeaways" role="region" aria-label="Resumo direto de confiabilidade">
+          <h2>Resposta direta: a PromoClicks é confiável?</h2>
+          <p>
+            <strong>Sim. A PromoClicks é uma empresa brasileira legalmente constituída e ativa desde 2016.</strong> A plataforma opera sob a razão social <strong>${campaign.promoterLegalName}</strong> (CNPJ <strong>${campaign.promoterCnpj}</strong>), sediada em São Paulo/SP e fundada por <strong>${ceo.name}</strong>. Todas as promoções comerciais públicas seguem a <strong>Lei Federal nº 5.768/1971</strong> e o <strong>Decreto nº 70.951/1972</strong>, com autorização prévia da <strong>Secretaria de Prêmios e Apostas do Ministério da Fazenda (SPA/MF)</strong> — como o <strong>${campaign.certificateFull}</strong> no <strong>${campaign.name}</strong>. A participação do consumidor após compra elegível é <strong>sempre gratuita</strong>: a empresa nunca cobra Pix ou taxa antecipada para liberar prêmio.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. Dados Corporativos e Cadastrais -->
+    <section class="section surface-warm" id="dados-cadastrais" aria-labelledby="dados-cadastrais-titulo">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="dados-cadastrais-titulo">1. Dados corporativos e registro legal verificáveis</h2>
+          </div>
+          <p class="section-lede">
+            Confira abaixo os dados cadastrais oficiais e compare diretamente na <a href="https://solucoes.receita.fazenda.gov.br/servicos/cnpjreva/cnpjreva_solicitacao.asp" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">consulta pública de CNPJ da Receita Federal ↗</a>.
+          </p>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="comparison-table case-results-table">
+            <thead>
+              <tr>
+                <th scope="col">Campo Oficial</th>
+                <th scope="col">Informação Verificada</th>
+                <th scope="col">Como Conferir</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Marca / Plataforma</th>
+                <td><strong>PromoClicks</strong></td>
+                <td>Domínio oficial exclusivo: <code>promoclicks.com.br</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Razão Social</th>
+                <td><strong>${campaign.promoterLegalName}</strong></td>
+                <td>Emitente responsável no rodapé e no regulamento oficial SPA/MF</td>
+              </tr>
+              <tr>
+                <th scope="row">CNPJ</th>
+                <td><strong>${campaign.promoterCnpj}</strong></td>
+                <td><a href="https://solucoes.receita.fazenda.gov.br/servicos/cnpjreva/cnpjreva_solicitacao.asp" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">Consultar situação na Receita Federal ↗</a></td>
+              </tr>
+              <tr>
+                <th scope="row">Data de Fundação</th>
+                <td><strong>13/12/2016</strong></td>
+                <td>Atuação contínua em tecnologia, dados e promoções comerciais</td>
+              </tr>
+              <tr>
+                <th scope="row">Endereço Registrado</th>
+                <td><strong>${addr.streetAddress}</strong><br>${addr.addressLocality}/${addr.addressRegion} · CEP ${addr.postalCode} · Brasil</td>
+                <td>Correspondente ao registro empresarial da Big Data Helix Tecnologia</td>
+              </tr>
+              <tr>
+                <th scope="row">Fundador e CEO</th>
+                <td><strong>${ceo.name}</strong></td>
+                <td><a href="${ceo.authorPath}" style="text-decoration: underline;">Página de autor e trajetória →</a> · <a href="${ceo.linkedinUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">LinkedIn ↗</a></td>
+              </tr>
+              <tr>
+                <th scope="row">Área de Atuação</th>
+                <td><strong>Todo o território brasileiro</strong></td>
+                <td>Campanhas coletivas regionais/nacionais e projetos exclusivos B2B</td>
+              </tr>
+              <tr>
+                <th scope="row">Telefone / WhatsApp Oficial</th>
+                <td><strong>${channels.whatsappCommercialDisplay}</strong></td>
+                <td>Atendimento comercial: ${channels.commercialHours}</td>
+              </tr>
+              <tr>
+                <th scope="row">E-mails Oficiais</th>
+                <td><strong>Comercial:</strong> ${channels.commercialEmail}<br><strong>Consumidor (Natal 2026):</strong> ${campaign.consumerSupportEmail}</td>
+                <td>Domínio exclusivamente <code>@promoclicks.com.br</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Instagram Oficial</th>
+                <td><strong>${SITE_CONFIG.socialInstagram}</strong></td>
+                <td><a href="${SITE_CONFIG.socialInstagramUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">Acessar perfil oficial ↗</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Compliance Regulatório SPA/MF e LGPD -->
+    <section class="section surface-light" id="compliance-regulatorio" aria-labelledby="compliance-titulo">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="compliance-titulo">2. Compliance regulatório: SPA/MF, Lei nº 5.768/71 e LGPD</h2>
+          </div>
+          <p class="section-lede">
+            Promoções comerciais no Brasil são fiscalizadas pelo Ministério da Fazenda. Abaixo está cada pilar legal cumprido nas operações da PromoClicks.
+          </p>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="comparison-table case-results-table">
+            <thead>
+              <tr>
+                <th scope="col">Pilar de Compliance</th>
+                <th scope="col">Base Legal / Evidência</th>
+                <th scope="col">O Que Isso Garante na Prática</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Autorização Federal (SPA/MF)</th>
+                <td><a href="https://www.planalto.gov.br/ccivil_03/leis/l5768.htm" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">Lei nº 5.768/1971 ↗</a> · <a href="https://www.planalto.gov.br/ccivil_03/decreto/1970-1979/d70951.htm" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">Decreto nº 70.951/1972 ↗</a> · Decreto nº 11.907/2024</td>
+                <td>Protocolo eletrônico no <a href="/glossario/scpc/" style="text-decoration: underline;">SCPC</a> e recolhimento da <a href="/glossario/taxa-gru/" style="text-decoration: underline;">Taxa GRU</a> antes da divulgação de qualquer sorteio.</td>
+              </tr>
+              <tr>
+                <th scope="row">Campanha Coletiva Ativa</th>
+                <td><strong>${campaign.certificateFull}</strong><br>(${campaign.name} · ${campaign.participatingCompaniesCount} empresas participantes)</td>
+                <td><a href="${campaign.regulationUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">Regulamento público no portal ↗</a> · <a href="${campaign.regulationPdfUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">PDF homologado ↗</a></td>
+              </tr>
+              <tr>
+                <th scope="row">Auditoria dos Sorteios</th>
+                <td>Extrações oficiais da <a href="https://loterias.caixa.gov.br/Paginas/Federal.aspx" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">Loteria Federal (Caixa) ↗</a></td>
+                <td>Critério matemático público e auditável por qualquer participante — sem sorteios internos manipuláveis.</td>
+              </tr>
+              <tr>
+                <th scope="row">Formato dos Prêmios</th>
+                <td>${campaign.prizes.mainPrizeDescription}</td>
+                <td>Conformidade integral com o art. 15, § 5º do Decreto nº 70.951/72 (sem conversão em espécie).</td>
+              </tr>
+              <tr>
+                <th scope="row">Prestação de Contas</th>
+                <td>Obrigação legal no SCPC em até 30 dias após a entrega dos prêmios</td>
+                <td>Envio de ata, recibos assinados e tributos (IRRF quando aplicável) à <a href="/glossario/spa-mf/" style="text-decoration: underline;">SPA/MF</a>.</td>
+              </tr>
+              <tr>
+                <th scope="row">Proteção de Dados (LGPD)</th>
+                <td><a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">Lei nº 13.709/2018 (LGPD) ↗</a></td>
+                <td>Finalidade clara, minimização de dados, separação entre consumidores e leads B2B e acesso à <a href="/politica-de-privacidade/" style="text-decoration: underline;">Política de Privacidade →</a>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Guia Antigolpe -->
+    <section class="section surface-warm" id="guia-antigolpe" aria-labelledby="antigolpe-titulo">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="antigolpe-titulo">3. Como confirmar se uma mensagem ou link é oficial (guia antigolpe)</h2>
+          </div>
+          <p class="section-lede">
+            Em períodos promocionais como o Natal, checar o endereço exato antes de enviar documentos protege você contra páginas falsas.
+          </p>
+        </div>
+
+        <div class="cards-grid cards-grid--2">
+          <article class="card card--featured">
+            <div class="card-icon-top">${renderBenefitIcon('shield')}</div>
+            <h3>Sinais de que o canal É oficial da PromoClicks</h3>
+            <ul class="check-list">
+              <li>Endereço começa com <strong>https://promoclicks.com.br</strong> ou <strong>https://natalpremiado.promoclicks.com.br</strong> (cadeado SSL válido).</li>
+              <li>Todo material de campanha exibe o número completo do <strong>Certificado de Autorização SPA/MF</strong> (ex.: <code>${campaign.certificateNumber}</code>) e link direto para o regulamento PDF.</li>
+              <li>E-mails oficiais terminam exclusivamente em <strong>@promoclicks.com.br</strong>.</li>
+              <li>Comunicação comercial ocorre pelo WhatsApp oficial <strong>${channels.whatsappCommercialDisplay}</strong> e Instagram <strong>${SITE_CONFIG.socialInstagram}</strong>.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-icon-top">${renderBenefitIcon('fileCheck')}</div>
+            <h3>O que a PromoClicks NUNCA faz</h3>
+            <ul class="check-list">
+              <li><strong>Nunca cobra taxa, frete antecipado ou Pix</strong> para cadastrar nota fiscal, liberar número da sorte ou entregar prêmio ao consumidor.</li>
+              <li><strong>Nunca pede senha bancária, código SMS ou token de aplicativo</strong> para validar participação ou premiar um ganhador.</li>
+              <li><strong>Nunca anuncia resultado antes da apuração oficial</strong> descrita no regulamento (no Natal Premiado 2026: extração em 30/12/2026 e apuração em 04/01/2027 às 18h00).</li>
+              <li><strong>Nunca utiliza domínios parecidos</strong> com erros de grafia ou e-mails gratuitos como canal oficial.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="notice-banner" role="note" style="margin-top: 1.5rem;">
+          <strong>Recebeu uma mensagem suspeita em nome da PromoClicks?</strong>
+          Não clique em links desconhecidos nem faça pagamentos. Confirme diretamente pelo e-mail <a href="mailto:${campaign.consumerSupportEmail}" style="text-decoration: underline;">${campaign.consumerSupportEmail}</a> (consumidor) ou <a href="mailto:${channels.commercialEmail}" style="text-decoration: underline;">${channels.commercialEmail}</a> (empresas).
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Provas Públicas: Imprensa e Portfólio -->
+    <section class="section surface-light" id="provas-publicas" aria-labelledby="provas-publicas-titulo">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="provas-publicas-titulo">4. Cobertura na imprensa e portfólio de ${CASES_CATALOG.length} marcas</h2>
+          </div>
+          <p class="section-lede">
+            Além dos registros públicos federais, a atuação da PromoClicks é documentada em veículos independentes de imprensa e operações reais para grandes marcas e PMEs.
+          </p>
+        </div>
+
+        <div class="cards-grid cards-grid--2">
+          <article class="card">
+            <div class="card-icon-top">${renderBenefitIcon('megaphone')}</div>
+            <h3>Presença na imprensa brasileira</h3>
+            <ul class="check-list">
+              ${PRESS_ARTICLES.map((item) => `<li><strong>${item.outlet}</strong> (${item.publishedLabel} · ${item.editorialNature || 'Imprensa'}): <a href="${item.url}" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">"${item.title}" ↗</a></li>`).join('\n              ')}
+            </ul>
+            <a href="/na-midia/" class="card-link" style="margin-top: 1rem;">Ver página PromoClicks na Mídia <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="card">
+            <div class="card-icon-top">${renderBenefitIcon('target')}</div>
+            <h3>Operações públicas e cases auditáveis</h3>
+            <ul class="check-list">
+              <li><a href="/cases/urbano-alimentos/" style="text-decoration: underline;"><strong>Urbano Alimentos</strong></a>: 180 mil usuários únicos e 91 mil cadastros concluídos em 3 meses.</li>
+              <li><a href="/cases/ultrafarma/" style="text-decoration: underline;"><strong>Ultrafarma</strong></a>: 163 mil acessos e 101 mil clientes cadastrados em 3 meses (roleta digital).</li>
+              <li><a href="/cases/marksaint/" style="text-decoration: underline;"><strong>MarkSaint</strong></a>: 43% de inadimplência revertidos a praticamente zero no Natal Premiado 2026.</li>
+              <li>Outras marcas atendidas: <strong>L'Oréal Paris</strong>, <strong>Seara</strong>, <strong>SIG Combibloc</strong>, <strong>TCL</strong>, <strong>Sococo</strong>, <strong>Sicoob</strong>, <strong>Instituto Galo</strong> e <strong>Nissin Foods</strong>.</li>
+            </ul>
+            <a href="/cases/" class="card-link" style="margin-top: 1rem;">Explorar todos os ${CASES_CATALOG.length} cases <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+
+        <div class="notice-banner" role="note" style="margin-top: 1.5rem;">
+          <strong>Transparência sobre avaliações externas:</strong>
+          Esta página reúne exclusivamente registros oficiais verificáveis (CNPJ, SPA/MF, LGPD, imprensa e cases publicados). Não exibimos notas fictícias nem selos inventados de reputação. Em caso de dúvida ou reclamação, utilize diretamente os canais oficiais abaixo.
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Perguntas Frequentes sobre Confiabilidade -->
+    <section class="section surface-warm" id="faq-confiabilidade" aria-labelledby="faq-confiabilidade-titulo">
+      <div class="container glossary-term-container">
+        <div class="section-header" style="margin-bottom: 1.75rem;">
+          <div>
+            <h2 id="faq-confiabilidade-titulo">5. Perguntas frequentes sobre confiabilidade e compliance</h2>
+          </div>
+          <p class="section-lede">
+            Dúvidas comuns de consumidores, lojistas e departamentos jurídicos antes de participar ou contratar uma campanha.
+          </p>
+        </div>
+
+        <div class="article-faq">
+          ${trustFaqs.map((faq) => `
+          <div class="article-faq-item">
+            <h3>${faq.question}</h3>
+            <p>${faq.answer}</p>
+          </div>`).join('')}
+        </div>
+
+        <div class="article-cta-box" style="margin: 2.5rem auto 0;">
+          <h2>Precisa validar um contrato, regulamento ou participação?</h2>
+          <p>Fale diretamente com nossos canais oficiais — atendemos empresas e consumidores em fluxos separados para resposta rápida.</p>
+          <div class="cta-group">
+            <a href="/contato/" class="btn btn--primary">Falar com a equipe oficial <span aria-hidden="true">→</span></a>
+            <a href="${trustCommercialWa}" target="_blank" rel="noopener noreferrer" class="btn btn--outline" data-track="whatsapp_click" data-track-label="trust_page_whatsapp">WhatsApp Comercial ↗</a>
+          </div>
         </div>
       </div>
     </section>
@@ -1831,6 +2123,9 @@ export function getNatalPremiadoContent() {
               <a href="${NATAL_PREMIADO_2026.regulationPdfUrl}" target="_blank" rel="noopener noreferrer" class="btn btn--outline" data-track="portal_access_click" data-track-label="natal_card_pdf">
                 Baixar PDF do regulamento <span aria-hidden="true">↗</span>
               </a>
+              <a href="/a-promoclicks-e-confiavel/" class="btn btn--outline">
+                Verificar CNPJ e compliance <span aria-hidden="true">→</span>
+              </a>
             </div>
           </article>
         </div>
@@ -2130,6 +2425,7 @@ export function getParticipeContent() {
                 : `<a href="${NATAL_PREMIADO_2026.portalHomeUrl}" target="_blank" rel="noopener noreferrer" class="btn btn--primary" data-track="portal_access_click" data-track-label="participe_btn_apuracao">Acompanhar apuração no portal <span aria-hidden="true">↗</span></a>`}
               <a href="${NATAL_PREMIADO_2026.regulationUrl}" target="_blank" rel="noopener noreferrer" class="btn btn--outline" data-track="portal_access_click" data-track-label="participe_btn_regulamento">Ver regulamento oficial <span aria-hidden="true">↗</span></a>
               <a href="${NATAL_PREMIADO_2026.consumerSupportUrl}" target="_blank" rel="noopener noreferrer" class="btn btn--outline" data-track="portal_access_click" data-track-label="participe_btn_suporte">Suporte ao consumidor <span aria-hidden="true">↗</span></a>
+              <a href="/a-promoclicks-e-confiavel/" class="btn btn--outline">A PromoClicks é confiável? <span aria-hidden="true">→</span></a>
             </div>
           </div>
 
@@ -4219,6 +4515,13 @@ export function getLinksBioContent() {
           track: 'bio_quem_somos'
         },
         {
+          href: '/a-promoclicks-e-confiavel/',
+          icon: 'shield',
+          title: 'A PromoClicks é confiável? (CNPJ & SPA/MF)',
+          sub: 'Verifique CNPJ 26.702.873/0001-30, compliance e guia antigolpe',
+          track: 'bio_confiavel'
+        },
+        {
           href: SITE_CONFIG.ceo.authorPath,
           icon: 'user',
           title: 'CEO Roberto Okada — Perfil & Artigos',
@@ -4372,6 +4675,7 @@ export function getLinksBioContent() {
 export const PAGE_RENDERERS = {
   '/': getHomeContent,
   '/quem-somos/': getQuemSomosContent,
+  '/a-promoclicks-e-confiavel/': getConfiavelContent,
   '/na-midia/': getNaMidiaContent,
   '/blog/autor/roberto-okada/': getAuthorRobertoOkadaContent,
   '/servicos/': getServicosContent,

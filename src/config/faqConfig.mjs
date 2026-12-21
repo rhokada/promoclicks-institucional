@@ -173,5 +173,53 @@ export const PAGE_FAQS = {
           'Sim. Ao identificar quais faixas de compra geram maior engajamento e em quais períodos o consumidor participa com mais frequência, a empresa ajusta patamares mínimos, combos de produto e campanhas de retorno com base em comportamento real de compra, não em estimativas soltas.'
       }
     ]
+  },
+
+  '/a-promoclicks-e-confiavel/': {
+    title: 'Perguntas frequentes sobre confiabilidade e segurança da PromoClicks',
+    subtitle:
+      'Respostas diretas para consumidores, lojistas e marcas verificarem a identidade jurídica, autorizações federais e canais oficiais.',
+    items: [
+      {
+        question: 'A PromoClicks é confiável?',
+        answer:
+          'Sim. A PromoClicks é a plataforma de promoções comerciais operada pela BIG DATA HELIX TECNOLOGIA LTDA (CNPJ 26.702.873/0001-30), empresa ativa em São Paulo/SP desde 13/12/2016 e liderada pelo fundador e CEO Roberto Okada. Suas campanhas seguem a Lei Federal nº 5.768/1971, com autorização prévia da SPA/MF, apuração pela Loteria Federal, cobertura na imprensa independente e portfólio de 22 marcas atendidas.'
+      },
+      {
+        question: 'Qual é o CNPJ e o endereço oficial da PromoClicks?',
+        answer:
+          'A razão social é BIG DATA HELIX TECNOLOGIA LTDA, inscrita no CNPJ 26.702.873/0001-30, com sede registrada na Alameda Afonso Schmidt, 264 - Sala 143, Santa Teresinha, São Paulo/SP, CEP 02450-000, Brasil. Qualquer pessoa pode conferir a situação cadastral diretamente na consulta pública da Receita Federal.'
+      },
+      {
+        question: 'O sorteio Natal Premiado 2026 da PromoClicks é legalizado?',
+        answer:
+          'Sim. O Natal Premiado 2026 é regulamentado pelo Certificado de Autorização SPA/MF nº 04.054723/2026, emitido pelo Ministério da Fazenda sob a Lei Federal nº 5.768/1971 na modalidade Assemelhada a Sorteio, com apuração vinculada à extração da Loteria Federal e regulamento público em natalpremiado.promoclicks.com.br/regulamento.'
+      },
+      {
+        question: 'Preciso pagar alguma taxa ou fazer Pix para cadastrar cupom ou receber prêmio?',
+        answer:
+          'Não. A participação do consumidor nas promoções comerciais regulamentadas é gratuita após a compra elegível em uma empresa participante. A PromoClicks nunca cobra taxa, frete antecipado, Pix ou depósito bancário para liberar cadastro, número da sorte ou entrega de prêmio, nem solicita senhas bancárias ou códigos de verificação.'
+      },
+      {
+        question: 'Como conferir se um site, e-mail ou WhatsApp é realmente da PromoClicks?',
+        answer:
+          'Verifique sempre o domínio oficial: promoclicks.com.br (institucional) e natalpremiado.promoclicks.com.br (portal do consumidor). Os e-mails oficiais usam apenas @promoclicks.com.br (contato@promoclicks.com.br para comercial e natalpremiado@promoclicks.com.br para suporte ao consumidor), o WhatsApp comercial oficial é +55 (15) 3247-1698 e o Instagram oficial é @promoclicks.oficial.'
+      },
+      {
+        question: 'Como a PromoClicks protege meus dados pessoais e notas fiscais (LGPD)?',
+        answer:
+          'Os dados pessoais e comprovantes fiscais enviados nas campanhas são tratados em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018), com finalidade declarada de validação de participação, prevenção a fraude e prestação de contas legal perante a SPA/MF. O atendimento comercial B2B é mantido separado da base de consumidores.'
+      },
+      {
+        question: 'Quais empresas e marcas já trabalharam com a PromoClicks?',
+        answer:
+          'O portfólio reúne 22 marcas e operações em diversos setores, incluindo Urbano Alimentos (180 mil usuários únicos e 91 mil cadastros em 3 meses), Ultrafarma (163 mil acessos e 101 mil clientes cadastrados em 3 meses), L\'Oréal Paris, Seara, SIG Combibloc, Broto Legal, Quatá Alimentos, TCL, Sococo, Sicoob, Instituto Galo, Nissin Foods e MarkSaint.'
+      },
+      {
+        question: 'Onde tirar dúvidas sobre participação ou falar com o atendimento oficial?',
+        answer:
+          'Consumidores participantes do Natal Premiado 2026 devem utilizar o e-mail natalpremiado@promoclicks.com.br ou o portal natalpremiado.promoclicks.com.br/contato. Empresas interessadas em futuras campanhas coletivas ou exclusivas devem usar promoclicks.com.br/contato/, contato@promoclicks.com.br ou o WhatsApp comercial +55 (15) 3247-1698.'
+      }
+    ]
   }
 };

@@ -331,13 +331,21 @@ function runTests() {
   );
 
   const faqEntries = Object.entries(PAGE_FAQS);
-  assert.equal(faqEntries.length, 5, 'PAGE_FAQS deve cobrir Home e 4 páginas de serviços');
+  assert.equal(faqEntries.length, 6, 'PAGE_FAQS deve cobrir Home, 4 páginas de serviços e /a-promoclicks-e-confiavel/');
   for (const [routeKey, faq] of faqEntries) {
     const route = SITE_CONFIG.routes[routeKey];
     assert.ok(route, `Rota de FAQ configurada: ${routeKey}`);
     const pageHtml = readFileSync(join(DIST, route.outputFile), 'utf8');
-    assert.equal(pageHtml.includes('id="perguntas-frequentes"'), true, `Página ${routeKey} deve conter seção FAQ visível`);
-    assert.equal(pageHtml.includes('class="faq-list"'), true, `Página ${routeKey} deve renderizar faq-list`);
+    assert.equal(
+      pageHtml.includes('id="perguntas-frequentes"') || pageHtml.includes('id="faq-confiabilidade"'),
+      true,
+      `Página ${routeKey} deve conter seção FAQ visível`
+    );
+    assert.equal(
+      pageHtml.includes('class="faq-list"') || pageHtml.includes('class="article-faq"'),
+      true,
+      `Página ${routeKey} deve renderizar lista de FAQ`
+    );
     const ldMatch = pageHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
     assert.ok(ldMatch, `Página ${routeKey} deve conter JSON-LD`);
     const parsedLd = JSON.parse(ldMatch[1]);
@@ -472,6 +480,7 @@ function runTests() {
   // 6. Padronização das heroes internas (imagem editorial de fundo + texto centralizado como na Home)
   const centeredHeroRoutes = [
     '/quem-somos/',
+    '/a-promoclicks-e-confiavel/',
     '/servicos/',
     '/servicos/campanhas-coletivas/',
     '/servicos/campanhas-exclusivas/',
@@ -547,6 +556,16 @@ function runTests() {
   assert.equal(msCaseHtml.includes('43%'), true, 'Case MarkSaint deve mencionar a inadimplência inicial de 43%');
   assert.equal(msCaseHtml.includes('Marco Antonio Claro Santos'), true, 'Case MarkSaint deve creditar Marco Antonio Claro Santos');
   assert.equal(msCaseHtml.includes('Roberto H. Okada'), true, 'Case MarkSaint deve mencionar Roberto H. Okada');
+
+  const trustPath = join(DIST, 'a-promoclicks-e-confiavel', 'index.html');
+  assert.equal(existsSync(trustPath), true, 'Página /a-promoclicks-e-confiavel/ deve existir em dist/');
+  const trustHtml = readFileSync(trustPath, 'utf8');
+  assert.equal(trustHtml.includes('26.702.873/0001-30'), true, 'Página de confiabilidade deve exibir CNPJ oficial');
+  assert.equal(trustHtml.includes('04.054723/2026'), true, 'Página de confiabilidade deve exibir Certificado SPA/MF');
+  assert.equal(trustHtml.includes('"@type":"Article"'), true, 'Página de confiabilidade deve emitir JSON-LD Article');
+  assert.equal(trustHtml.includes('"@type":"FAQPage"'), true, 'Página de confiabilidade deve emitir JSON-LD FAQPage');
+  assert.equal(trustHtml.includes('<time datetime="2026-12-21"'), true, 'Página de confiabilidade deve exibir <time datetime>');
+  assert.equal(existsSync(join(DIST, 'a-promoclicks-e-confiavel', 'index.md')), true, 'Versão Markdown de /a-promoclicks-e-confiavel/ deve existir');
 
   console.log('✔ Suíte scripts/test-seo.mjs concluída com sucesso (todos os assertions passaram).');
 }

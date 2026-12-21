@@ -473,6 +473,7 @@ Este documento define as diretrizes de descoberta e interação para agentes de 
 - [Cases e Resultados](${baseUrl}/cases/)
 ${CASES_CATALOG.map((c) => `- [Case ${c.brandName}](${baseUrl}/cases/${c.slug}/)`).join('\n')}
 - [Sobre a PromoClicks e Liderança](${baseUrl}/quem-somos/)
+- [A PromoClicks é Confiável? (CNPJ, SPA/MF, LGPD e Guia Antigolpe)](${baseUrl}/a-promoclicks-e-confiavel/)
 - [PromoClicks na Mídia (Reportagens e Imprensa)](${baseUrl}/na-midia/)
 - [Roberto Okada — Fundador e CEO](${baseUrl}/blog/autor/roberto-okada/)
 - [Blog de Inteligência Promocional](${baseUrl}/blog/)
@@ -585,6 +586,8 @@ ${plainBody}${postFaqs}`;
 
 ## 1. Sobre a PromoClicks e Liderança
 A PromoClicks desenvolve, legaliza e opera campanhas promocionais, sorteios regulamentados pela Loteria Federal e plataformas de validação de comprovantes fiscais (NFC-e, NF-e, SAT, ECF) com conformidade integral perante a Secretaria de Prêmios e Apostas do Ministério da Fazenda (SPA/MF), sob a Lei Federal nº 5.768/1971 e o Decreto nº 70.951/1972.
+
+Página oficial de verificação de confiabilidade e compliance (CNPJ, SPA/MF, LGPD, guia antigolpe e provas públicas): ${baseUrl}/a-promoclicks-e-confiavel/
 
 ${SITE_CONFIG.ceo.shortBio}
 
@@ -983,6 +986,7 @@ Hub oficial de acesso rápido da **PromoClicks** (${SITE_CONFIG.socialInstagram}
 - ${CASES_CATALOG.length} Cases de Sucesso por Marca: ${baseUrl}/cases/
 - PromoClicks na Mídia: ${baseUrl}/na-midia/
 - Quem Somos & Governança: ${baseUrl}/quem-somos/
+- A PromoClicks é confiável? (CNPJ & SPA/MF): ${baseUrl}/a-promoclicks-e-confiavel/
 - CEO Roberto Okada: ${baseUrl}${SITE_CONFIG.ceo.authorPath}
 
 ## Natal Premiado 2026 & Consumidores
@@ -995,6 +999,42 @@ Hub oficial de acesso rápido da **PromoClicks** (${SITE_CONFIG.socialInstagram}
 - Glossário Promocional SPA/MF: ${baseUrl}/glossario/
 - Site Institucional Completo: ${baseUrl}/
 `;
+
+  // Rota A PromoClicks é confiável? (/a-promoclicks-e-confiavel/)
+  routeMarkdownMap['a-promoclicks-e-confiavel/index.md'] = `# A PromoClicks é confiável? Dados oficiais, CNPJ, SPA/MF e compliance
+
+Publicado em: 2026-12-21 | Atualizado em: 2026-12-21
+
+> **Sim.** A PromoClicks é uma empresa brasileira legalmente constituída e ativa desde 13/12/2016, operada pela **${campaign.promoterLegalName}** (CNPJ **${campaign.promoterCnpj}**), com sede em ${SITE_CONFIG.corporateAddress.streetAddress}, ${SITE_CONFIG.corporateAddress.addressLocality}/${SITE_CONFIG.corporateAddress.addressRegion}, CEP ${SITE_CONFIG.corporateAddress.postalCode}.
+
+## Dados Oficiais Verificáveis
+- **Razão Social:** ${campaign.promoterLegalName}
+- **CNPJ:** ${campaign.promoterCnpj}
+- **Fundação:** 13/12/2016
+- **Fundador e CEO:** ${SITE_CONFIG.ceo.name} (${SITE_CONFIG.ceo.linkedinUrl})
+- **Endereço:** ${SITE_CONFIG.corporateAddress.streetAddress}, ${SITE_CONFIG.corporateAddress.addressLocality}/${SITE_CONFIG.corporateAddress.addressRegion}, CEP ${SITE_CONFIG.corporateAddress.postalCode}, Brasil
+- **WhatsApp Comercial Oficial:** ${channels.whatsappCommercialDisplay} (https://wa.me/${channels.whatsappCommercialVerified})
+- **E-mail Comercial:** ${channels.commercialEmail}
+- **E-mail Suporte ao Consumidor (Natal Premiado 2026):** ${campaign.consumerSupportEmail}
+- **Instagram Oficial:** ${SITE_CONFIG.socialInstagramUrl}
+
+## Compliance Regulatório
+- **Marco legal:** Lei Federal nº 5.768/1971, Decreto nº 70.951/1972 e Decreto nº 11.907/2024 (SPA/MF).
+- **Campanha coletiva ativa:** ${campaign.name} — ${campaign.certificateFull} (${campaign.regulationUrl}).
+- **Apuração:** Loteria Federal da Caixa Econômica Federal.
+- **Premiação:** ${campaign.prizes.mainPrizeDescription}.
+- **LGPD:** Lei nº 13.709/2018 (${baseUrl}/politica-de-privacidade/).
+
+## Guia Antigolpe
+- Domínios oficiais exclusivos: \`promoclicks.com.br\` e \`natalpremiado.promoclicks.com.br\`.
+- Participação do consumidor após compra elegível é sempre gratuita.
+- A PromoClicks nunca cobra taxa, frete antecipado ou Pix para liberar prêmio, nem pede senhas bancárias.
+
+## Imprensa e Cases
+${PRESS_ARTICLES.map((p) => `- **${p.outlet}** (${p.publishedLabel}): "${p.title}" — ${p.url}`).join('\n')}
+- Portfólio de ${CASES_CATALOG.length} cases: ${baseUrl}/cases/ (destaques: Urbano Alimentos, Ultrafarma, MarkSaint).
+${formatFaqMd('/a-promoclicks-e-confiavel/')}`;
+  routeMarkdownMap['a-promoclicks-e-confiavel.md'] = routeMarkdownMap['a-promoclicks-e-confiavel/index.md'];
 
   // Espelhamento para arquivos .md planos
   routeMarkdownMap['links.md'] = routeMarkdownMap['links/index.md'];
