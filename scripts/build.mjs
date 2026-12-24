@@ -7,9 +7,19 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE_CONFIG } from '../src/config/siteConfig.mjs';
 import { BLOG_POSTS } from '../src/config/blogConfig.mjs';
+import {
+  SPA_FEED_PATH,
+  SPA_SCOPES,
+  SPA_STATUSES,
+  SPA_UPDATES_REVIEWED_AT,
+  getSpaUpdatesSorted,
+  getSpaUpdateScopes,
+  getSpaLabel
+} from '../src/config/spaUpdatesConfig.mjs';
 import { renderPageLayout } from '../src/components/layoutComponents.mjs';
 import { PAGE_RENDERERS } from '../src/pages/pagesContent.mjs';
 import { generateAgentReadyArtifacts } from '../src/agent/agentReadyGenerator.mjs';
+import { writeProductionCss } from './lib/cssPipeline.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
@@ -80,6 +90,7 @@ const robotsTxt = [
   'Allow: /llms.txt',
   'Allow: /llms-full.txt',
   'Allow: /feed.xml',
+  `Allow: ${SPA_FEED_PATH}`,
   'Content-Signal: ai-train=no, search=yes, ai-input=yes',
   '',
   `Sitemap: ${SITE_CONFIG.baseUrl}/sitemap.xml`,
@@ -133,6 +144,41 @@ ${sortedFeedPosts
 writeFileSync(join(DIST, 'feed.xml'), rssFeedXml, 'utf8');
 writeFileSync(join(ROOT, 'feed.xml'), rssFeedXml, 'utf8');
 
+// 4c. Feed RSS 2.0 dedicado (/spa-mf-feed.xml) — um item por ato normativo da Central de Atualizações da SPA/MF.
+// pubDate = data de publicação oficial do ato; lastBuildDate = última revisão editorial (determinístico, sem Date.now()).
+const spaHubUrl = `${SITE_CONFIG.baseUrl}/atualizacoes-spa-mf/`;
+const spaFeedXml = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Atualizações da SPA/MF — PromoClicks</title>
+    <link>${spaHubUrl}</link>
+    <description>Leis, decretos e portarias da Secretaria de Prêmios e Apostas do Ministério da Fazenda (SPA/MF), com resumo em linguagem direta, impacto para o varejo e link do texto oficial.</description>
+    <language>pt-BR</language>
+    <lastBuildDate>${new Date(`${SPA_UPDATES_REVIEWED_AT}T12:00:00Z`).toUTCString()}</lastBuildDate>
+    <atom:link href="${SITE_CONFIG.baseUrl}${SPA_FEED_PATH}" rel="self" type="application/rss+xml"/>
+${getSpaUpdatesSorted()
+  .map((item) => {
+    const itemUrl = `${spaHubUrl}#${item.id}`;
+    const scopes = getSpaUpdateScopes(item).map((s) => getSpaLabel(SPA_SCOPES, s));
+    const description = `${item.plainSummary} Impacto para o varejo: ${item.practicalImpactForRetail} Situação: ${getSpaLabel(SPA_STATUSES, item.status)}. Texto oficial: ${item.officialUrl}`;
+    return `    <item>
+      <title>${escapeXml(item.number)}</title>
+      <link>${itemUrl}</link>
+      <guid isPermaLink="true">${itemUrl}</guid>
+      <pubDate>${new Date(`${item.publishedAt}T12:00:00Z`).toUTCString()}</pubDate>
+      <dc:creator>${escapeXml(SITE_CONFIG.ceo.name)}</dc:creator>
+${scopes.map((s) => `      <category>${escapeXml(s)}</category>`).join('\n')}
+      <description>${escapeXml(description)}</description>
+      <source url="${escapeXml(item.officialUrl)}">${escapeXml(item.officialSourceLabel)}</source>
+    </item>`;
+  })
+  .join('\n')}
+  </channel>
+</rss>
+`;
+writeFileSync(join(DIST, SPA_FEED_PATH.slice(1)), spaFeedXml, 'utf8');
+writeFileSync(join(ROOT, SPA_FEED_PATH.slice(1)), spaFeedXml, 'utf8');
+
 // 5. _redirects (Netlify/Cloudflare Pages) — barra final canônica e normalização permanente 301 de index.html
 // Nota: Cloudflare Workers Assets não permite status 404 em _redirects (apenas 200, 301, 302, 303, 307, 308).
 // O 404 é tratado nativamente via "not_found_handling": "404-page" no wrangler.jsonc.
@@ -170,6 +216,10 @@ const headersTxt = [
   '  Access-Control-Allow-Origin: *',
   '  X-Robots-Tag: all',
   '/feed.xml',
+  '  Content-Type: application/rss+xml; charset=utf-8',
+  '  Cache-Control: public, max-age=3600',
+  '  Access-Control-Allow-Origin: *',
+  SPA_FEED_PATH,
   '  Content-Type: application/rss+xml; charset=utf-8',
   '  Cache-Control: public, max-age=3600',
   '  Access-Control-Allow-Origin: *',
@@ -266,5 +316,8 @@ for (const [relPath, content] of Object.entries(artifacts)) {
   writeFileSync(rootPath, content, 'utf8');
 }
 console.log(`✔ Gerados ${Object.keys(artifacts).length} artefatos para IA & Agentes autônomos.`);
+
+// 8. CSS de produção: embute @imports, minifica e poda seletores sem uso (fonte legível segue em assets/css/)
+writeProductionCss(ROOT, DIST);
 
 console.log(`\nBuild concluído: ${Object.keys(SITE_CONFIG.routes).length} páginas, ${indexableRoutes.length} URLs no sitemap.`);

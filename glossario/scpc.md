@@ -4,7 +4,7 @@ Publicado em: 2026-12-20 | Atualizado em: 2026-12-20
 
 > O SCPC (Sistema de Controle de Promoções Comerciais) é a plataforma eletrônica oficial do Ministério da Fazenda usada para protocolar pedidos de autorização de promoções comerciais, pagar a taxa GRU, emitir o certificado e enviar a prestação de contas.
 
-- **Base legal:** Lei Federal nº 5.768/1971, Decreto nº 70.951/1972 e Portaria MF nº 41/2008 (janelas obrigatórias de protocolo eletrônico entre 40 e 120 dias de antecedência do início da campanha).
+- **Base legal:** Lei Federal nº 5.768/1971, Decreto nº 70.951/1972 e Portaria SEAE/ME nº 7.638/2022 (janelas obrigatórias de protocolo eletrônico entre 40 e 120 dias de antecedência do início da campanha).
 - **Exemplo prático no varejo:** Para lançar uma promoção exclusiva de Dia dos Pais em 1º de agosto, a equipe protocola regulamento, certidões e GRU paga no SCPC até meados de junho (respeitando o mínimo legal de 40 dias de antecedência).
 - **Glossário completo:** https://promoclicks.com.br/glossario/
 

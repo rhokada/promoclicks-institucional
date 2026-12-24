@@ -16,6 +16,8 @@
       "!/api/*",
       "!/sitemap.xml",
       "!/robots.txt",
+      "!/feed.xml",
+      "!/spa-mf-feed.xml",
       "!/llms.txt",
       "!/llms-full.txt",
       "!/auth.md",

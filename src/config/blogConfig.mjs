@@ -441,7 +441,7 @@ export const BLOG_POSTS = [
         </div>
 
         <h2 id="base-legal-spa">1. Base Legal (Lei nº 5.768/71) e Competência da SPA/MF</h2>
-        <p>A distribuição gratuita de prêmios a título de propaganda no Brasil é regida pela <a href="https://www.planalto.gov.br/ccivil_03/leis/l5768.htm" target="_blank" rel="noopener noreferrer"><strong>Lei Federal nº 5.768, de 20 de dezembro de 1971</strong></a>, regulamentada pelo <strong>Decreto nº 70.951/1972</strong> e pelas portarias vigentes do Ministério da Fazenda.</p>
+        <p>A distribuição gratuita de prêmios a título de propaganda no Brasil é regida pela <a href="https://www.planalto.gov.br/ccivil_03/leis/l5768.htm" target="_blank" rel="noopener noreferrer"><strong>Lei Federal nº 5.768, de 20 de dezembro de 1971</strong></a>, regulamentada pelo <strong>Decreto nº 70.951/1972</strong> e pelas <a href="/atualizacoes-spa-mf/">portarias vigentes do Ministério da Fazenda</a>.</p>
         <p>Atualmente, o órgão responsável pela recepção, análise jurídica, auditoria financeira e fiscalização é a <a href="https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas" target="_blank" rel="noopener noreferrer"><strong>Secretaria de Prêmios e Apostas (SPA/MF)</strong></a>, operada pelo <a href="https://scpc.seae.fazenda.gov.br/" target="_blank" rel="noopener noreferrer"><strong>Sistema de Controle de Promoções Comerciais (SCPC)</strong></a>. O processo verifica a regularidade fiscal das empresas envolvidas, a clareza do regulamento ao consumidor e a integridade matemática da apuração. Para entender quem conduz essa governança na prática, conheça também a história e estrutura da <a href="/quem-somos/">PromoClicks (Big Data Helix Tecnologia)</a>.</p>
 
         <h2 id="modalidades-oficiais">2. Modalidades Autorizadas e Regras Sobre Premiação</h2>
@@ -528,9 +528,9 @@ export const BLOG_POSTS = [
     slug: 'campanhas-coletivas-vs-exclusivas-qual-escolher',
     path: '/blog/campanhas-coletivas-vs-exclusivas-qual-escolher/',
     outputFile: 'blog/campanhas-coletivas-vs-exclusivas-qual-escolher/index.html',
-    title: 'Campanhas Coletivas vs. Exclusivas: Qual o Modelo Ideal? | PromoClicks',
+    title: 'Campanha Coletiva ou Exclusiva: Qual Escolher? | PromoClicks',
     description:
-      'Compare rateio de custos, simulações de ROI, prazo de lançamento e governança entre campanhas coletivas e exclusivas no varejo.',
+      'Compare rateio de custos, simulações de ROI, prazo de lançamento e governança entre campanhas coletivas e exclusivas no varejo. Veja qual modelo escolher.',
     category: 'Estratégia Promocional B2B',
     categorySlug: 'estrategia',
     publishedAt: '2026-10-16',
@@ -729,9 +729,9 @@ export const BLOG_POSTS = [
     slug: 'gamificacao-no-pdv-aumento-ticket-medio-engajamento',
     path: '/blog/gamificacao-no-pdv-aumento-ticket-medio-engajamento/',
     outputFile: 'blog/gamificacao-no-pdv-aumento-ticket-medio-engajamento/index.html',
-    title: 'Engajamento no PDV: Transforme Cupons em Dados e Recompra | PromoClicks',
+    title: 'Engajamento no PDV: Cupons em Dados e Recompra | PromoClicks',
     description:
-      'Descubra como dinâmicas no ponto de venda com QR Code e validação de NFC-e elevam o ticket médio e estruturam bases LGPD.',
+      'Descubra como dinâmicas no ponto de venda com QR Code e validação de NFC-e elevam o ticket médio e estruturam bases LGPD. Guia prático para o varejo.',
     category: 'Gamificação & Tecnologia',
     categorySlug: 'gamificacao',
     publishedAt: '2026-10-18',
@@ -890,7 +890,7 @@ export const BLOG_POSTS = [
     slug: 'como-lojistas-lucram-no-natal-premiado',
     path: '/blog/como-lojistas-lucram-no-natal-premiado/',
     outputFile: 'blog/como-lojistas-lucram-no-natal-premiado/index.html',
-    title: 'Natal Premiado: Estratégias para Lojistas Lucrarem Mais | PromoClicks',
+    title: 'Natal Premiado: Como Lojistas Lucram Mais | PromoClicks',
     description:
       'Aprenda como pequenos e médios lojistas usam campanhas coletivas regulamentadas como o Natal Premiado para atrair fluxo e aumentar o ticket.',
     category: 'Varejo & Sazonalidade',
@@ -1066,7 +1066,7 @@ export const BLOG_POSTS = [
     category: 'Legislação & Compliance SPA',
     categorySlug: 'compliance',
     publishedAt: '2026-11-04',
-    updatedAt: '2026-12-15',
+    updatedAt: '2026-12-23',
     readingTime: '10 min de leitura',
     timeRequired: 'PT10M',
     breadcrumbLabel: 'O que é a SPA/MF',
@@ -1179,6 +1179,10 @@ export const BLOG_POSTS = [
         </ul>
 
         <h2 id="bets-vs-promocoes">3. Bets (Lei 14.790/23) vs. Promoção Comercial (Lei 5.768/71)</h2>
+        <div class="article-callout">
+          <strong>Atualização de 23/12/2026</strong>
+          A <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/mpv/mpv1394.htm" target="_blank" rel="noopener noreferrer">Medida Provisória nº 1.394, de 25 de setembro de 2026</a>, proibiu a exploração, a oferta e a publicidade de apostas de quota fixa no país. A comparação abaixo descreve o regime da Lei nº 14.790/2023 como referência; as regras de promoção comercial (Lei nº 5.768/71) não foram alteradas. Acompanhe cada ato, com link para o texto oficial, na <a href="/atualizacoes-spa-mf/">central de Atualizações da SPA/MF</a>.
+        </div>
         <p>Uma das confusões mais comuns em buscas no Google envolve achar que a regulamentação das apostas online bloqueou ou exigiu outorga milionária para campanhas de marketing no varejo. A tabela abaixo esclarece as diferenças objetivas:</p>
 
         <div class="table-wrapper">
@@ -1237,9 +1241,9 @@ export const BLOG_POSTS = [
     slug: 'campanhas-comunitarias-e-coletivas-no-varejo',
     path: '/blog/campanhas-comunitarias-e-coletivas-no-varejo/',
     outputFile: 'blog/campanhas-comunitarias-e-coletivas-no-varejo/index.html',
-    title: 'Campanhas Comunitárias e Coletivas no Comércio Local | PromoClicks',
+    title: 'Campanhas Comunitárias e Coletivas no Varejo | PromoClicks',
     description:
-      'Veja como campanhas comunitárias e coletivas regulamentadas unem lojas de bairro, CDLs e galerias com custos rateados e prêmios atrativos.',
+      'Veja como campanhas comunitárias e coletivas regulamentadas unem lojas de bairro, CDLs e galerias com custos rateados e prêmios atrativos. Guia PromoClicks.',
     category: 'Estratégia Promocional B2B',
     categorySlug: 'estrategia',
     publishedAt: '2026-11-12',
@@ -1550,7 +1554,7 @@ export const BLOG_POSTS = [
     slug: 'inadimplencia-no-brasil-campanhas-de-adimplencia-premiada',
     path: '/blog/inadimplencia-no-brasil-campanhas-de-adimplencia-premiada/',
     outputFile: 'blog/inadimplencia-no-brasil-campanhas-de-adimplencia-premiada/index.html',
-    title: 'Inadimplência no Brasil e Adimplência Premiada Legal | PromoClicks',
+    title: 'Inadimplência no Brasil e Adimplência Premiada | PromoClicks',
     description:
       'Como empresas de recorrência, cooperativas e redes reduzem atrasos no Brasil usando campanhas de adimplência premiada autorizadas na SPA/MF.',
     category: 'Varejo & Sazonalidade',
@@ -1728,7 +1732,7 @@ export const BLOG_POSTS = [
     outputFile: 'blog/promocoes-comerciais-aplicadas-por-segmento-varejo/index.html',
     title: 'Promoções Comerciais por Segmento: 8 Nichos | PromoClicks',
     description:
-      'Veja como aplicar campanhas coletivas e exclusivas em mercados, farmácias, postos, moda, eletrônicos, pet shops, cooperativas e indústrias.',
+      'Veja como aplicar campanhas coletivas e exclusivas em mercados, farmácias, postos, moda, eletrônicos, pet shops, cooperativas e indústrias. Guia por segmento.',
     category: 'Aplicação por Segmento',
     categorySlug: 'segmentos',
     publishedAt: '2026-12-05',
@@ -1896,7 +1900,7 @@ export const BLOG_POSTS = [
     outputFile: 'blog/promocoes-para-supermercados-e-minimercados/index.html',
     title: 'Promoções para Supermercados e Minimercados | PromoClicks',
     description:
-      'Resolva margens de 1% a 3%, guerra de preços na cesta básica e falta de CRM em mercados com campanhas coletivas ou exclusivas na SPA/MF.',
+      'Resolva margens de 1% a 3%, guerra de preços na cesta básica e falta de CRM em mercados com campanhas coletivas ou exclusivas na SPA/MF. Veja o guia.',
     category: 'Aplicação por Segmento',
     categorySlug: 'segmentos',
     publishedAt: '2026-12-08',
@@ -2197,9 +2201,9 @@ export const BLOG_POSTS = [
     slug: 'promocoes-para-postos-de-combustiveis',
     path: '/blog/promocoes-para-postos-de-combustiveis/',
     outputFile: 'blog/promocoes-para-postos-de-combustiveis/index.html',
-    title: 'Promoções para Postos de Combustíveis e Conveniência | PromoClicks',
+    title: 'Promoções para Postos de Combustíveis | PromoClicks',
     description:
-      'Como postos superam margens apertadas na pista convertendo motoristas na loja de conveniência e troca de óleo com campanhas na SPA/MF.',
+      'Como postos superam margens apertadas na pista convertendo motoristas na loja de conveniência e troca de óleo com campanhas na SPA/MF. Veja o guia completo.',
     category: 'Aplicação por Segmento',
     categorySlug: 'segmentos',
     publishedAt: '2026-12-10',
@@ -2344,7 +2348,7 @@ export const BLOG_POSTS = [
     slug: 'promocoes-para-lojas-de-roupas-e-moda',
     path: '/blog/promocoes-para-lojas-de-roupas-e-moda/',
     outputFile: 'blog/promocoes-para-lojas-de-roupas-e-moda/index.html',
-    title: 'Promoções para Lojas de Roupas e Moda sem Liquidação | PromoClicks',
+    title: 'Promoções para Lojas de Roupas e Moda | PromoClicks',
     description:
       'Como lojas de vestuário superam estoque parado, erro de grade e fast-fashion aumentando peças por atendimento sem queimar margem com descontos precoces.',
     category: 'Aplicação por Segmento',
@@ -2480,9 +2484,9 @@ export const BLOG_POSTS = [
     slug: 'promocoes-para-pet-shops-e-clinicas-veterinarias',
     path: '/blog/promocoes-para-pet-shops-e-clinicas-veterinarias/',
     outputFile: 'blog/promocoes-para-pet-shops-e-clinicas-veterinarias/index.html',
-    title: 'Promoções para Pet Shops e Clínicas Veterinárias | PromoClicks',
+    title: 'Promoções para Pet Shops e Veterinárias | PromoClicks',
     description:
-      'Combatendo e-commerces de ração, faltas no banho & tosa e validade de estoque: como pet shops fidelizam tutores com campanhas na SPA/MF.',
+      'Combatendo e-commerces de ração, faltas no banho & tosa e validade de estoque: como pet shops fidelizam tutores com campanhas na SPA/MF. Veja o guia.',
     category: 'Aplicação por Segmento',
     categorySlug: 'segmentos',
     publishedAt: '2026-12-12',
@@ -2754,7 +2758,7 @@ export const BLOG_POSTS = [
     outputFile: 'blog/case-marksaint-adimplencia-premiada-natal-2026/index.html',
     title: 'Case MarkSaint: 43% de Inadimplência a Zero | PromoClicks',
     description:
-      'Relato real e humanizado de como a agência MarkSaint, de Marco Antonio Claro Santos, usou o Natal Premiado 2026 da PromoClicks para quase zerar 43% de inadimplência.',
+      'Relato real de como a agência MarkSaint, de Marco Antonio Claro Santos, usou o Natal Premiado 2026 da PromoClicks para quase zerar 43% de inadimplência.',
     category: 'Estratégia Promocional B2B',
     categorySlug: 'estrategia',
     publishedAt: '2026-12-21',

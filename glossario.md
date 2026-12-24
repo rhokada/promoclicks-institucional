@@ -1,10 +1,10 @@
 # Glossário de Promoções Comerciais, SPA/MF e Estratégia de Varejo | PromoClicks
 
-Publicado em: 2026-12-14 | Atualizado em: 2026-12-20
+Publicado em: 2026-12-14 | Atualizado em: 2026-12-23
 
 ## Adimplência Premiada
 Adimplência premiada é a promoção comercial regulamentada pela SPA/MF em que empresas recompensam clientes que mantêm mensalidades, faturas ou parcelas pagas até o vencimento com números da sorte para sorteios oficiais.
-- **Base legal:** Lei Federal nº 5.768/1971 (art. 1º), Decreto nº 70.951/1972 (arts. 1º e 15) e Portaria MF nº 41/2008, mediante autorização prévia no SCPC e apuração vinculada à Loteria Federal.
+- **Base legal:** Lei Federal nº 5.768/1971 (art. 1º), Decreto nº 70.951/1972 (arts. 1º e 15) e Portaria SEAE/ME nº 7.638/2022, mediante autorização prévia no SCPC e apuração vinculada à Loteria Federal.
 - **Detalhamento:** Diferentemente de descontos lineares de pontualidade que corroem a margem recorrente mês a mês, a adimplência premiada concentra o orçamento em prêmios de alto valor percebido — como Cartões Pré-Pagos sem função saque ou bens duráveis — sem exigir pagamento adicional para concorrer, mantendo enquadramento estrito fora da Lei das Bets.
 - **Exemplo prático:** Uma cooperativa de crédito, escola particular ou rede varejista com crediário próprio concede 1 número da sorte a cada fatura liquidada até o dia 10, auditando automaticamente os CPFs adimplentes e sorteando prêmios trimestrais pela Loteria Federal.
 - **Artigo relacionado:** https://promoclicks.com.br/blog/inadimplencia-no-brasil-campanhas-de-adimplencia-premiada/
@@ -12,35 +12,35 @@ Adimplência premiada é a promoção comercial regulamentada pela SPA/MF em que
 
 ## Aposta de Quota Fixa vs. Promoção Comercial
 Aposta de quota fixa é a atividade onerosa na qual o apostador paga em dinheiro para arriscar um prognóstico (Lei nº 14.790/2023), enquanto promoção comercial é a distribuição gratuita de prêmios vinculada à propaganda de produtos ou serviços (Lei nº 5.768/1971).
-- **Base legal:** Lei nº 14.790/2023 (apostas de quota fixa), Lei nº 5.768/1971 (promoções comerciais) e Decreto nº 11.907/2024 (competências da SPA/MF sobre ambos os regimes).
-- **Detalhamento:** Embora a Secretaria de Prêmios e Apostas do Ministério da Fazenda (SPA/MF) fiscalize os dois mercados, o enquadramento jurídico, tributário e operacional é oposto: apostas exigem outorga milionária de operadora e tributação específica de GGR, ao passo que promoções no varejo exigem apenas Certificado de Autorização SCPC por campanha e vedam cobrança pelo direito de participar.
+- **Base legal:** Lei nº 14.790/2023 (apostas de quota fixa), Lei nº 5.768/1971 (promoções comerciais), Decreto nº 11.907/2024 (competências da SPA/MF) e Medida Provisória nº 1.394/2026 (proibição das apostas de quota fixa).
+- **Detalhamento:** Embora a Secretaria de Prêmios e Apostas do Ministério da Fazenda (SPA/MF) fiscalize os dois mercados, o enquadramento jurídico, tributário e operacional é oposto: apostas exigem outorga milionária de operadora e tributação específica de GGR, ao passo que promoções no varejo exigem apenas Certificado de Autorização SCPC por campanha e vedam cobrança pelo direito de participar. Desde 25 de setembro de 2026, a Medida Provisória nº 1.394 proíbe a exploração, a oferta e a publicidade de apostas de quota fixa no país; a promoção comercial gratuita não foi alterada por essa medida.
 - **Exemplo prático:** Um supermercado que entrega números da sorte grátis para quem compra R$ 50 em mercadorias opera uma promoção comercial legal na Lei nº 5.768/71; já cobrar R$ 10 por uma rifa avulsa sem compra de produto configura captação irregular.
 - **Artigo relacionado:** https://promoclicks.com.br/blog/o-que-e-secretaria-de-premios-e-apostas-spa-mf/
 
 ## Modalidade Assemelhada a Sorteio
 Modalidade assemelhada a sorteio é o formato legal de promoção comercial em que consumidores recebem números da sorte ao cumprir regras de compra e os ganhadores são definidos pelos resultados públicos da Loteria Federal.
-- **Base legal:** Lei Federal nº 5.768/1971 (art. 1º), Decreto nº 70.951/1972 (arts. 1º a 9º) e Portaria MF nº 41/2008 (regras de séries, aproximação e combinação de prêmios da Loteria Federal).
+- **Base legal:** Lei Federal nº 5.768/1971 (art. 1º), Decreto nº 70.951/1972 (arts. 1º a 9º) e Portaria SEAE/ME nº 7.638/2022 (regras de séries, aproximação e combinação de prêmios da Loteria Federal).
 - **Detalhamento:** É o enquadramento predominante no varejo digital brasileiro porque dispensa a realização de sorteio físico com urnas presenciais, oferecendo transparência auditável por qualquer participante. O regulamento homologado define previamente a quantidade de séries (geralmente de 100.000 elementos sorteáveis por série), a regra de formação do número contemplado e o critério de aproximação caso o número exato não tenha sido distribuído.
 - **Exemplo prático:** No Natal Premiado 2026 (Certificado SPA/MF nº 04.054723/2026), cada compra elegível a partir de R$ 50 cadastrada no portal gera 1 número da sorte vinculado à extração oficial da Loteria Federal da Caixa.
 - **Artigo relacionado:** https://promoclicks.com.br/blog/como-funciona-regulamentacao-spa-campanhas-promocionais/
 
 ## Campanha Promocional Coletiva
 Campanha promocional coletiva é uma promoção comercial autorizada pela SPA/MF em que múltiplas empresas participantes compartilham um mesmo Certificado de Autorização, regulamento, plataforma tecnológica, taxa GRU e premiação principal.
-- **Base legal:** Lei Federal nº 5.768/1971 e Portaria MF nº 41/2008 (promoção comercial coletiva com empresa mandatária responsável perante o órgão fiscalizador e lista formal de aderentes).
+- **Base legal:** Lei Federal nº 5.768/1971 e Portaria SEAE/ME nº 7.638/2022 (promoção comercial coletiva com empresa mandatária responsável perante o órgão fiscalizador e lista formal de aderentes).
 - **Detalhamento:** A estrutura compartilhada elimina a barreira financeira que impedia pequenos e médios lojistas de operar sorteios legalizados com prêmios expressivos. Uma promotora mandatária conduz o protocolo no SCPC, a auditoria fiscal e a prestação de contas final, enquanto cada estabelecimento participante recebe URL própria (/SUALOJA) e QR Code de balcão sem precisar integrar ou alterar seu ERP ou frente de caixa.
 - **Exemplo prático:** Catorze empresas de segmentos distintos aderem à mesma campanha sazonal legalizada, investindo uma fração do prêmio principal enquanto cada loja ativa seus próprios clientes no balcão com materiais personalizados.
 - **Artigo relacionado:** https://promoclicks.com.br/blog/campanhas-coletivas-vs-exclusivas-qual-escolher/
 
 ## Campanha Comunitária de Comércio Local
 Campanha comunitária de comércio local é uma promoção comercial coletiva articulada entre lojas de bairro, galerias, associações comerciais (ACEs/CDLs) ou polos regionais para estimular compras dentro da economia local.
-- **Base legal:** Lei Federal nº 5.768/1971 e Portaria MF nº 41/2008, enquadrada formalmente como promoção coletiva sob um Certificado de Autorização único emitido no SCPC com identificação de todas as aderentes.
+- **Base legal:** Lei Federal nº 5.768/1971 e Portaria SEAE/ME nº 7.638/2022, enquadrada formalmente como promoção coletiva sob um Certificado de Autorização único emitido no SCPC com identificação de todas as aderentes.
 - **Detalhamento:** Ao unir comércios complementares de uma mesma região — como farmácia, padaria, pet shop, papelaria e moda — sob uma premiação compartilhada e calendário unificado, a campanha comunitária gera escala de comunicação comparável à de grandes shoppings, reduz o custo de legalização por lojista e aumenta a circulação cruzada de consumidores entre os negócios vizinhos.
 - **Exemplo prático:** Uma avenida comercial com 25 lojistas lança uma promoção comunitária de Dia das Mães com QR Code único por loja, permitindo que moradores concentrem suas compras no bairro para concorrer a cartões pré-pagos regulamentados.
 - **Artigo relacionado:** https://promoclicks.com.br/blog/campanhas-comunitarias-e-coletivas-no-varejo/
 
 ## Campanha Promocional Exclusiva
 Campanha promocional exclusiva é o projeto promocional regulamentado na SPA/MF desenhado integralmente para uma única marca, indústria, rede de varejo ou shopping, com identidade visual, domínio, regras e prêmios próprios.
-- **Base legal:** Lei Federal nº 5.768/1971, Decreto nº 70.951/1972 e Portaria MF nº 41/2008, com processo dedicado no SCPC em nome da empresa promotora e recolhimento individual de taxa GRU.
+- **Base legal:** Lei Federal nº 5.768/1971, Decreto nº 70.951/1972 e Portaria SEAE/ME nº 7.638/2022, com processo dedicado no SCPC em nome da empresa promotora e recolhimento individual de taxa GRU.
 - **Detalhamento:** Recomendada quando a organização precisa controlar 100% da mecânica — como bonificação por SKUs estratégicos, roleta digital gamificada, acúmulo de saldo em compras recorrentes ou mapeamento nacional de pontos de venda (sell-out). Além do hotsite proprietário e auditoria antifraude de notas fiscais (NFC-e/NF-e), toda a base de participantes consentidos sob a LGPD pertence exclusivamente à marca contratante.
 - **Exemplo prático:** Uma indústria de alimentos lança promoção nacional de 90 dias com código ou nota fiscal de sua linha de produtos para acelerar o giro no autosserviço e mapear em quais redes supermercadistas o consumidor final está comprando.
 - **Artigo relacionado:** https://promoclicks.com.br/blog/campanhas-coletivas-vs-exclusivas-qual-escolher/
@@ -54,15 +54,15 @@ Cartão pré-pago sem função saque ou transferência é o instrumento de premi
 
 ## Certificado de Autorização SPA/MF
 Certificado de Autorização SPA/MF é o número oficial emitido pelo Ministério da Fazenda no SCPC que comprova que uma promoção comercial foi analisada, teve taxa GRU quitada e está legalmente liberada para divulgação pública.
-- **Base legal:** Lei Federal nº 5.768/1971 (art. 1º), Decreto nº 70.951/1972 (art. 11) e Portaria MF nº 41/2008 (obrigatoriedade de constar o número do certificado em todo material de divulgação).
+- **Base legal:** Lei Federal nº 5.768/1971 (art. 1º), Decreto nº 70.951/1972 (art. 11) e Portaria SEAE/ME nº 7.638/2022 (art. 35: o número da autorização deve constar em todo material de divulgação).
 - **Detalhamento:** Nenhuma campanha promocional vinculada a sorteio, vale-brinde ou concurso comercial pode ser anunciada em redes sociais, embalagens, rádios ou displays de loja antes da emissão formal desse certificado (formato padrão XX.XXXXXX/AAAA). A exibição visível do código protege a empresa contra denúncias concorrenciais e autuações fiscais, além de elevar a credibilidade imediata da oferta perante consumidores receosos de golpes digitais.
 - **Exemplo prático:** Antes de imprimir cartazes ou impulsionar anúncios no Instagram, a loja inclui no rodapé da peça "Certificado de Autorização SPA/MF nº 04.054723/2026 — Consulte o regulamento completo no portal oficial".
 - **Artigo relacionado:** https://promoclicks.com.br/blog/o-que-e-secretaria-de-premios-e-apostas-spa-mf/
 
 ## Concurso Comercial vs. Concurso Cultural
 Concurso comercial condiciona a participação à compra de produtos, envio de nota fiscal ou vinculação à marca e exige autorização da SPA/MF; concurso exclusivamente cultural, artístico ou esportivo sem vínculo comercial é dispensado de autorização.
-- **Base legal:** Lei Federal nº 5.768/1971 (art. 3º, inciso II), Decreto nº 70.951/1972 (art. 30) e Portaria MF nº 422/2013 (critérios estritos que descaracterizam a isenção de concurso cultural).
-- **Detalhamento:** Um erro frequente no varejo é chamar de "concurso cultural" ações que exigem seguir perfis comerciais, marcar amigos, comprar mercadorias ou responder frases citando o nome da empresa. Pela Portaria MF nº 422/2013, qualquer exigência de consumo, divulgação da marca, sorteio aleatório ou apuração ligada à Loteria Federal descaracteriza a natureza exclusivamente cultural e torna obrigatória a autorização prévia na SPA/MF.
+- **Base legal:** Lei Federal nº 5.768/1971 (art. 3º, inciso II), Decreto nº 70.951/1972 (art. 30) e Portaria SEAE/ME nº 7.638/2022 (arts. 25 e 26: critérios que descaracterizam a isenção de concurso cultural).
+- **Detalhamento:** Um erro frequente no varejo é chamar de "concurso cultural" ações que exigem seguir perfis comerciais, marcar amigos, comprar mercadorias ou responder frases citando o nome da empresa. Pelo art. 26 da Portaria SEAE/ME nº 7.638/2022, qualquer exigência de consumo, divulgação da marca, sorteio aleatório ou apuração ligada à Loteria Federal descaracteriza a natureza exclusivamente cultural e torna obrigatória a autorização prévia na SPA/MF.
 - **Exemplo prático:** Uma loja de roupas que pede "compre uma peça e escreva a frase mais criativa com o nome da marca" realiza um concurso comercial e precisa de Certificado SPA/MF — não pode operar sob dispensa cultural.
 - **Artigo relacionado:** https://promoclicks.com.br/blog/como-funciona-regulamentacao-spa-campanhas-promocionais/
 
@@ -104,21 +104,21 @@ LGPD em promoções comerciais é a aplicação da Lei Geral de Proteção de Da
 
 ## Loteria Federal na Apuração de Sorteios
 Loteria Federal na apuração de sorteios é o mecanismo oficial pelo qual os resultados públicos das extrações da Caixa Econômica Federal determinam, por fórmula matemática prévia em regulamento, os números da sorte contemplados na promoção.
-- **Base legal:** Decreto nº 70.951/1972 (arts. 1º e 2º) e Portaria MF nº 41/2008 (critérios de combinação de algarismos das extrações da Loteria Federal e regras de aproximação superior/inferior).
+- **Base legal:** Decreto nº 70.951/1972 (arts. 1º e 2º) e Portaria SEAE/ME nº 7.638/2022 (vínculo dos números com os resultados das extrações da Loteria Federal e critério de aproximação informado no regulamento).
 - **Detalhamento:** Utilizar a Loteria Federal elimina qualquer suspeita de manipulação interna pela empresa promotora ou por ferramentas de sorteio online não auditadas. O regulamento aprovado na SPA/MF fixa exatamente qual data de extração será usada, como os algarismos dos 5 prêmios da Caixa formam a série e o elemento sorteável vencedor, e o prazo oficial de conferência documental dos comprovantes fiscais do ganhador antes da divulgação final.
 - **Exemplo prático:** Se os cinco prêmios da Loteria Federal terminam nos dígitos 4, 8, 2, 1 e 5, a regra homologada combina esses algarismos para formar o elemento sorteável 48.215, auditado contra a base registrada antes da extração.
 - **Artigo relacionado:** https://promoclicks.com.br/blog/como-lojistas-lucram-no-natal-premiado/
 
 ## Número da Sorte (Série + Elemento Sorteável)
 Número da sorte é o identificador alfanumérico único atribuído ao consumidor após a validação de um comprovante fiscal elegível, composto pelo número da série e pelo elemento sorteável utilizado na apuração pela Loteria Federal.
-- **Base legal:** Portaria MF nº 41/2008 e regulamento individual homologado pela SPA/MF no SCPC (definição do total de séries, faixa de elementos sorteáveis e limites de atribuição por CPF).
+- **Base legal:** Portaria SEAE/ME nº 7.638/2022 e regulamento individual homologado pela SPA/MF no SCPC (definição do total de séries, faixa de elementos sorteáveis e limites de atribuição por CPF).
 - **Detalhamento:** Cada série normalmente contém 100.000 números (de 00.000 a 99.999), distribuídos de forma aleatória ou sequencial controlada pela plataforma tecnológica até o encerramento do prazo oficial de participação. O sistema também aplica travas automáticas de antifraude — como bloqueio de chave NFC-e duplicada, verificação do CNPJ participante e limites máximos por CPF — garantindo isonomia matemática entre todos os concorrentes.
 - **Exemplo prático:** Em uma campanha com regra "a cada R$ 50 = 1 número da sorte", um cliente que cadastra uma NFC-e válida de R$ 160,00 recebe 3 números da sorte distintos (ex.: série 02, elementos 14.890, 52.311 e 87.004) e guarda ou descarta o saldo de R$ 10 conforme o regulamento.
 - **Artigo relacionado:** https://promoclicks.com.br/blog/como-lojistas-lucram-no-natal-premiado/
 
 ## Prestação de Contas na SPA/MF (30 dias)
 Prestação de contas na SPA/MF é o procedimento obrigatório realizado no SCPC em até 30 dias após a entrega dos prêmios para comprovar que todos os ganhadores receberam seus prêmios e que os tributos devidos foram recolhidos.
-- **Base legal:** Decreto nº 70.951/1972 (art. 5º e art. 34) e Portaria MF nº 41/2008 (documentação comprobatória de entrega, ata de apuração e DARF de IRRF de 20% quando aplicável sobre prêmios em bens/serviços).
+- **Base legal:** Decreto nº 70.951/1972 (art. 5º e art. 34) e Portaria SEAE/ME nº 7.638/2022 (documentação comprobatória de entrega, ata de apuração e DARF de IRRF de 20% quando aplicável sobre prêmios em bens/serviços).
 - **Detalhamento:** O dossiê de encerramento reúne a ata de apuração vinculada à Loteria Federal, notas fiscais de aquisição dos prêmios ou comprovantes de carga dos Cartões Pré-Pagos, recibos assinados com cópia de documento oficial dos contemplados e comprovante de recolhimento de IRRF (código DARF 0916) ou de prêmios prescritos recolhidos ao Tesouro Nacional após 180 dias. Deixar de prestar contas gera pendência cadastral que impede a empresa de obter novas autorizações.
 - **Exemplo prático:** Após entregar o prêmio ao cliente sorteado em 10 dias úteis, a equipe jurídica sobe o recibo assinado, a nota do prêmio e o DARF quitado no SCPC dentro da janela de 30 dias, encerrando o certificado sem pendências.
 - **Artigo relacionado:** https://promoclicks.com.br/blog/como-funciona-regulamentacao-spa-campanhas-promocionais/
@@ -132,7 +132,7 @@ Psicologia da recompensa no varejo é o uso ético de princípios comportamentai
 
 ## SCPC — Sistema de Controle de Promoções Comerciais
 O SCPC (Sistema de Controle de Promoções Comerciais) é a plataforma eletrônica oficial do Ministério da Fazenda usada para protocolar pedidos de autorização de promoções comerciais, pagar a taxa GRU, emitir o certificado e enviar a prestação de contas.
-- **Base legal:** Lei Federal nº 5.768/1971, Decreto nº 70.951/1972 e Portaria MF nº 41/2008 (janelas obrigatórias de protocolo eletrônico entre 40 e 120 dias de antecedência do início da campanha).
+- **Base legal:** Lei Federal nº 5.768/1971, Decreto nº 70.951/1972 e Portaria SEAE/ME nº 7.638/2022 (janelas obrigatórias de protocolo eletrônico entre 40 e 120 dias de antecedência do início da campanha).
 - **Detalhamento:** Gerido atualmente sob a estrutura da Secretaria de Prêmios e Apostas (SPA/MF), o SCPC centraliza todo o ciclo documental de uma promoção comercial: cadastro da empresa promotora e eventuais aderentes (com certidões negativas federais, estaduais e municipais), plano de operação, regulamento completo, descrição detalhada dos prêmios, atendimento a ofícios de exigência e prestação de contas pós-apuração.
 - **Exemplo prático:** Para lançar uma promoção exclusiva de Dia dos Pais em 1º de agosto, a equipe protocola regulamento, certidões e GRU paga no SCPC até meados de junho (respeitando o mínimo legal de 40 dias de antecedência).
 - **Artigo relacionado:** https://promoclicks.com.br/blog/o-que-e-secretaria-de-premios-e-apostas-spa-mf/

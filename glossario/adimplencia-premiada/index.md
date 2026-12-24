@@ -4,7 +4,7 @@ Publicado em: 2026-12-20 | Atualizado em: 2026-12-20
 
 > Adimplência premiada é a promoção comercial regulamentada pela SPA/MF em que empresas recompensam clientes que mantêm mensalidades, faturas ou parcelas pagas até o vencimento com números da sorte para sorteios oficiais.
 
-- **Base legal:** Lei Federal nº 5.768/1971 (art. 1º), Decreto nº 70.951/1972 (arts. 1º e 15) e Portaria MF nº 41/2008, mediante autorização prévia no SCPC e apuração vinculada à Loteria Federal.
+- **Base legal:** Lei Federal nº 5.768/1971 (art. 1º), Decreto nº 70.951/1972 (arts. 1º e 15) e Portaria SEAE/ME nº 7.638/2022, mediante autorização prévia no SCPC e apuração vinculada à Loteria Federal.
 - **Exemplo prático no varejo:** Uma cooperativa de crédito, escola particular ou rede varejista com crediário próprio concede 1 número da sorte a cada fatura liquidada até o dia 10, auditando automaticamente os CPFs adimplentes e sorteando prêmios trimestrais pela Loteria Federal.
 - **Glossário completo:** https://promoclicks.com.br/glossario/
 

@@ -39,7 +39,7 @@ Resumo direto e fontes oficiais
 
 ### 1. Base Legal (Lei nº 5.768/71) e Competência da SPA/MF
 
-        A distribuição gratuita de prêmios a título de propaganda no Brasil é regida pela Lei Federal nº 5.768, de 20 de dezembro de 1971 (https://www.planalto.gov.br/ccivil_03/leis/l5768.htm), regulamentada pelo Decreto nº 70.951/1972 e pelas portarias vigentes do Ministério da Fazenda.
+        A distribuição gratuita de prêmios a título de propaganda no Brasil é regida pela Lei Federal nº 5.768, de 20 de dezembro de 1971 (https://www.planalto.gov.br/ccivil_03/leis/l5768.htm), regulamentada pelo Decreto nº 70.951/1972 e pelas portarias vigentes do Ministério da Fazenda (/atualizacoes-spa-mf/).
 
         Atualmente, o órgão responsável pela recepção, análise jurídica, auditoria financeira e fiscalização é a Secretaria de Prêmios e Apostas (SPA/MF) (https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas), operada pelo Sistema de Controle de Promoções Comerciais (SCPC) (https://scpc.seae.fazenda.gov.br/). O processo verifica a regularidade fiscal das empresas envolvidas, a clareza do regulamento ao consumidor e a integridade matemática da apuração. Para entender quem conduz essa governança na prática, conheça também a história e estrutura da PromoClicks (Big Data Helix Tecnologia) (/quem-somos/).
 

@@ -9,6 +9,7 @@ import { NATAL_PREMIADO_2026 } from './campaignConfig.mjs';
 import { CASE_ROUTES_MAP } from './casesConfig.mjs';
 import { BLOG_ROUTES_MAP } from './blogConfig.mjs';
 import { GLOSSARY_TERM_ROUTES_MAP, GLOSSARY_UPDATED_AT } from './glossaryConfig.mjs';
+import { SPA_UPDATES_REVIEWED_AT } from './spaUpdatesConfig.mjs';
 
 export const SITE_CONFIG = {
   brandName: 'PromoClicks',
@@ -141,7 +142,7 @@ export const SITE_CONFIG = {
       outputFile: 'index.html',
       title: 'Promoções Comerciais e Sorteios Legalizados – PromoClicks',
       description:
-        'Planeje uma promoção comercial com a PromoClicks. Compare campanhas coletivas e exclusivas, conheça a plataforma e solicite uma proposta.',
+        'Planeje uma promoção comercial regulamentada com a PromoClicks. Compare campanhas coletivas e exclusivas, conheça a plataforma e solicite uma proposta.',
       robots: 'index, follow',
       lastModified: '2026-12-17',
       h1: 'Promoções comerciais e sorteios legalizados para empresas',
@@ -182,7 +183,7 @@ export const SITE_CONFIG = {
       outputFile: 'a-promoclicks-e-confiavel/index.html',
       title: 'A PromoClicks é Confiável? CNPJ e SPA/MF | PromoClicks',
       description:
-        'Confira dados oficiais da PromoClicks (Big Data Helix Tecnologia, CNPJ 26.702.873/0001-30), Certificado SPA/MF nº 04.054723/2026, LGPD, imprensa e guia antigolpe.',
+        'Dados oficiais da PromoClicks (Big Data Helix Tecnologia, CNPJ 26.702.873/0001-30), Certificado SPA/MF nº 04.054723/2026, LGPD, imprensa e guia antigolpe.',
       robots: 'index, follow',
       lastModified: '2026-12-21',
       h1: 'A PromoClicks é confiável? Dados oficiais, CNPJ, SPA/MF e compliance.',
@@ -246,7 +247,7 @@ export const SITE_CONFIG = {
     '/servicos/campanhas-exclusivas/': {
       path: '/servicos/campanhas-exclusivas/',
       outputFile: 'servicos/campanhas-exclusivas/index.html',
-      title: 'Campanhas Promocionais para Marcas e Indústrias – PromoClicks',
+      title: 'Campanhas Exclusivas para Marcas e Indústrias – PromoClicks',
       description:
         'Projetos promocionais sob medida para marcas, redes e indústrias. Veja mecânicas, prazos de protocolo na SPA/MF e cases para solicitar orçamento.',
       robots: 'index, follow',
@@ -268,7 +269,7 @@ export const SITE_CONFIG = {
     '/servicos/inteligencia-de-dados/': {
       path: '/servicos/inteligencia-de-dados/',
       outputFile: 'servicos/inteligencia-de-dados/index.html',
-      title: 'Validação de Cupons Fiscais e Dados Promocionais – PromoClicks',
+      title: 'Validação de Cupom Fiscal e Dados Promocionais – PromoClicks',
       description:
         'Distinga visitas, cadastros consentidos (LGPD) e compras fiscais válidas. Transforme registros promocionais em leitura operacional para recompra.',
       robots: 'index, follow',
@@ -312,9 +313,9 @@ export const SITE_CONFIG = {
     '/natal-premiado/': {
       path: '/natal-premiado/',
       outputFile: 'natal-premiado/index.html',
-      title: 'Natal Premiado 2026 – Participação e Regulamento – PromoClicks',
+      title: 'Natal Premiado 2026: Regras e Participação – PromoClicks',
       description:
-        'Natal Premiado 2026 (Certificado SPA/MF nº 04.054723/2026): 14 empresas participantes, compras elegíveis até 25/12/2026 às 23h59 e acesso direto ao portal oficial.',
+        'Natal Premiado 2026 (Certificado SPA/MF nº 04.054723/2026): 14 empresas participantes, compras elegíveis até 25/12/2026 às 23h59 e acesso ao portal oficial.',
       robots: 'index, follow',
       lastModified: '2026-12-17',
       ogImage: '/assets/images/brand/og-natal-premiado.jpg',
@@ -337,7 +338,7 @@ export const SITE_CONFIG = {
       outputFile: 'cases/index.html',
       title: 'Cases de Marketing Promocional e Resultados – PromoClicks',
       description:
-        'Conheça o método operacional e resultados documentados da PromoClicks em campanhas para Urbano Alimentos, Ultrafarma e SIG Combibloc.',
+        'Conheça o método operacional e os resultados documentados da PromoClicks em campanhas para Urbano Alimentos, Ultrafarma, SIG Combibloc e outras marcas.',
       robots: 'index, follow',
       lastModified: '2026-12-17',
       h1: 'Cases e resultados de campanhas promocionais da PromoClicks',
@@ -403,7 +404,7 @@ export const SITE_CONFIG = {
       outputFile: 'contato/index.html',
       title: 'Solicite uma Proposta de Campanha Promocional – PromoClicks',
       description:
-        'Solicite uma proposta de campanha promocional coletiva ou exclusiva para sua empresa ou acesse os canais oficiais de suporte ao consumidor.',
+        'Solicite uma proposta de campanha promocional coletiva ou exclusiva para sua empresa ou acesse os canais oficiais de suporte ao consumidor da PromoClicks.',
       robots: 'index, follow',
       lastModified: '2026-12-17',
       h1: 'Solicite uma proposta de campanha promocional ou fale com nossa equipe',
@@ -470,7 +471,7 @@ export const SITE_CONFIG = {
     '/politica-de-privacidade/': {
       path: '/politica-de-privacidade/',
       outputFile: 'politica-de-privacidade/index.html',
-      title: 'Política de Privacidade e Proteção de Dados (LGPD) | PromoClicks',
+      title: 'Política de Privacidade e Dados (LGPD) | PromoClicks',
       description:
         'Estrutura institucional da Política de Privacidade e diretrizes de proteção de dados pessoais (LGPD) aplicáveis ao site e às operações da PromoClicks.',
       robots: 'noindex, follow',
@@ -502,7 +503,7 @@ export const SITE_CONFIG = {
     '/regulamento/': {
       path: '/regulamento/',
       outputFile: 'regulamento/index.html',
-      title: 'Regulamento e Condições Oficiais — Natal Premiado 2026 | PromoClicks',
+      title: 'Regulamento Oficial — Natal Premiado 2026 | PromoClicks',
       description:
         'Consulte o Certificado de Autorização SPA/MF nº 04.054723/2026, datas oficiais e acesso ao regulamento completo da campanha Natal Premiado 2026.',
       robots: 'noindex, follow',
@@ -535,7 +536,7 @@ export const SITE_CONFIG = {
     '/blog/': {
       path: '/blog/',
       outputFile: 'blog/index.html',
-      title: 'Blog de Inteligência Promocional e Estratégia de Varejo | PromoClicks',
+      title: 'Blog de Inteligência Promocional e Varejo | PromoClicks',
       description:
         'Artigos estratégicos sobre SPA/MF, campanhas coletivas e comunitárias, psicologia dos jogos, adimplência premiada e aplicações por segmento.',
       robots: 'index, follow',
@@ -556,6 +557,30 @@ export const SITE_CONFIG = {
       ]
     },
     ...BLOG_ROUTES_MAP,
+    '/atualizacoes-spa-mf/': {
+      path: '/atualizacoes-spa-mf/',
+      outputFile: 'atualizacoes-spa-mf/index.html',
+      title: 'Atualizações da SPA/MF: Leis e Portarias | PromoClicks',
+      description:
+        'Central de leis, decretos e portarias da SPA/MF com link oficial: o que vale para promoções comerciais (Lei 5.768/71) e o que é regra de apostas de quota fixa.',
+      robots: 'index, follow',
+      lastModified: SPA_UPDATES_REVIEWED_AT,
+      h1: 'Atualizações da SPA/MF: leis, decretos e portarias com fonte oficial.',
+      ogImageAlt: 'Central de atualizações da SPA/MF da PromoClicks, com leis, decretos e portarias de promoções comerciais',
+      searchIntent: 'Informacional / Consulta regulatória (normas da SPA/MF para promoções comerciais e distinção de apostas)',
+      primaryKeyword: 'portarias SPA MF promoção comercial',
+      secondaryKeywords: [
+        'qual portaria regula promoções comerciais',
+        'Portaria SEAE/ME 7.638/2022',
+        'Portaria MF 41/2008 revogada',
+        'legislação SPA MF atualizada',
+        'diferença entre bets e promoção comercial'
+      ],
+      breadcrumbs: [
+        { name: 'Início', path: '/' },
+        { name: 'Atualizações da SPA/MF', path: '/atualizacoes-spa-mf/' }
+      ]
+    },
     '/glossario/': {
       path: '/glossario/',
       outputFile: 'glossario/index.html',

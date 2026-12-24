@@ -19,6 +19,15 @@ import {
 import { CASES_CATALOG, getCaseDates } from '../config/casesConfig.mjs';
 import { PRESS_ARTICLES } from '../config/pressConfig.mjs';
 import { PAGE_FAQS } from '../config/faqConfig.mjs';
+import {
+  SPA_TYPES,
+  SPA_SCOPES,
+  SPA_UPDATES_PUBLISHED_AT,
+  SPA_UPDATES_REVIEWED_AT,
+  getSpaUpdatesSorted,
+  getSpaUpdateScopes,
+  getSpaLabel
+} from '../config/spaUpdatesConfig.mjs';
 
 export function getOrganizationSchema() {
   return {
@@ -245,7 +254,7 @@ export function generateJsonLdForRoute(routeKey, customRoute = null) {
       },
       citation: [
         'https://www.planalto.gov.br/ccivil_03/leis/l5768.htm',
-        'https://www.planalto.gov.br/ccivil_03/decreto/1970-1979/d70951.htm',
+        'https://www.planalto.gov.br/ccivil_03/decreto/antigos/d70951.htm',
         'https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas',
         'https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm',
         'https://natalpremiado.promoclicks.com.br/regulamento',
@@ -701,6 +710,74 @@ export function generateJsonLdForRoute(routeKey, customRoute = null) {
         graph.push(getFaqPageSchema(canonicalUrl, termPage.faqs));
       }
     }
+  } else if (routeKey === '/atualizacoes-spa-mf/') {
+    const spaUpdates = getSpaUpdatesSorted();
+    const legalForce = { vigente: 'InForce', alterada: 'InForce', revogada: 'NotInForce', 'aplicacao-residual': 'PartiallyInForce' };
+    graph.push(getOrganizationSchema());
+    graph.push(getCeoPersonSchema());
+    graph.push({
+      '@type': 'CollectionPage',
+      '@id': `${canonicalUrl}#webpage`,
+      url: canonicalUrl,
+      name: route.title,
+      headline: route.h1,
+      description: route.description,
+      datePublished: SPA_UPDATES_PUBLISHED_AT,
+      dateModified: SPA_UPDATES_REVIEWED_AT,
+      inLanguage: SITE_CONFIG.locale,
+      isAccessibleForFree: true,
+      isPartOf: { '@id': `${SITE_CONFIG.baseUrl}/#website` },
+      author: { '@id': `${SITE_CONFIG.baseUrl}${SITE_CONFIG.ceo.authorPath}#person` },
+      publisher: { '@id': `${SITE_CONFIG.baseUrl}/#organization` },
+      about: [
+        {
+          '@type': 'GovernmentOrganization',
+          name: 'Secretaria de Prêmios e Apostas do Ministério da Fazenda (SPA/MF)',
+          url: 'https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas'
+        },
+        { '@type': 'Thing', name: 'Promoção comercial (distribuição gratuita de prêmios, Lei nº 5.768/1971)' }
+      ],
+      image: {
+        '@type': 'ImageObject',
+        url: `${SITE_CONFIG.baseUrl}${getUniqueOgImageForRoute(routeKey)}`,
+        width: 1200,
+        height: 630
+      },
+      speakable: {
+        '@type': 'SpeakableSpecification',
+        cssSelector: ['h1', '.lead', '.spa-direct-answer']
+      },
+      mainEntity: { '@id': `${canonicalUrl}#lista-normas` }
+    });
+    graph.push({
+      '@type': 'ItemList',
+      '@id': `${canonicalUrl}#lista-normas`,
+      name: 'Atos normativos da SPA/MF, do mais recente ao mais antigo',
+      numberOfItems: spaUpdates.length,
+      itemListOrder: 'https://schema.org/ItemListOrderDescending',
+      itemListElement: spaUpdates.map((item, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        item: {
+          '@type': 'Legislation',
+          '@id': `${canonicalUrl}#${item.id}`,
+          name: item.number,
+          legislationIdentifier: item.number,
+          legislationType: getSpaLabel(SPA_TYPES, item.type),
+          description: item.plainSummary,
+          abstract: item.title,
+          datePublished: item.publishedAt,
+          ...(item.effectiveAt ? { legislationDateVersion: item.effectiveAt } : {}),
+          legislationLegalForce: `https://schema.org/${item.legalForce || legalForce[item.status] || 'InForce'}`,
+          legislationJurisdiction: { '@type': 'Country', name: 'Brasil' },
+          inLanguage: SITE_CONFIG.locale,
+          keywords: getSpaUpdateScopes(item).map((s) => getSpaLabel(SPA_SCOPES, s)).join(', '),
+          url: `${canonicalUrl}#${item.id}`,
+          sameAs: item.officialUrl,
+          isBasedOn: item.officialUrl
+        }
+      }))
+    });
   } else if (routeKey === '/links/') {
     graph.push(getOrganizationSchema());
     graph.push({

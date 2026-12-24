@@ -254,7 +254,7 @@
   </url>
   <url>
     <loc>https://promoclicks.com.br/blog/o-que-e-secretaria-de-premios-e-apostas-spa-mf/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -325,8 +325,14 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://promoclicks.com.br/atualizacoes-spa-mf/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://promoclicks.com.br/glossario/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

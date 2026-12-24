@@ -3,6 +3,7 @@ Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
 Allow: /feed.xml
+Allow: /spa-mf-feed.xml
 Content-Signal: ai-train=no, search=yes, ai-input=yes
 
 Sitemap: https://promoclicks.com.br/sitemap.xml

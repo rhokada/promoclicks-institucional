@@ -94,7 +94,7 @@ export const PAGE_FAQS = {
       {
         question: 'Como funciona a adesão para os próximos ciclos após o Natal Premiado 2026?',
         answer:
-          'A janela de adesão de empresas para o Natal Premiado 2026 (Certificado SPA/MF nº 04.054723/2026, com 14 lojas aderentes) já está encerrada, com participação de consumidores ativa até 25/12/2026. Empresas interessadas podem solicitar reserva antecipada e avaliação para os próximos ciclos sazonais pelo formulário de contato ou WhatsApp comercial.'
+          'A janela de adesão de empresas para o Natal Premiado 2026 (Certificado SPA/MF nº 04.054723/2026, com 14 lojas aderentes) já está encerrada, com participação de consumidores até 25/12/2026 às 23h59 (horário de Brasília). Empresas interessadas podem solicitar reserva antecipada e avaliação para os próximos ciclos sazonais pelo formulário de contato ou WhatsApp comercial.'
       },
       {
         question: 'Como o consumidor cadastra o cupom fiscal e recebe seus números da sorte?',
@@ -137,7 +137,7 @@ export const PAGE_FAQS = {
       {
         question: 'A plataforma suporta campanhas nacionais com alto volume de acessos e cupons?',
         answer:
-          'Sim. A arquitetura da PromoClicks foi validada em campanhas nacionais de grande alcance para marcas de bens de consumo, varejo farmacêutico e embalagens — como Urbano Alimentos (180 mil usuários únicos e 91 mil cadastros), Ultrafarma (163 mil acessos e 101 mil cadastros) e SIG Combibloc (1,1 milhão de embalagens participantes).'
+          'Sim. A arquitetura da PromoClicks foi validada em campanhas nacionais de grande alcance para marcas de bens de consumo, varejo farmacêutico e embalagens — como Urbano Alimentos (180 mil usuários únicos e 91 mil cadastros), Ultrafarma (163 mil acessos e 101 mil cadastros) e SIG Combibloc (códigos unitários validados na embalagem, com volumes industriais mantidos sob confidencialidade contratual).'
       }
     ]
   },
@@ -219,6 +219,48 @@ export const PAGE_FAQS = {
         question: 'Onde tirar dúvidas sobre participação ou falar com o atendimento oficial?',
         answer:
           'Consumidores participantes do Natal Premiado 2026 devem utilizar o e-mail natalpremiado@promoclicks.com.br ou o portal natalpremiado.promoclicks.com.br/contato. Empresas interessadas em futuras campanhas coletivas ou exclusivas devem usar promoclicks.com.br/contato/, contato@promoclicks.com.br ou o WhatsApp comercial +55 (15) 3247-1698.'
+      }
+    ]
+  },
+  '/atualizacoes-spa-mf/': {
+    title: 'Perguntas frequentes sobre as normas da SPA/MF',
+    subtitle:
+      'Respostas diretas para lojistas, marcas e agências sobre qual norma vale para promoções comerciais e onde conferir o texto oficial.',
+    items: [
+      {
+        question: 'Qual portaria regula promoções comerciais?',
+        answer:
+          'A norma operacional em vigor é a Portaria SEAE/ME nº 7.638, de 18 de outubro de 2022, que regulamenta a distribuição gratuita de prêmios prevista na Lei nº 5.768/1971 e no Decreto nº 70.951/1972. Ela define as modalidades, os documentos do pedido de autorização e a prestação de contas pelo SCPC. As sanções e o termo de compromisso estão na Portaria SPA/MF nº 1.818/2026, e a tabela da taxa de autorização está no Decreto nº 12.307/2024.'
+      },
+      {
+        question: 'Portarias de Bets se aplicam a sorteios no varejo?',
+        answer:
+          'Não. As portarias da SPA/MF sobre apostas de quota fixa regulamentavam operadores de apostas com base na Lei nº 14.790/2023 e não criam obrigação para sorteios, concursos e vale-brindes de lojas e marcas, que seguem a Lei nº 5.768/1971. Desde 25 de setembro de 2026, a Medida Provisória nº 1.394 proíbe a exploração, a oferta, a intermediação e a publicidade de apostas de quota fixa no país. A promoção comercial com distribuição gratuita de prêmios não foi alterada por essa medida.'
+      },
+      {
+        question: 'Onde acompanhar o DOU oficial?',
+        answer:
+          'As portarias e instruções normativas da SPA/MF são publicadas na Seção 1 do Diário Oficial da União, em in.gov.br, no órgão Ministério da Fazenda/Secretaria de Prêmios e Apostas. A pesquisa do DOU permite buscar por “SPA/MF” e filtrar por data. Leis, decretos e medidas provisórias têm texto compilado no Portal da Legislação do Planalto, e a SPA/MF mantém uma página de legislação separada por tema. Esta central reúne o link direto de cada ato.'
+      },
+      {
+        question: 'Qual é a diferença entre promoção comercial e aposta de quota fixa?',
+        answer:
+          'Promoção comercial é a distribuição gratuita de prêmios a título de propaganda, feita por empresas mediante sorteio, vale-brinde, concurso ou operação assemelhada, com autorização prévia do Ministério da Fazenda (Lei nº 5.768/1971). Aposta de quota fixa é o ato de colocar um valor em risco na expectativa de um prêmio definido por fator de multiplicação. A primeira é uma ferramenta de marketing do varejo; a segunda era uma modalidade lotérica e está proibida pela Medida Provisória nº 1.394/2026.'
+      },
+      {
+        question: 'A Portaria MF nº 41/2008 ainda está em vigor?',
+        answer:
+          'Não. A Portaria MF nº 41/2008 foi revogada pela Portaria ME nº 10.819, de 21 de dezembro de 2022, com efeito a partir de 2 de janeiro de 2023. A mesma portaria revogou a Portaria MF nº 422/2013, que tratava de concursos exclusivamente culturais. A regulamentação em vigor é a Portaria SEAE/ME nº 7.638/2022; regulamentos e contratos que ainda citam a nº 41/2008 como norma atual precisam ser atualizados.'
+      },
+      {
+        question: 'Quanto custa a taxa de autorização de uma promoção comercial?',
+        answer:
+          'O valor depende do valor total da promoção, conforme a tabela do Anexo I da Medida Provisória nº 2.158-35/2001, atualizada pelo Decreto nº 12.307/2024 e válida desde 1º de janeiro de 2025. A tabela começa em R$ 34,00, para promoções de até R$ 1.000,00, e chega a R$ 83.334,00, para promoções de valor igual ou superior a R$ 1.667.000,01. Consulte a tabela oficial antes de orçar a campanha.'
+      },
+      {
+        question: 'Como saber se as informações desta central estão atualizadas?',
+        answer:
+          'Cada item mostra a data em que a fonte oficial foi conferida, e a data da última revisão editorial aparece no topo da página. Um ato só entra na central depois de aberto e lido no portal oficial. Como normas mudam, confirme sempre o texto vigente no link oficial antes de tomar decisões. Sugestões de inclusão ou correção podem ser enviadas pela página de contato da PromoClicks.'
       }
     ]
   }

@@ -9,6 +9,7 @@ import { execFileSync } from 'node:child_process';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE_CONFIG } from '../src/config/siteConfig.mjs';
+import { writeProductionCss } from './lib/cssPipeline.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
@@ -19,6 +20,8 @@ const STATIC_ROOT_FILES = [
   'sitemap.xml',
   'llms.txt',
   'llms-full.txt',
+  'feed.xml',
+  'spa-mf-feed.xml',
   'auth.md',
   '_headers',
   '_redirects'
@@ -110,6 +113,9 @@ function main() {
   for (const relPath of STATIC_ROOT_FILES) {
     if (syncFileIfNeeded(relPath, changedSet)) syncedCount++;
   }
+
+  // A cópia de assets/ acima traz o CSS-fonte; regenera o CSS de produção (minificado) em dist/
+  writeProductionCss(ROOT, DIST);
 
   console.log(`✅ Sincronização para deploy concluída (${syncedCount} arquivo(s) atualizado(s) em dist/).`);
 }

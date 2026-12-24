@@ -28,6 +28,40 @@ import {
 } from '../config/glossaryConfig.mjs';
 import { PRESS_ARTICLES } from '../config/pressConfig.mjs';
 import { PAGE_FAQS } from '../config/faqConfig.mjs';
+import {
+  SPA_SCOPES,
+  SPA_TYPES,
+  SPA_STATUSES,
+  SPA_IMPACT_LEVELS,
+  SPA_OFFICIAL_SOURCES,
+  SPA_FEED_PATH,
+  SPA_UPDATES_PUBLISHED_AT,
+  SPA_UPDATES_REVIEWED_AT,
+  getSpaUpdatesSorted,
+  getSpaUpdateScopes,
+  getSpaLabel
+} from '../config/spaUpdatesConfig.mjs';
+
+/** Markdown da Central de Atualizações da SPA/MF (um bloco por ato, com fonte oficial). */
+function buildSpaUpdatesMarkdown(baseUrl, headingLevel = '##') {
+  return getSpaUpdatesSorted()
+    .map((item) => {
+      const scopes = getSpaUpdateScopes(item).map((s) => getSpaLabel(SPA_SCOPES, s)).join(' + ');
+      const lines = [
+        `${headingLevel} ${item.number}`,
+        `- **Tipo:** ${getSpaLabel(SPA_TYPES, item.type)} | **Escopo:** ${scopes} | **Situação:** ${getSpaLabel(SPA_STATUSES, item.status)} | **Relevância para o varejo:** ${getSpaLabel(SPA_IMPACT_LEVELS, item.impactLevel)}`,
+        `- **${item.dateKind === 'assinatura' ? 'Assinatura' : 'Publicação'}:** ${item.publishedAt}${item.effectiveAt ? ` | **Em vigor desde:** ${item.effectiveAt}` : ''}`,
+        `- **Ementa:** ${item.title}`,
+        `- **Resumo:** ${item.plainSummary}`,
+        ...(item.statusNote ? [`- **Nota sobre a situação:** ${item.statusNote}`] : []),
+        `- **Impacto prático para o varejo:** ${item.practicalImpactForRetail}`,
+        `- **Texto oficial (${item.officialSourceLabel}):** ${item.officialUrl}`,
+        `- **Link direto:** ${baseUrl}/atualizacoes-spa-mf/#${item.id} | **Fonte conferida em:** ${item.lastVerifiedAt}`
+      ];
+      return lines.join('\n');
+    })
+    .join('\n\n');
+}
 import { ROI_SEGMENTS, ROI_DEFAULTS } from '../config/roiCalculatorConfig.mjs';
 
 function htmlToPlainMarkdown(html) {
@@ -479,6 +513,8 @@ ${CASES_CATALOG.map((c) => `- [Case ${c.brandName}](${baseUrl}/cases/${c.slug}/)
 - [Blog de Inteligência Promocional](${baseUrl}/blog/)
 - [Glossário de Promoções Comerciais e SPA/MF (${GLOSSARY_TERMS.length} termos)](${baseUrl}/glossario/)
 ${GLOSSARY_DEDICATED_TERMS.map((t) => `- [Glossário: ${t.h1}](${baseUrl}${t.path})`).join('\n')}
+- [Atualizações da SPA/MF: ${getSpaUpdatesSorted().length} leis, decretos e portarias com fonte oficial](${baseUrl}/atualizacoes-spa-mf/)
+- [Feed RSS 2.0 das Atualizações da SPA/MF](${baseUrl}${SPA_FEED_PATH})
 - [Feed RSS 2.0 do Blog](${baseUrl}/feed.xml)
 ${BLOG_POSTS.map((p) => `- [Artigo: ${p.title.replace(' | PromoClicks', '')}](${baseUrl}${p.path})`).join('\n')}
 - [Contato Comercial e Suporte](${baseUrl}/contato/)
@@ -613,7 +649,7 @@ ${roiTableFullMd}
 
 ## 3. Natal Premiado 2026 (Edição Oficial)
 - **Autorização:** ${campaign.certificateFull}
-- **Status:** Adesão de empresas encerrada (${campaign.participatingCompaniesCount} empresas participantes); participação de consumidores ativa dentro do período oficial.
+- **Status:** Adesão de empresas encerrada (${campaign.participatingCompaniesCount} empresas participantes). ${phase.badgeLabel}.
 - **Vigência da Promoção:** ${campaign.dates.validityLabel}
 - **Compras Elegíveis e Cadastro:** ${campaign.dates.purchaseAndRegistrationLabel}
 - **Regra de Participação:** ${campaign.rules.luckyNumberRule}. ${campaign.rules.cpfLimitsNote}
@@ -650,6 +686,17 @@ ${GLOSSARY_FAQS.map((f) => `- **${f.question}** ${f.answer}`).join('\n')}
 
 ---
 
+## 6-B. Central de Atualizações da SPA/MF (${getSpaUpdatesSorted().length} atos normativos) (${baseUrl}/atualizacoes-spa-mf/)
+Publicado em: ${SPA_UPDATES_PUBLISHED_AT} | Última revisão editorial: ${SPA_UPDATES_REVIEWED_AT} | Feed RSS: ${baseUrl}${SPA_FEED_PATH}
+
+Resposta direta: promoções comerciais com distribuição gratuita de prêmios são regidas pela Lei nº 5.768/1971, pelo Decreto nº 70.951/1972 e pela Portaria SEAE/ME nº 7.638/2022. As apostas de quota fixa (bets) tinham lei própria, a Lei nº 14.790/2023, e foram proibidas pela Medida Provisória nº 1.394, de 25 de setembro de 2026. Portarias sobre apostas não criam obrigação para sorteios, concursos e vale-brindes do varejo. A Portaria MF nº 41/2008 está revogada desde 2 de janeiro de 2023 (Portaria ME nº 10.819/2022).
+
+Os resumos e a leitura de impacto são editoriais da PromoClicks e não substituem o texto oficial de cada ato.
+
+${buildSpaUpdatesMarkdown(baseUrl, '###')}
+
+---
+
 ## 7. Artigos Pilares e Guias Completos do Blog (${BLOG_POSTS.length} artigos) (${baseUrl}/blog/)
 ${blogFullMd}
 
@@ -668,6 +715,7 @@ ${allFaqsFullMd}
 - Agent Skills Index: ${baseUrl}/.well-known/agent-skills/index.json
 - Auth.md: ${baseUrl}/auth.md
 - Feed RSS 2.0: ${baseUrl}/feed.xml
+- Feed RSS 2.0 das Atualizações da SPA/MF: ${baseUrl}${SPA_FEED_PATH}
 `;
 
   const formatFaqMd = (routeKey) => {
@@ -854,6 +902,30 @@ Publicado em: ${GLOSSARY_PUBLISHED_AT} | Atualizado em: ${GLOSSARY_UPDATED_AT}
 
 ${GLOSSARY_TERMS.map((t) => `## ${t.term}\n${t.shortDefinition}\n- **Base legal:** ${t.legalBasis}\n- **Detalhamento:** ${t.detailedDefinition}\n- **Exemplo prático:** ${t.retailExample}\n- **Artigo relacionado:** ${baseUrl}${t.relatedArticlePath}${t.dedicatedPath ? `\n- **Página dedicada:** ${baseUrl}${t.dedicatedPath}` : ''}\n`).join('\n')}`;
   routeMarkdownMap['glossario.md'] = routeMarkdownMap['glossario/index.md'];
+
+  // Central de Atualizações da SPA/MF
+  routeMarkdownMap['atualizacoes-spa-mf/index.md'] = `# Atualizações da SPA/MF: leis, decretos e portarias com fonte oficial | PromoClicks
+
+Publicado em: ${SPA_UPDATES_PUBLISHED_AT} | Última revisão editorial: ${SPA_UPDATES_REVIEWED_AT} | Autor: ${SITE_CONFIG.ceo.name} (${SITE_CONFIG.ceo.jobTitle} da PromoClicks)
+URL canônica: ${baseUrl}/atualizacoes-spa-mf/ | Feed RSS 2.0: ${baseUrl}${SPA_FEED_PATH}
+
+## Resposta direta
+Promoções comerciais com distribuição gratuita de prêmios são regidas pela Lei nº 5.768/1971, pelo Decreto nº 70.951/1972 e pela Portaria SEAE/ME nº 7.638/2022. As apostas de quota fixa (bets) tinham lei própria, a Lei nº 14.790/2023, e foram proibidas pela Medida Provisória nº 1.394, de 25 de setembro de 2026. As duas matérias ficam sob a mesma secretaria, a SPA/MF, mas têm leis, portarias e sistemas diferentes: uma portaria sobre apostas não cria obrigação para o sorteio de uma loja.
+
+## Como ler este acervo
+- Acervo com ${getSpaUpdatesSorted().length} atos, do mais recente ao mais antigo. Cada ato foi aberto e lido no portal oficial indicado antes de entrar na lista.
+- Os campos "Resumo" e "Impacto prático para o varejo" são leitura editorial da PromoClicks e não substituem o texto oficial nem orientação jurídica específica.
+- "Aplicação residual" indica ato sem revogação expressa localizada, mas ligado a atividade proibida pela MP nº 1.394/2026.
+
+## Atos normativos
+
+${buildSpaUpdatesMarkdown(baseUrl, '###')}
+
+## Onde acompanhar as publicações oficiais
+${SPA_OFFICIAL_SOURCES.map((s) => `- [${s.label}](${s.url}): ${s.description}`).join('\n')}
+
+${formatFaqMd('/atualizacoes-spa-mf/')}`;
+  routeMarkdownMap['atualizacoes-spa-mf.md'] = routeMarkdownMap['atualizacoes-spa-mf/index.md'];
 
   GLOSSARY_DEDICATED_TERMS.forEach((tp) => {
     const termData = GLOSSARY_TERMS.find((t) => t.id === tp.termId);

@@ -14,6 +14,17 @@ import { BLOG_POSTS, CLIENT_LOGOS, CLIENT_CASE_FILTERS } from '../src/config/blo
 import { GLOSSARY_TERMS } from '../src/config/glossaryConfig.mjs';
 import { PRESS_ARTICLES } from '../src/config/pressConfig.mjs';
 import { PAGE_FAQS } from '../src/config/faqConfig.mjs';
+import {
+  SPA_UPDATES,
+  SPA_SCOPES,
+  SPA_TYPES,
+  SPA_STATUSES,
+  SPA_IMPACT_LEVELS,
+  SPA_FEED_PATH,
+  SPA_UPDATES_REVIEWED_AT,
+  getSpaUpdatesSorted,
+  getSpaUpdateScopes
+} from '../src/config/spaUpdatesConfig.mjs';
 import { validateInternalHref } from './seoValidators.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -331,7 +342,7 @@ function runTests() {
   );
 
   const faqEntries = Object.entries(PAGE_FAQS);
-  assert.equal(faqEntries.length, 6, 'PAGE_FAQS deve cobrir Home, 4 páginas de serviços e /a-promoclicks-e-confiavel/');
+  assert.equal(faqEntries.length, 7, 'PAGE_FAQS deve cobrir Home, 4 páginas de serviços, /a-promoclicks-e-confiavel/ e /atualizacoes-spa-mf/');
   for (const [routeKey, faq] of faqEntries) {
     const route = SITE_CONFIG.routes[routeKey];
     assert.ok(route, `Rota de FAQ configurada: ${routeKey}`);
@@ -571,6 +582,149 @@ function runTests() {
   assert.equal(linksDistHtml.includes('Promoções Ativas Agora'), true, '/links/ deve exibir seção Promoções Ativas Agora');
   assert.equal(linksDistHtml.includes('https://www.instagram.com/p/DgsK4kEiBc-/'), true, '/links/ deve conter link da promoção ativa TCL Brasil');
   assert.equal(linksDistHtml.includes('https://www.instagram.com/reels/Dc9siMTtUyE/'), true, '/links/ deve conter link da promoção ativa Hadassa Viagens');
+
+  // 8. Central de Atualizações da SPA/MF (/atualizacoes-spa-mf/) e feed dedicado (/spa-mf-feed.xml)
+  const SPA_ROUTE = '/atualizacoes-spa-mf/';
+  const spaRoute = SITE_CONFIG.routes[SPA_ROUTE];
+  assert.ok(spaRoute, 'Rota /atualizacoes-spa-mf/ deve estar registrada em siteConfig');
+  assert.equal(spaRoute.title.length <= 60, true, `Title de /atualizacoes-spa-mf/ deve ter <= 60 chars (${spaRoute.title.length})`);
+  assert.equal(
+    spaRoute.description.length >= 140 && spaRoute.description.length <= 160,
+    true,
+    `Meta description de /atualizacoes-spa-mf/ deve ter entre 140 e 160 chars (${spaRoute.description.length})`
+  );
+
+  // 8.1 Integridade do acervo: campos obrigatórios, vocabulário controlado e apenas domínios oficiais
+  const OFFICIAL_URL_PATTERN = /^https:\/\/(www\.planalto\.gov\.br|www\.in\.gov\.br|pesquisa\.in\.gov\.br|www\.gov\.br\/fazenda)\//;
+  const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+  const validIds = (list) => new Set(list.map((entry) => entry.id));
+  const scopeIds = validIds(SPA_SCOPES);
+  const typeIds = validIds(SPA_TYPES);
+  const statusIds = validIds(SPA_STATUSES);
+  const impactIds = validIds(SPA_IMPACT_LEVELS);
+  const spaSorted = getSpaUpdatesSorted();
+  assert.equal(spaSorted.length, SPA_UPDATES.length, 'getSpaUpdatesSorted deve devolver todo o acervo');
+  assert.equal(new Set(SPA_UPDATES.map((item) => item.id)).size, SPA_UPDATES.length, 'IDs do acervo SPA/MF devem ser únicos');
+  assert.equal(new Set(SPA_UPDATES.map((item) => item.officialUrl)).size, SPA_UPDATES.length, 'Cada ato deve ter URL oficial própria');
+  for (const item of SPA_UPDATES) {
+    for (const field of ['id', 'number', 'title', 'plainSummary', 'practicalImpactForRetail', 'officialUrl', 'shortRole']) {
+      assert.equal(typeof item[field] === 'string' && item[field].trim().length > 0, true, `Ato ${item.id}: campo obrigatório ausente (${field})`);
+    }
+    assert.match(item.id, /^[a-z0-9-]+$/, `Ato ${item.id}: id deve ser um slug (âncora estável)`);
+    assert.equal(typeIds.has(item.type), true, `Ato ${item.id}: type inválido (${item.type})`);
+    assert.equal(statusIds.has(item.status), true, `Ato ${item.id}: status inválido (${item.status})`);
+    assert.equal(impactIds.has(item.impactLevel), true, `Ato ${item.id}: impactLevel inválido (${item.impactLevel})`);
+    for (const scope of getSpaUpdateScopes(item)) {
+      assert.equal(scopeIds.has(scope), true, `Ato ${item.id}: scope inválido (${scope})`);
+    }
+    assert.match(item.publishedAt, ISO_DATE, `Ato ${item.id}: publishedAt deve ser AAAA-MM-DD`);
+    assert.match(item.lastVerifiedAt, ISO_DATE, `Ato ${item.id}: lastVerifiedAt deve ser AAAA-MM-DD`);
+    if (item.effectiveAt !== null) {
+      assert.match(item.effectiveAt, ISO_DATE, `Ato ${item.id}: effectiveAt deve ser AAAA-MM-DD ou null`);
+      assert.equal(item.effectiveAt >= item.publishedAt, true, `Ato ${item.id}: vigência não pode anteceder a publicação`);
+    }
+    assert.equal(item.lastVerifiedAt <= SPA_UPDATES_REVIEWED_AT, true, `Ato ${item.id}: conferência posterior à última revisão editorial`);
+    assert.match(item.officialUrl, OFFICIAL_URL_PATTERN, `Ato ${item.id}: officialUrl fora dos domínios oficiais (${item.officialUrl})`);
+    assert.equal(Array.isArray(item.relatedPromoClicksPaths) && item.relatedPromoClicksPaths.length > 0, true, `Ato ${item.id}: relatedPromoClicksPaths vazio`);
+  }
+  for (const requiredId of ['lei-5768-1971', 'decreto-70951-1972', 'mp-2158-35-2001-art-50', 'portaria-mf-41-2008', 'portaria-mf-422-2013', 'lei-13756-2018', 'lei-13709-2018-lgpd', 'lei-14790-2023', 'decreto-11907-2024']) {
+    assert.equal(SPA_UPDATES.some((item) => item.id === requiredId), true, `Acervo SPA/MF deve conter o ato-base ${requiredId}`);
+  }
+
+  // 8.2 Página estática: todo o acervo no HTML, filtros acessíveis, datas e fontes
+  const spaHtml = readFileSync(join(DIST, spaRoute.outputFile), 'utf8');
+  assert.equal(readFileSync(join(ROOT, spaRoute.outputFile), 'utf8') === spaHtml, true, '/atualizacoes-spa-mf/ deve ser idêntica na raiz e em dist/');
+  assert.equal((spaHtml.match(/data-spa-item/g) || []).length, SPA_UPDATES.length, 'Linha do tempo deve renderizar todos os atos no HTML estático');
+  assert.equal((spaHtml.match(/<tr data-spa-row/g) || []).length, SPA_UPDATES.length, 'Tabela-resumo deve listar todos os atos');
+  for (const item of SPA_UPDATES) {
+    assert.equal(spaHtml.includes(`<article id="${item.id}"`), true, `Âncora do ato ausente: #${item.id}`);
+    assert.equal(spaHtml.includes(`href="${item.officialUrl}"`), true, `Link oficial ausente no HTML: ${item.id}`);
+    assert.equal(spaHtml.includes(`<time datetime="${item.publishedAt}"`), true, `<time datetime> de publicação ausente: ${item.id}`);
+  }
+  assert.equal(spaHtml.includes(`Exibindo ${SPA_UPDATES.length} de ${SPA_UPDATES.length} atualizações oficiais`), true, 'Contador inicial deve refletir o total do acervo');
+  assert.match(spaHtml, /data-spa-count aria-live="polite"/, 'Contador deve ser uma região aria-live="polite"');
+  assert.equal(spaHtml.includes('data-spa-clear'), true, 'Página deve ter o botão Limpar filtros');
+  assert.equal(spaHtml.includes('data-spa-export'), true, 'Página deve ter o botão de exportação CSV');
+  for (const filter of ['scope', 'type', 'year', 'status']) {
+    assert.match(spaHtml, new RegExp(`data-spa-filter="${filter}" data-spa-value="todos" aria-pressed="true"`), `Filtro ${filter} deve iniciar em "Todos" com aria-pressed`);
+  }
+  assert.equal(spaHtml.includes('Apenas Promoções Comerciais (Lei 5.768/71)'), true, 'Alternância "Apenas Promoções Comerciais" ausente');
+  assert.equal(spaHtml.includes('Todas as Normas da SPA/MF'), true, 'Alternância "Todas as Normas da SPA/MF" ausente');
+  assert.equal(spaHtml.includes('Última revisão editorial'), true, 'Aviso de última revisão editorial ausente');
+  assert.equal(spaHtml.includes(`<time datetime="${SPA_UPDATES_REVIEWED_AT}"`), true, 'Data de revisão editorial deve estar em <time datetime>');
+  assert.equal(spaHtml.includes('href="/contato/?assunto='), true, 'Central deve oferecer link de sugestão para /contato/');
+  assert.equal(spaHtml.includes('page-hero--centered') && spaHtml.includes('hero-bg-media'), true, 'Hero da central deve usar page-hero--centered + hero-bg-media');
+  assert.equal(
+    spaHtml.includes(`<link rel="alternate" type="application/rss+xml" title="Atualizações da SPA/MF — RSS" href="${SITE_CONFIG.baseUrl}${SPA_FEED_PATH}">`),
+    true,
+    'Central deve declarar <link rel="alternate"> para /spa-mf-feed.xml'
+  );
+  assert.equal(homeDist.includes(SPA_FEED_PATH), false, 'O alternate do feed SPA/MF deve aparecer apenas na página da central');
+  assert.equal(homeDist.includes('href="/atualizacoes-spa-mf/"'), true, 'Rodapé deve linkar a central de Atualizações da SPA/MF');
+
+  // 8.3 JSON-LD: CollectionPage + ItemList de Legislation + FAQPage + BreadcrumbList + Organization + Person
+  const spaLd = JSON.parse(spaHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  const spaGraph = spaLd['@graph'] || [];
+  const hasType = (type) => spaGraph.some((node) => node['@type'] === type || (Array.isArray(node['@type']) && node['@type'].includes(type)));
+  for (const type of ['CollectionPage', 'ItemList', 'FAQPage', 'BreadcrumbList', 'Organization', 'Person']) {
+    assert.equal(hasType(type), true, `JSON-LD de /atualizacoes-spa-mf/ deve conter ${type}`);
+  }
+  const spaItemList = spaGraph.find((node) => node['@type'] === 'ItemList');
+  assert.equal(spaItemList.itemListElement.length, SPA_UPDATES.length, 'ItemList deve espelhar todos os atos do acervo');
+  spaItemList.itemListElement.forEach((entry, index) => {
+    const source = spaSorted[index];
+    assert.equal(entry.position, index + 1, 'ItemList deve estar em ordem cronológica decrescente');
+    assert.equal(entry.item['@type'], 'Legislation', `Item ${source.id} deve ser Legislation`);
+    assert.equal(entry.item.datePublished, source.publishedAt, `datePublished do JSON-LD divergente do <time> visível: ${source.id}`);
+    assert.equal(entry.item.sameAs, source.officialUrl, `sameAs deve apontar para o texto oficial: ${source.id}`);
+  });
+  const spaPage = spaGraph.find((node) => node['@type'] === 'CollectionPage');
+  assert.equal(spaPage.dateModified, SPA_UPDATES_REVIEWED_AT, 'dateModified do JSON-LD deve coincidir com a revisão editorial visível');
+
+  // 8.4 Feed RSS dedicado, cabeçalhos, robots, sitemap e artefatos para IA
+  const spaFeedFile = SPA_FEED_PATH.slice(1);
+  assert.equal(existsSync(join(DIST, spaFeedFile)), true, '/spa-mf-feed.xml deve existir em dist/');
+  const spaFeedXml = readFileSync(join(DIST, spaFeedFile), 'utf8');
+  assert.equal(readFileSync(join(ROOT, spaFeedFile), 'utf8') === spaFeedXml, true, '/spa-mf-feed.xml deve ser idêntico na raiz e em dist/');
+  assert.equal(spaFeedXml.startsWith('<?xml version="1.0" encoding="UTF-8"?>') && spaFeedXml.includes('<rss version="2.0"'), true, '/spa-mf-feed.xml deve ser RSS 2.0');
+  assert.equal((spaFeedXml.match(/<item>/g) || []).length, SPA_UPDATES.length, '/spa-mf-feed.xml deve listar todos os atos');
+  assert.equal(spaFeedXml.includes(`<atom:link href="${SITE_CONFIG.baseUrl}${SPA_FEED_PATH}" rel="self"`), true, '/spa-mf-feed.xml deve declarar atom:link self');
+  assert.equal((spaFeedXml.match(/&(?!amp;|lt;|gt;|quot;|apos;|#\d+;)/g) || []).length, 0, '/spa-mf-feed.xml não pode conter "&" sem escape');
+  const headersDist = readFileSync(join(DIST, '_headers'), 'utf8');
+  assert.match(headersDist, /\/spa-mf-feed\.xml\r?\n\s+Content-Type: application\/rss\+xml; charset=utf-8/, '_headers deve servir /spa-mf-feed.xml como application/rss+xml');
+  assert.equal(robotsDist.includes(`Allow: ${SPA_FEED_PATH}`), true, 'robots.txt deve permitir /spa-mf-feed.xml');
+  const wranglerConfig = readFileSync(join(ROOT, 'wrangler.jsonc'), 'utf8');
+  assert.equal(wranglerConfig.includes('"!/spa-mf-feed.xml"') && wranglerConfig.includes('"!/feed.xml"'), true, 'wrangler.jsonc deve excluir os feeds de run_worker_first');
+  const sitemapDist = readFileSync(join(DIST, 'sitemap.xml'), 'utf8');
+  assert.equal(sitemapDist.includes(`<loc>${SITE_CONFIG.baseUrl}${SPA_ROUTE}</loc>`), true, 'sitemap.xml deve conter /atualizacoes-spa-mf/');
+  for (const mdFile of [join('atualizacoes-spa-mf', 'index.md'), 'atualizacoes-spa-mf.md']) {
+    assert.equal(existsSync(join(DIST, mdFile)), true, `Versão Markdown ausente: ${mdFile}`);
+    const md = readFileSync(join(DIST, mdFile), 'utf8');
+    assert.equal(SPA_UPDATES.every((item) => md.includes(item.officialUrl)), true, `${mdFile} deve citar a fonte oficial de todos os atos`);
+  }
+  assert.equal(llmsDist.includes(`${SITE_CONFIG.baseUrl}${SPA_ROUTE}`), true, 'llms.txt deve listar a central de Atualizações da SPA/MF');
+  assert.equal(llmsDist.includes(`${SITE_CONFIG.baseUrl}${SPA_FEED_PATH}`), true, 'llms.txt deve listar o feed /spa-mf-feed.xml');
+  assert.equal(SPA_UPDATES.every((item) => llmsFullDist.includes(item.officialUrl)), true, 'llms-full.txt deve conter o bloco completo da central com todas as fontes oficiais');
+
+  // 8.5 Links internos exigidos para a central
+  const linksToSpaHub = {
+    'glossario/index.html': '/glossario/',
+    'a-promoclicks-e-confiavel/index.html': '/a-promoclicks-e-confiavel/',
+    'blog/o-que-e-secretaria-de-premios-e-apostas-spa-mf/index.html': 'artigo pilar da SPA/MF',
+    'links/index.html': '/links/'
+  };
+  for (const [file, label] of Object.entries(linksToSpaHub)) {
+    const mainHtml = (readFileSync(join(DIST, file), 'utf8').match(/<main[\s\S]*?<\/main>/) || [''])[0];
+    assert.equal(mainHtml.includes('href="/atualizacoes-spa-mf/"'), true, `${label} deve linkar a central dentro de <main>`);
+  }
+
+  // 8.6 CSS e JS da central presentes no bundle publicado
+  const distCssForSpa = readFileSync(join(DIST, 'assets', 'css', 'main.css'), 'utf8');
+  for (const selector of ['.spa-chip', '.spa-update-card', '.spa-timeline', '.spa-summary-table', '.spa-mode-toggle__btn']) {
+    assert.equal(distCssForSpa.includes(selector), true, `CSS de produção deve conter ${selector}`);
+  }
+  const distJsForSpa = readFileSync(join(DIST, 'assets', 'js', 'main.js'), 'utf8');
+  assert.equal(distJsForSpa.includes('data-spa-root') && distJsForSpa.includes('atualizações oficiais'), true, 'main.js deve conter o módulo de filtros da central');
 
   console.log('✔ Suíte scripts/test-seo.mjs concluída com sucesso (todos os assertions passaram).');
 }

@@ -4,7 +4,7 @@
 
 - **Categoria:** Legislação & Compliance SPA
 - **Autor:** Roberto Okada (https://promoclicks.com.br/blog/autor/roberto-okada/)
-- **Publicado em:** 2026-11-04 | **Atualizado em:** 2026-12-15 | **Leitura:** 10 min de leitura
+- **Publicado em:** 2026-11-04 | **Atualizado em:** 2026-12-23 | **Leitura:** 10 min de leitura
 - **Artigo completo:** https://promoclicks.com.br/blog/o-que-e-secretaria-de-premios-e-apostas-spa-mf/
 
 Resumo direto para a SERP (o que você precisa saber)
@@ -46,6 +46,9 @@ Resumo direto para a SERP (o que você precisa saber)
           - Fiscalização sancionadora: atuação contra campanhas clandestinas, incluindo aplicação de multas administrativas e proibição temporária de promover ações comerciais.
 
 ### 3. Bets (Lei 14.790/23) vs. Promoção Comercial (Lei 5.768/71)
+
+          Atualização de 23/12/2026
+          A Medida Provisória nº 1.394, de 25 de setembro de 2026 (https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/mpv/mpv1394.htm), proibiu a exploração, a oferta e a publicidade de apostas de quota fixa no país. A comparação abaixo descreve o regime da Lei nº 14.790/2023 como referência; as regras de promoção comercial (Lei nº 5.768/71) não foram alteradas. Acompanhe cada ato, com link para o texto oficial, na central de Atualizações da SPA/MF (/atualizacoes-spa-mf/).
 
         Uma das confusões mais comuns em buscas no Google envolve achar que a regulamentação das apostas online bloqueou ou exigiu outorga milionária para campanhas de marketing no varejo. A tabela abaixo esclarece as diferenças objetivas:
 

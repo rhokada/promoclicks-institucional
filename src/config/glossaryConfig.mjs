@@ -5,7 +5,7 @@
  */
 
 export const GLOSSARY_PUBLISHED_AT = '2026-12-14';
-export const GLOSSARY_UPDATED_AT = '2026-12-20';
+export const GLOSSARY_UPDATED_AT = '2026-12-23';
 
 export const GLOSSARY_TERMS = [
   {
@@ -18,7 +18,7 @@ export const GLOSSARY_TERMS = [
     shortDefinition:
       'Adimplência premiada é a promoção comercial regulamentada pela SPA/MF em que empresas recompensam clientes que mantêm mensalidades, faturas ou parcelas pagas até o vencimento com números da sorte para sorteios oficiais.',
     legalBasis:
-      'Lei Federal nº 5.768/1971 (art. 1º), Decreto nº 70.951/1972 (arts. 1º e 15) e Portaria MF nº 41/2008, mediante autorização prévia no SCPC e apuração vinculada à Loteria Federal.',
+      'Lei Federal nº 5.768/1971 (art. 1º), Decreto nº 70.951/1972 (arts. 1º e 15) e Portaria SEAE/ME nº 7.638/2022, mediante autorização prévia no SCPC e apuração vinculada à Loteria Federal.',
     detailedDefinition:
       'Diferentemente de descontos lineares de pontualidade que corroem a margem recorrente mês a mês, a adimplência premiada concentra o orçamento em prêmios de alto valor percebido — como Cartões Pré-Pagos sem função saque ou bens duráveis — sem exigir pagamento adicional para concorrer, mantendo enquadramento estrito fora da Lei das Bets.',
     retailExample:
@@ -37,9 +37,9 @@ export const GLOSSARY_TERMS = [
     shortDefinition:
       'Aposta de quota fixa é a atividade onerosa na qual o apostador paga em dinheiro para arriscar um prognóstico (Lei nº 14.790/2023), enquanto promoção comercial é a distribuição gratuita de prêmios vinculada à propaganda de produtos ou serviços (Lei nº 5.768/1971).',
     legalBasis:
-      'Lei nº 14.790/2023 (apostas de quota fixa), Lei nº 5.768/1971 (promoções comerciais) e Decreto nº 11.907/2024 (competências da SPA/MF sobre ambos os regimes).',
+      'Lei nº 14.790/2023 (apostas de quota fixa), Lei nº 5.768/1971 (promoções comerciais), Decreto nº 11.907/2024 (competências da SPA/MF) e Medida Provisória nº 1.394/2026 (proibição das apostas de quota fixa).',
     detailedDefinition:
-      'Embora a Secretaria de Prêmios e Apostas do Ministério da Fazenda (SPA/MF) fiscalize os dois mercados, o enquadramento jurídico, tributário e operacional é oposto: apostas exigem outorga milionária de operadora e tributação específica de GGR, ao passo que promoções no varejo exigem apenas Certificado de Autorização SCPC por campanha e vedam cobrança pelo direito de participar.',
+      'Embora a Secretaria de Prêmios e Apostas do Ministério da Fazenda (SPA/MF) fiscalize os dois mercados, o enquadramento jurídico, tributário e operacional é oposto: apostas exigem outorga milionária de operadora e tributação específica de GGR, ao passo que promoções no varejo exigem apenas Certificado de Autorização SCPC por campanha e vedam cobrança pelo direito de participar. Desde 25 de setembro de 2026, a Medida Provisória nº 1.394 proíbe a exploração, a oferta e a publicidade de apostas de quota fixa no país; a promoção comercial gratuita não foi alterada por essa medida.',
     retailExample:
       'Um supermercado que entrega números da sorte grátis para quem compra R$ 50 em mercadorias opera uma promoção comercial legal na Lei nº 5.768/71; já cobrar R$ 10 por uma rifa avulsa sem compra de produto configura captação irregular.',
     relatedArticlePath: '/blog/o-que-e-secretaria-de-premios-e-apostas-spa-mf/',
@@ -56,7 +56,7 @@ export const GLOSSARY_TERMS = [
     shortDefinition:
       'Modalidade assemelhada a sorteio é o formato legal de promoção comercial em que consumidores recebem números da sorte ao cumprir regras de compra e os ganhadores são definidos pelos resultados públicos da Loteria Federal.',
     legalBasis:
-      'Lei Federal nº 5.768/1971 (art. 1º), Decreto nº 70.951/1972 (arts. 1º a 9º) e Portaria MF nº 41/2008 (regras de séries, aproximação e combinação de prêmios da Loteria Federal).',
+      'Lei Federal nº 5.768/1971 (art. 1º), Decreto nº 70.951/1972 (arts. 1º a 9º) e Portaria SEAE/ME nº 7.638/2022 (regras de séries, aproximação e combinação de prêmios da Loteria Federal).',
     detailedDefinition:
       'É o enquadramento predominante no varejo digital brasileiro porque dispensa a realização de sorteio físico com urnas presenciais, oferecendo transparência auditável por qualquer participante. O regulamento homologado define previamente a quantidade de séries (geralmente de 100.000 elementos sorteáveis por série), a regra de formação do número contemplado e o critério de aproximação caso o número exato não tenha sido distribuído.',
     retailExample:
@@ -75,7 +75,7 @@ export const GLOSSARY_TERMS = [
     shortDefinition:
       'Campanha promocional coletiva é uma promoção comercial autorizada pela SPA/MF em que múltiplas empresas participantes compartilham um mesmo Certificado de Autorização, regulamento, plataforma tecnológica, taxa GRU e premiação principal.',
     legalBasis:
-      'Lei Federal nº 5.768/1971 e Portaria MF nº 41/2008 (promoção comercial coletiva com empresa mandatária responsável perante o órgão fiscalizador e lista formal de aderentes).',
+      'Lei Federal nº 5.768/1971 e Portaria SEAE/ME nº 7.638/2022 (promoção comercial coletiva com empresa mandatária responsável perante o órgão fiscalizador e lista formal de aderentes).',
     detailedDefinition:
       'A estrutura compartilhada elimina a barreira financeira que impedia pequenos e médios lojistas de operar sorteios legalizados com prêmios expressivos. Uma promotora mandatária conduz o protocolo no SCPC, a auditoria fiscal e a prestação de contas final, enquanto cada estabelecimento participante recebe URL própria (/SUALOJA) e QR Code de balcão sem precisar integrar ou alterar seu ERP ou frente de caixa.',
     retailExample:
@@ -94,7 +94,7 @@ export const GLOSSARY_TERMS = [
     shortDefinition:
       'Campanha comunitária de comércio local é uma promoção comercial coletiva articulada entre lojas de bairro, galerias, associações comerciais (ACEs/CDLs) ou polos regionais para estimular compras dentro da economia local.',
     legalBasis:
-      'Lei Federal nº 5.768/1971 e Portaria MF nº 41/2008, enquadrada formalmente como promoção coletiva sob um Certificado de Autorização único emitido no SCPC com identificação de todas as aderentes.',
+      'Lei Federal nº 5.768/1971 e Portaria SEAE/ME nº 7.638/2022, enquadrada formalmente como promoção coletiva sob um Certificado de Autorização único emitido no SCPC com identificação de todas as aderentes.',
     detailedDefinition:
       'Ao unir comércios complementares de uma mesma região — como farmácia, padaria, pet shop, papelaria e moda — sob uma premiação compartilhada e calendário unificado, a campanha comunitária gera escala de comunicação comparável à de grandes shoppings, reduz o custo de legalização por lojista e aumenta a circulação cruzada de consumidores entre os negócios vizinhos.',
     retailExample:
@@ -112,7 +112,7 @@ export const GLOSSARY_TERMS = [
     shortDefinition:
       'Campanha promocional exclusiva é o projeto promocional regulamentado na SPA/MF desenhado integralmente para uma única marca, indústria, rede de varejo ou shopping, com identidade visual, domínio, regras e prêmios próprios.',
     legalBasis:
-      'Lei Federal nº 5.768/1971, Decreto nº 70.951/1972 e Portaria MF nº 41/2008, com processo dedicado no SCPC em nome da empresa promotora e recolhimento individual de taxa GRU.',
+      'Lei Federal nº 5.768/1971, Decreto nº 70.951/1972 e Portaria SEAE/ME nº 7.638/2022, com processo dedicado no SCPC em nome da empresa promotora e recolhimento individual de taxa GRU.',
     detailedDefinition:
       'Recomendada quando a organização precisa controlar 100% da mecânica — como bonificação por SKUs estratégicos, roleta digital gamificada, acúmulo de saldo em compras recorrentes ou mapeamento nacional de pontos de venda (sell-out). Além do hotsite proprietário e auditoria antifraude de notas fiscais (NFC-e/NF-e), toda a base de participantes consentidos sob a LGPD pertence exclusivamente à marca contratante.',
     retailExample:
@@ -148,7 +148,7 @@ export const GLOSSARY_TERMS = [
     shortDefinition:
       'Certificado de Autorização SPA/MF é o número oficial emitido pelo Ministério da Fazenda no SCPC que comprova que uma promoção comercial foi analisada, teve taxa GRU quitada e está legalmente liberada para divulgação pública.',
     legalBasis:
-      'Lei Federal nº 5.768/1971 (art. 1º), Decreto nº 70.951/1972 (art. 11) e Portaria MF nº 41/2008 (obrigatoriedade de constar o número do certificado em todo material de divulgação).',
+      'Lei Federal nº 5.768/1971 (art. 1º), Decreto nº 70.951/1972 (art. 11) e Portaria SEAE/ME nº 7.638/2022 (art. 35: o número da autorização deve constar em todo material de divulgação).',
     detailedDefinition:
       'Nenhuma campanha promocional vinculada a sorteio, vale-brinde ou concurso comercial pode ser anunciada em redes sociais, embalagens, rádios ou displays de loja antes da emissão formal desse certificado (formato padrão XX.XXXXXX/AAAA). A exibição visível do código protege a empresa contra denúncias concorrenciais e autuações fiscais, além de elevar a credibilidade imediata da oferta perante consumidores receosos de golpes digitais.',
     retailExample:
@@ -167,9 +167,9 @@ export const GLOSSARY_TERMS = [
     shortDefinition:
       'Concurso comercial condiciona a participação à compra de produtos, envio de nota fiscal ou vinculação à marca e exige autorização da SPA/MF; concurso exclusivamente cultural, artístico ou esportivo sem vínculo comercial é dispensado de autorização.',
     legalBasis:
-      'Lei Federal nº 5.768/1971 (art. 3º, inciso II), Decreto nº 70.951/1972 (art. 30) e Portaria MF nº 422/2013 (critérios estritos que descaracterizam a isenção de concurso cultural).',
+      'Lei Federal nº 5.768/1971 (art. 3º, inciso II), Decreto nº 70.951/1972 (art. 30) e Portaria SEAE/ME nº 7.638/2022 (arts. 25 e 26: critérios que descaracterizam a isenção de concurso cultural).',
     detailedDefinition:
-      'Um erro frequente no varejo é chamar de "concurso cultural" ações que exigem seguir perfis comerciais, marcar amigos, comprar mercadorias ou responder frases citando o nome da empresa. Pela Portaria MF nº 422/2013, qualquer exigência de consumo, divulgação da marca, sorteio aleatório ou apuração ligada à Loteria Federal descaracteriza a natureza exclusivamente cultural e torna obrigatória a autorização prévia na SPA/MF.',
+      'Um erro frequente no varejo é chamar de "concurso cultural" ações que exigem seguir perfis comerciais, marcar amigos, comprar mercadorias ou responder frases citando o nome da empresa. Pelo art. 26 da Portaria SEAE/ME nº 7.638/2022, qualquer exigência de consumo, divulgação da marca, sorteio aleatório ou apuração ligada à Loteria Federal descaracteriza a natureza exclusivamente cultural e torna obrigatória a autorização prévia na SPA/MF.',
     retailExample:
       'Uma loja de roupas que pede "compre uma peça e escreva a frase mais criativa com o nome da marca" realiza um concurso comercial e precisa de Certificado SPA/MF — não pode operar sob dispensa cultural.',
     relatedArticlePath: '/blog/como-funciona-regulamentacao-spa-campanhas-promocionais/',
@@ -194,7 +194,7 @@ export const GLOSSARY_TERMS = [
     relatedArticleLabel: 'Ler guia jurídico da Lei 5.768 e Decreto 70.951',
     relatedServicePath: '/servicos/',
     relatedServiceLabel: 'Ver Serviços PromoClicks',
-    externalUrl: 'https://www.planalto.gov.br/ccivil_03/decreto/1970-1979/d70951.htm'
+    externalUrl: 'https://www.planalto.gov.br/ccivil_03/decreto/antigos/d70951.htm'
   },
   {
     id: 'gamificacao-pdv',
@@ -281,7 +281,7 @@ export const GLOSSARY_TERMS = [
     shortDefinition:
       'Loteria Federal na apuração de sorteios é o mecanismo oficial pelo qual os resultados públicos das extrações da Caixa Econômica Federal determinam, por fórmula matemática prévia em regulamento, os números da sorte contemplados na promoção.',
     legalBasis:
-      'Decreto nº 70.951/1972 (arts. 1º e 2º) e Portaria MF nº 41/2008 (critérios de combinação de algarismos das extrações da Loteria Federal e regras de aproximação superior/inferior).',
+      'Decreto nº 70.951/1972 (arts. 1º e 2º) e Portaria SEAE/ME nº 7.638/2022 (vínculo dos números com os resultados das extrações da Loteria Federal e critério de aproximação informado no regulamento).',
     detailedDefinition:
       'Utilizar a Loteria Federal elimina qualquer suspeita de manipulação interna pela empresa promotora ou por ferramentas de sorteio online não auditadas. O regulamento aprovado na SPA/MF fixa exatamente qual data de extração será usada, como os algarismos dos 5 prêmios da Caixa formam a série e o elemento sorteável vencedor, e o prazo oficial de conferência documental dos comprovantes fiscais do ganhador antes da divulgação final.',
     retailExample:
@@ -300,7 +300,7 @@ export const GLOSSARY_TERMS = [
     shortDefinition:
       'Número da sorte é o identificador alfanumérico único atribuído ao consumidor após a validação de um comprovante fiscal elegível, composto pelo número da série e pelo elemento sorteável utilizado na apuração pela Loteria Federal.',
     legalBasis:
-      'Portaria MF nº 41/2008 e regulamento individual homologado pela SPA/MF no SCPC (definição do total de séries, faixa de elementos sorteáveis e limites de atribuição por CPF).',
+      'Portaria SEAE/ME nº 7.638/2022 e regulamento individual homologado pela SPA/MF no SCPC (definição do total de séries, faixa de elementos sorteáveis e limites de atribuição por CPF).',
     detailedDefinition:
       'Cada série normalmente contém 100.000 números (de 00.000 a 99.999), distribuídos de forma aleatória ou sequencial controlada pela plataforma tecnológica até o encerramento do prazo oficial de participação. O sistema também aplica travas automáticas de antifraude — como bloqueio de chave NFC-e duplicada, verificação do CNPJ participante e limites máximos por CPF — garantindo isonomia matemática entre todos os concorrentes.',
     retailExample:
@@ -318,7 +318,7 @@ export const GLOSSARY_TERMS = [
     shortDefinition:
       'Prestação de contas na SPA/MF é o procedimento obrigatório realizado no SCPC em até 30 dias após a entrega dos prêmios para comprovar que todos os ganhadores receberam seus prêmios e que os tributos devidos foram recolhidos.',
     legalBasis:
-      'Decreto nº 70.951/1972 (art. 5º e art. 34) e Portaria MF nº 41/2008 (documentação comprobatória de entrega, ata de apuração e DARF de IRRF de 20% quando aplicável sobre prêmios em bens/serviços).',
+      'Decreto nº 70.951/1972 (art. 5º e art. 34) e Portaria SEAE/ME nº 7.638/2022 (documentação comprobatória de entrega, ata de apuração e DARF de IRRF de 20% quando aplicável sobre prêmios em bens/serviços).',
     detailedDefinition:
       'O dossiê de encerramento reúne a ata de apuração vinculada à Loteria Federal, notas fiscais de aquisição dos prêmios ou comprovantes de carga dos Cartões Pré-Pagos, recibos assinados com cópia de documento oficial dos contemplados e comprovante de recolhimento de IRRF (código DARF 0916) ou de prêmios prescritos recolhidos ao Tesouro Nacional após 180 dias. Deixar de prestar contas gera pendência cadastral que impede a empresa de obter novas autorizações.',
     retailExample:
@@ -356,7 +356,7 @@ export const GLOSSARY_TERMS = [
     shortDefinition:
       'O SCPC (Sistema de Controle de Promoções Comerciais) é a plataforma eletrônica oficial do Ministério da Fazenda usada para protocolar pedidos de autorização de promoções comerciais, pagar a taxa GRU, emitir o certificado e enviar a prestação de contas.',
     legalBasis:
-      'Lei Federal nº 5.768/1971, Decreto nº 70.951/1972 e Portaria MF nº 41/2008 (janelas obrigatórias de protocolo eletrônico entre 40 e 120 dias de antecedência do início da campanha).',
+      'Lei Federal nº 5.768/1971, Decreto nº 70.951/1972 e Portaria SEAE/ME nº 7.638/2022 (janelas obrigatórias de protocolo eletrônico entre 40 e 120 dias de antecedência do início da campanha).',
     detailedDefinition:
       'Gerido atualmente sob a estrutura da Secretaria de Prêmios e Apostas (SPA/MF), o SCPC centraliza todo o ciclo documental de uma promoção comercial: cadastro da empresa promotora e eventuais aderentes (com certidões negativas federais, estaduais e municipais), plano de operação, regulamento completo, descrição detalhada dos prêmios, atendimento a ofícios de exigência e prestação de contas pós-apuração.',
     retailExample:
@@ -396,9 +396,9 @@ export const GLOSSARY_DEDICATED_TERMS = [
     termId: 'spa-mf',
     path: '/glossario/spa-mf/',
     outputFile: 'glossario/spa-mf/index.html',
-    title: 'O que é SPA/MF? Secretaria de Prêmios | Glossário PromoClicks',
+    title: 'SPA/MF: o que é e o que regula | Glossário PromoClicks',
     description:
-      'Definição completa da SPA/MF (Decreto nº 11.907/2024): base legal, competências sobre promoções comerciais na Lei nº 5.768/71, diferença para SEAE/SECAP e como homologar.',
+      'Definição da SPA/MF (Decreto nº 11.907/2024): base legal, competências sobre promoções comerciais na Lei 5.768/71, diferença para SEAE/SECAP e como homologar.',
     h1: 'SPA/MF (Secretaria de Prêmios e Apostas do Ministério da Fazenda)',
     lead: 'Entenda o papel legal da SPA/MF na autorização e fiscalização de promoções comerciais, sorteios e campanhas coletivas no varejo brasileiro.',
     primaryKeyword: 'o que e SPA/MF promocoes comerciais',
@@ -443,7 +443,7 @@ export const GLOSSARY_DEDICATED_TERMS = [
     outputFile: 'glossario/taxa-gru/index.html',
     title: 'Taxa GRU SPA/MF: Valores e Faixas | Glossário PromoClicks',
     description:
-      'Entenda o que é a Taxa de Fiscalização (GRU) para promoções comerciais na SPA/MF, base legal (MP 2.158-35/01), faixas de valores por premiação e como compartilhar custos.',
+      'O que é a Taxa de Fiscalização (GRU) de promoções comerciais na SPA/MF: base legal (MP 2.158-35/01), faixas de valores por premiação e como compartilhar custos.',
     h1: 'Taxa GRU (Taxa de Fiscalização da SPA/MF para Promoções Comerciais)',
     lead: 'Veja como funciona o cálculo progressivo da Guia de Recolhimento da União (GRU) exigida no SCPC para autorizar sorteios e promoções comerciais.',
     primaryKeyword: 'taxa GRU promocao comercial SPA MF',
@@ -488,7 +488,7 @@ export const GLOSSARY_DEDICATED_TERMS = [
     outputFile: 'glossario/scpc/index.html',
     title: 'O que é o SCPC? Sistema da SPA/MF | Glossário PromoClicks',
     description:
-      'Guia técnico do SCPC (Sistema de Controle de Promoções Comerciais): prazos de 40 a 120 dias, documentos obrigatórios, emissão de certificado e prestação de contas.',
+      'Guia do SCPC (Sistema de Controle de Promoções Comerciais): prazos de 40 a 120 dias, documentos obrigatórios, emissão de certificado e prestação de contas.',
     h1: 'SCPC (Sistema de Controle de Promoções Comerciais do Ministério da Fazenda)',
     lead: 'Conheça o sistema federal onde empresas protocolam regulamentos, quitam a GRU, recebem o Certificado SPA/MF e concluem a prestação de contas.',
     primaryKeyword: 'SCPC sistema controle promocoes comerciais',

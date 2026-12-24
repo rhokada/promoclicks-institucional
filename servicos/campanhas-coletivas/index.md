@@ -16,7 +16,7 @@ Porque em vez de uma única empresa pagar sozinha a premiação total, os custos
 Cada estabelecimento recebe sua própria URL personalizada dentro do portal oficial da campanha (por exemplo, /SUALOJA) e um QR Code exclusivo de balcão com peças de apoio. Quando seus clientes cadastram compras por esse canal, os registros e indicadores permanecem associados à sua loja.
 
 ### Como funciona a adesão para os próximos ciclos após o Natal Premiado 2026?
-A janela de adesão de empresas para o Natal Premiado 2026 (Certificado SPA/MF nº 04.054723/2026, com 14 lojas aderentes) já está encerrada, com participação de consumidores ativa até 25/12/2026. Empresas interessadas podem solicitar reserva antecipada e avaliação para os próximos ciclos sazonais pelo formulário de contato ou WhatsApp comercial.
+A janela de adesão de empresas para o Natal Premiado 2026 (Certificado SPA/MF nº 04.054723/2026, com 14 lojas aderentes) já está encerrada, com participação de consumidores até 25/12/2026 às 23h59 (horário de Brasília). Empresas interessadas podem solicitar reserva antecipada e avaliação para os próximos ciclos sazonais pelo formulário de contato ou WhatsApp comercial.
 
 ### Como o consumidor cadastra o cupom fiscal e recebe seus números da sorte?
 Após realizar uma compra elegível no valor mínimo previsto no regulamento, o consumidor escaneia o QR Code no ponto de venda, acessa a página mobile sem baixar aplicativo, envia a foto do documento fiscal e conclui um cadastro único consentido (LGPD) para gerar seus números da sorte.

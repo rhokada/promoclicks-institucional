@@ -17,7 +17,7 @@ export const CASES_CATALOG = [
     heroImageAlt: 'Operação promocional nacional Urbano Alimentos operada pela PromoClicks',
     serviceName: 'Campanhas Exclusivas',
     servicePath: '/servicos/campanhas-exclusivas/',
-    title: 'Case Urbano Alimentos: Campanha Nacional 3 Meses – PromoClicks',
+    title: 'Case Urbano Alimentos: Campanha Nacional – PromoClicks',
     description:
       'Detalhes operacionais do case Urbano Alimentos: desafio, execução digital em 3 meses, 180 mil usuários únicos, 91 mil cadastros e metodologia.',
     h1: 'Case Urbano Alimentos: 180 mil usuários únicos e 91 mil cadastros em 3 meses.',
@@ -151,7 +151,7 @@ export const CASES_CATALOG = [
     servicePath: '/servicos/inteligencia-de-dados/',
     title: 'Case SIG Combibloc: Rastreamento Unitário – PromoClicks',
     description:
-      'Case SIG Combibloc: arquitetura promocional integrada ao rastreamento da cadeia produtiva ponta a ponta e captura estruturada de dados.',
+      'Case SIG Combibloc: arquitetura promocional integrada ao rastreamento da cadeia produtiva ponta a ponta e captura estruturada de dados. Conheça o case.',
     h1: 'Case SIG Combibloc: promoção conectada ao rastreamento unitário na cadeia produtiva.',
     lead: 'Arquitetura tecnológica da PromoClicks integrada ao sistema de códigos únicos da <strong>SIG Combibloc</strong> para rastreamento unitário de embalagens longa vida em ação promocional.',
     primaryKeyword: 'case SIG Combibloc rastreamento promocional',
@@ -250,7 +250,7 @@ export const CASES_CATALOG = [
     servicePath: '/servicos/campanhas-exclusivas/',
     title: 'Case Seara: Ativação Promocional no PDV – PromoClicks',
     description:
-      'Operação promocional para Seara orientada a giro no ponto de venda, validação de comprovantes fiscais e conformidade perante a SPA/MF.',
+      'Operação promocional para Seara orientada a giro no ponto de venda, validação de comprovantes fiscais e conformidade perante a SPA/MF. Conheça o case.',
     h1: 'Case Seara (Mestre do Sabor): ativação promocional orientada ao ponto de venda.',
     lead: 'Na campanha nacional <strong>Mestre do Sabor</strong> para a <strong>Seara</strong>, conectamos a divulgação de marca à validação de comprovantes fiscais no ponto de venda e ao mapeamento de lojas finais, separando alcance de mídia de leitura no varejo.',
     primaryKeyword: 'case Seara promoção no ponto de venda',
@@ -357,7 +357,7 @@ export const CASES_CATALOG = [
     heroImageAlt: 'Corredor de supermercado representando ativação promocional para Quatá Alimentos',
     serviceName: 'Campanhas Exclusivas',
     servicePath: '/servicos/campanhas-exclusivas/',
-    title: 'Case Quatá Alimentos: Campanhas de Giro no Varejo – PromoClicks',
+    title: 'Case Quatá Alimentos: Giro no Varejo – PromoClicks',
     description:
       'Arquitetura promocional para Quatá Alimentos com mecânicas de premiação voltadas ao giro de laticínios no grande varejo e conformidade SPA/MF.',
     h1: 'Case Quatá Alimentos: mecânicas de premiação para acelerar o giro no varejo lácteo.',
@@ -518,7 +518,7 @@ export const CASES_CATALOG = [
     servicePath: '/servicos/campanhas-exclusivas/',
     title: 'Case Sicoob: Campanhas de Incentivo Financeiro – PromoClicks',
     description:
-      'Estrutura promocional conduzida para o Sicoob com alto rigor de governança, LGPD e conformidade regulatória para engajamento de cooperados.',
+      'Estrutura promocional conduzida para o Sicoob com alto rigor de governança, LGPD e conformidade regulatória para engajamento de cooperados. Conheça o case.',
     h1: 'Case Sicoob: ações de incentivo, fidelização de cooperados e governança de alto rigor.',
     lead: 'Operação promocional apoiada pela <strong>PromoClicks</strong> para iniciativas ligadas ao ecossistema <strong>Sicoob</strong>, atendendo às exigências de segurança da informação, compliance regulatório e clareza para participantes.',
     primaryKeyword: 'case Sicoob promoção comercial cooperados',
@@ -568,7 +568,7 @@ export const CASES_CATALOG = [
     servicePath: '/servicos/campanhas-exclusivas/',
     title: 'Case Instituto Galo: Mobilização Transparente – PromoClicks',
     description:
-      'Operação promocional para o Instituto Galo com transparência integral, auditoria documental perante a SPA/MF e mobilização de apoiadores.',
+      'Operação promocional para o Instituto Galo com transparência integral, auditoria documental perante a SPA/MF e mobilização de apoiadores. Conheça o case.',
     h1: 'Case Instituto Galo: mecânicas transparentes e mobilização social com auditoria integral.',
     lead: 'Estrutura promocional operada pela PromoClicks para o <strong>Instituto Galo</strong>, assegurando clareza pública nas regras de participação, tecnologia acessível e respaldo completo para ações de impacto social.',
     primaryKeyword: 'case Instituto Galo campanha promocional',
@@ -618,7 +618,7 @@ export const CASES_CATALOG = [
     servicePath: '/servicos/campanhas-exclusivas/',
     title: 'Case Nissin Foods: Promoção em Alta Escala – PromoClicks',
     description:
-      'Operação promocional para Nissin Foods com alta capacidade de processamento de cadastros, auditoria de comprovantes e governança SPA/MF.',
+      'Operação promocional para Nissin Foods com alta capacidade de processamento de cadastros, auditoria de comprovantes e governança SPA/MF. Conheça o case.',
     h1: 'Case Nissin Foods: operação promocional nacional e inteligência de PDV.',
     lead: 'Infraestrutura promocional multicanal para a <strong>Nissin Foods</strong> cobrindo supermercados, atacarejos e varejo regional no Brasil, unindo cadastro mobile de comprovantes, auditoria antifraude e leitura de preços na ponta.',
     primaryKeyword: 'case Nissin Foods promoção nacional',
@@ -666,7 +666,7 @@ export const CASES_CATALOG = [
     heroImageAlt: 'Ativação promocional no varejo alimentar para o Arroz Sabor Máximo no estado do Rio de Janeiro',
     serviceName: 'Campanhas Exclusivas',
     servicePath: '/servicos/campanhas-exclusivas/',
-    title: 'Case Sabor Máximo: Campanha com Embalagem no RJ – PromoClicks',
+    title: 'Case Sabor Máximo: Promoção na Embalagem (RJ) – PromoClicks',
     description:
       'Campanha promocional para Arroz Sabor Máximo no estado do Rio de Janeiro utilizando embalagem promocional e validação de compras pela PromoClicks.',
     h1: 'Case Sabor Máximo: ativação regional no RJ e vendas impulsionadas pela embalagem.',
@@ -716,7 +716,7 @@ export const CASES_CATALOG = [
     heroImageAlt: 'Operação promocional nacional para a marca de beleza e esmaltes Colorama',
     serviceName: 'Campanhas Exclusivas',
     servicePath: '/servicos/campanhas-exclusivas/',
-    title: 'Case Colorama: Campanha Nacional e Mapeamento de PDV – PromoClicks',
+    title: 'Case Colorama: Campanha e Mapeamento de PDV – PromoClicks',
     description:
       'Operação promocional nacional Colorama Dá Sorte com ativação em redes sociais, reconhecimento de lojas e mapeamento dos PDVs finais pela PromoClicks.',
     h1: 'Case Colorama: exposição nacional em redes sociais e mapeamento dos PDVs finais.',
@@ -766,7 +766,7 @@ export const CASES_CATALOG = [
     heroImageAlt: 'Primeira promoção de sorteio nacional realizada pela marca alimentícia Glória',
     serviceName: 'Campanhas Exclusivas',
     servicePath: '/servicos/campanhas-exclusivas/',
-    title: 'Case Glória: Primeira Promoção de Sorteio Nacional – PromoClicks',
+    title: 'Case Glória: 1ª Promoção de Sorteio Nacional – PromoClicks',
     description:
       'Como a PromoClicks estruturou a primeira promoção de sorteio nacional da marca Glória com presença nas redes sociais e mapeamento dos PDVs finais.',
     h1: 'Case Glória: estreia nacional em sorteios regulamentados com inteligência de PDV.',
@@ -816,7 +816,7 @@ export const CASES_CATALOG = [
     heroImageAlt: 'Tecnologia de rastreabilidade por QR Code único aplicada à campanha Languiru Origem',
     serviceName: 'Inteligência de Dados',
     servicePath: '/servicos/inteligencia-de-dados/',
-    title: 'Case Languiru: QR Code Único e Sorteio na Região Sul – PromoClicks',
+    title: 'Case Languiru: QR Code Único e Sorteio no Sul – PromoClicks',
     description:
       'Campanha Languiru Origem integrando nova tecnologia de rastreamento via QR Code único à promoção de sorteio na região Sul com suporte PromoClicks.',
     h1: 'Case Languiru: rastreamento por QR Code único integrado ao sorteio na região Sul.',
@@ -866,9 +866,9 @@ export const CASES_CATALOG = [
     heroImageAlt: 'Campanha promocional educacional integrada da Editora Moderna com escolas parceiras',
     serviceName: 'Campanhas Exclusivas',
     servicePath: '/servicos/campanhas-exclusivas/',
-    title: 'Case Editora Moderna: Promoções Integradas B2B e B2C – PromoClicks',
+    title: 'Case Editora Moderna: Promoções B2B e B2C – PromoClicks',
     description:
-      'Promoções simultâneas e integradas da Editora Moderna conectando pais de alunos e diretores de escolas para impulsionar vendas de livros.',
+      'Promoções simultâneas e integradas da Editora Moderna conectando pais de alunos e diretores de escolas para impulsionar vendas de livros. Conheça o case.',
     h1: 'Case Editora Moderna: duas promoções simultâneas conectando pais e escolas.',
     lead: 'Arquitetura promocional dupla estruturada para a <strong>Editora Moderna</strong> (Quanto Mais Compartilha, Melhor), sincronizando incentivos para diretores escolares e famílias de estudantes em uma única jornada.',
     primaryKeyword: 'case Editora Moderna promoção livros escolas',
@@ -966,7 +966,7 @@ export const CASES_CATALOG = [
     heroImageAlt: 'Operações promocionais B2B e rede de atendimento para o Grupo Vamos',
     serviceName: 'Campanhas Exclusivas',
     servicePath: '/servicos/campanhas-exclusivas/',
-    title: 'Case Grupo Vamos: Campanha B2B de Frotas e Peças – PromoClicks',
+    title: 'Case Grupo Vamos: B2B de Frotas e Peças – PromoClicks',
     description:
       'Campanhas promocionais para o Grupo Vamos voltadas a clientes B2B, frotistas e rede de concessionárias com governança SPA/MF pela PromoClicks.',
     h1: 'Case Grupo Vamos: campanhas B2B para rede de caminhões, frotas e serviços.',
@@ -1025,9 +1025,9 @@ export const CASES_CATALOG = [
     heroImageAlt: 'Campanha promocional nacional Missão Grau Técnico para rede de ensino profissionalizante',
     serviceName: 'Campanhas Exclusivas',
     servicePath: '/servicos/campanhas-exclusivas/',
-    title: 'Case Grau Técnico: Campanha em Rede Educacional – PromoClicks',
+    title: 'Case Grau Técnico: Campanha em Rede de Ensino – PromoClicks',
     description:
-      'Estrutura promocional Missão Grau Técnico conectando matrículas e engajamento de alunos em rede de ensino técnica com governança SPA/MF.',
+      'Estrutura promocional Missão Grau Técnico conectando matrículas e engajamento de alunos em rede de ensino técnica com governança SPA/MF. Conheça o case.',
     h1: 'Case Grau Técnico: mobilização promocional nacional em rede de ensino técnico.',
     lead: 'Operação da campanha <strong>Missão Grau Técnico</strong> estruturada pela PromoClicks para apoiar o engajamento de estudantes e potenciais alunos em unidades de todo o país com regras claras e auditáveis.',
     primaryKeyword: 'case Grau Técnico campanha promocional educação',
@@ -1075,7 +1075,7 @@ export const CASES_CATALOG = [
     heroImageAlt: 'Plataforma de engajamento promocional para clube de dermocosméticos Dermaclub',
     serviceName: 'Campanhas Exclusivas',
     servicePath: '/servicos/campanhas-exclusivas/',
-    title: 'Case Dermaclub: Engajamento em Clube de Dermocosméticos – PromoClicks',
+    title: 'Case Dermaclub: Clube de Dermocosméticos – PromoClicks',
     description:
       'Operação promocional para Dermaclub unindo fidelização digital no setor de dermocosméticos, auditoria fiscal e conformidade jurídica SPA/MF.',
     h1: 'Case Dermaclub: ações promocionais de relacionamento em dermocosméticos.',
@@ -1115,9 +1115,9 @@ export const CASES_CATALOG = [
     heroImageAlt: 'Ambiente editorial ilustrativo de uma agência de marketing digital acompanhando a campanha de adimplência premiada no fim de ano',
     serviceName: 'Campanhas Coletivas',
     servicePath: '/servicos/campanhas-coletivas/',
-    title: 'Case MarkSaint: 43% de Inadimplência a Quase Zero – PromoClicks',
+    title: 'MarkSaint: 43% de Inadimplência a Quase Zero – PromoClicks',
     description:
-      'Como a agência MarkSaint, de Marco Antonio Claro Santos, aderiu ao Natal Premiado 2026 da PromoClicks e praticamente zerou uma inadimplência de 43% com reforço positivo.',
+      'Como a agência MarkSaint, de Marco Antonio Claro Santos, aderiu ao Natal Premiado 2026 e praticamente zerou uma inadimplência de 43% com reforço positivo.',
     h1: 'Case MarkSaint: como uma agência digital reverteu 43% de inadimplência no Natal Premiado 2026.',
     lead: 'Ao aderir à campanha coletiva <strong>Natal Premiado 2026</strong> (SPA/MF nº 04.054723/2026), a agência <strong>MarkSaint</strong> — fundada por <strong>Marco Antonio Claro Santos</strong> — compartilhou seu link oficial da PromoClicks com clientes ativos e em atraso, oferecendo a chance de concorrer a <strong>R$ 1.000,00 em Cartão Pré-Pago</strong> sem saque/transferência para quem contratasse ou pagasse em dia. O gatilho positivo praticamente quitou os devedores e gerou aumento imediato de faturamento e percepção de valor.',
     primaryKeyword: 'case MarkSaint PromoClicks inadimplência',

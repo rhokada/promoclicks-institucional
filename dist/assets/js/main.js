@@ -32,6 +32,14 @@
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Microinteração de filtros: realce breve do bloco de resultados (nunca oculta conteúdo).
+  const refreshFilterResults = (el) => {
+    if (!el || prefersReducedMotion) return;
+    el.classList.remove('is-filter-refreshed');
+    void el.offsetWidth;
+    el.classList.add('is-filter-refreshed');
+  };
+
 
 
   /* ==========================================================================
@@ -342,6 +350,33 @@
 
 
     $$('.reveal, .reveal-stagger').forEach((el) => revealObserver.observe(el));
+
+    // Rede de segurança: nenhum bloco pode ficar preso em opacity: 0.
+    // (a) Se qualquer script lançar erro não tratado, desliga o efeito e mostra tudo.
+    // (b) Após o load, revela o que já está na área visível caso o observer não tenha disparado.
+    window.addEventListener('error', () => {
+      document.documentElement.classList.remove('has-reveal');
+    }, { once: true });
+    const revealVisibleNow = () => {
+      $$('.reveal:not(.is-revealed), .reveal-stagger:not(.is-revealed)').forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom > 0) el.classList.add('is-revealed');
+      });
+    };
+    if (document.readyState === 'complete') setTimeout(revealVisibleNow, 1200);
+    else window.addEventListener('load', () => setTimeout(revealVisibleNow, 1200), { once: true });
+    // (c) Durante a rolagem, confere periodicamente a área visível (independe do observer).
+    let revealScrollTimer = 0;
+    window.addEventListener('scroll', () => {
+      if (revealScrollTimer) return;
+      revealScrollTimer = window.setTimeout(() => {
+        revealScrollTimer = 0;
+        revealVisibleNow();
+      }, 160);
+    }, { passive: true });
+    window.addEventListener('beforeprint', () => {
+      document.documentElement.classList.remove('has-reveal');
+    });
 
 
 
@@ -1200,6 +1235,7 @@
         card.style.display = show ? '' : 'none';
         if (show) visibleCount += 1;
       });
+      refreshFilterResults(gridEl);
 
       let syncedVisibleCount = 0;
       syncedPortfolioCards.forEach((card) => {
@@ -1307,6 +1343,7 @@
       if (glossaryEmptyEl) {
         glossaryEmptyEl.hidden = visible > 0;
       }
+      refreshFilterResults(glossaryCards[0] ? glossaryCards[0].parentElement : null);
     };
 
     if (glossarySearchInput) {
@@ -1336,6 +1373,233 @@
         }, 2000);
       });
     });
+  }
+
+  /* ==========================================================================
+     Central de Atualizações da SPA/MF (/atualizacoes-spa-mf/)
+     Busca instantânea, filtros combináveis, contador aria-live, sincronização
+     com a URL e exportação CSV. Todo o conteúdo já existe no HTML estático.
+     ========================================================================== */
+  const spaRoot = $('[data-spa-root]');
+
+  if (spaRoot) {
+    const spaItems = $$('[data-spa-item]', spaRoot);
+    const spaRows = $$('[data-spa-row]');
+    const spaYearGroups = $$('[data-spa-year-group]', spaRoot);
+    const spaChips = $$('[data-spa-filter]', spaRoot);
+    const spaModeBtns = $$('[data-spa-mode]');
+    const spaSearchInput = $('#spa-search');
+    const spaCountEl = $('[data-spa-count]', spaRoot);
+    const spaClearBtn = $('[data-spa-clear]', spaRoot);
+    const spaEmptyEl = $('[data-spa-empty]', spaRoot);
+    const spaTimeline = $('.spa-timeline', spaRoot);
+    const spaExportBtn = $('[data-spa-export]');
+    const spaTotal = spaItems.length;
+
+    // Parâmetros de URL em português para links compartilháveis (a busca textual não vai para a URL).
+    const SPA_URL_PARAMS = { scope: 'escopo', type: 'tipo', year: 'ano', status: 'situacao' };
+    const spaState = { scope: 'todos', type: 'todos', year: 'todos', status: 'todos', q: '' };
+
+    const spaNormalize = (value) =>
+      String(value || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+
+    // Índice de busca: texto sem acentos + variante sem ponto de milhar ("5.768" também casa com "5768").
+    const spaIndex = new Map();
+    spaItems.forEach((item) => {
+      const base = spaNormalize(item.getAttribute('data-spa-search'));
+      spaIndex.set(item, `${base} ${base.replace(/(\d)\.(?=\d)/g, '$1')}`);
+    });
+
+    const spaMatches = (el, tokens) => {
+      const scopes = (el.getAttribute('data-spa-scope') || '').split(' ');
+      if (spaState.scope !== 'todos' && !scopes.includes(spaState.scope)) return false;
+      if (spaState.type !== 'todos' && el.getAttribute('data-spa-type') !== spaState.type) return false;
+      if (spaState.year !== 'todos' && el.getAttribute('data-spa-year') !== spaState.year) return false;
+      if (spaState.status !== 'todos' && el.getAttribute('data-spa-status') !== spaState.status) return false;
+      if (tokens.length) {
+        const hay = spaIndex.get(el) || '';
+        return tokens.every((token) => hay.includes(token));
+      }
+      return true;
+    };
+
+    const spaHasActiveFilters = () =>
+      spaState.q !== '' || Object.keys(SPA_URL_PARAMS).some((key) => spaState[key] !== 'todos');
+
+    const spaSyncControls = () => {
+      spaChips.forEach((chip) => {
+        const key = chip.getAttribute('data-spa-filter');
+        const active = spaState[key] === chip.getAttribute('data-spa-value');
+        chip.classList.toggle('is-active', active);
+        chip.setAttribute('aria-pressed', String(active));
+      });
+      spaModeBtns.forEach((btn) => {
+        const active = spaState.scope === btn.getAttribute('data-spa-mode');
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+      if (spaSearchInput && spaSearchInput.value.trim() !== spaState.q) spaSearchInput.value = spaState.q;
+      if (spaClearBtn) spaClearBtn.disabled = !spaHasActiveFilters();
+    };
+
+    const spaSyncUrl = () => {
+      if (!window.history || typeof window.history.replaceState !== 'function') return;
+      const params = new URLSearchParams(window.location.search);
+      Object.keys(SPA_URL_PARAMS).forEach((key) => {
+        if (spaState[key] === 'todos') params.delete(SPA_URL_PARAMS[key]);
+        else params.set(SPA_URL_PARAMS[key], spaState[key]);
+      });
+      const query = params.toString();
+      window.history.replaceState(null, '', `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`);
+    };
+
+    const spaApply = ({ animate = true, syncUrl = true } = {}) => {
+      const tokens = spaNormalize(spaState.q).split(/\s+/).filter(Boolean);
+      const visibleIds = new Set();
+
+      spaItems.forEach((item) => {
+        const show = spaMatches(item, tokens);
+        item.hidden = !show;
+        if (show) visibleIds.add(item.id);
+      });
+
+      spaRows.forEach((row) => {
+        row.hidden = !visibleIds.has(row.getAttribute('data-spa-ref'));
+      });
+
+      spaYearGroups.forEach((group) => {
+        group.hidden = !$$('[data-spa-item]', group).some((item) => !item.hidden);
+      });
+
+      const visible = visibleIds.size;
+      if (spaCountEl) spaCountEl.textContent = `Exibindo ${visible} de ${spaTotal} atualizações oficiais`;
+      if (spaEmptyEl) spaEmptyEl.hidden = visible > 0;
+      if (spaExportBtn) spaExportBtn.disabled = visible === 0;
+
+      spaSyncControls();
+      if (syncUrl) spaSyncUrl();
+
+      if (animate) refreshFilterResults(spaTimeline);
+    };
+
+    const spaReset = () => {
+      Object.keys(SPA_URL_PARAMS).forEach((key) => {
+        spaState[key] = 'todos';
+      });
+      spaState.q = '';
+    };
+
+    spaChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const key = chip.getAttribute('data-spa-filter');
+        const value = chip.getAttribute('data-spa-value') || 'todos';
+        // Clicar de novo no filtro ativo volta para "Todos".
+        spaState[key] = spaState[key] === value ? 'todos' : value;
+        spaApply();
+        track('spa_updates_filter', { filter: key, value: spaState[key] });
+      });
+    });
+
+    spaModeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        spaState.scope = btn.getAttribute('data-spa-mode') || 'todos';
+        spaApply();
+        track('spa_updates_mode', { mode: spaState.scope });
+      });
+    });
+
+    if (spaSearchInput) {
+      spaSearchInput.addEventListener('input', () => {
+        spaState.q = spaSearchInput.value.trim();
+        spaApply({ animate: false });
+      });
+    }
+
+    if (spaClearBtn) {
+      spaClearBtn.addEventListener('click', () => {
+        spaReset();
+        spaApply();
+        if (spaSearchInput) spaSearchInput.focus();
+      });
+    }
+
+    // Link direto: copia a URL do ato e atualiza o hash sem rolar a página.
+    $$('[data-glossary-copy]', spaRoot).forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const href = btn.getAttribute('data-glossary-copy') || window.location.href;
+        const ok = await copyTextSafe(href);
+        const original = btn.textContent;
+        btn.textContent = ok ? 'Link copiado ✓' : 'Copiar link';
+        window.setTimeout(() => {
+          btn.textContent = original;
+        }, 2000);
+      });
+    });
+
+    // Um link direto (#id) nunca pode cair em um ato escondido pelos filtros.
+    const spaRevealHashTarget = () => {
+      const id = decodeURIComponent(window.location.hash.replace('#', ''));
+      if (!id) return;
+      const target = document.getElementById(id);
+      if (!target || !target.hasAttribute('data-spa-item') || !target.hidden) return;
+      spaReset();
+      spaApply({ animate: false });
+      target.scrollIntoView({ block: 'start' });
+    };
+    window.addEventListener('hashchange', spaRevealHashTarget);
+
+    // Exportação CSV das normas exibidas (separador ";" e BOM para abrir corretamente no Excel em pt-BR).
+    if (spaExportBtn) {
+      spaExportBtn.hidden = false;
+      spaExportBtn.addEventListener('click', () => {
+        const cell = (value) => `"${String(value || '').replace(/\s+/g, ' ').trim().replace(/"/g, '""')}"`;
+        const lines = [['Ato normativo', 'Tipo', 'Escopo', 'Publicação', 'Situação', 'Texto oficial', 'Link direto'].map(cell).join(';')];
+        spaRows.forEach((row) => {
+          if (row.hidden) return;
+          const cells = row.children;
+          const time = $('time', row);
+          const official = $('td a[target="_blank"]', row);
+          lines.push(
+            [
+              cells[0].textContent,
+              cells[1].textContent,
+              cells[2].textContent,
+              time ? time.getAttribute('datetime') : cells[3].textContent,
+              cells[4].textContent,
+              official ? official.href : '',
+              `${window.location.origin}${window.location.pathname}#${row.getAttribute('data-spa-ref')}`
+            ]
+              .map(cell)
+              .join(';')
+          );
+        });
+        const blob = new Blob([`\ufeff${lines.join('\r\n')}`], { type: 'text/csv;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'atualizacoes-spa-mf-promoclicks.csv';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+        track('spa_updates_export_csv', { rows: lines.length - 1 });
+      });
+    }
+
+    // Estado inicial a partir da URL (?escopo=…&tipo=…&ano=…&situacao=…), validado contra os filtros existentes.
+    const spaInitialParams = new URLSearchParams(window.location.search);
+    Object.keys(SPA_URL_PARAMS).forEach((key) => {
+      const value = spaInitialParams.get(SPA_URL_PARAMS[key]);
+      if (value && spaChips.some((chip) => chip.getAttribute('data-spa-filter') === key && chip.getAttribute('data-spa-value') === value)) {
+        spaState[key] = value;
+      }
+    });
+    if (spaSearchInput && spaSearchInput.value.trim()) spaState.q = spaSearchInput.value.trim();
+    spaApply({ animate: false, syncUrl: false });
+    spaRevealHashTarget();
   }
 
   /* ==========================================================================

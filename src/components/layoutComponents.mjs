@@ -43,6 +43,7 @@ const ROUTE_LCP_IMAGES = {
   '/politica-de-privacidade/': 'hero-glossario',
   '/termos-de-uso/': 'quem-somos-governanca-estrategia-dados',
   '/regulamento/': 'blog-regulamentacao-spa-compliance',
+  '/atualizacoes-spa-mf/': 'blog-regulamentacao-spa-compliance',
   '/404.html': 'hero-psicologia-jogos'
 };
 
@@ -135,8 +136,8 @@ ${blogPost.keywords.slice(0, 5).map((kw) => `  <meta property="article:tag" cont
 
   <link rel="preload" as="image" href="/assets/images/brand/promoclicks-logo-horizontal-light.webp" type="image/webp" fetchpriority="high">${lcpPreload}
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=5.5">
-  <link rel="alternate" type="application/rss+xml" title="Blog PromoClicks — RSS" href="${SITE_CONFIG.baseUrl}/feed.xml">
+  <link rel="stylesheet" href="/assets/css/main.css?v=5.6">
+  <link rel="alternate" type="application/rss+xml" title="Blog PromoClicks — RSS" href="${SITE_CONFIG.baseUrl}/feed.xml">${route.path === '/atualizacoes-spa-mf/' ? `\n  <link rel="alternate" type="application/rss+xml" title="Atualizações da SPA/MF — RSS" href="${SITE_CONFIG.baseUrl}/spa-mf-feed.xml">` : ''}
   <!-- Descoberta de Agentes de IA e Catálogos de Recursos (RFC 8288, RFC 9727, ARD & llmstxt.org) -->
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Documentation">
   <link rel="api-catalog" href="/.well-known/api-catalog" type="application/linkset+json">
@@ -170,7 +171,7 @@ export function renderHeader(currentPath) {
             <img src="/assets/images/brand/promoclicks-logo-horizontal-light.webp" alt="PromoClicks" width="136" height="44">
           </a>
           <button type="button" class="drawer-close-btn" id="drawer-close-btn" aria-label="Fechar menu de navegação">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="18" y1="6" x2="6" y2="18"></line>
               <line x1="6" y1="6" x2="18" y2="18"></line>
             </svg>
@@ -594,6 +595,7 @@ export function renderFooter(currentPath = '') {
             <h2 class="footer-title">Governança e Canais</h2>
             <ul class="footer-links">
               <li><a href="/a-promoclicks-e-confiavel/">A PromoClicks é confiável?</a></li>
+              <li><a href="/atualizacoes-spa-mf/">Atualizações da SPA/MF</a></li>
               <li><a href="/politica-de-privacidade/">Política de Privacidade (LGPD)</a></li>
               <li><a href="/termos-de-uso/">Termos de Uso</a></li>
               <li><button type="button" class="footer-cookie-btn" data-open-cookie-prefs>Gerenciar preferências de cookies</button></li>
@@ -677,7 +679,7 @@ export function renderFooter(currentPath = '') {
     <div class="exit-modal__backdrop" data-exit-dismiss></div>
     <div class="exit-modal__card">
       <button type="button" class="exit-modal__close" id="exit-modal-close" aria-label="Fechar oferta especial">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
       <span class="exit-modal__badge">Oferta Especial · Solicitações até 31/01/2027 (Expira em Fevereiro de 2027)</span>
       <p class="exit-modal__title" id="exit-modal-title">Antes de sair: experimente a PromoClicks de graça em Janeiro!</p>
@@ -698,7 +700,7 @@ export function renderFooter(currentPath = '') {
   </div>
 
   <script src="/assets/js/analytics.js?v=2.0" defer></script>
-  <script src="/assets/js/main.js?v=4.1" defer></script>${roiScriptTag}`;
+  <script src="/assets/js/main.js?v=4.2" defer></script>${roiScriptTag}`;
 }
 
 function renderBioCookieAndScripts() {
@@ -746,7 +748,7 @@ function renderBioCookieAndScripts() {
     </div>
   </aside>
   <script src="/assets/js/analytics.js?v=2.0" defer></script>
-  <script src="/assets/js/main.js?v=4.1" defer></script>`;
+  <script src="/assets/js/main.js?v=4.2" defer></script>`;
 }
 
 export function renderPageLayout(routeKey, mainContentHtml, customRoute = null) {
