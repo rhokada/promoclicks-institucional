@@ -1,6 +1,6 @@
 # O que é a Secretaria de Prêmios e Apostas (SPA/MF) e Como Ela Regula Promoções Comerciais no Brasil?
 
-> Criada formalmente pelo Decreto nº 11.907/2024 dentro do Ministério da Fazenda, a SPA/MF centraliza a regulamentação das apostas de quota fixa e a autorização oficial de sorteios, vales-brinde e promoções comerciais regidas pela Lei nº 5.768/71.
+> Criada formalmente pelo Decreto nº 11.907/2024 dentro do Ministério da Fazenda, a SPA/MF é o órgão que autoriza e fiscaliza sorteios, vales-brinde e promoções comerciais regidas pela Lei nº 5.768/71. As apostas de quota fixa (bets), que também estavam sob sua alçada, foram proibidas pela Medida Provisória nº 1.394/2026.
 
 - **Categoria:** Legislação & Compliance SPA
 - **Autor:** Roberto Okada (https://promoclicks.com.br/blog/autor/roberto-okada/)
@@ -9,11 +9,11 @@
 
 Resumo direto para a SERP (o que você precisa saber)
 
-            - A SPA/MF é a secretaria do Ministério da Fazenda instituída pelo Decreto nº 11.907/2024 para regular, autorizar e fiscalizar apostas de quota fixa, loterias e promoções comerciais.
+            - A SPA/MF é a secretaria do Ministério da Fazenda instituída pelo Decreto nº 11.907/2024 para regular, autorizar e fiscalizar loterias e promoções comerciais. As apostas de quota fixa, que também estavam sob sua alçada, foram proibidas pela MP nº 1.394/2026.
 
             - Ela sucedeu órgãos históricos como SEAE, SECAP e SRE na emissão do Certificado de Autorização SPA/MF (/glossario/#certificado-de-autorizacao) para sorteios e ações comerciais no varejo.
 
-            - Apostas online (Lei nº 14.790/2023) e promoções comerciais (Lei nº 5.768/1971) têm legislações e objetivos distintos: uma loja não precisa de licença de aposta, mas sim de homologação promocional no SCPC.
+            - Apostas de quota fixa (proibidas pela MP nº 1.394/2026) e promoções comerciais (Lei nº 5.768/1971) sempre tiveram legislações e objetivos distintos: uma loja nunca precisou de licença de aposta, e sim de homologação promocional no SCPC.
 
           Neste artigo
 
@@ -21,7 +21,7 @@ Resumo direto para a SERP (o que você precisa saber)
 
             - 2. Os quatro pilares de atuação da Secretaria (#competencias-spa)
 
-            - 3. Bets (Lei 14.790/23) vs. Promoção Comercial (Lei 5.768/71) (#bets-vs-promocoes)
+            - 3. Bets (proibidas pela MP 1.394/26) vs. Promoção Comercial (Lei 5.768/71) (#bets-vs-promocoes)
 
             - 4. O papel do SCPC para empresas e lojistas (#papel-scpc)
 
@@ -45,20 +45,22 @@ Resumo direto para a SERP (o que você precisa saber)
 
           - Fiscalização sancionadora: atuação contra campanhas clandestinas, incluindo aplicação de multas administrativas e proibição temporária de promover ações comerciais.
 
-### 3. Bets (Lei 14.790/23) vs. Promoção Comercial (Lei 5.768/71)
+### 3. Bets (proibidas pela MP 1.394/26) vs. Promoção Comercial (Lei 5.768/71)
 
           Atualização de 23/12/2026
-          A Medida Provisória nº 1.394, de 25 de setembro de 2026 (https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/mpv/mpv1394.htm), proibiu a exploração, a oferta e a publicidade de apostas de quota fixa no país. A comparação abaixo descreve o regime da Lei nº 14.790/2023 como referência; as regras de promoção comercial (Lei nº 5.768/71) não foram alteradas. Acompanhe cada ato, com link para o texto oficial, na central de Atualizações da SPA/MF (/atualizacoes-spa-mf/).
+          A Medida Provisória nº 1.394, de 25 de setembro de 2026 (https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/mpv/mpv1394.htm), proibiu a exploração, a oferta, a intermediação e a publicidade de apostas de quota fixa no país e revogou a maior parte da Lei nº 14.790/2023. Por ser medida provisória, depende de apreciação do Congresso Nacional. Na tabela abaixo, a coluna das bets descreve o regime que valia até a MP; as regras de promoção comercial (Lei nº 5.768/71) não foram alteradas. Acompanhe cada ato, com link para o texto oficial, na central de Atualizações da SPA/MF (/atualizacoes-spa-mf/).
 
-        Uma das confusões mais comuns em buscas no Google envolve achar que a regulamentação das apostas online bloqueou ou exigiu outorga milionária para campanhas de marketing no varejo. A tabela abaixo esclarece as diferenças objetivas:
+        Uma das confusões mais comuns em buscas no Google envolve achar que as regras das apostas online valem para campanhas de marketing no varejo: antes, a outorga milionária; agora, a proibição. Nenhuma das duas alcança sorteios, concursos e vale-brindes de lojas e marcas. A tabela abaixo esclarece as diferenças objetivas:
 
             |
 
                 Critério Legal
-                | Apostas de Quota Fixa (Bets)
+                | Apostas de Quota Fixa (Bets), regime até a MP nº 1.394/2026
                 | Promoção Comercial de Varejo
 
-              | Legislação principal | Lei nº 14.790/2023 e portarias de outorga | Lei nº 5.768/1971 e Decreto nº 70.951/1972
+              | Situação em 23/12/2026 | Proibidas pela MP nº 1.394/2026 | Permitida, com autorização prévia da SPA/MF
+
+              | Legislação principal | Lei nº 14.790/2023 e portarias de outorga (revogada em grande parte) | Lei nº 5.768/1971 e Decreto nº 70.951/1972
 
               | Participação do cliente | Depósito financeiro com risco de perda | Gratuita ou atrelada à compra regular de produto/serviço
 
@@ -84,7 +86,7 @@ Resumo direto para a SERP (o que você precisa saber)
 
 #### Para fazer sorteio de clientes na minha loja eu preciso de licença de bet?
 
-            Não. Casas de apostas operam sob a Lei nº 14.790/2023 com outorga milionária específica. Já empresas de varejo, serviços ou indústrias realizam promoções comerciais gratuitas vinculadas a compras sob a Lei nº 5.768/1971, obtendo um Certificado de Autorização da SPA/MF via SCPC (ou aderindo a uma campanha coletiva homologada).
+            Não. Loja nunca precisou de licença de aposta, e as apostas de quota fixa foram proibidas pela Medida Provisória nº 1.394/2026. Empresas de varejo, serviços ou indústrias realizam promoções comerciais gratuitas vinculadas a compras sob a Lei nº 5.768/1971, obtendo um Certificado de Autorização da SPA/MF via SCPC (ou aderindo a uma campanha coletiva homologada).
 
 #### Quem fiscaliza sorteios irregulares no Instagram e no comércio físico?
 

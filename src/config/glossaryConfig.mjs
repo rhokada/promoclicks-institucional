@@ -20,7 +20,7 @@ export const GLOSSARY_TERMS = [
     legalBasis:
       'Lei Federal nº 5.768/1971 (art. 1º), Decreto nº 70.951/1972 (arts. 1º e 15) e Portaria SEAE/ME nº 7.638/2022, mediante autorização prévia no SCPC e apuração vinculada à Loteria Federal.',
     detailedDefinition:
-      'Diferentemente de descontos lineares de pontualidade que corroem a margem recorrente mês a mês, a adimplência premiada concentra o orçamento em prêmios de alto valor percebido — como Cartões Pré-Pagos sem função saque ou bens duráveis — sem exigir pagamento adicional para concorrer, mantendo enquadramento estrito fora da Lei das Bets.',
+      'Diferentemente de descontos lineares de pontualidade que corroem a margem recorrente mês a mês, a adimplência premiada concentra o orçamento em prêmios de alto valor percebido — como Cartões Pré-Pagos sem função saque ou bens duráveis — sem exigir pagamento adicional para concorrer, mantendo o enquadramento de promoção comercial gratuita, sem qualquer relação com apostas de quota fixa.',
     retailExample:
       'Uma cooperativa de crédito, escola particular ou rede varejista com crediário próprio concede 1 número da sorte a cada fatura liquidada até o dia 10, auditando automaticamente os CPFs adimplentes e sorteando prêmios trimestrais pela Loteria Federal.',
     relatedArticlePath: '/blog/inadimplencia-no-brasil-campanhas-de-adimplencia-premiada/',
@@ -35,11 +35,11 @@ export const GLOSSARY_TERMS = [
     term: 'Aposta de Quota Fixa vs. Promoção Comercial',
     category: 'Legislação & Compliance',
     shortDefinition:
-      'Aposta de quota fixa é a atividade onerosa na qual o apostador paga em dinheiro para arriscar um prognóstico (Lei nº 14.790/2023), enquanto promoção comercial é a distribuição gratuita de prêmios vinculada à propaganda de produtos ou serviços (Lei nº 5.768/1971).',
+      'Aposta de quota fixa é a atividade onerosa na qual o apostador paga em dinheiro para arriscar um prognóstico; era regida pela Lei nº 14.790/2023 e foi proibida pela Medida Provisória nº 1.394/2026. Promoção comercial é a distribuição gratuita de prêmios vinculada à propaganda de produtos ou serviços (Lei nº 5.768/1971) e continua permitida, com autorização prévia.',
     legalBasis:
       'Lei nº 14.790/2023 (apostas de quota fixa), Lei nº 5.768/1971 (promoções comerciais), Decreto nº 11.907/2024 (competências da SPA/MF) e Medida Provisória nº 1.394/2026 (proibição das apostas de quota fixa).',
     detailedDefinition:
-      'Embora a Secretaria de Prêmios e Apostas do Ministério da Fazenda (SPA/MF) fiscalize os dois mercados, o enquadramento jurídico, tributário e operacional é oposto: apostas exigem outorga milionária de operadora e tributação específica de GGR, ao passo que promoções no varejo exigem apenas Certificado de Autorização SCPC por campanha e vedam cobrança pelo direito de participar. Desde 25 de setembro de 2026, a Medida Provisória nº 1.394 proíbe a exploração, a oferta e a publicidade de apostas de quota fixa no país; a promoção comercial gratuita não foi alterada por essa medida.',
+      'As duas matérias ficam sob a Secretaria de Prêmios e Apostas do Ministério da Fazenda (SPA/MF), mas o enquadramento jurídico, tributário e operacional sempre foi oposto: no regime da Lei nº 14.790/2023, apostas exigiam outorga milionária de operadora e tributação específica de GGR, ao passo que promoções no varejo exigem apenas Certificado de Autorização SCPC por campanha e vedam cobrança pelo direito de participar. Desde 25 de setembro de 2026, a Medida Provisória nº 1.394 proíbe a exploração, a oferta, a intermediação e a publicidade de apostas de quota fixa no país; por ser medida provisória, depende de apreciação do Congresso Nacional. A promoção comercial gratuita não foi alterada por essa medida.',
     retailExample:
       'Um supermercado que entrega números da sorte grátis para quem compra R$ 50 em mercadorias opera uma promoção comercial legal na Lei nº 5.768/71; já cobrar R$ 10 por uma rifa avulsa sem compra de produto configura captação irregular.',
     relatedArticlePath: '/blog/o-que-e-secretaria-de-premios-e-apostas-spa-mf/',
@@ -375,9 +375,9 @@ export const GLOSSARY_TERMS = [
     dedicatedSlug: 'spa-mf',
     dedicatedPath: '/glossario/spa-mf/',
     shortDefinition:
-      'A SPA/MF (Secretaria de Prêmios e Apostas do Ministério da Fazenda) é o órgão federal instituído pelo Decreto nº 11.907/2024 responsável por regulamentar, autorizar, monitorar e fiscalizar apostas de quota fixa, loterias e promoções comerciais no Brasil.',
+      'A SPA/MF (Secretaria de Prêmios e Apostas do Ministério da Fazenda) é o órgão federal instituído pelo Decreto nº 11.907/2024 responsável por regulamentar, autorizar, monitorar e fiscalizar loterias e promoções comerciais no Brasil. As apostas de quota fixa, que também estavam sob sua alçada, foram proibidas pela Medida Provisória nº 1.394/2026.',
     legalBasis:
-      'Decreto Federal nº 11.907, de 31 de janeiro de 2024, combinando a competência histórica da Lei nº 5.768/1971 (promoções comerciais) com a regulação da Lei nº 14.790/2023 (apostas de quota fixa).',
+      'Decreto Federal nº 11.907, de 30 de janeiro de 2024 (art. 55 do Anexo I), e Lei nº 5.768/1971 (promoções comerciais). A Lei nº 14.790/2023 (apostas de quota fixa) foi revogada em grande parte pela Medida Provisória nº 1.394/2026.',
     detailedDefinition:
       'No mercado de marketing promocional, a SPA/MF sucedeu órgãos anteriormente conhecidos como SEAE, SECAP e SRE, passando a centralizar a emissão de Certificados de Autorização via SCPC e a fiscalização de sorteios, vales-brinde, concursos comerciais e campanhas coletivas. Empresas que operam ações promocionais sem protocolo junto à SPA/MF ficam sujeitas a sanções administrativas, multas de até 100% do valor dos prêmios e bloqueio de novas ações.',
     retailExample:
@@ -404,10 +404,10 @@ export const GLOSSARY_DEDICATED_TERMS = [
     primaryKeyword: 'o que e SPA/MF promocoes comerciais',
     secondaryKeywords: ['Secretaria de Premios e Apostas', 'Decreto 11907 2024', 'autorizacao SPA MF sorteio'],
     publishedAt: '2026-12-20',
-    updatedAt: '2026-12-20',
+    updatedAt: '2026-12-23',
     checklist: [
       'A SPA/MF foi criada pelo Decreto nº 11.907/2024 dentro do Ministério da Fazenda, sucedendo SEAE, SECAP e SRE.',
-      'Supervisiona dois regimes distintos: promoções comerciais gratuitas (Lei nº 5.768/71) e apostas de quota fixa (Lei nº 14.790/23).',
+      'Promoções comerciais gratuitas (Lei nº 5.768/71) seguem permitidas, com autorização prévia; as apostas de quota fixa (Lei nº 14.790/23) foram proibidas pela MP nº 1.394/2026.',
       'Toda campanha com sorteio, vale-brinde ou concurso vinculado a compra exige Certificado de Autorização SPA/MF emitido no SCPC.',
       'Campanhas sem certificado sujeitam a empresa a multa de até 100% do valor dos prêmios e proibição de novas promoções por até 2 anos.'
     ],
@@ -432,7 +432,7 @@ export const GLOSSARY_DEDICATED_TERMS = [
       {
         question: 'Qual a diferença entre SPA/MF para varejo e licença de casa de apostas (Bets)?',
         answer:
-          'A licença de apostas de quota fixa (Lei nº 14.790/23) destina-se a operadoras de apostas onerosas. Já o varejo e a indústria solicitam apenas um Certificado de Autorização de Promoção Comercial (Lei nº 5.768/71) por campanha no SCPC, sem cobrança pela participação do cliente.'
+          'A licença de apostas de quota fixa (Lei nº 14.790/23) destinava-se a operadoras de apostas onerosas, atividade proibida pela Medida Provisória nº 1.394/2026. Já o varejo e a indústria solicitam apenas um Certificado de Autorização de Promoção Comercial (Lei nº 5.768/71) por campanha no SCPC, sem cobrança pela participação do cliente.'
       }
     ]
   },
@@ -539,7 +539,7 @@ export const GLOSSARY_DEDICATED_TERMS = [
     primaryKeyword: 'adimplencia premiada SPA MF',
     secondaryKeywords: ['campanha adimplencia premiada lei 5768', 'reduzir inadimplencia sorteio legal', 'sorteio pagamento em dia'],
     publishedAt: '2026-12-20',
-    updatedAt: '2026-12-20',
+    updatedAt: '2026-12-23',
     checklist: [
       'Enquadrada como promoção comercial na Lei nº 5.768/71 (modalidade assemelhada a sorteio autorizada pela SPA/MF).',
       'Recompensa clientes que quitam boletos, mensalidades ou carnês até o vencimento, sem cobrar taxa extra de participação.',
@@ -612,8 +612,8 @@ export const GLOSSARY_FAQS = [
       'Sim. Qualquer ação que associe a distribuição de prêmios à compra de produtos ou contratação de serviços exige Certificado de Autorização da SPA/MF. No modelo coletivo da PromoClicks, esse certificado é único e compartilhado pelas empresas participantes.'
   },
   {
-    question: 'Posso usar adimplência premiada ou gamificação no PDV sem violar a Lei das Bets (14.790/23)?',
+    question: 'Posso usar adimplência premiada ou gamificação no PDV sem cair nas regras de apostas (bets)?',
     answer:
-      'Sim, desde que não exista pagamento avulso pelo direito de apostar e a campanha esteja enquadrada como promoção comercial gratuita vinculada ao adimplemento ou compra legítima, devidamente autorizada no SCPC nos termos da Lei nº 5.768/71.'
+      'Sim, desde que não exista pagamento avulso pelo direito de apostar e a campanha esteja enquadrada como promoção comercial gratuita vinculada ao adimplemento ou compra legítima, devidamente autorizada no SCPC nos termos da Lei nº 5.768/71. As apostas de quota fixa foram proibidas pela Medida Provisória nº 1.394/2026; a promoção comercial gratuita não foi alterada.'
   }
 ];

@@ -1062,7 +1062,7 @@ export const BLOG_POSTS = [
     outputFile: 'blog/o-que-e-secretaria-de-premios-e-apostas-spa-mf/index.html',
     title: 'O que é a Secretaria de Prêmios (SPA/MF)? | PromoClicks',
     description:
-      'Entenda o que é a SPA/MF, como o Decreto nº 11.907/2024 regula apostas e promoções comerciais (Lei 5.768/71) e como homologar campanhas no SCPC.',
+      'Entenda o que é a SPA/MF, seu papel nas promoções comerciais (Lei 5.768/71), o que mudou com a proibição das bets pela MP 1.394/2026 e como homologar no SCPC.',
     category: 'Legislação & Compliance SPA',
     categorySlug: 'compliance',
     publishedAt: '2026-11-04',
@@ -1091,9 +1091,9 @@ export const BLOG_POSTS = [
       height: 768
     },
     h1: 'O que é a Secretaria de Prêmios e Apostas (SPA/MF) e Como Ela Regula Promoções Comerciais no Brasil?',
-    lead: 'Criada formalmente pelo Decreto nº 11.907/2024 dentro do Ministério da Fazenda, a SPA/MF centraliza a regulamentação das apostas de quota fixa e a autorização oficial de sorteios, vales-brinde e promoções comerciais regidas pela Lei nº 5.768/71.',
+    lead: 'Criada formalmente pelo Decreto nº 11.907/2024 dentro do Ministério da Fazenda, a SPA/MF é o órgão que autoriza e fiscaliza sorteios, vales-brinde e promoções comerciais regidas pela Lei nº 5.768/71. As apostas de quota fixa (bets), que também estavam sob sua alçada, foram proibidas pela Medida Provisória nº 1.394/2026.',
     excerpt:
-      'Explicação clara para dúvidas comuns da SERP: quem é a SPA/MF, diferença entre bets (Lei 14.790/23) e promoções de varejo (Lei 5.768/71), papel do SCPC, multas e caminho legal sem burocracia.',
+      'Explicação clara para dúvidas comuns da SERP: quem é a SPA/MF, diferença entre bets (proibidas pela MP 1.394/2026) e promoções de varejo (Lei 5.768/71), papel do SCPC, multas e caminho legal sem burocracia.',
     keywords: [
       'o que é Secretaria de Prêmios e Apostas SPA MF',
       'Decreto 11907 2024 Ministério da Fazenda',
@@ -1114,9 +1114,14 @@ export const BLOG_POSTS = [
         url: 'https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas'
       },
       {
-        label: 'Lei Federal nº 14.790/2023 — Marco legal das apostas de quota fixa no Brasil',
+        label: 'Lei Federal nº 14.790/2023 — Lei das apostas de quota fixa, revogada em grande parte pela MP nº 1.394/2026',
         source: 'Presidência da República (Planalto)',
         url: 'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14790.htm'
+      },
+      {
+        label: 'Medida Provisória nº 1.394/2026 — Proíbe as apostas de quota fixa no território nacional',
+        source: 'Presidência da República (Planalto)',
+        url: 'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/mpv/mpv1394.htm'
       },
       {
         label: 'Lei Federal nº 5.768/1971 — Distribuição gratuita de prêmios a título de propaganda',
@@ -1136,7 +1141,7 @@ export const BLOG_POSTS = [
       },
       {
         question: 'Para fazer sorteio de clientes na minha loja eu preciso de licença de bet?',
-        answer: 'Não. Casas de apostas operam sob a Lei nº 14.790/2023 com outorga milionária específica. Já empresas de varejo, serviços ou indústrias realizam promoções comerciais gratuitas vinculadas a compras sob a Lei nº 5.768/1971, obtendo um Certificado de Autorização da SPA/MF via SCPC (ou aderindo a uma campanha coletiva homologada).'
+        answer: 'Não. Loja nunca precisou de licença de aposta, e as apostas de quota fixa foram proibidas pela Medida Provisória nº 1.394/2026. Empresas de varejo, serviços ou indústrias realizam promoções comerciais gratuitas vinculadas a compras sob a Lei nº 5.768/1971, obtendo um Certificado de Autorização da SPA/MF via SCPC (ou aderindo a uma campanha coletiva homologada).'
       },
       {
         question: 'Quem fiscaliza sorteios irregulares no Instagram e no comércio físico?',
@@ -1148,9 +1153,9 @@ export const BLOG_POSTS = [
         <div class="article-takeaways">
           <p class="article-toc__title">Resumo direto para a SERP (o que você precisa saber)</p>
           <ul class="article-checklist">
-            <li>A <strong>SPA/MF</strong> é a secretaria do Ministério da Fazenda instituída pelo <strong>Decreto nº 11.907/2024</strong> para regular, autorizar e fiscalizar apostas de quota fixa, loterias e promoções comerciais.</li>
+            <li>A <strong>SPA/MF</strong> é a secretaria do Ministério da Fazenda instituída pelo <strong>Decreto nº 11.907/2024</strong> para regular, autorizar e fiscalizar loterias e promoções comerciais. As apostas de quota fixa, que também estavam sob sua alçada, foram proibidas pela <strong>MP nº 1.394/2026</strong>.</li>
             <li>Ela sucedeu órgãos históricos como SEAE, SECAP e SRE na emissão do <a href="/glossario/#certificado-de-autorizacao">Certificado de Autorização SPA/MF</a> para sorteios e ações comerciais no varejo.</li>
-            <li>Apostas online (<strong>Lei nº 14.790/2023</strong>) e promoções comerciais (<strong>Lei nº 5.768/1971</strong>) têm legislações e objetivos distintos: uma loja não precisa de licença de aposta, mas sim de homologação promocional no <strong>SCPC</strong>.</li>
+            <li>Apostas de quota fixa (proibidas pela <strong>MP nº 1.394/2026</strong>) e promoções comerciais (<strong>Lei nº 5.768/1971</strong>) sempre tiveram legislações e objetivos distintos: uma loja nunca precisou de licença de aposta, e sim de homologação promocional no <strong>SCPC</strong>.</li>
           </ul>
         </div>
 
@@ -1159,7 +1164,7 @@ export const BLOG_POSTS = [
           <ol class="article-toc__list">
             <li><a href="#o-que-e-spa">1. O que é a SPA/MF e qual sua base normativa</a></li>
             <li><a href="#competencias-spa">2. Os quatro pilares de atuação da Secretaria</a></li>
-            <li><a href="#bets-vs-promocoes">3. Bets (Lei 14.790/23) vs. Promoção Comercial (Lei 5.768/71)</a></li>
+            <li><a href="#bets-vs-promocoes">3. Bets (proibidas pela MP 1.394/26) vs. Promoção Comercial (Lei 5.768/71)</a></li>
             <li><a href="#papel-scpc">4. O papel do SCPC para empresas e lojistas</a></li>
             <li><a href="#como-homologar">5. Como a PromoClicks simplifica a aprovação na SPA/MF</a></li>
             <li><a href="#faq-o-que-e-spa">6. Perguntas frequentes da SERP sobre a SPA/MF</a></li>
@@ -1178,24 +1183,25 @@ export const BLOG_POSTS = [
           <li><strong>Fiscalização sancionadora:</strong> atuação contra campanhas clandestinas, incluindo aplicação de multas administrativas e proibição temporária de promover ações comerciais.</li>
         </ul>
 
-        <h2 id="bets-vs-promocoes">3. Bets (Lei 14.790/23) vs. Promoção Comercial (Lei 5.768/71)</h2>
+        <h2 id="bets-vs-promocoes">3. Bets (proibidas pela MP 1.394/26) vs. Promoção Comercial (Lei 5.768/71)</h2>
         <div class="article-callout">
           <strong>Atualização de 23/12/2026</strong>
-          A <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/mpv/mpv1394.htm" target="_blank" rel="noopener noreferrer">Medida Provisória nº 1.394, de 25 de setembro de 2026</a>, proibiu a exploração, a oferta e a publicidade de apostas de quota fixa no país. A comparação abaixo descreve o regime da Lei nº 14.790/2023 como referência; as regras de promoção comercial (Lei nº 5.768/71) não foram alteradas. Acompanhe cada ato, com link para o texto oficial, na <a href="/atualizacoes-spa-mf/">central de Atualizações da SPA/MF</a>.
+          A <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/mpv/mpv1394.htm" target="_blank" rel="noopener noreferrer">Medida Provisória nº 1.394, de 25 de setembro de 2026</a>, proibiu a exploração, a oferta, a intermediação e a publicidade de apostas de quota fixa no país e revogou a maior parte da Lei nº 14.790/2023. Por ser medida provisória, depende de apreciação do Congresso Nacional. Na tabela abaixo, a coluna das bets descreve o regime que valia até a MP; as regras de promoção comercial (Lei nº 5.768/71) não foram alteradas. Acompanhe cada ato, com link para o texto oficial, na <a href="/atualizacoes-spa-mf/">central de Atualizações da SPA/MF</a>.
         </div>
-        <p>Uma das confusões mais comuns em buscas no Google envolve achar que a regulamentação das apostas online bloqueou ou exigiu outorga milionária para campanhas de marketing no varejo. A tabela abaixo esclarece as diferenças objetivas:</p>
+        <p>Uma das confusões mais comuns em buscas no Google envolve achar que as regras das apostas online valem para campanhas de marketing no varejo: antes, a outorga milionária; agora, a proibição. Nenhuma das duas alcança sorteios, concursos e vale-brindes de lojas e marcas. A tabela abaixo esclarece as diferenças objetivas:</p>
 
         <div class="table-wrapper">
           <table class="data-table">
             <thead>
               <tr>
                 <th scope="col">Critério Legal</th>
-                <th scope="col">Apostas de Quota Fixa (Bets)</th>
+                <th scope="col">Apostas de Quota Fixa (Bets), regime até a MP nº 1.394/2026</th>
                 <th scope="col">Promoção Comercial de Varejo</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td><strong>Legislação principal</strong></td><td>Lei nº 14.790/2023 e portarias de outorga</td><td>Lei nº 5.768/1971 e Decreto nº 70.951/1972</td></tr>
+              <tr><td><strong>Situação em 23/12/2026</strong></td><td>Proibidas pela MP nº 1.394/2026</td><td>Permitida, com autorização prévia da SPA/MF</td></tr>
+              <tr><td><strong>Legislação principal</strong></td><td>Lei nº 14.790/2023 e portarias de outorga (revogada em grande parte)</td><td>Lei nº 5.768/1971 e Decreto nº 70.951/1972</td></tr>
               <tr><td><strong>Participação do cliente</strong></td><td>Depósito financeiro com risco de perda</td><td>Gratuita ou atrelada à compra regular de produto/serviço</td></tr>
               <tr><td><strong>Autorização na SPA/MF</strong></td><td>Outorga empresarial e taxa de autorização setorial</td><td>Certificado de Autorização SCPC por campanha + GRU escalonada</td></tr>
               <tr><td><strong>Premiação permitida</strong></td><td>Prêmio líquido financeiro sujeito a IR específico</td><td>Mercadorias, serviços ou Cartão Pré-Pago sem saque/transferência</td></tr>
@@ -1218,7 +1224,7 @@ export const BLOG_POSTS = [
           </div>
           <div class="article-faq-item">
             <h3>Para fazer sorteio de clientes na minha loja eu preciso de licença de bet?</h3>
-            <p>Não. Casas de apostas operam sob a Lei nº 14.790/2023 com outorga milionária específica. Já empresas de varejo, serviços ou indústrias realizam promoções comerciais gratuitas vinculadas a compras sob a Lei nº 5.768/1971, obtendo um Certificado de Autorização da SPA/MF via SCPC (ou aderindo a uma campanha coletiva homologada).</p>
+            <p>Não. Loja nunca precisou de licença de aposta, e as apostas de quota fixa foram proibidas pela Medida Provisória nº 1.394/2026. Empresas de varejo, serviços ou indústrias realizam promoções comerciais gratuitas vinculadas a compras sob a Lei nº 5.768/1971, obtendo um Certificado de Autorização da SPA/MF via SCPC (ou aderindo a uma campanha coletiva homologada).</p>
           </div>
           <div class="article-faq-item">
             <h3>Quem fiscaliza sorteios irregulares no Instagram e no comércio físico?</h3>
@@ -1396,7 +1402,7 @@ export const BLOG_POSTS = [
     category: 'Gamificação & Tecnologia',
     categorySlug: 'gamificacao',
     publishedAt: '2026-11-20',
-    updatedAt: '2026-12-17',
+    updatedAt: '2026-12-23',
     readingTime: '10 min de leitura',
     timeRequired: 'PT10M',
     breadcrumbLabel: 'Psicologia dos Jogos',
@@ -1453,7 +1459,7 @@ export const BLOG_POSTS = [
         url: 'https://www.planalto.gov.br/ccivil_03/leis/l5768.htm'
       },
       {
-        label: 'Lei Federal nº 14.790/2023 — Regime específico para apostas de quota fixa (distinto do varejo)',
+        label: 'Lei Federal nº 14.790/2023 — Lei das apostas de quota fixa (distinta do varejo), revogada em grande parte pela MP nº 1.394/2026',
         source: 'Presidência da República (Planalto)',
         url: 'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14790.htm'
       },
@@ -1484,7 +1490,7 @@ export const BLOG_POSTS = [
           <ul class="article-checklist">
             <li>Na economia comportamental, um <strong>prêmio aspiracional de R$ 1.000,00</strong> ou mecânica interativa gera muito mais saliência emocional que R$ 2,50 de desconto isolado em um item.</li>
             <li>O <strong>efeito meta-gradiente</strong> estimula o consumidor a completar múltiplos de compra no caixa (ex.: a cada R$ 50,00) sem guerra de preços.</li>
-            <li>Toda mecânica gamificada ética deve respeitar a fronteira legal entre <a href="/glossario/#aposta-quota-fixa-vs-promocao">promoção comercial gratuita (Lei 5.768/71)</a> e jogos/apostas onerosas (Lei 14.790/23).</li>
+            <li>Toda mecânica gamificada ética deve respeitar a fronteira legal entre <a href="/glossario/#aposta-quota-fixa-vs-promocao">promoção comercial gratuita (Lei 5.768/71)</a> e apostas onerosas, como as de quota fixa (proibidas pela MP nº 1.394/2026).</li>
           </ul>
         </div>
 
@@ -1515,7 +1521,7 @@ export const BLOG_POSTS = [
         <p>Em tempos de debates intensos sobre apostas online, gestores sérios precisam diferenciar engenharia de engajamento ético de exploração de risco financeiro. Em promoções reguladas pela <a href="https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas" target="_blank" rel="noopener noreferrer">SPA/MF</a> sob a <a href="https://www.planalto.gov.br/ccivil_03/leis/l5768.htm" target="_blank" rel="noopener noreferrer">Lei nº 5.768/71</a>:</p>
         <ul class="article-checklist">
           <li><strong>Zero perda patrimonial:</strong> o consumidor recebe integralmente o produto ou serviço que foi comprar pelo preço de prateleira.</li>
-          <li><strong>Transparência e teto por CPF:</strong> o regulamento aprovado define critérios objetivos de participação e limites saudáveis por CPF, sem mecânicas de vício financeiro nem apostas sob a <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14790.htm" target="_blank" rel="noopener noreferrer">Lei nº 14.790/2023</a>.</li>
+          <li><strong>Transparência e teto por CPF:</strong> o regulamento aprovado define critérios objetivos de participação e limites saudáveis por CPF, sem mecânicas de vício financeiro nem apostas de quota fixa, que eram regidas pela <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14790.htm" target="_blank" rel="noopener noreferrer">Lei nº 14.790/2023</a> e foram proibidas pela MP nº 1.394/2026.</li>
           <li><strong>Conformidade LGPD:</strong> todo dado coletado observa a <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener noreferrer">Lei nº 13.709/2018</a> (<a href="/politica-de-privacidade/">Política de Privacidade</a>).</li>
         </ul>
 

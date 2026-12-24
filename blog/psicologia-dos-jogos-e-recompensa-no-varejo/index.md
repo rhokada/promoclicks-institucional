@@ -4,7 +4,7 @@
 
 - **Categoria:** Gamificação & Tecnologia
 - **Autor:** Roberto Okada (https://promoclicks.com.br/blog/autor/roberto-okada/)
-- **Publicado em:** 2026-11-20 | **Atualizado em:** 2026-12-17 | **Leitura:** 10 min de leitura
+- **Publicado em:** 2026-11-20 | **Atualizado em:** 2026-12-23 | **Leitura:** 10 min de leitura
 - **Artigo completo:** https://promoclicks.com.br/blog/psicologia-dos-jogos-e-recompensa-no-varejo/
 
 Principais pontos deste guia
@@ -13,7 +13,7 @@ Principais pontos deste guia
 
             - O efeito meta-gradiente estimula o consumidor a completar múltiplos de compra no caixa (ex.: a cada R$ 50,00) sem guerra de preços.
 
-            - Toda mecânica gamificada ética deve respeitar a fronteira legal entre promoção comercial gratuita (Lei 5.768/71) (/glossario/#aposta-quota-fixa-vs-promocao) e jogos/apostas onerosas (Lei 14.790/23).
+            - Toda mecânica gamificada ética deve respeitar a fronteira legal entre promoção comercial gratuita (Lei 5.768/71) (/glossario/#aposta-quota-fixa-vs-promocao) e apostas onerosas, como as de quota fixa (proibidas pela MP nº 1.394/2026).
 
           Neste artigo
 
@@ -49,7 +49,7 @@ Principais pontos deste guia
 
           - Zero perda patrimonial: o consumidor recebe integralmente o produto ou serviço que foi comprar pelo preço de prateleira.
 
-          - Transparência e teto por CPF: o regulamento aprovado define critérios objetivos de participação e limites saudáveis por CPF, sem mecânicas de vício financeiro nem apostas sob a Lei nº 14.790/2023 (https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14790.htm).
+          - Transparência e teto por CPF: o regulamento aprovado define critérios objetivos de participação e limites saudáveis por CPF, sem mecânicas de vício financeiro nem apostas de quota fixa, que eram regidas pela Lei nº 14.790/2023 (https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14790.htm) e foram proibidas pela MP nº 1.394/2026.
 
           - Conformidade LGPD: todo dado coletado observa a Lei nº 13.709/2018 (https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm) (Política de Privacidade (/politica-de-privacidade/)).
 

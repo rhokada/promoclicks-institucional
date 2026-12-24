@@ -1,6 +1,6 @@
 # Adimplência Premiada: Como Incentivar Pagamentos em Dia com Respaldo SPA/MF
 
-Publicado em: 2026-12-20 | Atualizado em: 2026-12-20
+Publicado em: 2026-12-20 | Atualizado em: 2026-12-23
 
 > Adimplência premiada é a promoção comercial regulamentada pela SPA/MF em que empresas recompensam clientes que mantêm mensalidades, faturas ou parcelas pagas até o vencimento com números da sorte para sorteios oficiais.
 
