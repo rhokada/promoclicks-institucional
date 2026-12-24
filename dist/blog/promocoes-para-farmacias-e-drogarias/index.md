@@ -4,7 +4,7 @@
 
 - **Categoria:** Aplicação por Segmento
 - **Autor:** Roberto Okada (https://promoclicks.com.br/blog/autor/roberto-okada/)
-- **Publicado em:** 2026-12-09 | **Atualizado em:** 2026-12-16 | **Leitura:** 9 min de leitura
+- **Publicado em:** 2026-12-09 | **Atualizado em:** 2026-12-24 | **Leitura:** 9 min de leitura
 - **Artigo completo:** https://promoclicks.com.br/blog/promocoes-para-farmacias-e-drogarias/
 
 Principais pontos para farmácias e drogarias
@@ -49,7 +49,7 @@ Principais pontos para farmácias e drogarias
 
 ### 4. Referência Real e Simulação para Farmácias
 
-        No portfólio da PromoClicks, o case Ultrafarma (/cases/ultrafarma/) mostrou a força do engajamento lúdico com roleta digital: foram 163 mil acessos e 101 mil clientes cadastrados em 3 meses. Para farmácias independentes, nossa Calculadora de ROI (segmento Farmácia pré-carregado) (/calculadora-roi/?segmento=farmacia) mostra que, sobre R$ 180 mil/mês (ticket R$ 65), um ganho ilustrativo de 5% com margem de 30% representa R$ 2.700 de margem extra estimada frente a R$ 400 simulados (575% de ROI ilustrativo).
+        No portfólio da PromoClicks, o case Ultrafarma (/cases/ultrafarma/) mostrou a força do engajamento lúdico com roleta digital: foram 163 mil acessos e 101 mil clientes cadastrados em 3 meses. Para farmácias independentes, nossa Calculadora de ROI (segmento Farmácia pré-carregado) (/calculadora-roi/?segmento=farmacia) mostra que, sobre R$ 180 mil/mês (ticket R$ 65), um ganho ilustrativo de 5% com margem de 30% representa R$ 2.700 de margem extra estimada frente ao plano avulso de R$ 499 (441% de ROI ilustrativo).
 
 ### 5. Perguntas Frequentes do Setor Farmacêutico
 
@@ -63,7 +63,7 @@ Principais pontos para farmácias e drogarias
 
 #### Qual o ROI ilustrativo para uma farmácia de bairro na Calculadora PromoClicks?
 
-            Tomando o cenário de referência de R$ 180 mil/mês com 30% de margem e apenas 5% de incremento simulado nas vendas sobre plano de R$ 400, a margem extra estimada é de R$ 2.700 (ROI ilustrativo de 575%).
+            Tomando o cenário de referência de R$ 180 mil/mês com 30% de margem e apenas 5% de incremento simulado nas vendas sobre o plano avulso de R$ 499, a margem extra estimada é de R$ 2.700 (ROI ilustrativo de 441%).
 
 ### Quer acelerar a rentabilidade de perfumaria e conveniência na sua farmácia?
 

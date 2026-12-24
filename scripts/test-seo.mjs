@@ -8,7 +8,14 @@ import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE_CONFIG } from '../src/config/siteConfig.mjs';
 import { NATAL_PREMIADO_2026, getCampaignPhase } from '../src/config/campaignConfig.mjs';
-import { ROI_DEFAULTS, ROI_SEGMENTS, calculateRoiScenario } from '../src/config/roiCalculatorConfig.mjs';
+import {
+  ROI_DEFAULTS,
+  ROI_PLANS,
+  ROI_SEGMENTS,
+  calculatePlanComparison,
+  calculateRoiScenario,
+  getPlanSavings
+} from '../src/config/roiCalculatorConfig.mjs';
 import { CASES_CATALOG } from '../src/config/casesConfig.mjs';
 import { BLOG_POSTS, CLIENT_LOGOS, CLIENT_CASE_FILTERS } from '../src/config/blogConfig.mjs';
 import { GLOSSARY_TERMS } from '../src/config/glossaryConfig.mjs';
@@ -125,7 +132,25 @@ function runTests() {
   assert.equal(ROI_SEGMENTS.length, 24, 'Devem existir exatamente 24 segmentos na calculadora de ROI');
   assert.equal(ROI_DEFAULTS.salesLiftPct, 5);
   assert.equal(ROI_DEFAULTS.contributionMarginPct, 30);
-  assert.equal(ROI_DEFAULTS.planCost, 400);
+  assert.equal(ROI_DEFAULTS.planCost, 499, 'Plano padrão da simulação é o avulso de R$ 499');
+  assert.equal(ROI_DEFAULTS.planMonths, 1);
+
+  // Planos comerciais: avulso R$ 499, 3 meses R$ 1.049, 6 meses R$ 1.799 e 12 meses R$ 2.399
+  assert.deepEqual(
+    ROI_PLANS.map((p) => [p.id, p.months, p.totalPrice, p.monthlyEquivalent]),
+    [
+      ['avulso', 1, 499, 499],
+      ['3-meses', 3, 1049, 349],
+      ['6-meses', 6, 1799, 299],
+      ['12-meses', 12, 2399, 199]
+    ],
+    'Tabela de planos deve refletir os quatro preços oficiais'
+  );
+  for (const plan of ROI_PLANS) {
+    assert.equal(Math.floor(plan.totalPrice / plan.months), plan.monthlyEquivalent, `Equivalente mensal do plano ${plan.id} deve ser total ÷ meses, sem centavos`);
+  }
+  assert.equal(getPlanSavings(ROI_PLANS[1]).amount, 448);
+  assert.equal(getPlanSavings(ROI_PLANS[3]).amount, 3589);
 
   const minimercado = ROI_SEGMENTS.find((s) => s.id === 'minimercado');
   assert.ok(minimercado, 'Segmento minimercado deve existir');
@@ -133,26 +158,34 @@ function runTests() {
   assert.equal(Math.round(resMini.avgTransactions), 2857);
   assert.equal(resMini.revenueIncrease, 5000);
   assert.equal(resMini.extraMargin, 1500);
-  assert.equal(resMini.roiPct, 275);
+  assert.equal(Math.round(resMini.roiPct), 201);
+  assert.equal(resMini.netIncrement, 1001);
+  assert.equal(Math.round(resMini.breakEvenMonthlyRevenue), 1663);
+  assert.equal(Math.ceil(resMini.paybackDays), 10);
+  const miniPlans = calculatePlanComparison(minimercado);
+  assert.equal(miniPlans.length, 4);
+  assert.equal(miniPlans[1].result.extraMarginPeriod, 4500, 'Plano de 3 meses soma 3 meses de margem adicional');
+  assert.equal(Math.round(miniPlans[1].result.roiPct), 329);
+  assert.equal(Math.round(miniPlans[3].result.roiPct), 650);
   assert.equal(Math.round(resMini.ticketExtraRevenue), 500);
 
   const supermercado = ROI_SEGMENTS.find((s) => s.id === 'supermercado');
   assert.ok(supermercado, 'Segmento supermercado deve existir');
   const resSuper = calculateRoiScenario(supermercado);
-  assert.equal(resSuper.roiPct, 1775);
+  assert.equal(Math.round(resSuper.roiPct), 1403);
   assert.equal(Math.round(resSuper.ticketExtraRevenue), 2500);
 
   const lojaRoupas = ROI_SEGMENTS.find((s) => s.id === 'loja-de-roupas');
   assert.ok(lojaRoupas, 'Segmento loja-de-roupas deve existir');
   const resRoupas = calculateRoiScenario(lojaRoupas);
   assert.equal(resRoupas.extraMargin, 675);
-  assert.equal(Math.round(resRoupas.roiPct), 69);
+  assert.equal(Math.round(resRoupas.roiPct), 35);
   assert.equal(Math.round(resRoupas.ticketExtraRevenue), 225);
 
   const posto = ROI_SEGMENTS.find((s) => s.id === 'posto-de-combustiveis');
   assert.ok(posto, 'Segmento posto-de-combustiveis deve existir');
   const resPosto = calculateRoiScenario(posto);
-  assert.equal(resPosto.roiPct, 2525);
+  assert.equal(Math.round(resPosto.roiPct), 2004);
   assert.equal(Math.round(resPosto.ticketExtraRevenue), 3500);
 
   const zeroGuard = calculateRoiScenario({
@@ -170,6 +203,15 @@ function runTests() {
   const roiHtml = readFileSync(roiHtmlPath, 'utf8');
   assert.equal(roiHtml.includes('/assets/js/roi-calculator.js'), true, 'Script roi-calculator.js deve estar carregado na calculadora');
   assert.equal(roiHtml.includes('"WebApplication"'), true, 'JSON-LD WebApplication deve estar presente na calculadora');
+  assert.equal(roiHtml.includes('id="precos"'), true, 'Calculadora deve exibir a seção de planos e preços');
+  for (const priceText of ['R$\u00a0499', 'R$\u00a01.049', 'R$\u00a01.799', 'R$\u00a02.399', 'R$\u00a0349/mês', 'R$\u00a0299/mês', 'R$\u00a0199/mês']) {
+    assert.equal(roiHtml.includes(priceText), true, `Calculadora deve exibir o preço ${priceText}`);
+  }
+  assert.equal((roiHtml.match(/name="roi-plan"/g) || []).length, 5, 'Seletor deve ter os 4 planos e a opção de valor livre');
+  assert.equal(roiHtml.includes('id="roi-out-breakeven"'), true, 'Calculadora deve exibir o ponto de equilíbrio');
+  assert.equal(roiHtml.includes('id="roi-plan-compare-body"'), true, 'Calculadora deve comparar os quatro planos');
+  assert.equal(/id="roi-plan-cost"[^>]*value="499"/.test(roiHtml), true, 'Campo de valor do plano deve iniciar no plano avulso de R$ 499');
+  assert.equal(/plano simulado de R\$\s?400|Plano R\$\s?400/.test(roiHtml), false, 'Valor antigo do plano simulado (R$ 400) não pode permanecer na calculadora');
 
   const homeHtmlPath = join(DIST, 'index.html');
   assert.equal(existsSync(homeHtmlPath), true, 'Home dist/index.html deve existir');
@@ -216,7 +258,7 @@ function runTests() {
   assert.equal(mainCss.includes('.nav-link--parent .dropdown-chevron'), true, 'CSS deve ocultar chevron duplicado no drawer mobile');
   assert.equal(mainCss.includes('.hero-bg-media picture'), true, 'CSS deve garantir height: 100% no <picture> da hero no mobile');
 
-  assert.equal(BLOG_POSTS.length, 16, 'Devem existir exatamente 16 artigos no blog');
+  assert.equal(BLOG_POSTS.length, 22, 'Devem existir exatamente 22 artigos no blog');
   for (const post of BLOG_POSTS) {
     const postPath = join(DIST, post.outputFile);
     assert.equal(existsSync(postPath), true, `Artigo ${post.path} deve existir em dist/`);

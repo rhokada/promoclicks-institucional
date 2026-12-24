@@ -11484,3 +11484,207 @@ html {
   height: 44px;
   transform: translateY(-50%);
 }
+
+/* Calculadora de ROI: seletor de planos, cenários, ponto de equilíbrio e comparativo */
+.roi-plan-fieldset {
+  border: 0;
+  margin: 0 0 1rem;
+  padding: 0;
+  min-width: 0;
+}
+.roi-plan-legend {
+  padding: 0;
+  margin-bottom: 0.6rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--pc-text-primary);
+}
+.roi-plan-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+  gap: 0.6rem;
+}
+.roi-plan-card {
+  position: relative;
+  display: block;
+  cursor: pointer;
+  min-width: 0;
+}
+.roi-plan-card__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.roi-plan-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  height: 100%;
+  min-height: 92px;
+  padding: 0.7rem 0.8rem;
+  border: 1.5px solid var(--pc-border-light);
+  border-radius: var(--radius-sm);
+  background: var(--pc-white);
+  transition: border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+}
+.roi-plan-card:hover .roi-plan-card__body {
+  border-color: var(--pc-red);
+}
+.roi-plan-card__input:checked + .roi-plan-card__body {
+  border-color: var(--pc-red);
+  background: var(--pc-surface-warm);
+  box-shadow: inset 0 0 0 1px var(--pc-red);
+}
+.roi-plan-card__input:focus-visible + .roi-plan-card__body {
+  outline: 3px solid var(--pc-orange-accessible);
+  outline-offset: 2px;
+}
+.roi-plan-card__name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--pc-text-secondary);
+}
+.roi-plan-card__price {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--pc-text-primary);
+}
+.roi-plan-card__equiv {
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: var(--pc-text-muted);
+}
+.roi-scenario-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--pc-text-primary);
+}
+.roi-scenario-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.roi-breakeven {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin: 0 0 1.15rem;
+  padding: 0.8rem 0.95rem;
+  border-radius: 10px;
+  border-left: 4px solid var(--pc-gold-spark);
+  background: var(--pc-gold-soft);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #FFFFFF;
+}
+.roi-breakeven__title {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--pc-gold-spark);
+}
+.roi-results-card--compare {
+  margin-top: 1.5rem;
+}
+.roi-results-card--compare h3 {
+  margin: 0 0 0.35rem;
+}
+.roi-compare-intro {
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+  color: var(--pc-text-muted);
+}
+.roi-compare-table {
+  min-width: 720px;
+}
+.roi-compare-table th[scope="row"] {
+  white-space: nowrap;
+}
+.roi-compare-table tr.is-current > th,
+.roi-compare-table tr.is-current > td {
+  background: var(--pc-surface-warm);
+}
+.roi-compare-table tr.is-current > th {
+  box-shadow: inset 4px 0 0 var(--pc-red);
+}
+.roi-share-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+.roi-share-status {
+  min-width: 0;
+  font-size: 0.9rem;
+  color: var(--pc-text-muted);
+  overflow-wrap: anywhere;
+}
+
+/* Planos e preços (/calculadora-roi/#precos) */
+.plan-price-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+.plan-price-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+  padding: clamp(1.15rem, 2.2vw, 1.6rem);
+  border: 1px solid var(--pc-border-light);
+  border-radius: var(--radius-md);
+  background: var(--pc-white);
+  box-shadow: var(--shadow-sm);
+}
+.plan-price-card h3 {
+  margin: 0;
+  font-size: var(--text-xl);
+}
+.plan-price-card__duration {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--pc-text-muted);
+}
+.plan-price-card__price {
+  margin: 0.4rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--pc-red);
+}
+.plan-price-card__equiv {
+  margin: 0;
+  font-weight: 600;
+  color: var(--pc-text-primary);
+}
+.plan-price-card__saving {
+  flex: 1;
+  margin: 0.35rem 0 0.9rem;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--pc-text-secondary);
+}
+.plan-price-card .btn {
+  align-self: flex-start;
+  min-height: 44px;
+}
+.plan-price-note {
+  max-width: 78ch;
+  margin: 1.25rem 0 1.5rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--pc-text-muted);
+}

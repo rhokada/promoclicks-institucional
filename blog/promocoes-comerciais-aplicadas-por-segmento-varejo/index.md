@@ -4,7 +4,7 @@
 
 - **Categoria:** Aplicação por Segmento
 - **Autor:** Roberto Okada (https://promoclicks.com.br/blog/autor/roberto-okada/)
-- **Publicado em:** 2026-12-05 | **Atualizado em:** 2026-12-16 | **Leitura:** 11 min de leitura
+- **Publicado em:** 2026-12-05 | **Atualizado em:** 2026-12-24 | **Leitura:** 11 min de leitura
 - **Artigo completo:** https://promoclicks.com.br/blog/promocoes-comerciais-aplicadas-por-segmento-varejo/
 
 Principais pontos deste guia
@@ -56,7 +56,7 @@ Principais pontos deste guia
 
 ### 2. Varejo de Alta Frequência: Mercados, Farmácias, Padarias e Postos
 
-        Negócios com milhares de transações mensais e margens mais ajustadas não precisam sacrificar preço com liquidações semanais. Ao aderir a uma campanha coletiva regulamentada (/servicos/campanhas-coletivas/), um minimercado (R$ 100 mil/mês, 30% de margem) que projeta apenas 5% de aumento ilustrativo nas vendas com um plano de R$ 400 atinge 275% de ROI simulado na Calculadora de ROI (/calculadora-roi/) — podendo testar ainda incrementos de ticket médio no caixa.
+        Negócios com milhares de transações mensais e margens mais ajustadas não precisam sacrificar preço com liquidações semanais. Ao aderir a uma campanha coletiva regulamentada (/servicos/campanhas-coletivas/), um minimercado (R$ 100 mil/mês, 30% de margem) que projeta apenas 5% de aumento ilustrativo nas vendas com o plano avulso de R$ 499 atinge 201% de ROI simulado na Calculadora de ROI (/calculadora-roi/) — podendo testar ainda incrementos de ticket médio no caixa.
 
         Nos postos de combustíveis e farmácias, o display do QR Code ao lado do terminal de pagamento (POS) é decisivo para capturar cupons na janela de espera do comprovante.
 

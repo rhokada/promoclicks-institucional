@@ -62,7 +62,7 @@ function buildSpaUpdatesMarkdown(baseUrl, headingLevel = '##') {
     })
     .join('\n\n');
 }
-import { ROI_SEGMENTS, ROI_DEFAULTS } from '../config/roiCalculatorConfig.mjs';
+import { ROI_SEGMENTS, ROI_DEFAULTS, ROI_PLANS, getPlanDurationLabel } from '../config/roiCalculatorConfig.mjs';
 
 function htmlToPlainMarkdown(html) {
   return String(html || '')
@@ -599,7 +599,13 @@ ${plainBody}${postFaqs}`;
 
   const roiTableFullMd = ROI_SEGMENTS.map(
     (s) =>
-      `- **${s.name}**: faturamento mensal base R$ ${s.monthlyRevenue.toLocaleString('pt-BR')} | ticket médio R$ ${s.averageTicket} | premissas padrão: margem ${ROI_DEFAULTS.contributionMarginPct}%, investimento R$ ${ROI_DEFAULTS.planCost}`
+      `- **${s.name}**: faturamento mensal base R$ ${s.monthlyRevenue.toLocaleString('pt-BR')} | ticket médio R$ ${s.averageTicket} | premissas padrão: margem ${ROI_DEFAULTS.contributionMarginPct}%, plano avulso de R$ ${ROI_DEFAULTS.planCost} (1 mês)`
+  ).join('\n');
+
+  const roiPlansMd = ROI_PLANS.map((plan) =>
+    plan.months === 1
+      ? `- **${plan.name}** (${getPlanDurationLabel(plan)}): R$ ${plan.totalPrice.toLocaleString('pt-BR')}`
+      : `- **${plan.name}** (${getPlanDurationLabel(plan)}): R$ ${plan.totalPrice.toLocaleString('pt-BR')}, equivale a R$ ${plan.monthlyEquivalent}/mês`
   ).join('\n');
 
   const llmsFullTxt = `# PromoClicks — Documentação Integral Completa para Modelos de Linguagem e Agentes de IA (llms-full.txt)
@@ -640,7 +646,10 @@ Projetos sob medida para marcas, indústrias, redes varejistas e centros comerci
 Leitura e auditoria antifraude de cupons fiscais e comprovantes, separando rigorosamente alcance (acessos/usuários únicos), cadastros consentidos (LGPD) e compras fiscais válidas, permitindo identificar recorrência e mapear pontos de venda finais (sell-out).
 
 ### 2.4 Calculadora de ROI Promocional (${baseUrl}/calculadora-roi/)
-Fórmula transparente: Margem Adicional = Incremento de Vendas × Margem de Contribuição; Incremento Líquido = Margem Adicional − Investimento na Campanha; ROI Líquido = (Margem Adicional − Investimento) ÷ Investimento. Exemplo de referência: margem adicional de R$ 1.500 sobre R$ 400 investidos gera R$ 3,75 de margem adicional por real investido, incremento líquido de R$ 1.100 e ROI líquido estimado de 275% (cenário ilustrativo, não previsão de vendas).
+Fórmula transparente: Margem Adicional = Incremento de Vendas × Margem de Contribuição; Incremento Líquido = Margem Adicional − Investimento na Campanha; ROI Líquido = (Margem Adicional − Investimento) ÷ Investimento. O plano tem valor total e duração em meses; a margem adicional é somada no mesmo período. Exemplo de referência: margem adicional de R$ 1.500 em 1 mês sobre o plano avulso de R$ 499 gera R$ 3,01 de margem adicional por real investido, incremento líquido de R$ 1.001 e ROI líquido estimado de 201% (cenário ilustrativo, não previsão de vendas). A calculadora também mostra o ponto de equilíbrio (percentual de vendas a mais que paga o plano) e compara os quatro planos com as mesmas premissas.
+
+Planos e preços PromoClicks (valores informados pela empresa em dezembro de 2026; o que cada plano inclui consta da proposta comercial):
+${roiPlansMd}
 
 Parâmetros de referência por segmento (${ROI_SEGMENTS.length} setores):
 ${roiTableFullMd}
@@ -816,10 +825,18 @@ ${formatFaqMd('/servicos/')}`;
   // Rota Calculadora de ROI (/calculadora-roi/)
   routeMarkdownMap['calculadora-roi/index.md'] = `# Calculadora de ROI para Campanhas Promocionais | PromoClicks
 
-> Simule o retorno estimado (ROI) por segmento comercial ajustando faturamento mensal, ticket médio, estimativa de aumento de vendas, margem de contribuição, valor do plano e ativação de ticket médio.
+> Simule o retorno estimado (ROI) por segmento comercial ajustando faturamento mensal, ticket médio, estimativa de aumento de vendas, margem de contribuição, plano contratado e ativação de ticket médio. Mostra ROI líquido, ponto de equilíbrio e comparativo entre os quatro planos.
 
 - URL interativa: ${baseUrl}/calculadora-roi/
-- Premissas padrão da simulação: aumento de vendas de 5%, margem de contribuição de 30%, plano simulado de R$ 400, ativação de ticket de 10% e incremento do ticket médio de 5%.
+- Premissas padrão da simulação: aumento de vendas de 5%, margem de contribuição de 30%, plano avulso de R$ 499 por 1 mês de campanha, ativação de ticket de 10% e incremento do ticket médio de 5%.
+- Link com premissas: ${baseUrl}/calculadora-roi/?segmento=minimercado&plano=3-meses (parâmetros aceitos: segmento, plano, fat, ticket, vendas, margem).
+
+## Planos e preços PromoClicks
+
+Valores informados pela empresa em dezembro de 2026. O que cada plano inclui e as condições de contratação constam da proposta comercial.
+
+${roiPlansMd}
+
 - Nota: trata-se de simulação matemática ilustrativa baseada nas premissas informadas pelo usuário; não constitui promessa de faturamento ou condição contratual fixa.
 `;
   routeMarkdownMap['calculadora-roi.md'] = routeMarkdownMap['calculadora-roi/index.md'];

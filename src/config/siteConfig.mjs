@@ -291,18 +291,20 @@ export const SITE_CONFIG = {
     '/calculadora-roi/': {
       path: '/calculadora-roi/',
       outputFile: 'calculadora-roi/index.html',
-      title: 'Calculadora de ROI para Campanhas Promocionais – PromoClicks',
+      title: 'Calculadora de ROI e Planos de Promoção | PromoClicks',
       description:
-        'Simule o retorno estimado (ROI) de uma campanha promocional por segmento comercial com faturamento, ticket médio, margem de contribuição e impacto no caixa.',
+        'Simule o ROI de uma campanha promocional por segmento e compare os quatro planos PromoClicks: de R$ 499 (avulso) a R$ 2.399 (12 meses, R$ 199/mês).',
       robots: 'index, follow',
-      lastModified: '2026-12-17',
-      h1: 'Calculadora de ROI para campanhas promocionais no varejo',
+      lastModified: '2026-12-24',
+      h1: 'Calculadora de ROI e planos para campanhas promocionais no varejo',
       searchIntent: 'Comercial e Ferramenta B2B (Simulação de retorno estimado por segmento e premissas editáveis)',
       primaryKeyword: 'calculadora de roi campanha promocional varejo',
       secondaryKeywords: [
         'simulador de retorno promoção comercial',
         'aumento de ticket médio varejo calculadora',
-        'roi campanha coletiva PromoClicks'
+        'roi campanha coletiva PromoClicks',
+        'quanto custa uma promoção comercial',
+        'planos e preços PromoClicks'
       ],
       breadcrumbs: [
         { name: 'Início', path: '/' },

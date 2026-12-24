@@ -36,33 +36,39 @@ Projetos sob medida para marcas, indústrias, redes varejistas e centros comerci
 Leitura e auditoria antifraude de cupons fiscais e comprovantes, separando rigorosamente alcance (acessos/usuários únicos), cadastros consentidos (LGPD) e compras fiscais válidas, permitindo identificar recorrência e mapear pontos de venda finais (sell-out).
 
 ### 2.4 Calculadora de ROI Promocional (https://promoclicks.com.br/calculadora-roi/)
-Fórmula transparente: Margem Adicional = Incremento de Vendas × Margem de Contribuição; Incremento Líquido = Margem Adicional − Investimento na Campanha; ROI Líquido = (Margem Adicional − Investimento) ÷ Investimento. Exemplo de referência: margem adicional de R$ 1.500 sobre R$ 400 investidos gera R$ 3,75 de margem adicional por real investido, incremento líquido de R$ 1.100 e ROI líquido estimado de 275% (cenário ilustrativo, não previsão de vendas).
+Fórmula transparente: Margem Adicional = Incremento de Vendas × Margem de Contribuição; Incremento Líquido = Margem Adicional − Investimento na Campanha; ROI Líquido = (Margem Adicional − Investimento) ÷ Investimento. O plano tem valor total e duração em meses; a margem adicional é somada no mesmo período. Exemplo de referência: margem adicional de R$ 1.500 em 1 mês sobre o plano avulso de R$ 499 gera R$ 3,01 de margem adicional por real investido, incremento líquido de R$ 1.001 e ROI líquido estimado de 201% (cenário ilustrativo, não previsão de vendas). A calculadora também mostra o ponto de equilíbrio (percentual de vendas a mais que paga o plano) e compara os quatro planos com as mesmas premissas.
+
+Planos e preços PromoClicks (valores informados pela empresa em dezembro de 2026; o que cada plano inclui consta da proposta comercial):
+- **Avulso** (1 mês de campanha): R$ 499
+- **3 meses** (3 meses de campanha): R$ 1.049, equivale a R$ 349/mês
+- **6 meses** (6 meses de campanha): R$ 1.799, equivale a R$ 299/mês
+- **12 meses** (12 meses de campanha): R$ 2.399, equivale a R$ 199/mês
 
 Parâmetros de referência por segmento (24 setores):
-- **Minimercado / Mercearia**: faturamento mensal base R$ 100.000 | ticket médio R$ 35 | premissas padrão: margem 30%, investimento R$ 400
-- **Supermercado de bairro**: faturamento mensal base R$ 500.000 | ticket médio R$ 120 | premissas padrão: margem 30%, investimento R$ 400
-- **Padaria**: faturamento mensal base R$ 80.000 | ticket médio R$ 25 | premissas padrão: margem 30%, investimento R$ 400
-- **Açougue**: faturamento mensal base R$ 90.000 | ticket médio R$ 85 | premissas padrão: margem 30%, investimento R$ 400
-- **Hortifruti**: faturamento mensal base R$ 70.000 | ticket médio R$ 40 | premissas padrão: margem 30%, investimento R$ 400
-- **Farmácia**: faturamento mensal base R$ 180.000 | ticket médio R$ 65 | premissas padrão: margem 30%, investimento R$ 400
-- **Loja de roupas**: faturamento mensal base R$ 45.000 | ticket médio R$ 180 | premissas padrão: margem 30%, investimento R$ 400
-- **Loja de calçados**: faturamento mensal base R$ 55.000 | ticket médio R$ 220 | premissas padrão: margem 30%, investimento R$ 400
-- **Loja de móveis**: faturamento mensal base R$ 120.000 | ticket médio R$ 1200 | premissas padrão: margem 30%, investimento R$ 400
-- **Eletrodomésticos**: faturamento mensal base R$ 150.000 | ticket médio R$ 900 | premissas padrão: margem 30%, investimento R$ 400
-- **Material de construção**: faturamento mensal base R$ 180.000 | ticket médio R$ 350 | premissas padrão: margem 30%, investimento R$ 400
-- **Autopeças**: faturamento mensal base R$ 100.000 | ticket médio R$ 250 | premissas padrão: margem 30%, investimento R$ 400
-- **Posto de combustíveis**: faturamento mensal base R$ 700.000 | ticket médio R$ 150 | premissas padrão: margem 30%, investimento R$ 400
-- **Pet shop**: faturamento mensal base R$ 50.000 | ticket médio R$ 120 | premissas padrão: margem 30%, investimento R$ 400
-- **Cosméticos / Perfumaria**: faturamento mensal base R$ 50.000 | ticket médio R$ 100 | premissas padrão: margem 30%, investimento R$ 400
-- **Papelaria**: faturamento mensal base R$ 40.000 | ticket médio R$ 60 | premissas padrão: margem 30%, investimento R$ 400
-- **Restaurante**: faturamento mensal base R$ 90.000 | ticket médio R$ 65 | premissas padrão: margem 30%, investimento R$ 400
-- **Lanchonete**: faturamento mensal base R$ 40.000 | ticket médio R$ 35 | premissas padrão: margem 30%, investimento R$ 400
-- **Loja de conveniência**: faturamento mensal base R$ 65.000 | ticket médio R$ 45 | premissas padrão: margem 30%, investimento R$ 400
-- **Ótica**: faturamento mensal base R$ 65.000 | ticket médio R$ 500 | premissas padrão: margem 30%, investimento R$ 400
-- **Eletrônicos e celulares**: faturamento mensal base R$ 100.000 | ticket médio R$ 450 | premissas padrão: margem 30%, investimento R$ 400
-- **Utilidades domésticas**: faturamento mensal base R$ 60.000 | ticket médio R$ 100 | premissas padrão: margem 30%, investimento R$ 400
-- **Distribuidora de bebidas**: faturamento mensal base R$ 150.000 | ticket médio R$ 100 | premissas padrão: margem 30%, investimento R$ 400
-- **Produtos agropecuários**: faturamento mensal base R$ 150.000 | ticket médio R$ 250 | premissas padrão: margem 30%, investimento R$ 400
+- **Minimercado / Mercearia**: faturamento mensal base R$ 100.000 | ticket médio R$ 35 | premissas padrão: margem 30%, plano avulso de R$ 499 (1 mês)
+- **Supermercado de bairro**: faturamento mensal base R$ 500.000 | ticket médio R$ 120 | premissas padrão: margem 30%, plano avulso de R$ 499 (1 mês)
+- **Padaria**: faturamento mensal base R$ 80.000 | ticket médio R$ 25 | premissas padrão: margem 30%, plano avulso de R$ 499 (1 mês)
+- **Açougue**: faturamento mensal base R$ 90.000 | ticket médio R$ 85 | premissas padrão: margem 30%, plano avulso de R$ 499 (1 mês)
+- **Hortifruti**: faturamento mensal base R$ 70.000 | ticket médio R$ 40 | premissas padrão: margem 30%, plano avulso de R$ 499 (1 mês)
+- **Farmácia**: faturamento mensal base R$ 180.000 | ticket médio R$ 65 | premissas padrão: margem 30%, plano avulso de R$ 499 (1 mês)
+- **Loja de roupas**: faturamento mensal base R$ 45.000 | ticket médio R$ 180 | premissas padrão: margem 30%, plano avulso de R$ 499 (1 mês)
+- **Loja de calçados**: faturamento mensal base R$ 55.000 | ticket médio R$ 220 | premissas padrão: margem 30%, plano avulso de R$ 499 (1 mês)
+- **Loja de móveis**: faturamento mensal base R$ 120.000 | ticket médio R$ 1200 | premissas padrão: margem 30%, plano avulso de R$ 499 (1 mês)
+- **Eletrodomésticos**: faturamento mensal base R$ 150.000 | ticket médio R$ 900 | premissas padrão: margem 30%, plano avulso de R$ 499 (1 mês)
+- **Material de construção**: faturamento mensal base R$ 180.000 | ticket médio R$ 350 | premissas padrão: margem 30%, plano avulso de R$ 499 (1 mês)
+- **Autopeças**: faturamento mensal base R$ 100.000 | ticket médio R$ 250 | premissas padrão: margem 30%, plano avulso de R$ 499 (1 mês)
+- **Posto de combustíveis**: faturamento mensal base R$ 700.000 | ticket médio R$ 150 | premissas padrão: margem 30%, plano avulso de R$ 499 (1 mês)
+- **Pet shop**: faturamento mensal base R$ 50.000 | ticket médio R$ 120 | premissas padrão: margem 30%, plano avulso de R$ 499 (1 mês)
+- **Cosméticos / Perfumaria**: faturamento mensal base R$ 50.000 | ticket médio R$ 100 | premissas padrão: margem 30%, plano avulso de R$ 499 (1 mês)
+- **Papelaria**: faturamento mensal base R$ 40.000 | ticket médio R$ 60 | premissas padrão: margem 30%, plano avulso de R$ 499 (1 mês)
+- **Restaurante**: faturamento mensal base R$ 90.000 | ticket médio R$ 65 | premissas padrão: margem 30%, plano avulso de R$ 499 (1 mês)
+- **Lanchonete**: faturamento mensal base R$ 40.000 | ticket médio R$ 35 | premissas padrão: margem 30%, plano avulso de R$ 499 (1 mês)
+- **Loja de conveniência**: faturamento mensal base R$ 65.000 | ticket médio R$ 45 | premissas padrão: margem 30%, plano avulso de R$ 499 (1 mês)
+- **Ótica**: faturamento mensal base R$ 65.000 | ticket médio R$ 500 | premissas padrão: margem 30%, plano avulso de R$ 499 (1 mês)
+- **Eletrônicos e celulares**: faturamento mensal base R$ 100.000 | ticket médio R$ 450 | premissas padrão: margem 30%, plano avulso de R$ 499 (1 mês)
+- **Utilidades domésticas**: faturamento mensal base R$ 60.000 | ticket médio R$ 100 | premissas padrão: margem 30%, plano avulso de R$ 499 (1 mês)
+- **Distribuidora de bebidas**: faturamento mensal base R$ 150.000 | ticket médio R$ 100 | premissas padrão: margem 30%, plano avulso de R$ 499 (1 mês)
+- **Produtos agropecuários**: faturamento mensal base R$ 150.000 | ticket médio R$ 250 | premissas padrão: margem 30%, plano avulso de R$ 499 (1 mês)
 
 ---
 
@@ -1102,7 +1108,7 @@ Os resumos e a leitura de impacto são editoriais da PromoClicks e não substitu
 
 ---
 
-## 7. Artigos Pilares e Guias Completos do Blog (16 artigos) (https://promoclicks.com.br/blog/)
+## 7. Artigos Pilares e Guias Completos do Blog (22 artigos) (https://promoclicks.com.br/blog/)
 ### Como Solicitar Autorização para uma Promoção Comercial na SPA/MF (Lei nº 5.768/71).
 - URL: https://promoclicks.com.br/blog/como-funciona-regulamentacao-spa-campanhas-promocionais/
 - Categoria: Legislação & Compliance SPA | Autor: Roberto Okada
@@ -1240,7 +1246,7 @@ Resumo direto e fontes oficiais
 ### Campanhas Coletivas vs. Exclusivas: Qual o Modelo Ideal para a Escala Comercial do seu Varejo?
 - URL: https://promoclicks.com.br/blog/campanhas-coletivas-vs-exclusivas-qual-escolher/
 - Categoria: Estratégia Promocional B2B | Autor: Roberto Okada
-- Publicado em: 2026-10-16 | Atualizado em: 2026-12-16 | Leitura: 9 min de leitura
+- Publicado em: 2026-10-16 | Atualizado em: 2026-12-24 | Leitura: 9 min de leitura
 
 Principais pontos deste guia
 
@@ -1248,7 +1254,7 @@ Principais pontos deste guia
 
             - Campanhas Exclusivas oferecem domínio próprio, mecânica customizada e captura dedicada de base para grandes redes e indústrias.
 
-            - Mesmo com aumento ilustrativo de 5% nas vendas e margem de 30%, um minimercado (R$ 100 mil/mês) projeta 275% de ROI simulado sobre um plano de R$ 400 na calculadora PromoClicks.
+            - Mesmo com aumento ilustrativo de 5% nas vendas e margem de 30%, um minimercado (R$ 100 mil/mês) projeta 201% de ROI simulado sobre o plano avulso de R$ 499 (1 mês de campanha) na calculadora PromoClicks.
 
           Neste artigo
 
@@ -1312,7 +1318,7 @@ Principais pontos deste guia
 
 ### 4. Exemplos Ilustrativos de ROI por Porte de Varejo
 
-        Para ajudar o lojista a visualizar o efeito financeiro antes de contratar, nossa Calculadora de ROI (/calculadora-roi/) utiliza premissas editáveis (aumento ilustrativo de 5% nas vendas, 30% de margem de contribuição e plano simulado de R$ 400):
+        Para ajudar o lojista a visualizar o efeito financeiro antes de contratar, nossa Calculadora de ROI (/calculadora-roi/) utiliza premissas editáveis (aumento ilustrativo de 5% nas vendas, 30% de margem de contribuição e plano avulso de R$ 499 por 1 mês de campanha):
 
 #### Simulações de referência editáveis (estimativa matemática, sem garantia de resultado)
 
@@ -1322,13 +1328,13 @@ Principais pontos deste guia
                   | Faturamento Mensal
                   | Aumento Simulado (+5%)
                   | Margem Extra (30%)
-                  | ROI Simulado (Plano R$ 400)
+                  | ROI Simulado (Plano avulso R$ 499)
 
-                | Minimercado | R$ 100.000 | R$ 5.000 | R$ 1.500 | 275%
+                | Minimercado | R$ 100.000 | R$ 5.000 | R$ 1.500 | 201%
 
-                | Farmácia | R$ 180.000 | R$ 9.000 | R$ 2.700 | 575%
+                | Farmácia | R$ 180.000 | R$ 9.000 | R$ 2.700 | 441%
 
-                | Supermercado de bairro | R$ 500.000 | R$ 25.000 | R$ 7.500 | 1.775%
+                | Supermercado de bairro | R$ 500.000 | R$ 25.000 | R$ 7.500 | 1.403%
 
           Você pode alterar faturamento, ticket médio e margem do seu próprio negócio no Simulador de ROI PromoClicks (/calculadora-roi/).
 
@@ -1941,7 +1947,7 @@ Principais pontos deste guia
 ### Aplicação Prática por Segmento: Como Adaptar Promoções Comerciais para 8 Nichos do Varejo e Indústria.
 - URL: https://promoclicks.com.br/blog/promocoes-comerciais-aplicadas-por-segmento-varejo/
 - Categoria: Aplicação por Segmento | Autor: Roberto Okada
-- Publicado em: 2026-12-05 | Atualizado em: 2026-12-16 | Leitura: 11 min de leitura
+- Publicado em: 2026-12-05 | Atualizado em: 2026-12-24 | Leitura: 11 min de leitura
 
 Principais pontos deste guia
 
@@ -1992,7 +1998,7 @@ Principais pontos deste guia
 
 ### 2. Varejo de Alta Frequência: Mercados, Farmácias, Padarias e Postos
 
-        Negócios com milhares de transações mensais e margens mais ajustadas não precisam sacrificar preço com liquidações semanais. Ao aderir a uma campanha coletiva regulamentada (/servicos/campanhas-coletivas/), um minimercado (R$ 100 mil/mês, 30% de margem) que projeta apenas 5% de aumento ilustrativo nas vendas com um plano de R$ 400 atinge 275% de ROI simulado na Calculadora de ROI (/calculadora-roi/) — podendo testar ainda incrementos de ticket médio no caixa.
+        Negócios com milhares de transações mensais e margens mais ajustadas não precisam sacrificar preço com liquidações semanais. Ao aderir a uma campanha coletiva regulamentada (/servicos/campanhas-coletivas/), um minimercado (R$ 100 mil/mês, 30% de margem) que projeta apenas 5% de aumento ilustrativo nas vendas com o plano avulso de R$ 499 atinge 201% de ROI simulado na Calculadora de ROI (/calculadora-roi/) — podendo testar ainda incrementos de ticket médio no caixa.
 
         Nos postos de combustíveis e farmácias, o display do QR Code ao lado do terminal de pagamento (POS) é decisivo para capturar cupons na janela de espera do comprovante.
 
@@ -2039,7 +2045,7 @@ Principais pontos deste guia
 ### Promoções para Supermercados e Minimercados: Como Defender Margem em Vez de Queimar Preço.
 - URL: https://promoclicks.com.br/blog/promocoes-para-supermercados-e-minimercados/
 - Categoria: Aplicação por Segmento | Autor: Roberto Okada
-- Publicado em: 2026-12-08 | Atualizado em: 2026-12-16 | Leitura: 9 min de leitura
+- Publicado em: 2026-12-08 | Atualizado em: 2026-12-24 | Leitura: 9 min de leitura
 
 Principais pontos para mercados e mercearias
 
@@ -2090,11 +2096,11 @@ Principais pontos para mercados e mercearias
 
 ### 3. Simulação Matemática Ilustrativa: Minimercado vs. Supermercado de Bairro
 
-        Na Calculadora de ROI PromoClicks (/calculadora-roi/?segmento=minimercado), utilizando apenas 5% de aumento ilustrativo de vendas, 30% de margem de contribuição e um investimento simulado de R$ 400:
+        Na Calculadora de ROI PromoClicks (/calculadora-roi/?segmento=minimercado), utilizando apenas 5% de aumento ilustrativo de vendas, 30% de margem de contribuição e o plano avulso de R$ 499 (1 mês de campanha):
 
-          - Minimercado (R$ 100 mil/mês, ticket R$ 35): +R$ 5.000 em vendas, +R$ 1.500 em margem extra e 275% de ROI simulado (simular este segmento (/calculadora-roi/?segmento=minimercado)).
+          - Minimercado (R$ 100 mil/mês, ticket R$ 35): +R$ 5.000 em vendas, +R$ 1.500 em margem extra e 201% de ROI simulado (simular este segmento (/calculadora-roi/?segmento=minimercado)).
 
-          - Supermercado de bairro (R$ 500 mil/mês, ticket R$ 120): +R$ 25.000 em vendas, +R$ 7.500 em margem extra e 1.775% de ROI simulado (carregar no simulador (/calculadora-roi/?segmento=supermercado)).
+          - Supermercado de bairro (R$ 500 mil/mês, ticket R$ 120): +R$ 25.000 em vendas, +R$ 7.500 em margem extra e 1.403% de ROI simulado (carregar no simulador (/calculadora-roi/?segmento=supermercado)).
 
 ### 4. Exemplos Reais e Próximos Ciclos
 
@@ -2104,7 +2110,7 @@ Principais pontos para mercados e mercearias
 
 #### Um minimercado de bairro consegue pagar uma campanha regulamentada na SPA/MF sem sacrificar o caixa?
 
-            Sim. Em uma campanha coletiva regulamentada, o investimento unitário da loja costuma ser inferior ao próprio prêmio principal (R$ 400 simulados na calculadora geram ROI estimado de 275% com apenas 5% de aumento de vendas em um mercado de R$ 100 mil/mês), com regulamento e taxa GRU rateados.
+            Sim. Em uma campanha coletiva regulamentada, o investimento unitário da loja costuma ser inferior ao próprio prêmio principal (o plano avulso de R$ 499 gera ROI estimado de 201% na calculadora com apenas 5% de aumento de vendas em um mercado de R$ 100 mil/mês), com regulamento e taxa GRU rateados.
 
 #### Como usar a promoção para girar padaria, açougue e hortifrúti antes do vencimento?
 
@@ -2122,7 +2128,7 @@ Principais pontos para mercados e mercearias
             Solicitar Proposta B2B (/contato/?perfil=Lojista&assunto=Campanha+Supermercado)
 
 #### Perguntas Frequentes do Artigo
-- **Um minimercado de bairro consegue pagar uma campanha regulamentada na SPA/MF sem sacrificar o caixa?** Sim. Em uma campanha coletiva regulamentada, o investimento unitário da loja costuma ser inferior ao próprio prêmio principal (R$ 400 simulados na calculadora geram ROI estimado de 275% com apenas 5% de aumento de vendas em um mercado de R$ 100 mil/mês), com regulamento e taxa GRU rateados.
+- **Um minimercado de bairro consegue pagar uma campanha regulamentada na SPA/MF sem sacrificar o caixa?** Sim. Em uma campanha coletiva regulamentada, o investimento unitário da loja costuma ser inferior ao próprio prêmio principal (o plano avulso de R$ 499 gera ROI estimado de 201% na calculadora com apenas 5% de aumento de vendas em um mercado de R$ 100 mil/mês), com regulamento e taxa GRU rateados.
 - **Como usar a promoção para girar padaria, açougue e hortifrúti antes do vencimento?** Quando o caixa avisa quanto falta para completar o múltiplo do cupom (ex.: R$ 50,00 ou R$ 100,00), a loja direciona itens complementares de margem melhor — como pães, frios e cortes selecionados — sem precisar cortar o preço pela metade.
 - **Preciso integrar meu sistema de frente de caixa (PDV) do mercado?** Não. O comprador lê o QR Code no balcão pelo celular, fotografa o cupom NFC-e/SAT e nossa plataforma valida a chave fiscal automaticamente sem mexer no seu ERP.
 
@@ -2131,7 +2137,7 @@ Principais pontos para mercados e mercearias
 ### Promoções para Farmácias e Drogarias: Como Elevar a Cesta de Higiene e Beleza Sem Brigar Só por Preço.
 - URL: https://promoclicks.com.br/blog/promocoes-para-farmacias-e-drogarias/
 - Categoria: Aplicação por Segmento | Autor: Roberto Okada
-- Publicado em: 2026-12-09 | Atualizado em: 2026-12-16 | Leitura: 9 min de leitura
+- Publicado em: 2026-12-09 | Atualizado em: 2026-12-24 | Leitura: 9 min de leitura
 
 Principais pontos para farmácias e drogarias
 
@@ -2175,7 +2181,7 @@ Principais pontos para farmácias e drogarias
 
 ### 4. Referência Real e Simulação para Farmácias
 
-        No portfólio da PromoClicks, o case Ultrafarma (/cases/ultrafarma/) mostrou a força do engajamento lúdico com roleta digital: foram 163 mil acessos e 101 mil clientes cadastrados em 3 meses. Para farmácias independentes, nossa Calculadora de ROI (segmento Farmácia pré-carregado) (/calculadora-roi/?segmento=farmacia) mostra que, sobre R$ 180 mil/mês (ticket R$ 65), um ganho ilustrativo de 5% com margem de 30% representa R$ 2.700 de margem extra estimada frente a R$ 400 simulados (575% de ROI ilustrativo).
+        No portfólio da PromoClicks, o case Ultrafarma (/cases/ultrafarma/) mostrou a força do engajamento lúdico com roleta digital: foram 163 mil acessos e 101 mil clientes cadastrados em 3 meses. Para farmácias independentes, nossa Calculadora de ROI (segmento Farmácia pré-carregado) (/calculadora-roi/?segmento=farmacia) mostra que, sobre R$ 180 mil/mês (ticket R$ 65), um ganho ilustrativo de 5% com margem de 30% representa R$ 2.700 de margem extra estimada frente ao plano avulso de R$ 499 (441% de ROI ilustrativo).
 
 ### 5. Perguntas Frequentes do Setor Farmacêutico
 
@@ -2189,7 +2195,7 @@ Principais pontos para farmácias e drogarias
 
 #### Qual o ROI ilustrativo para uma farmácia de bairro na Calculadora PromoClicks?
 
-            Tomando o cenário de referência de R$ 180 mil/mês com 30% de margem e apenas 5% de incremento simulado nas vendas sobre plano de R$ 400, a margem extra estimada é de R$ 2.700 (ROI ilustrativo de 575%).
+            Tomando o cenário de referência de R$ 180 mil/mês com 30% de margem e apenas 5% de incremento simulado nas vendas sobre o plano avulso de R$ 499, a margem extra estimada é de R$ 2.700 (ROI ilustrativo de 441%).
 
 ### Quer acelerar a rentabilidade de perfumaria e conveniência na sua farmácia?
 
@@ -2201,7 +2207,7 @@ Principais pontos para farmácias e drogarias
 #### Perguntas Frequentes do Artigo
 - **Farmácias podem incluir medicamentos controlados ou sujeitos a prescrição médica em sorteios?** Não. Promoções comerciais no varejo farmacêutico devem respeitar rigorosamente a legislação sanitária vigente (vedando o estímulo promocional à compra de medicamentos sob prescrição ou restritos pela ANVISA), concentrando a mecânica promocional nas categorias de conveniência, higiene pessoal, perfumaria e dermocosméticos (HPC).
 - **Como uma drogaria independente compete com campanhas milionárias de grandes redes?** Integrando uma campanha coletiva regulamentada: a farmácia oferece prêmios reais vinculados à Loteria Federal e experiência gamificada mobile pagando apenas uma fração compartilhada do orçamento.
-- **Qual o ROI ilustrativo para uma farmácia de bairro na Calculadora PromoClicks?** Tomando o cenário de referência de R$ 180 mil/mês com 30% de margem e apenas 5% de incremento simulado nas vendas sobre plano de R$ 400, a margem extra estimada é de R$ 2.700 (ROI ilustrativo de 575%).
+- **Qual o ROI ilustrativo para uma farmácia de bairro na Calculadora PromoClicks?** Tomando o cenário de referência de R$ 180 mil/mês com 30% de margem e apenas 5% de incremento simulado nas vendas sobre o plano avulso de R$ 499, a margem extra estimada é de R$ 2.700 (ROI ilustrativo de 441%).
 
 ---
 
@@ -2416,7 +2422,7 @@ Principais pontos para pet shops e clínicas
 ### Promoções para Material de Construção: Como Vencer Orçamentos por Preço e Aumentar Venda de Acabamentos.
 - URL: https://promoclicks.com.br/blog/promocoes-para-lojas-de-material-de-construcao/
 - Categoria: Aplicação por Segmento | Autor: Roberto Okada
-- Publicado em: 2026-12-13 | Atualizado em: 2026-12-16 | Leitura: 9 min de leitura
+- Publicado em: 2026-12-13 | Atualizado em: 2026-12-24 | Leitura: 9 min de leitura
 
 Principais pontos para material de construção
 
@@ -2450,7 +2456,7 @@ Principais pontos para material de construção
 
 ### 3. Simulação Ilustrativa para Material de Construção
 
-        No cenário de referência da Calculadora de ROI (Material de Construção) (/calculadora-roi/?segmento=material-de-construcao) — faturamento mensal de R$ 180 mil e ticket médio R$ 350 —, um ganho ilustrativo de 5% nas vendas (R$ 9.000 extras/mês) com 30% de margem produz R$ 2.700 de margem extra simulada diante de um investimento de R$ 400 em campanha coletiva (/servicos/campanhas-coletivas/).
+        No cenário de referência da Calculadora de ROI (Material de Construção) (/calculadora-roi/?segmento=material-de-construcao) — faturamento mensal de R$ 180 mil e ticket médio R$ 350 —, um ganho ilustrativo de 5% nas vendas (R$ 9.000 extras/mês) com 30% de margem produz R$ 2.700 de margem extra simulada diante do plano avulso de R$ 499 em campanha coletiva (/servicos/campanhas-coletivas/).
 
 ### 4. Perguntas Frequentes de Lojistas de Construção
 
@@ -2578,6 +2584,696 @@ O que aconteceu em resumo
 - **Uma agência de marketing digital ou prestadora de serviços pode participar de uma campanha coletiva?** Sim. Desde que conste formalmente entre as empresas participantes no Certificado de Autorização da SPA/MF (como ocorreu com a MarkSaint no Natal Premiado 2026, Certificado nº 04.054723/2026), serviços B2B e digitais podem vincular compras ou pagamentos elegíveis aos números da sorte.
 - **Qual foi o prêmio divulgado pela MarkSaint aos seus clientes no Natal Premiado 2026?** A chance de concorrer ao prêmio principal oficial da campanha: um Cartão Pré-Pago de R$ 1.000,00 sem função saque e/ou transferência (com validade de 180 dias, conforme previsto na legislação promocional e no regulamento homologado na SPA/MF).
 - **O que mudou na prática quando a MarkSaint começou a enviar o cupom da PromoClicks?** Partindo de uma taxa de inadimplência de 43%, Marco Antonio Claro Santos relatou que praticamente todos os devedores quitaram suas pendências apenas por conta do gatilho positivo criado pela promoção — trazendo aumento imediato de faturamento e validação real do valor da plataforma.
+
+---
+
+### Quanto custa fazer uma promoção comercial: planos, prêmios, taxa de fiscalização e retorno.
+- URL: https://promoclicks.com.br/blog/quanto-custa-fazer-uma-promocao-comercial/
+- Categoria: Estratégia Promocional B2B | Autor: Roberto Okada
+- Publicado em: 2026-12-24 | Atualizado em: 2026-12-24 | Leitura: 6 min de leitura
+
+O custo em quatro linhas
+
+            - Os planos PromoClicks vão de R$ 499 (avulso, 1 mês de campanha) a R$ 2.399 (12 meses, o equivalente a R$ 199/mês).
+
+            - A taxa de fiscalização (/glossario/taxa-gru/) é do governo e varia com o valor total da promoção: de R$ 34,00 a R$ 83.334,00.
+
+            - Em campanha coletiva (/servicos/campanhas-coletivas/), a estrutura e a premiação são compartilhadas entre as empresas participantes; em campanha exclusiva, a marca assume sozinha prêmios, taxa e operação.
+
+            - No cenário de referência de um minimercado, o plano avulso se paga com 1,7% a mais de vendas no mês.
+
+          Neste artigo
+
+            - 1. As quatro partes do custo de uma promoção autorizada (#partes-do-custo)
+
+            - 2. Planos e preços da PromoClicks (#precos-promoclicks)
+
+            - 3. Taxa de fiscalização: de R$ 34,00 a R$ 83.334,00 (#taxa-de-fiscalizacao)
+
+            - 4. A conta que importa: quando o plano se paga (#quando-o-plano-se-paga)
+
+            - 5. Como gastar menos sem sair da regra (#como-gastar-menos)
+
+            - 6. Perguntas frequentes sobre custos (#faq-custos)
+
+### 1. As quatro partes do custo de uma promoção autorizada
+
+        Toda distribuição gratuita de prêmios vinculada a compras depende de autorização prévia da Secretaria de Prêmios e Apostas (SPA/MF) (https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas), nos termos da Lei nº 5.768/1971 (https://www.planalto.gov.br/ccivil_03/leis/l5768.htm). Por isso o orçamento tem itens que não existem em uma liquidação comum:
+
+            |
+
+        Componente
+        | Quem recebe
+        | Como o valor é definido
+
+              | Plataforma e operação | Empresa que opera a campanha | Plano contratado. Na PromoClicks, de R$ 499 a R$ 2.399, conforme o tempo de campanha
+
+              | Prêmios | Contemplados | Definidos no plano de operação. Não podem ser convertidos em moeda corrente (Decreto nº 70.951/72 (https://www.planalto.gov.br/ccivil_03/decreto/antigos/d70951.htm), art. 15, § 5º)
+
+              | Taxa de fiscalização | União, por GRU | Tabela por faixa de valor total da promoção, de R$ 34,00 a R$ 83.334,00
+
+              | IRRF sobre a premiação | Receita Federal, por DARF | 20% sobre prêmios em bens e serviços, quando aplicável, comprovado na prestação de contas (/glossario/#prestacao-de-contas-spa)
+
+        Quem paga cada linha depende do formato. Na campanha coletiva (/blog/campanhas-coletivas-vs-exclusivas-qual-escolher/), uma promotora mandatária conduz o protocolo no SCPC e a prestação de contas, e a estrutura e a premiação são compartilhadas entre as empresas participantes. Na campanha exclusiva, a marca responde sozinha por todas as linhas. O que está coberto pelo plano consta da proposta comercial.
+
+### 2. Planos e preços da PromoClicks
+
+        A PromoClicks trabalha com quatro planos por tempo de campanha: avulso por R$ 499 (1 mês de campanha), 3 meses por R$ 1.049 (equivale a R$ 349/mês), 6 meses por R$ 1.799 (equivale a R$ 299/mês) e 12 meses por R$ 2.399 (equivale a R$ 199/mês).
+
+            |
+
+                Plano
+                | Tempo de campanha
+                | Valor do plano
+                | Equivale a
+                | Economia
+
+                | Avulso | 1 mês de campanha | R$ 499 | R$ 499/mês | Referência de comparação
+
+                | 3 meses | 3 meses de campanha | R$ 1.049 | R$ 349/mês | R$ 448 (30%) frente a 3 meses no avulso
+
+                | 6 meses | 6 meses de campanha | R$ 1.799 | R$ 299/mês | R$ 1.195 (40%) frente a 6 meses no avulso
+
+                | 12 meses | 12 meses de campanha | R$ 2.399 | R$ 199/mês | R$ 3.589 (60%) frente a 12 meses no avulso
+
+        Quanto maior o período contratado, menor o valor equivalente por mês: o plano de 12 meses custa R$ 3.589 a menos do que 12 meses contratados no avulso. Solicitações feitas em janeiro de 2027 podem testar a plataforma por 1 mês sem custo; depois do teste, a contratação de um plano é opcional e sem cobrança automática.
+
+### 3. Taxa de fiscalização: de R$ 34,00 a R$ 83.334,00
+
+        A taxa é recolhida à União por GRU e depende do valor total da promoção; sem o pagamento confirmado, o pedido protocolado no SCPC não entra em análise. A tabela está no Anexo I da Medida Provisória nº 2.158-35/2001 (https://www.planalto.gov.br/ccivil_03/mpv/2158-35.htm), com os valores atualizados pelo Decreto nº 12.307/2024 (https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/decreto/D12307.htm) e válidos desde 1º de janeiro de 2025.
+
+          - Menor faixa: R$ 34,00, para promoções de até R$ 1.000,00.
+
+          - Maior faixa: R$ 83.334,00, para promoções de valor igual ou superior a R$ 1.667.000,01.
+
+          - Antes de orçar: consulte a tabela oficial e o verbete Taxa de Fiscalização (GRU) (/glossario/taxa-gru/). As mudanças de norma ficam registradas na central de Atualizações da SPA/MF (/atualizacoes-spa-mf/).
+
+### 4. A conta que importa: quando o plano se paga
+
+        O custo só faz sentido ao lado do retorno. A conta do ponto de equilíbrio é simples: divida o valor mensal do plano pela sua margem de contribuição. No plano avulso de R$ 499 com 30% de margem, a loja precisa de R$ 1.663 em vendas adicionais no mês para empatar.
+
+        No cenário de referência da Calculadora de ROI para Minimercado / Mercearia (/calculadora-roi/?segmento=minimercado) (faturamento de R$ 100.000 por mês e ticket médio de R$ 35), 5% a mais de vendas com 30% de margem de contribuição geram R$ 1.500 de margem adicional no mês. Frente ao plano avulso de R$ 499, o ROI simulado é de 201%, e o plano se paga com 1,7% a mais de vendas: cerca de 48 vendas no ticket médio.
+
+#### Os quatro planos no cenário de referência de Minimercado / Mercearia (R$ 100.000 por mês)
+
+              |
+
+                  Plano
+                  | Valor do plano
+                  | Margem adicional no período
+                  | Incremento líquido
+                  | ROI líquido simulado
+                  | Vendas a mais para se pagar
+
+                | Avulso | R$ 499 | R$ 1.500 | R$ 1.001 | 201% | 1,7%
+
+                | 3 meses | R$ 1.049 | R$ 4.500 | R$ 3.451 | 329% | 1,2%
+
+                | 6 meses | R$ 1.799 | R$ 9.000 | R$ 7.201 | 400% | 1%
+
+                | 12 meses | R$ 2.399 | R$ 18.000 | R$ 15.601 | 650% | 0,7%
+
+          Simulação com 5% de aumento de vendas e 30% de margem de contribuição, premissas ilustrativas que você altera na calculadora. Não é previsão nem garantia de resultado.
+
+        Troque os números pelos da sua loja na Calculadora de ROI (/calculadora-roi/?segmento=minimercado&plano=3-meses): ela mostra o ROI líquido, o ponto de equilíbrio e em quantos dias de campanha o plano se paga.
+
+### 5. Como gastar menos sem sair da regra
+
+          - Comece pela campanha coletiva: estrutura e premiação compartilhadas reduzem o desembolso de quem está fazendo a primeira promoção.
+
+          - Feche o calendário, não a data: quem já sabe que vai participar de mais de uma campanha no ano paga menos por mês nos planos de 3, 6 ou 12 meses.
+
+          - Planeje com antecedência: o pedido precisa entrar no SCPC entre 40 e 120 dias antes do início. Veja as janelas no calendário promocional de 2027 (/blog/calendario-promocional-2027-datas-e-prazos-spa-mf/).
+
+          - Dimensione a premiação: a taxa de fiscalização sobe por faixa de valor total; um prêmio bem escolhido pode manter a campanha em uma faixa menor.
+
+          - Não rode sem autorização: promoção sem certificado está sujeita a sanção. A central de Atualizações da SPA/MF (/atualizacoes-spa-mf/) lista as normas em vigor.
+
+### 6. Perguntas frequentes sobre custos
+
+#### Quanto custa participar de uma campanha com a PromoClicks?
+
+            São quatro planos por tempo de campanha: avulso por R$ 499 (1 mês de campanha), 3 meses por R$ 1.049 (equivale a R$ 349/mês), 6 meses por R$ 1.799 (equivale a R$ 299/mês) e 12 meses por R$ 2.399 (equivale a R$ 199/mês). O que cada plano inclui consta da proposta comercial.
+
+#### Qual é o valor da taxa de fiscalização de uma promoção comercial?
+
+            Depende do valor total da promoção. A tabela do Anexo I da Medida Provisória nº 2.158-35/2001, atualizada pelo Decreto nº 12.307/2024 e válida desde 1º de janeiro de 2025, começa em R$ 34,00, para promoções de até R$ 1.000,00, e chega a R$ 83.334,00, para promoções de valor igual ou superior a R$ 1.667.000,01.
+
+#### Como saber se o plano se paga na minha loja?
+
+            Divida o valor mensal do plano pela sua margem de contribuição: o resultado é quanto a loja precisa vender a mais por mês. No plano avulso de R$ 499 com 30% de margem, são R$ 1.663 em vendas adicionais no mês. A Calculadora de ROI faz essa conta com os seus números.
+
+### Quer saber quanto a campanha custa e rende na sua loja?
+
+          Compare os quatro planos com o seu faturamento e a sua margem, ou peça uma proposta com o que cada plano inclui.
+
+            Ver planos e simular o ROI → (/calculadora-roi/#precos)
+            Solicitar proposta (/contato/?perfil=Lojista&assunto=Planos+PromoClicks)
+
+#### Perguntas Frequentes do Artigo
+- **Quanto custa participar de uma campanha com a PromoClicks?** São quatro planos por tempo de campanha: avulso por R$ 499 (1 mês de campanha), 3 meses por R$ 1.049 (equivale a R$ 349/mês), 6 meses por R$ 1.799 (equivale a R$ 299/mês) e 12 meses por R$ 2.399 (equivale a R$ 199/mês). O que cada plano inclui consta da proposta comercial.
+- **Qual é o valor da taxa de fiscalização de uma promoção comercial?** Depende do valor total da promoção. A tabela do Anexo I da Medida Provisória nº 2.158-35/2001, atualizada pelo Decreto nº 12.307/2024 e válida desde 1º de janeiro de 2025, começa em R$ 34,00, para promoções de até R$ 1.000,00, e chega a R$ 83.334,00, para promoções de valor igual ou superior a R$ 1.667.000,01.
+- **Como saber se o plano se paga na minha loja?** Divida o valor mensal do plano pela sua margem de contribuição: o resultado é quanto a loja precisa vender a mais por mês. No plano avulso de R$ 499 com 30% de margem, são R$ 1.663 em vendas adicionais no mês. A Calculadora de ROI faz essa conta com os seus números.
+
+---
+
+### Calendário promocional 2027: as datas do varejo e o prazo para autorizar cada campanha.
+- URL: https://promoclicks.com.br/blog/calendario-promocional-2027-datas-e-prazos-spa-mf/
+- Categoria: Varejo & Sazonalidade | Autor: Roberto Okada
+- Publicado em: 2026-12-24 | Atualizado em: 2026-12-24 | Leitura: 4 min de leitura
+
+O que guardar deste calendário
+
+            - O pedido de autorização entra no SCPC (/glossario/scpc/) entre 40 e 120 dias antes do início da campanha. Com menos de 40 dias, o sistema recusa.
+
+            - Um pedido feito em 24/12/2026 só permite campanha própria a partir de 02/02/2027.
+
+            - Em 24/12/2026 estão abertas as janelas de Dia do Consumidor (até 04/01/2027), Páscoa (até 17/01/2027), Dia das Mães (até 28/02/2027).
+
+            - Loja que não quer protocolar sozinha entra no calendário por uma campanha coletiva (/servicos/campanhas-coletivas/), em que a promotora mandatária conduz o processo.
+
+          Neste artigo
+
+            - 1. A regra dos 40 a 120 dias (#regra-dos-prazos)
+
+            - 2. Datas de 2027 e a janela de protocolo de cada uma (#datas-2027)
+
+            - 3. O que decidir em cada trimestre (#plano-por-trimestre)
+
+            - 4. Loja pequena: como entrar no calendário sem protocolar sozinha (#loja-pequena)
+
+            - 5. Perguntas frequentes sobre prazos (#faq-calendario)
+
+### 1. A regra dos 40 a 120 dias
+
+        A Portaria SEAE/ME nº 7.638/2022 (https://www.in.gov.br/en/web/dou/-/portaria-seae/me-n-7.638-de-18-de-outubro-de-2022-437720665) fixa a janela: o protocolo completo precisa entrar no SCPC (https://scpc.seae.fazenda.gov.br/) de 120 a 40 dias antes da data prevista de início da campanha, com o regulamento, o plano de operação e a taxa de fiscalização (/glossario/taxa-gru/) recolhida. Pedidos enviados com menos de 40 dias de antecedência são recusados pelo sistema.
+
+        Na prática, a data que manda no planejamento não é a data comemorativa: é o primeiro dia da campanha. Uma promoção de Dia das Mães costuma começar semanas antes do domingo, e é desse primeiro dia que se contam os 40 dias. O passo a passo do pedido está no guia de regulamentação SPA/MF (/blog/como-funciona-regulamentacao-spa-campanhas-promocionais/).
+
+### 2. Datas de 2027 e a janela de protocolo de cada uma
+
+        A tabela usa como exemplo uma campanha que começa 30 dias antes da data comercial. Se a sua começar antes ou depois, desloque a janela na mesma quantidade de dias.
+
+            |
+
+                Data comercial
+                | Quando cai em 2027
+                | Campanha começando 30 dias antes
+                | Janela de protocolo no SCPC
+                | Situação em 24/12/2026
+
+                | Dia do Consumidor | 15/03/2027 (segunda-feira) | 13/02/2027 | 16/10/2026 a 04/01/2027 | Aberta: protocole até 04/01/2027
+
+                | Páscoa | 28/03/2027 (domingo) | 26/02/2027 | 29/10/2026 a 17/01/2027 | Aberta: protocole até 17/01/2027
+
+                | Dia das Mães | 09/05/2027 (domingo) | 09/04/2027 | 10/12/2026 a 28/02/2027 | Aberta: protocole até 28/02/2027
+
+                | Dia dos Namorados | 12/06/2027 (sábado) | 13/05/2027 | 13/01/2027 a 03/04/2027 | Abre em 13/01/2027
+
+                | Dia dos Pais | 08/08/2027 (domingo) | 09/07/2027 | 11/03/2027 a 30/05/2027 | Abre em 11/03/2027
+
+                | Dia do Cliente | 15/09/2027 (quarta-feira) | 16/08/2027 | 18/04/2027 a 07/07/2027 | Abre em 18/04/2027
+
+                | Dia das Crianças | 12/10/2027 (terça-feira) | 12/09/2027 | 15/05/2027 a 03/08/2027 | Abre em 15/05/2027
+
+                | Black Friday | 26/11/2027 (sexta-feira) | 27/10/2027 | 29/06/2027 a 17/09/2027 | Abre em 29/06/2027
+
+                | Natal | 25/12/2027 (sábado) | 25/11/2027 | 28/07/2027 a 16/10/2027 | Abre em 28/07/2027
+
+        Páscoa e Black Friday mudam de dia a cada ano; em 2027 a Páscoa cai em 28 de março e a Black Friday em 26 de novembro. Dia das Mães e Dia dos Pais são sempre o segundo domingo de maio e de agosto.
+
+### 3. O que decidir em cada trimestre
+
+          - Janeiro a março: as janelas de Dia do Consumidor e Páscoa fecham em 04/01/2027 e 17/01/2027. É o trimestre para protocolar Dia das Mães (até 28/02/2027) e Dia dos Namorados (de 13/01/2027 a 03/04/2027).
+
+          - Abril a junho: protocolo de Dia dos Pais (até 30/05/2027) e de Dia do Cliente (de 18/04/2027 a 07/07/2027).
+
+          - Julho a setembro: Dia das Crianças fecha em 03/08/2027; Black Friday vai de 29/06/2027 a 17/09/2027; a janela de Natal abre em 28/07/2027.
+
+          - Outubro a dezembro: Natal fecha em 16/10/2027. É também quando se protocola a campanha de volta às aulas de 2028.
+
+        Quem participa de várias datas no ano paga menos por mês nos planos mais longos: veja a tabela de planos e preços (/calculadora-roi/#precos).
+
+### 4. Loja pequena: como entrar no calendário sem protocolar sozinha
+
+        Protocolar uma campanha própria exige regulamento, plano de operação, recolhimento da taxa de fiscalização e prestação de contas. Na campanha coletiva (/glossario/#campanha-coletiva), uma promotora mandatária conduz o protocolo no SCPC e cada loja participante recebe página própria e QR Code de balcão, sem integrar o sistema de caixa.
+
+        Foi o formato do Natal Premiado 2026 (Certificado SPA/MF nº 04.054723/2026), com 14 empresas participantes. Solicitações feitas em janeiro de 2027 podem testar a plataforma por 1 mês sem custo; depois do teste, a contratação de um plano é opcional e sem cobrança automática.
+
+### 5. Perguntas frequentes sobre prazos
+
+#### Com quanta antecedência preciso pedir autorização para uma promoção?
+
+            O protocolo no SCPC deve ser feito entre 40 e 120 dias antes da data de início da campanha, conforme a Portaria SEAE/ME nº 7.638/2022. Pedidos com menos de 40 dias de antecedência são recusados pelo sistema.
+
+#### Até quando protocolar uma promoção de Dia das Mães de 2027?
+
+            O Dia das Mães de 2027 cai em 9 de maio. Para uma campanha que comece em 9 de abril, 30 dias antes, o protocolo precisa ser feito entre 10/12/2026 e 28/02/2027.
+
+#### Perdi o prazo de protocolo. Ainda consigo fazer promoção na data?
+
+            Uma campanha própria não pode começar antes de 40 dias contados do protocolo. A alternativa é consultar as campanhas coletivas com inscrições abertas ou planejar a próxima data do calendário dentro da janela.
+
+### Quer entrar no calendário de 2027 sem perder prazo?
+
+          Veja as campanhas coletivas com inscrições abertas ou simule o retorno de participar de várias datas no ano.
+
+            Conhecer campanhas coletivas → (/servicos/campanhas-coletivas/)
+            Ver planos e simular o ROI (/calculadora-roi/#precos)
+
+#### Perguntas Frequentes do Artigo
+- **Com quanta antecedência preciso pedir autorização para uma promoção?** O protocolo no SCPC deve ser feito entre 40 e 120 dias antes da data de início da campanha, conforme a Portaria SEAE/ME nº 7.638/2022. Pedidos com menos de 40 dias de antecedência são recusados pelo sistema.
+- **Até quando protocolar uma promoção de Dia das Mães de 2027?** O Dia das Mães de 2027 cai em 9 de maio. Para uma campanha que comece em 9 de abril, 30 dias antes, o protocolo precisa ser feito entre 10/12/2026 e 28/02/2027.
+- **Perdi o prazo de protocolo. Ainda consigo fazer promoção na data?** Uma campanha própria não pode começar antes de 40 dias contados do protocolo. A alternativa é consultar as campanhas coletivas com inscrições abertas ou planejar a próxima data do calendário dentro da janela.
+
+---
+
+### Promoções para padarias, açougues e hortifrútis: como transformar a compra do dia a dia em cliente fiel.
+- URL: https://promoclicks.com.br/blog/promocoes-para-padarias-acougues-e-hortifrutis/
+- Categoria: Aplicação por Segmento | Autor: Roberto Okada
+- Publicado em: 2026-12-24 | Atualizado em: 2026-12-24 | Leitura: 4 min de leitura
+
+Principais pontos para alimentação de bairro
+
+            - Ticket baixo e visita frequente pedem uma régua de participação acima do ticket médio: o cliente completa a compra para ganhar o número da sorte.
+
+            - Na padaria de referência da calculadora, o plano avulso de R$ 499 se paga com 2,1% a mais de vendas no mês.
+
+            - Padaria, açougue e hortifrúti atendem o mesmo cliente: uma campanha coletiva do bairro (/blog/campanhas-comunitarias-e-coletivas-no-varejo/) soma o fluxo dos três.
+
+            - Fumos e derivados e bebidas alcoólicas com teor acima de 13º Gay-Lussac não podem ser objeto da promoção (Decreto nº 70.951/72 (/glossario/#decreto-70951-72), art. 10).
+
+          Neste artigo
+
+            - 1. O que pesa no caixa da alimentação de bairro (#dores-alimentacao)
+
+            - 2. Mecânicas que funcionam no balcão (#mecanicas-balcao)
+
+            - 3. Simulação por tipo de loja (#simulacao-alimentacao)
+
+            - 4. Perguntas frequentes de padarias, açougues e hortifrútis (#faq-alimentacao)
+
+### 1. O que pesa no caixa da alimentação de bairro
+
+        Padarias, açougues e hortifrútis dividem as mesmas pressões: compras pequenas, produto perecível que vira perda quando não gira, e a concorrência de supermercados e atacarejos, que disputam o mesmo cliente pelo preço. Baixar preço para responder corrói a margem de quem trabalha com volume limitado.
+
+        O ativo dessas lojas é outro: proximidade e frequência. O cliente passa em frente todos os dias. A promoção autorizada dá a ele um motivo para entrar na sua loja, e não na do concorrente, e para levar um item a mais.
+
+### 2. Mecânicas que funcionam no balcão
+
+          - Régua acima do ticket médio: no Natal Premiado 2026, cada R$ 50,00 em compras gerava 1 número da sorte (/glossario/#numero-da-sorte). Em uma loja com ticket médio abaixo disso, a régua incentiva o cliente a completar a compra.
+
+          - QR Code no caixa e na balança: o cadastro acontece no celular do cliente, na hora do pagamento, sem integração com o sistema da loja.
+
+          - Campanha com os vizinhos: em uma campanha coletiva, a estrutura e a premiação são compartilhadas, e o cliente que compra pão de manhã lembra do açougue e do hortifrúti participantes na hora do almoço.
+
+          - Dias fracos: em campanha exclusiva, o regulamento pode prever regras específicas para dias e horários de menor movimento.
+
+          - Cadastro com consentimento: a base formada segue a LGPD (https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm) e permite avisar o cliente das próximas campanhas.
+
+          O que fica fora da promoção: o art. 10 do Decreto nº 70.951/72 (https://www.planalto.gov.br/ccivil_03/decreto/antigos/d70951.htm) não admite como objeto de promoção comercial medicamentos, armas, bebidas alcoólicas com teor acima de 13º Gay-Lussac e fumos e derivados. Padarias e mercearias que vendem esses itens precisam deixá-los fora da mecânica.
+
+### 3. Simulação por tipo de loja
+
+        No cenário de referência da Calculadora de ROI para Padaria (/calculadora-roi/?segmento=padaria) (faturamento de R$ 80.000 por mês e ticket médio de R$ 25), 5% a mais de vendas com 30% de margem de contribuição geram R$ 1.200 de margem adicional no mês. Frente ao plano avulso de R$ 499, o ROI simulado é de 140%, e o plano se paga com 2,1% a mais de vendas: cerca de 67 vendas no ticket médio.
+
+#### Simulações de referência editáveis (estimativa matemática, sem garantia de resultado)
+
+              |
+
+                  Segmento
+                  | Faturamento mensal de referência
+                  | Ticket médio
+                  | Margem adicional por mês
+                  | ROI no plano avulso (R$ 499)
+                  | Vendas a mais para pagar o avulso
+                  | ROI no plano de 12 meses (R$ 2.399)
+                  | Calculadora
+
+                | Padaria | R$ 80.000 | R$ 25 | R$ 1.200 | 140% | 2,1% (67 vendas) | 500% | Simular → (/calculadora-roi/?segmento=padaria)
+
+                | Açougue | R$ 90.000 | R$ 85 | R$ 1.350 | 171% | 1,8% (20 vendas) | 575% | Simular → (/calculadora-roi/?segmento=acougue)
+
+                | Hortifruti | R$ 70.000 | R$ 40 | R$ 1.050 | 110% | 2,4% (42 vendas) | 425% | Simular → (/calculadora-roi/?segmento=hortifruti)
+
+          Simulação com 5% de aumento de vendas e 30% de margem de contribuição, premissas ilustrativas que você altera na calculadora. Não é previsão nem garantia de resultado.
+
+        Os três cenários partem de faturamentos de referência. Informe os seus números na Calculadora de ROI (/calculadora-roi/?segmento=padaria) e compare os quatro planos na tabela de preços (/calculadora-roi/#precos).
+
+### 4. Perguntas frequentes de padarias, açougues e hortifrútis
+
+#### Padaria com ticket médio baixo consegue participar de sorteio autorizado?
+
+            Sim. Na Calculadora de ROI, a padaria de referência (faturamento de R$ 80.000 por mês e ticket médio de R$ 25) paga o plano avulso de R$ 499 com 2,1% a mais de vendas no mês. Como a frequência de visitas é alta, a régua de participação pode ficar acima do ticket médio para incentivar compras maiores.
+
+#### Cigarros e bebidas alcoólicas vendidos na loja entram na promoção?
+
+            O art. 10 do Decreto nº 70.951/72 não admite como objeto de promoção comercial medicamentos, armas, bebidas alcoólicas com teor acima de 13º Gay-Lussac e fumos e derivados. Esses itens precisam ficar fora da mecânica, conforme o regulamento da campanha.
+
+#### Para comércio de bairro, vale mais campanha coletiva ou exclusiva?
+
+            A campanha coletiva costuma ser a porta de entrada: a estrutura e a premiação são compartilhadas entre as participantes e a promotora mandatária conduz o protocolo no SCPC. A exclusiva faz sentido para redes com verba própria e regras específicas por produto ou por loja.
+
+### Quer levar a campanha para o balcão da sua loja?
+
+          Simule o retorno com o faturamento da sua padaria, açougue ou hortifrúti, ou fale com a equipe sobre os próximos ciclos coletivos.
+
+            Simular ROI para Padaria → (/calculadora-roi/?segmento=padaria)
+            Falar com especialista (/contato/?perfil=Lojista&assunto=Campanha+Alimentacao+de+Bairro)
+
+#### Perguntas Frequentes do Artigo
+- **Padaria com ticket médio baixo consegue participar de sorteio autorizado?** Sim. Na Calculadora de ROI, a padaria de referência (faturamento de R$ 80.000 por mês e ticket médio de R$ 25) paga o plano avulso de R$ 499 com 2,1% a mais de vendas no mês. Como a frequência de visitas é alta, a régua de participação pode ficar acima do ticket médio para incentivar compras maiores.
+- **Cigarros e bebidas alcoólicas vendidos na loja entram na promoção?** O art. 10 do Decreto nº 70.951/72 não admite como objeto de promoção comercial medicamentos, armas, bebidas alcoólicas com teor acima de 13º Gay-Lussac e fumos e derivados. Esses itens precisam ficar fora da mecânica, conforme o regulamento da campanha.
+- **Para comércio de bairro, vale mais campanha coletiva ou exclusiva?** A campanha coletiva costuma ser a porta de entrada: a estrutura e a premiação são compartilhadas entre as participantes e a promotora mandatária conduz o protocolo no SCPC. A exclusiva faz sentido para redes com verba própria e regras específicas por produto ou por loja.
+
+---
+
+### Promoções para lojas de cosméticos e perfumarias: recompra, datas de presente e ticket maior.
+- URL: https://promoclicks.com.br/blog/promocoes-para-lojas-de-cosmeticos-e-perfumarias/
+- Categoria: Aplicação por Segmento | Autor: Roberto Okada
+- Publicado em: 2026-12-24 | Atualizado em: 2026-12-24 | Leitura: 4 min de leitura
+
+Principais pontos para lojas de beleza
+
+            - A promoção dá um motivo para o cliente repor o produto na loja física, e não no primeiro anúncio que aparecer.
+
+            - Para o Dia das Mães de 2027 (9 de maio), uma campanha que comece 30 dias antes precisa ser protocolada até 28/02/2027.
+
+            - No cenário de referência de Cosméticos / Perfumaria, o plano avulso se paga com 3,3% a mais de vendas no mês.
+
+            - O cadastro com consentimento forma a base para avisar da próxima data comemorativa, dentro da LGPD (/glossario/#lgpd-promocoes).
+
+          Neste artigo
+
+            - 1. Onde a loja de beleza perde venda (#dores-beleza)
+
+            - 2. O calendário da beleza em 2027 (#calendario-beleza)
+
+            - 3. Mecânicas para o balcão da perfumaria (#mecanicas-beleza)
+
+            - 4. Simulação para Cosméticos / Perfumaria (#simulacao-beleza)
+
+            - 5. Perguntas frequentes de lojas de beleza (#faq-beleza)
+
+### 1. Onde a loja de beleza perde venda
+
+        Xampu, hidratante, esmalte e perfume de uso diário são compras de reposição: o cliente já sabe o que quer e compara preço no celular antes de sair de casa. Quando a loja física não oferece nada além do produto, a reposição migra para o canal mais barato do dia.
+
+        O segundo problema é a concentração nas datas de presente: entre uma e outra, a loja precisa de um motivo para o cliente voltar. A promoção autorizada atua nos dois pontos, com um incentivo que não mexe na tabela de preços.
+
+### 2. O calendário da beleza em 2027
+
+          - Dia Internacional da Mulher: 08/03/2027 (segunda-feira).
+
+          - Dia das Mães: 09/05/2027 (domingo). Protocolo até 28/02/2027 para campanha começando em 09/04/2027.
+
+          - Dia dos Namorados: 12/06/2027 (sábado). Janela de protocolo de 13/01/2027 a 03/04/2027.
+
+          - Dia dos Pais: 08/08/2027 (domingo). Janela de 11/03/2027 a 30/05/2027.
+
+          - Black Friday e Natal: 26/11/2027 e 25/12/2027. A janela de Natal fecha em 16/10/2027.
+
+        As janelas consideram campanha começando 30 dias antes da data, dentro da regra de 40 a 120 dias da Portaria SEAE/ME nº 7.638/2022 (https://www.in.gov.br/en/web/dou/-/portaria-seae/me-n-7.638-de-18-de-outubro-de-2022-437720665). O quadro completo está no calendário promocional de 2027 (/blog/calendario-promocional-2027-datas-e-prazos-spa-mf/).
+
+### 3. Mecânicas para o balcão da perfumaria
+
+          - Régua que puxa o kit: um valor de participação acima do ticket médio incentiva levar o kit ou o segundo item, em vez de um produto avulso.
+
+          - Presente com motivo a mais: nas datas comemorativas, o número da sorte é argumento para fechar a compra na loja, na hora.
+
+          - Base para recompra: com cadastro consentido nos termos da LGPD (https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm), a loja avisa o cliente da próxima campanha quando o produto estiver acabando.
+
+          - Galeria e rua comercial: em campanha coletiva (/servicos/campanhas-coletivas/), a perfumaria divide estrutura e premiação com as lojas vizinhas.
+
+          - Marca e indústria: fabricantes usam campanhas exclusivas (/servicos/campanhas-exclusivas/) para ativar o ponto de venda. Veja os cases de L'Oréal Paris (/cases/loreal-paris/), Colorama (/cases/colorama/) e Dermaclub (/cases/dermaclub/).
+
+### 4. Simulação para Cosméticos / Perfumaria
+
+        No cenário de referência da Calculadora de ROI para Cosméticos / Perfumaria (/calculadora-roi/?segmento=cosmeticos-perfumaria) (faturamento de R$ 50.000 por mês e ticket médio de R$ 100), 5% a mais de vendas com 30% de margem de contribuição geram R$ 750 de margem adicional no mês. Frente ao plano avulso de R$ 499, o ROI simulado é de 50%, e o plano se paga com 3,3% a mais de vendas: cerca de 17 vendas no ticket médio.
+
+#### Os quatro planos no cenário de referência de Cosméticos / Perfumaria (R$ 50.000 por mês)
+
+              |
+
+                  Plano
+                  | Valor do plano
+                  | Margem adicional no período
+                  | Incremento líquido
+                  | ROI líquido simulado
+                  | Vendas a mais para se pagar
+
+                | Avulso | R$ 499 | R$ 750 | R$ 251 | 50% | 3,3%
+
+                | 3 meses | R$ 1.049 | R$ 2.250 | R$ 1.201 | 114% | 2,3%
+
+                | 6 meses | R$ 1.799 | R$ 4.500 | R$ 2.701 | 150% | 2%
+
+                | 12 meses | R$ 2.399 | R$ 9.000 | R$ 6.601 | 275% | 1,3%
+
+          Simulação com 5% de aumento de vendas e 30% de margem de contribuição, premissas ilustrativas que você altera na calculadora. Não é previsão nem garantia de resultado.
+
+        Ajuste faturamento, ticket e margem na Calculadora de ROI (/calculadora-roi/?segmento=cosmeticos-perfumaria) e compare os planos na tabela de preços (/calculadora-roi/#precos).
+
+### 5. Perguntas frequentes de lojas de beleza
+
+#### Loja de cosméticos pequena consegue fazer sorteio autorizado?
+
+            Sim. Em campanha coletiva, a estrutura e a premiação são compartilhadas entre as empresas participantes e a promotora mandatária conduz o protocolo no SCPC. No cenário de referência de Cosméticos / Perfumaria da Calculadora de ROI (faturamento de R$ 50.000 por mês), o plano avulso de R$ 499 se paga com 3,3% a mais de vendas no mês.
+
+#### Posso usar a promoção para formar uma base de clientes?
+
+            Sim, desde que o cadastro colete o consentimento do participante e informe a finalidade, nos termos da LGPD (Lei nº 13.709/2018). A base permite comunicar as próximas campanhas a quem aceitou receber.
+
+#### Até quando protocolar a promoção de Dia das Mães da perfumaria?
+
+            O Dia das Mães de 2027 cai em 9 de maio. Para uma campanha própria que comece em 9 de abril, o protocolo no SCPC precisa ser feito entre 10/12/2026 e 28/02/2027.
+
+### Quer chegar ao Dia das Mães com a campanha autorizada?
+
+          Simule o retorno para a sua loja de beleza ou fale com a equipe sobre campanhas coletivas e exclusivas.
+
+            Simular ROI para Perfumaria → (/calculadora-roi/?segmento=cosmeticos-perfumaria)
+            Falar com especialista (/contato/?perfil=Lojista&assunto=Campanha+Cosmeticos+e+Perfumaria)
+
+#### Perguntas Frequentes do Artigo
+- **Loja de cosméticos pequena consegue fazer sorteio autorizado?** Sim. Em campanha coletiva, a estrutura e a premiação são compartilhadas entre as empresas participantes e a promotora mandatária conduz o protocolo no SCPC. No cenário de referência de Cosméticos / Perfumaria da Calculadora de ROI (faturamento de R$ 50.000 por mês), o plano avulso de R$ 499 se paga com 3,3% a mais de vendas no mês.
+- **Posso usar a promoção para formar uma base de clientes?** Sim, desde que o cadastro colete o consentimento do participante e informe a finalidade, nos termos da LGPD (Lei nº 13.709/2018). A base permite comunicar as próximas campanhas a quem aceitou receber.
+- **Até quando protocolar a promoção de Dia das Mães da perfumaria?** O Dia das Mães de 2027 cai em 9 de maio. Para uma campanha própria que comece em 9 de abril, o protocolo no SCPC precisa ser feito entre 10/12/2026 e 28/02/2027.
+
+---
+
+### Promoções para lojas de móveis, eletrodomésticos e óticas: como decidir a venda de maior valor.
+- URL: https://promoclicks.com.br/blog/promocoes-para-lojas-de-moveis-eletro-e-oticas/
+- Categoria: Aplicação por Segmento | Autor: Roberto Okada
+- Publicado em: 2026-12-24 | Atualizado em: 2026-12-24 | Leitura: 4 min de leitura
+
+Principais pontos para vendas de maior valor
+
+            - Na loja de móveis de referência, 2 vendas a mais no mês pagam o plano avulso de R$ 499.
+
+            - Quando o cliente está entre duas lojas com preço parecido, o número da sorte é o argumento de fechamento que não mexe no desconto.
+
+            - Lojas com crediário próprio usam a adimplência premiada (/blog/inadimplencia-no-brasil-campanhas-de-adimplencia-premiada/) para incentivar a parcela em dia.
+
+            - O prêmio não pode ser convertido em moeda corrente (Decreto nº 70.951/72, art. 15, § 5º); por isso campanhas usam bens ou cartão pré-pago sem saque (/glossario/#cartao-pre-pago-sem-saque).
+
+          Neste artigo
+
+            - 1. Poucas transações, cada uma decisiva (#poucas-vendas)
+
+            - 2. Três usos da promoção em bens de maior valor (#usos-da-promocao)
+
+            - 3. Simulação por segmento (#simulacao-alto-valor)
+
+            - 4. Perguntas frequentes de lojas de móveis, eletro e óticas (#faq-alto-valor)
+
+### 1. Poucas transações, cada uma decisiva
+
+        Nos cenários de referência da calculadora, a padaria fecha cerca de 3.200 vendas por mês; a loja de móveis, cerca de 100. Com poucas transações, cada venda perdida para o concorrente pesa no resultado, e cada venda recuperada também.
+
+        No cenário de referência da Calculadora de ROI para Loja de móveis (/calculadora-roi/?segmento=loja-de-moveis) (faturamento de R$ 120.000 por mês e ticket médio de R$ 1.200), 5% a mais de vendas com 30% de margem de contribuição geram R$ 1.800 de margem adicional no mês. Frente ao plano avulso de R$ 499, o ROI simulado é de 261%, e o plano se paga com 1,4% a mais de vendas: cerca de 2 vendas no ticket médio.
+
+        Esse é o raciocínio para bens de maior valor: a campanha não precisa mover multidões, precisa decidir algumas compras que já estavam sendo pesquisadas.
+
+### 2. Três usos da promoção em bens de maior valor
+
+          - Fechamento: o vendedor apresenta a campanha no momento da decisão. O cliente leva o produto que já queria e ganha números da sorte, sem que a loja mexa no preço.
+
+          - Crediário em dia: na adimplência premiada (/glossario/#adimplencia-premiada), clientes sem parcelas vencidas até a data de corte recebem números da sorte. Veja o case MarkSaint (/blog/case-marksaint-adimplencia-premiada-natal-2026/).
+
+          - Base para a próxima compra: o cadastro consentido nos termos da LGPD (https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm) permite avisar quem comprou o sofá da campanha de eletrodomésticos, ou quem fez os óculos da próxima troca de lentes.
+
+          Sobre o prêmio: o Decreto nº 70.951/72 (https://www.planalto.gov.br/ccivil_03/decreto/antigos/d70951.htm) (art. 15, § 5º) veda a conversão da premiação em moeda corrente. No Natal Premiado 2026, o prêmio principal foi um Cartão Pré-Pago de R$ 1.000,00 sem função saque e/ou transferência.
+
+### 3. Simulação por segmento
+
+#### Simulações de referência editáveis (estimativa matemática, sem garantia de resultado)
+
+              |
+
+                  Segmento
+                  | Faturamento mensal de referência
+                  | Ticket médio
+                  | Margem adicional por mês
+                  | ROI no plano avulso (R$ 499)
+                  | Vendas a mais para pagar o avulso
+                  | ROI no plano de 12 meses (R$ 2.399)
+                  | Calculadora
+
+                | Loja de móveis | R$ 120.000 | R$ 1.200 | R$ 1.800 | 261% | 1,4% (2 vendas) | 800% | Simular → (/calculadora-roi/?segmento=loja-de-moveis)
+
+                | Eletrodomésticos | R$ 150.000 | R$ 900 | R$ 2.250 | 351% | 1,1% (2 vendas) | 1.025% | Simular → (/calculadora-roi/?segmento=eletrodomesticos)
+
+                | Eletrônicos e celulares | R$ 100.000 | R$ 450 | R$ 1.500 | 201% | 1,7% (4 vendas) | 650% | Simular → (/calculadora-roi/?segmento=eletronicos-e-celulares)
+
+                | Ótica | R$ 65.000 | R$ 500 | R$ 975 | 95% | 2,6% (4 vendas) | 388% | Simular → (/calculadora-roi/?segmento=otica)
+
+          Simulação com 5% de aumento de vendas e 30% de margem de contribuição, premissas ilustrativas que você altera na calculadora. Não é previsão nem garantia de resultado.
+
+        Em todos os cenários, o número de vendas a mais para pagar o plano é pequeno porque o ticket é alto. Teste com a sua margem real na Calculadora de ROI (/calculadora-roi/?segmento=loja-de-moveis); se a sua loja participa de mais de uma data no ano, compare os planos de 3, 6 e 12 meses na tabela de preços (/calculadora-roi/#precos).
+
+### 4. Perguntas frequentes de lojas de móveis, eletro e óticas
+
+#### Quantas vendas a mais pagam o plano em uma loja de móveis?
+
+            No cenário de referência da Calculadora de ROI para Loja de móveis (faturamento de R$ 120.000 por mês, ticket médio de R$ 1.200 e 30% de margem de contribuição), 2 vendas a mais no mês pagam o plano avulso de R$ 499.
+
+#### Posso premiar o cliente que paga o carnê em dia?
+
+            Sim. É a mecânica de adimplência premiada: clientes sem parcelas vencidas até a data de corte recebem números da sorte, dentro de uma campanha autorizada pela SPA/MF.
+
+#### O prêmio da campanha pode ser pago em dinheiro?
+
+            Não. O Decreto nº 70.951/72 (art. 15, § 5º) veda a conversão da premiação em moeda corrente. Por isso as campanhas usam bens, serviços ou cartão pré-pago sem função de saque e transferência.
+
+### Quer usar a campanha para fechar as vendas de maior valor?
+
+          Simule quantas vendas a mais pagam o plano na sua loja ou fale com a equipe sobre os próximos ciclos coletivos.
+
+            Simular ROI para Loja de Móveis → (/calculadora-roi/?segmento=loja-de-moveis)
+            Falar com especialista (/contato/?perfil=Lojista&assunto=Campanha+Moveis+Eletro+e+Oticas)
+
+#### Perguntas Frequentes do Artigo
+- **Quantas vendas a mais pagam o plano em uma loja de móveis?** No cenário de referência da Calculadora de ROI para Loja de móveis (faturamento de R$ 120.000 por mês, ticket médio de R$ 1.200 e 30% de margem de contribuição), 2 vendas a mais no mês pagam o plano avulso de R$ 499.
+- **Posso premiar o cliente que paga o carnê em dia?** Sim. É a mecânica de adimplência premiada: clientes sem parcelas vencidas até a data de corte recebem números da sorte, dentro de uma campanha autorizada pela SPA/MF.
+- **O prêmio da campanha pode ser pago em dinheiro?** Não. O Decreto nº 70.951/72 (art. 15, § 5º) veda a conversão da premiação em moeda corrente. Por isso as campanhas usam bens, serviços ou cartão pré-pago sem função de saque e transferência.
+
+---
+
+### Promoção de volta às aulas: o que papelarias, livrarias e escolas conseguem fazer em 2027.
+- URL: https://promoclicks.com.br/blog/promocao-de-volta-as-aulas-para-papelarias-e-escolas/
+- Categoria: Aplicação por Segmento | Autor: Roberto Okada
+- Publicado em: 2026-12-24 | Atualizado em: 2026-12-24 | Leitura: 4 min de leitura
+
+Principais pontos para a volta às aulas
+
+            - Um pedido de campanha própria feito em 24/12/2026 só permite início a partir de 02/02/2027, por causa da antecedência mínima de 40 dias.
+
+            - Para a volta às aulas do segundo semestre, com início em 01/07/2027, o protocolo vai de 03/03/2027 a 22/05/2027.
+
+            - Na papelaria de referência da calculadora, o plano avulso se paga com 4,2% a mais de vendas no mês.
+
+            - Escolas e cursos usam a adimplência premiada (/blog/inadimplencia-no-brasil-campanhas-de-adimplencia-premiada/) para incentivar mensalidade em dia.
+
+          Neste artigo
+
+            - 1. O prazo já decidiu parte da resposta (#prazo-volta-as-aulas)
+
+            - 2. Papelarias e livrarias: mecânicas para a lista de material (#papelarias-e-livrarias)
+
+            - 3. Escolas e cursos: mensalidade em dia (#escolas-e-cursos)
+
+            - 4. Simulação para papelaria (#simulacao-papelaria)
+
+            - 5. Perguntas frequentes sobre a volta às aulas (#faq-volta-as-aulas)
+
+### 1. O prazo já decidiu parte da resposta
+
+        O pedido de autorização entra no SCPC (https://scpc.seae.fazenda.gov.br/) entre 40 e 120 dias antes do início da campanha (Portaria SEAE/ME nº 7.638/2022 (https://www.in.gov.br/en/web/dou/-/portaria-seae/me-n-7.638-de-18-de-outubro-de-2022-437720665)). Por isso, uma campanha própria protocolada em 24/12/2026 não começa antes de 02/02/2027, quando a lista de material de janeiro já foi comprada.
+
+            |
+
+        Momento
+        | Início da campanha
+        | Janela de protocolo no SCPC
+        | Caminho
+
+              | Janeiro de 2027 | Já em curso | Encerrada para campanha própria | Consultar campanhas coletivas com inscrições abertas
+
+              | Segundo semestre de 2027 | 01/07/2027 | 03/03/2027 a 22/05/2027 | Campanha própria ou coletiva
+
+              | Volta às aulas de 2028 | 03/01/2028 | 05/09/2027 a 24/11/2027 | Campanha própria ou coletiva
+
+        As datas de início são exemplos; a janela acompanha o primeiro dia da sua campanha. Solicitações feitas em janeiro de 2027 podem testar a plataforma por 1 mês sem custo; depois do teste, a contratação de um plano é opcional e sem cobrança automática.
+
+### 2. Papelarias e livrarias: mecânicas para a lista de material
+
+          - A lista inteira na mesma loja: uma régua de participação acima do ticket médio incentiva o responsável a fechar a lista em uma compra só, em vez de dividir entre papelaria, supermercado e internet.
+
+          - Cadastro no caixa: o QR Code de balcão registra a participação no celular, sem integração com o sistema da loja.
+
+          - Reposição ao longo do ano: com cadastro consentido nos termos da LGPD (https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm), a papelaria avisa das campanhas seguintes quando cadernos e canetas acabam.
+
+          - Vizinhos de calendário: lojas de uniforme, calçados e mochilas atendem o mesmo cliente no mesmo mês. Em campanha coletiva (/blog/campanhas-comunitarias-e-coletivas-no-varejo/), todas dividem estrutura e premiação.
+
+### 3. Escolas e cursos: mensalidade em dia
+
+        Para instituições de ensino, o problema de caixa não é a lista de material, é a mensalidade atrasada. A adimplência premiada (/glossario/#adimplencia-premiada) trata disso com incentivo no lugar de cobrança: alunos ou responsáveis sem parcelas vencidas até a data de corte recebem números da sorte, dentro de uma campanha autorizada pela SPA/MF.
+
+        O portfólio da PromoClicks tem campanhas no setor de educação: veja os cases de Grau Técnico (/cases/grau-tecnico/) e Editora Moderna (/cases/editora-moderna/).
+
+### 4. Simulação para papelaria
+
+        No cenário de referência da Calculadora de ROI para Papelaria (/calculadora-roi/?segmento=papelaria) (faturamento de R$ 40.000 por mês e ticket médio de R$ 60), 5% a mais de vendas com 30% de margem de contribuição geram R$ 600 de margem adicional no mês. Frente ao plano avulso de R$ 499, o ROI simulado é de 20%, e o plano se paga com 4,2% a mais de vendas: cerca de 28 vendas no ticket médio.
+
+#### Os quatro planos no cenário de referência de Papelaria (R$ 40.000 por mês)
+
+              |
+
+                  Plano
+                  | Valor do plano
+                  | Margem adicional no período
+                  | Incremento líquido
+                  | ROI líquido simulado
+                  | Vendas a mais para se pagar
+
+                | Avulso | R$ 499 | R$ 600 | R$ 101 | 20% | 4,2%
+
+                | 3 meses | R$ 1.049 | R$ 1.800 | R$ 751 | 72% | 2,9%
+
+                | 6 meses | R$ 1.799 | R$ 3.600 | R$ 1.801 | 100% | 2,5%
+
+                | 12 meses | R$ 2.399 | R$ 7.200 | R$ 4.801 | 200% | 1,7%
+
+          Simulação com 5% de aumento de vendas e 30% de margem de contribuição, premissas ilustrativas que você altera na calculadora. Não é previsão nem garantia de resultado.
+
+        A venda da papelaria é concentrada, então teste também o seu faturamento de janeiro e de julho na Calculadora de ROI (/calculadora-roi/?segmento=papelaria).
+
+### 5. Perguntas frequentes sobre a volta às aulas
+
+#### Ainda dá tempo de fazer promoção própria de volta às aulas em janeiro de 2027?
+
+            Com campanha própria, não: o protocolo no SCPC exige de 40 a 120 dias de antecedência, então um pedido feito em 24/12/2026 só permite início a partir de 02/02/2027. A alternativa imediata é consultar as campanhas coletivas com inscrições abertas.
+
+#### Escola pode sortear prêmios para quem paga a mensalidade em dia?
+
+            Sim, pela mecânica de adimplência premiada, em campanha autorizada pela SPA/MF: alunos ou responsáveis sem parcelas vencidas até a data de corte recebem números da sorte.
+
+#### Quanto uma papelaria precisa vender a mais para pagar o plano?
+
+            No cenário de referência da Calculadora de ROI para Papelaria (faturamento de R$ 40.000 por mês, ticket médio de R$ 60 e 30% de margem de contribuição), o plano avulso de R$ 499 se paga com 4,2% a mais de vendas no mês, cerca de 28 vendas no ticket médio.
+
+### Quer preparar a próxima volta às aulas dentro do prazo?
+
+          Simule o retorno para a sua papelaria ou fale com a equipe sobre campanhas coletivas e adimplência premiada para escolas.
+
+            Simular ROI para Papelaria → (/calculadora-roi/?segmento=papelaria)
+            Falar com especialista (/contato/?perfil=Lojista&assunto=Campanha+Volta+as+Aulas)
+
+#### Perguntas Frequentes do Artigo
+- **Ainda dá tempo de fazer promoção própria de volta às aulas em janeiro de 2027?** Com campanha própria, não: o protocolo no SCPC exige de 40 a 120 dias de antecedência, então um pedido feito em 24/12/2026 só permite início a partir de 02/02/2027. A alternativa imediata é consultar as campanhas coletivas com inscrições abertas.
+- **Escola pode sortear prêmios para quem paga a mensalidade em dia?** Sim, pela mecânica de adimplência premiada, em campanha autorizada pela SPA/MF: alunos ou responsáveis sem parcelas vencidas até a data de corte recebem números da sorte.
+- **Quanto uma papelaria precisa vender a mais para pagar o plano?** No cenário de referência da Calculadora de ROI para Papelaria (faturamento de R$ 40.000 por mês, ticket médio de R$ 60 e 30% de margem de contribuição), o plano avulso de R$ 499 se paga com 4,2% a mais de vendas no mês, cerca de 28 vendas no ticket médio.
 
 ---
 

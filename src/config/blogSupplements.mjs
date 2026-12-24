@@ -126,6 +126,30 @@ export const BLOG_SUPPLEMENTS = {
             <td>R$ 350</td>
             <td><a href="/blog/promocoes-para-lojas-de-material-de-construcao/">Ler guia →</a> · <a href="/calculadora-roi/?segmento=material-de-construcao">Simular →</a></td>
           </tr>
+          <tr>
+            <td><strong>Padarias, Açougues e Hortifrútis</strong></td>
+            <td>Alta (várias vezes por semana)</td>
+            <td>R$ 25 a R$ 85</td>
+            <td><a href="/blog/promocoes-para-padarias-acougues-e-hortifrutis/">Ler guia →</a> · <a href="/calculadora-roi/?segmento=padaria">Simular →</a></td>
+          </tr>
+          <tr>
+            <td><strong>Cosméticos e Perfumarias</strong></td>
+            <td>Reposição e datas de presente</td>
+            <td>R$ 100</td>
+            <td><a href="/blog/promocoes-para-lojas-de-cosmeticos-e-perfumarias/">Ler guia →</a> · <a href="/calculadora-roi/?segmento=cosmeticos-perfumaria">Simular →</a></td>
+          </tr>
+          <tr>
+            <td><strong>Móveis, Eletro e Óticas</strong></td>
+            <td>Baixa (compra planejada)</td>
+            <td>R$ 450 a R$ 1.200</td>
+            <td><a href="/blog/promocoes-para-lojas-de-moveis-eletro-e-oticas/">Ler guia →</a> · <a href="/calculadora-roi/?segmento=loja-de-moveis">Simular →</a></td>
+          </tr>
+          <tr>
+            <td><strong>Papelarias e Volta às Aulas</strong></td>
+            <td>Sazonal (início dos semestres)</td>
+            <td>R$ 60</td>
+            <td><a href="/blog/promocao-de-volta-as-aulas-para-papelarias-e-escolas/">Ler guia →</a> · <a href="/calculadora-roi/?segmento=papelaria">Simular →</a></td>
+          </tr>
         </tbody>
       </table>
     </div>

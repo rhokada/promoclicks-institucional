@@ -4,7 +4,7 @@
 
 - **Categoria:** Estratégia Promocional B2B
 - **Autor:** Roberto Okada (https://promoclicks.com.br/blog/autor/roberto-okada/)
-- **Publicado em:** 2026-10-16 | **Atualizado em:** 2026-12-16 | **Leitura:** 9 min de leitura
+- **Publicado em:** 2026-10-16 | **Atualizado em:** 2026-12-24 | **Leitura:** 9 min de leitura
 - **Artigo completo:** https://promoclicks.com.br/blog/campanhas-coletivas-vs-exclusivas-qual-escolher/
 
 Principais pontos deste guia
@@ -13,7 +13,7 @@ Principais pontos deste guia
 
             - Campanhas Exclusivas oferecem domínio próprio, mecânica customizada e captura dedicada de base para grandes redes e indústrias.
 
-            - Mesmo com aumento ilustrativo de 5% nas vendas e margem de 30%, um minimercado (R$ 100 mil/mês) projeta 275% de ROI simulado sobre um plano de R$ 400 na calculadora PromoClicks.
+            - Mesmo com aumento ilustrativo de 5% nas vendas e margem de 30%, um minimercado (R$ 100 mil/mês) projeta 201% de ROI simulado sobre o plano avulso de R$ 499 (1 mês de campanha) na calculadora PromoClicks.
 
           Neste artigo
 
@@ -77,7 +77,7 @@ Principais pontos deste guia
 
 ### 4. Exemplos Ilustrativos de ROI por Porte de Varejo
 
-        Para ajudar o lojista a visualizar o efeito financeiro antes de contratar, nossa Calculadora de ROI (/calculadora-roi/) utiliza premissas editáveis (aumento ilustrativo de 5% nas vendas, 30% de margem de contribuição e plano simulado de R$ 400):
+        Para ajudar o lojista a visualizar o efeito financeiro antes de contratar, nossa Calculadora de ROI (/calculadora-roi/) utiliza premissas editáveis (aumento ilustrativo de 5% nas vendas, 30% de margem de contribuição e plano avulso de R$ 499 por 1 mês de campanha):
 
 #### Simulações de referência editáveis (estimativa matemática, sem garantia de resultado)
 
@@ -87,13 +87,13 @@ Principais pontos deste guia
                   | Faturamento Mensal
                   | Aumento Simulado (+5%)
                   | Margem Extra (30%)
-                  | ROI Simulado (Plano R$ 400)
+                  | ROI Simulado (Plano avulso R$ 499)
 
-                | Minimercado | R$ 100.000 | R$ 5.000 | R$ 1.500 | 275%
+                | Minimercado | R$ 100.000 | R$ 5.000 | R$ 1.500 | 201%
 
-                | Farmácia | R$ 180.000 | R$ 9.000 | R$ 2.700 | 575%
+                | Farmácia | R$ 180.000 | R$ 9.000 | R$ 2.700 | 441%
 
-                | Supermercado de bairro | R$ 500.000 | R$ 25.000 | R$ 7.500 | 1.775%
+                | Supermercado de bairro | R$ 500.000 | R$ 25.000 | R$ 7.500 | 1.403%
 
           Você pode alterar faturamento, ticket médio e margem do seu próprio negócio no Simulador de ROI PromoClicks (/calculadora-roi/).
 

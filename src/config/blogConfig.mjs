@@ -4,6 +4,8 @@
  * conformidade jurídica SPA/MF, gamificação no PDV e inteligência promocional.
  */
 
+import { BLOG_POSTS_PLANS_2027 } from './blogPostsPlans2027.mjs';
+
 export const BLOG_AUTHORS = {
   'roberto-okada': {
     id: 'roberto-okada',
@@ -534,7 +536,7 @@ export const BLOG_POSTS = [
     category: 'Estratégia Promocional B2B',
     categorySlug: 'estrategia',
     publishedAt: '2026-10-16',
-    updatedAt: '2026-12-16',
+    updatedAt: '2026-12-24',
     readingTime: '9 min de leitura',
     timeRequired: 'PT9M',
     breadcrumbLabel: 'Coletivas vs. Exclusivas',
@@ -603,7 +605,7 @@ export const BLOG_POSTS = [
           <ul class="article-checklist">
             <li><strong>Campanhas Coletivas</strong> rateiam prêmio, taxa SPA/MF, regulamento e tecnologia entre os participantes — permitindo participar com investimento menor que o próprio prêmio.</li>
             <li><strong>Campanhas Exclusivas</strong> oferecem domínio próprio, mecânica customizada e captura dedicada de base para grandes redes e indústrias.</li>
-            <li>Mesmo com aumento ilustrativo de 5% nas vendas e margem de 30%, um minimercado (R$ 100 mil/mês) projeta <strong>275% de ROI simulado</strong> sobre um plano de R$ 400 na calculadora PromoClicks.</li>
+            <li>Mesmo com aumento ilustrativo de 5% nas vendas e margem de 30%, um minimercado (R$ 100 mil/mês) projeta <strong>201% de ROI simulado</strong> sobre o plano avulso de R$ 499 (1 mês de campanha) na calculadora PromoClicks.</li>
           </ul>
         </div>
 
@@ -671,7 +673,7 @@ export const BLOG_POSTS = [
         </div>
 
         <h2 id="simulacoes-roi">4. Exemplos Ilustrativos de ROI por Porte de Varejo</h2>
-        <p>Para ajudar o lojista a visualizar o efeito financeiro antes de contratar, nossa <a href="/calculadora-roi/">Calculadora de ROI</a> utiliza premissas editáveis (aumento ilustrativo de 5% nas vendas, 30% de margem de contribuição e plano simulado de R$ 400):</p>
+        <p>Para ajudar o lojista a visualizar o efeito financeiro antes de contratar, nossa <a href="/calculadora-roi/">Calculadora de ROI</a> utiliza premissas editáveis (aumento ilustrativo de 5% nas vendas, 30% de margem de contribuição e plano avulso de R$ 499 por 1 mês de campanha):</p>
 
         <div class="article-roi-example">
           <h3>Simulações de referência editáveis (estimativa matemática, sem garantia de resultado)</h3>
@@ -683,13 +685,13 @@ export const BLOG_POSTS = [
                   <th scope="col">Faturamento Mensal</th>
                   <th scope="col">Aumento Simulado (+5%)</th>
                   <th scope="col">Margem Extra (30%)</th>
-                  <th scope="col">ROI Simulado (Plano R$ 400)</th>
+                  <th scope="col">ROI Simulado (Plano avulso R$ 499)</th>
                 </tr>
               </thead>
               <tbody>
-                <tr><td><strong>Minimercado</strong></td><td>R$ 100.000</td><td>R$ 5.000</td><td>R$ 1.500</td><td><strong>275%</strong></td></tr>
-                <tr><td><strong>Farmácia</strong></td><td>R$ 180.000</td><td>R$ 9.000</td><td>R$ 2.700</td><td><strong>575%</strong></td></tr>
-                <tr><td><strong>Supermercado de bairro</strong></td><td>R$ 500.000</td><td>R$ 25.000</td><td>R$ 7.500</td><td><strong>1.775%</strong></td></tr>
+                <tr><td><strong>Minimercado</strong></td><td>R$ 100.000</td><td>R$ 5.000</td><td>R$ 1.500</td><td><strong>201%</strong></td></tr>
+                <tr><td><strong>Farmácia</strong></td><td>R$ 180.000</td><td>R$ 9.000</td><td>R$ 2.700</td><td><strong>441%</strong></td></tr>
+                <tr><td><strong>Supermercado de bairro</strong></td><td>R$ 500.000</td><td>R$ 25.000</td><td>R$ 7.500</td><td><strong>1.403%</strong></td></tr>
               </tbody>
             </table>
           </div>
@@ -1742,7 +1744,7 @@ export const BLOG_POSTS = [
     category: 'Aplicação por Segmento',
     categorySlug: 'segmentos',
     publishedAt: '2026-12-05',
-    updatedAt: '2026-12-16',
+    updatedAt: '2026-12-24',
     readingTime: '11 min de leitura',
     timeRequired: 'PT11M',
     breadcrumbLabel: 'Promoções por Segmento',
@@ -1862,7 +1864,7 @@ export const BLOG_POSTS = [
         </div>
 
         <h2 id="alta-recorrencia">2. Varejo de Alta Frequência: Mercados, Farmácias, Padarias e Postos</h2>
-        <p>Negócios com milhares de transações mensais e margens mais ajustadas não precisam sacrificar preço com liquidações semanais. Ao aderir a uma <a href="/servicos/campanhas-coletivas/">campanha coletiva regulamentada</a>, um minimercado (R$ 100 mil/mês, 30% de margem) que projeta apenas 5% de aumento ilustrativo nas vendas com um plano de R$ 400 atinge <strong>275% de ROI simulado</strong> na <a href="/calculadora-roi/">Calculadora de ROI</a> — podendo testar ainda incrementos de ticket médio no caixa.</p>
+        <p>Negócios com milhares de transações mensais e margens mais ajustadas não precisam sacrificar preço com liquidações semanais. Ao aderir a uma <a href="/servicos/campanhas-coletivas/">campanha coletiva regulamentada</a>, um minimercado (R$ 100 mil/mês, 30% de margem) que projeta apenas 5% de aumento ilustrativo nas vendas com o plano avulso de R$ 499 atinge <strong>201% de ROI simulado</strong> na <a href="/calculadora-roi/">Calculadora de ROI</a> — podendo testar ainda incrementos de ticket médio no caixa.</p>
         <p>Nos postos de combustíveis e farmácias, o display do QR Code ao lado do terminal de pagamento (POS) é decisivo para capturar cupons na janela de espera do comprovante.</p>
 
         <h2 id="ticket-especializado">3. Ticket Médio Intermediário/Alto: Moda, Eletrônicos, Pet e Serviços</h2>
@@ -1910,7 +1912,7 @@ export const BLOG_POSTS = [
     category: 'Aplicação por Segmento',
     categorySlug: 'segmentos',
     publishedAt: '2026-12-08',
-    updatedAt: '2026-12-16',
+    updatedAt: '2026-12-24',
     readingTime: '9 min de leitura',
     timeRequired: 'PT9M',
     breadcrumbLabel: 'Supermercados e Minimercados',
@@ -1964,7 +1966,7 @@ export const BLOG_POSTS = [
     faqs: [
       {
         question: 'Um minimercado de bairro consegue pagar uma campanha regulamentada na SPA/MF sem sacrificar o caixa?',
-        answer: 'Sim. Em uma campanha coletiva regulamentada, o investimento unitário da loja costuma ser inferior ao próprio prêmio principal (R$ 400 simulados na calculadora geram ROI estimado de 275% com apenas 5% de aumento de vendas em um mercado de R$ 100 mil/mês), com regulamento e taxa GRU rateados.'
+        answer: 'Sim. Em uma campanha coletiva regulamentada, o investimento unitário da loja costuma ser inferior ao próprio prêmio principal (o plano avulso de R$ 499 gera ROI estimado de 201% na calculadora com apenas 5% de aumento de vendas em um mercado de R$ 100 mil/mês), com regulamento e taxa GRU rateados.'
       },
       {
         question: 'Como usar a promoção para girar padaria, açougue e hortifrúti antes do vencimento?',
@@ -2025,10 +2027,10 @@ export const BLOG_POSTS = [
         </div>
 
         <h2 id="simulacao-mercado">3. Simulação Matemática Ilustrativa: Minimercado vs. Supermercado de Bairro</h2>
-        <p>Na <a href="/calculadora-roi/?segmento=minimercado">Calculadora de ROI PromoClicks</a>, utilizando apenas 5% de aumento ilustrativo de vendas, 30% de margem de contribuição e um investimento simulado de R$ 400:</p>
+        <p>Na <a href="/calculadora-roi/?segmento=minimercado">Calculadora de ROI PromoClicks</a>, utilizando apenas 5% de aumento ilustrativo de vendas, 30% de margem de contribuição e o plano avulso de R$ 499 (1 mês de campanha):</p>
         <ul class="article-checklist">
-          <li><strong>Minimercado (R$ 100 mil/mês, ticket R$ 35):</strong> +R$ 5.000 em vendas, +R$ 1.500 em margem extra e <strong>275% de ROI simulado</strong> (<a href="/calculadora-roi/?segmento=minimercado">simular este segmento</a>).</li>
-          <li><strong>Supermercado de bairro (R$ 500 mil/mês, ticket R$ 120):</strong> +R$ 25.000 em vendas, +R$ 7.500 em margem extra e <strong>1.775% de ROI simulado</strong> (<a href="/calculadora-roi/?segmento=supermercado">carregar no simulador</a>).</li>
+          <li><strong>Minimercado (R$ 100 mil/mês, ticket R$ 35):</strong> +R$ 5.000 em vendas, +R$ 1.500 em margem extra e <strong>201% de ROI simulado</strong> (<a href="/calculadora-roi/?segmento=minimercado">simular este segmento</a>).</li>
+          <li><strong>Supermercado de bairro (R$ 500 mil/mês, ticket R$ 120):</strong> +R$ 25.000 em vendas, +R$ 7.500 em margem extra e <strong>1.403% de ROI simulado</strong> (<a href="/calculadora-roi/?segmento=supermercado">carregar no simulador</a>).</li>
         </ul>
 
         <h2 id="cases-alimentos">4. Exemplos Reais e Próximos Ciclos</h2>
@@ -2038,7 +2040,7 @@ export const BLOG_POSTS = [
         <div class="article-faq">
           <div class="article-faq-item">
             <h3>Um minimercado de bairro consegue pagar uma campanha regulamentada na SPA/MF sem sacrificar o caixa?</h3>
-            <p>Sim. Em uma campanha coletiva regulamentada, o investimento unitário da loja costuma ser inferior ao próprio prêmio principal (R$ 400 simulados na calculadora geram ROI estimado de 275% com apenas 5% de aumento de vendas em um mercado de R$ 100 mil/mês), com regulamento e taxa GRU rateados.</p>
+            <p>Sim. Em uma campanha coletiva regulamentada, o investimento unitário da loja costuma ser inferior ao próprio prêmio principal (o plano avulso de R$ 499 gera ROI estimado de 201% na calculadora com apenas 5% de aumento de vendas em um mercado de R$ 100 mil/mês), com regulamento e taxa GRU rateados.</p>
           </div>
           <div class="article-faq-item">
             <h3>Como usar a promoção para girar padaria, açougue e hortifrúti antes do vencimento?</h3>
@@ -2071,7 +2073,7 @@ export const BLOG_POSTS = [
     category: 'Aplicação por Segmento',
     categorySlug: 'segmentos',
     publishedAt: '2026-12-09',
-    updatedAt: '2026-12-16',
+    updatedAt: '2026-12-24',
     readingTime: '9 min de leitura',
     timeRequired: 'PT9M',
     breadcrumbLabel: 'Farmácias e Drogarias',
@@ -2133,7 +2135,7 @@ export const BLOG_POSTS = [
       },
       {
         question: 'Qual o ROI ilustrativo para uma farmácia de bairro na Calculadora PromoClicks?',
-        answer: 'Tomando o cenário de referência de R$ 180 mil/mês com 30% de margem e apenas 5% de incremento simulado nas vendas sobre plano de R$ 400, a margem extra estimada é de R$ 2.700 (ROI ilustrativo de 575%).'
+        answer: 'Tomando o cenário de referência de R$ 180 mil/mês com 30% de margem e apenas 5% de incremento simulado nas vendas sobre o plano avulso de R$ 499, a margem extra estimada é de R$ 2.700 (ROI ilustrativo de 441%).'
       }
     ],
     contentHtml: `
@@ -2174,7 +2176,7 @@ export const BLOG_POSTS = [
         </ul>
 
         <h2 id="roi-farmacia">4. Referência Real e Simulação para Farmácias</h2>
-        <p>No portfólio da PromoClicks, o <a href="/cases/ultrafarma/">case Ultrafarma</a> mostrou a força do engajamento lúdico com roleta digital: foram <strong>163 mil acessos</strong> e <strong>101 mil clientes cadastrados em 3 meses</strong>. Para farmácias independentes, nossa <a href="/calculadora-roi/?segmento=farmacia">Calculadora de ROI (segmento Farmácia pré-carregado)</a> mostra que, sobre R$ 180 mil/mês (ticket R$ 65), um ganho ilustrativo de 5% com margem de 30% representa R$ 2.700 de margem extra estimada frente a R$ 400 simulados (<strong>575% de ROI ilustrativo</strong>).</p>
+        <p>No portfólio da PromoClicks, o <a href="/cases/ultrafarma/">case Ultrafarma</a> mostrou a força do engajamento lúdico com roleta digital: foram <strong>163 mil acessos</strong> e <strong>101 mil clientes cadastrados em 3 meses</strong>. Para farmácias independentes, nossa <a href="/calculadora-roi/?segmento=farmacia">Calculadora de ROI (segmento Farmácia pré-carregado)</a> mostra que, sobre R$ 180 mil/mês (ticket R$ 65), um ganho ilustrativo de 5% com margem de 30% representa R$ 2.700 de margem extra estimada frente ao plano avulso de R$ 499 (<strong>441% de ROI ilustrativo</strong>).</p>
 
         <h2 id="faq-farmacia">5. Perguntas Frequentes do Setor Farmacêutico</h2>
         <div class="article-faq">
@@ -2188,7 +2190,7 @@ export const BLOG_POSTS = [
           </div>
           <div class="article-faq-item">
             <h3>Qual o ROI ilustrativo para uma farmácia de bairro na Calculadora PromoClicks?</h3>
-            <p>Tomando o cenário de referência de R$ 180 mil/mês com 30% de margem e apenas 5% de incremento simulado nas vendas sobre plano de R$ 400, a margem extra estimada é de R$ 2.700 (ROI ilustrativo de 575%).</p>
+            <p>Tomando o cenário de referência de R$ 180 mil/mês com 30% de margem e apenas 5% de incremento simulado nas vendas sobre o plano avulso de R$ 499, a margem extra estimada é de R$ 2.700 (ROI ilustrativo de 441%).</p>
           </div>
         </div>
 
@@ -2632,7 +2634,7 @@ export const BLOG_POSTS = [
     category: 'Aplicação por Segmento',
     categorySlug: 'segmentos',
     publishedAt: '2026-12-13',
-    updatedAt: '2026-12-16',
+    updatedAt: '2026-12-24',
     readingTime: '9 min de leitura',
     timeRequired: 'PT9M',
     breadcrumbLabel: 'Material de Construção',
@@ -2729,7 +2731,7 @@ export const BLOG_POSTS = [
         </ul>
 
         <h2 id="roi-construcao">3. Simulação Ilustrativa para Material de Construção</h2>
-        <p>No cenário de referência da <a href="/calculadora-roi/?segmento=material-de-construcao">Calculadora de ROI (Material de Construção)</a> — faturamento mensal de R$ 180 mil e ticket médio R$ 350 —, um ganho ilustrativo de 5% nas vendas (R$ 9.000 extras/mês) com 30% de margem produz R$ 2.700 de margem extra simulada diante de um investimento de R$ 400 em <a href="/servicos/campanhas-coletivas/">campanha coletiva</a>.</p>
+        <p>No cenário de referência da <a href="/calculadora-roi/?segmento=material-de-construcao">Calculadora de ROI (Material de Construção)</a> — faturamento mensal de R$ 180 mil e ticket médio R$ 350 —, um ganho ilustrativo de 5% nas vendas (R$ 9.000 extras/mês) com 30% de margem produz R$ 2.700 de margem extra simulada diante do plano avulso de R$ 499 em <a href="/servicos/campanhas-coletivas/">campanha coletiva</a>.</p>
 
         <h2 id="faq-construcao">4. Perguntas Frequentes de Lojistas de Construção</h2>
         <div class="article-faq">
@@ -2924,7 +2926,9 @@ export const BLOG_POSTS = [
         </div>
       </section>
     `
-  }
+  },
+  // Artigos de 24/12/2026: planos e preços, calendário 2027 e novos segmentos (blogPostsPlans2027.mjs)
+  ...BLOG_POSTS_PLANS_2027
 ];
 
 export function getBlogPostBySlug(slug) {

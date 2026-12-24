@@ -67,7 +67,7 @@
   <!-- Preload da Imagem LCP (PageSpeed Insights Mobile & Desktop) -->
   <link rel="preload" as="image" href="/assets/images/editorial/hero-bg-promoclicks-480w.webp" imagesrcset="/assets/images/editorial/hero-bg-promoclicks-480w.webp 480w, /assets/images/editorial/hero-bg-promoclicks-800w.webp 800w, /assets/images/editorial/hero-bg-promoclicks-1200w.webp 1200w" imagesizes="100vw" fetchpriority="high">
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=5.6">
+  <link rel="stylesheet" href="/assets/css/main.css?v=5.7">
   <link rel="alternate" type="application/rss+xml" title="Blog PromoClicks — RSS" href="https://promoclicks.com.br/feed.xml">
   <!-- Descoberta de Agentes de IA e Catálogos de Recursos (RFC 8288, RFC 9727, ARD & llmstxt.org) -->
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Documentation">
@@ -775,10 +775,10 @@
           <div>
             <h2>Simule o ROI estimado da campanha para o seu segmento</h2>
           </div>
-          <p>Selecione um dos 24 segmentos de referência ou personalize faturamento, ticket médio e margem para projetar o impacto financeiro da campanha na sua loja.</p>
+          <p>Selecione um dos 24 segmentos de referência, escolha um dos quatro planos e ajuste faturamento, ticket médio e margem para projetar o impacto financeiro da campanha na sua loja.</p>
         </div>
 
-        <script type="application/json" id="roi-segments-data">{"defaults":{"salesLiftPct":5,"contributionMarginPct":30,"planCost":400,"ticketActivationPct":10,"ticketLiftPct":5},"segments":[{"id":"minimercado","name":"Minimercado / Mercearia","monthlyRevenue":100000,"averageTicket":35},{"id":"supermercado","name":"Supermercado de bairro","monthlyRevenue":500000,"averageTicket":120},{"id":"padaria","name":"Padaria","monthlyRevenue":80000,"averageTicket":25},{"id":"acougue","name":"Açougue","monthlyRevenue":90000,"averageTicket":85},{"id":"hortifruti","name":"Hortifruti","monthlyRevenue":70000,"averageTicket":40},{"id":"farmacia","name":"Farmácia","monthlyRevenue":180000,"averageTicket":65},{"id":"loja-de-roupas","name":"Loja de roupas","monthlyRevenue":45000,"averageTicket":180},{"id":"loja-de-calcados","name":"Loja de calçados","monthlyRevenue":55000,"averageTicket":220},{"id":"loja-de-moveis","name":"Loja de móveis","monthlyRevenue":120000,"averageTicket":1200},{"id":"eletrodomesticos","name":"Eletrodomésticos","monthlyRevenue":150000,"averageTicket":900},{"id":"material-de-construcao","name":"Material de construção","monthlyRevenue":180000,"averageTicket":350},{"id":"autopecas","name":"Autopeças","monthlyRevenue":100000,"averageTicket":250},{"id":"posto-de-combustiveis","name":"Posto de combustíveis","monthlyRevenue":700000,"averageTicket":150},{"id":"pet-shop","name":"Pet shop","monthlyRevenue":50000,"averageTicket":120},{"id":"cosmeticos-perfumaria","name":"Cosméticos / Perfumaria","monthlyRevenue":50000,"averageTicket":100},{"id":"papelaria","name":"Papelaria","monthlyRevenue":40000,"averageTicket":60},{"id":"restaurante","name":"Restaurante","monthlyRevenue":90000,"averageTicket":65},{"id":"lanchonete","name":"Lanchonete","monthlyRevenue":40000,"averageTicket":35},{"id":"loja-de-conveniencia","name":"Loja de conveniência","monthlyRevenue":65000,"averageTicket":45},{"id":"otica","name":"Ótica","monthlyRevenue":65000,"averageTicket":500},{"id":"eletronicos-e-celulares","name":"Eletrônicos e celulares","monthlyRevenue":100000,"averageTicket":450},{"id":"utilidades-domesticas","name":"Utilidades domésticas","monthlyRevenue":60000,"averageTicket":100},{"id":"distribuidora-de-bebidas","name":"Distribuidora de bebidas","monthlyRevenue":150000,"averageTicket":100},{"id":"produtos-agropecuarios","name":"Produtos agropecuários","monthlyRevenue":150000,"averageTicket":250}]}</script>
+        <script type="application/json" id="roi-segments-data">{"defaults":{"salesLiftPct":5,"contributionMarginPct":30,"planCost":499,"planMonths":1,"ticketActivationPct":10,"ticketLiftPct":5},"defaultPlanId":"avulso","plans":[{"id":"avulso","name":"Avulso","months":1,"totalPrice":499,"monthlyEquivalent":499},{"id":"3-meses","name":"3 meses","months":3,"totalPrice":1049,"monthlyEquivalent":349},{"id":"6-meses","name":"6 meses","months":6,"totalPrice":1799,"monthlyEquivalent":299},{"id":"12-meses","name":"12 meses","months":12,"totalPrice":2399,"monthlyEquivalent":199}],"segments":[{"id":"minimercado","name":"Minimercado / Mercearia","monthlyRevenue":100000,"averageTicket":35},{"id":"supermercado","name":"Supermercado de bairro","monthlyRevenue":500000,"averageTicket":120},{"id":"padaria","name":"Padaria","monthlyRevenue":80000,"averageTicket":25},{"id":"acougue","name":"Açougue","monthlyRevenue":90000,"averageTicket":85},{"id":"hortifruti","name":"Hortifruti","monthlyRevenue":70000,"averageTicket":40},{"id":"farmacia","name":"Farmácia","monthlyRevenue":180000,"averageTicket":65},{"id":"loja-de-roupas","name":"Loja de roupas","monthlyRevenue":45000,"averageTicket":180},{"id":"loja-de-calcados","name":"Loja de calçados","monthlyRevenue":55000,"averageTicket":220},{"id":"loja-de-moveis","name":"Loja de móveis","monthlyRevenue":120000,"averageTicket":1200},{"id":"eletrodomesticos","name":"Eletrodomésticos","monthlyRevenue":150000,"averageTicket":900},{"id":"material-de-construcao","name":"Material de construção","monthlyRevenue":180000,"averageTicket":350},{"id":"autopecas","name":"Autopeças","monthlyRevenue":100000,"averageTicket":250},{"id":"posto-de-combustiveis","name":"Posto de combustíveis","monthlyRevenue":700000,"averageTicket":150},{"id":"pet-shop","name":"Pet shop","monthlyRevenue":50000,"averageTicket":120},{"id":"cosmeticos-perfumaria","name":"Cosméticos / Perfumaria","monthlyRevenue":50000,"averageTicket":100},{"id":"papelaria","name":"Papelaria","monthlyRevenue":40000,"averageTicket":60},{"id":"restaurante","name":"Restaurante","monthlyRevenue":90000,"averageTicket":65},{"id":"lanchonete","name":"Lanchonete","monthlyRevenue":40000,"averageTicket":35},{"id":"loja-de-conveniencia","name":"Loja de conveniência","monthlyRevenue":65000,"averageTicket":45},{"id":"otica","name":"Ótica","monthlyRevenue":65000,"averageTicket":500},{"id":"eletronicos-e-celulares","name":"Eletrônicos e celulares","monthlyRevenue":100000,"averageTicket":450},{"id":"utilidades-domesticas","name":"Utilidades domésticas","monthlyRevenue":60000,"averageTicket":100},{"id":"distribuidora-de-bebidas","name":"Distribuidora de bebidas","monthlyRevenue":150000,"averageTicket":100},{"id":"produtos-agropecuarios","name":"Produtos agropecuários","monthlyRevenue":150000,"averageTicket":250}]}</script>
 
         <div class="roi-quick-presets" role="group" aria-label="Atalhos rápidos de segmento para simulação">
           <span class="roi-quick-presets__label">Simulação rápida:</span>
@@ -845,8 +845,76 @@
             </div>
 
             <div class="roi-form-section">
-              <p class="roi-form-section__title">2. Premissas da campanha e investimento</p>
+              <p class="roi-form-section__title">2. Plano PromoClicks</p>
+              <fieldset class="roi-plan-fieldset">
+                <legend class="roi-plan-legend">Escolha o tempo de campanha</legend>
+                <div class="roi-plan-grid">
+                <label class="roi-plan-card">
+                  <input type="radio" name="roi-plan" class="roi-plan-card__input" value="avulso" data-plan-cost="499" data-plan-months="1" checked>
+                  <span class="roi-plan-card__body">
+                    <span class="roi-plan-card__name">Avulso</span>
+                    <span class="roi-plan-card__price">R$ 499</span>
+                    <span class="roi-plan-card__equiv">1 mês de campanha</span>
+                  </span>
+                </label>
+                <label class="roi-plan-card">
+                  <input type="radio" name="roi-plan" class="roi-plan-card__input" value="3-meses" data-plan-cost="1049" data-plan-months="3">
+                  <span class="roi-plan-card__body">
+                    <span class="roi-plan-card__name">3 meses</span>
+                    <span class="roi-plan-card__price">R$ 1.049</span>
+                    <span class="roi-plan-card__equiv">equivale a R$ 349/mês</span>
+                  </span>
+                </label>
+                <label class="roi-plan-card">
+                  <input type="radio" name="roi-plan" class="roi-plan-card__input" value="6-meses" data-plan-cost="1799" data-plan-months="6">
+                  <span class="roi-plan-card__body">
+                    <span class="roi-plan-card__name">6 meses</span>
+                    <span class="roi-plan-card__price">R$ 1.799</span>
+                    <span class="roi-plan-card__equiv">equivale a R$ 299/mês</span>
+                  </span>
+                </label>
+                <label class="roi-plan-card">
+                  <input type="radio" name="roi-plan" class="roi-plan-card__input" value="12-meses" data-plan-cost="2399" data-plan-months="12">
+                  <span class="roi-plan-card__body">
+                    <span class="roi-plan-card__name">12 meses</span>
+                    <span class="roi-plan-card__price">R$ 2.399</span>
+                    <span class="roi-plan-card__equiv">equivale a R$ 199/mês</span>
+                  </span>
+                </label>
+                  <label class="roi-plan-card">
+                    <input type="radio" name="roi-plan" class="roi-plan-card__input" value="personalizado">
+                    <span class="roi-plan-card__body">
+                      <span class="roi-plan-card__name">Outro valor</span>
+                      <span class="roi-plan-card__price">Livre</span>
+                      <span class="roi-plan-card__equiv">defina valor e duração</span>
+                    </span>
+                  </label>
+                </div>
+              </fieldset>
               <div class="form-grid">
+                <div class="form-field">
+                  <label for="roi-plan-cost">Valor do plano no período (R$)</label>
+                  <input type="number" id="roi-plan-cost" class="form-control" min="1" step="10" value="499">
+                </div>
+                <div class="form-field">
+                  <label for="roi-plan-months">Duração da campanha (meses)</label>
+                  <input type="number" id="roi-plan-months" class="form-control" min="1" max="36" step="1" value="1">
+                </div>
+              </div>
+            </div>
+
+            <div class="roi-form-section">
+              <p class="roi-form-section__title">3. Premissas da campanha</p>
+              <div class="form-grid">
+                <div class="form-field form-field--full">
+                  <span class="roi-scenario-label" id="roi-scenario-label">Cenários ilustrativos de aumento de vendas</span>
+                  <div class="roi-scenario-chips" role="group" aria-labelledby="roi-scenario-label">
+                    <button type="button" class="roi-preset-chip" data-roi-lift="2" aria-pressed="false">Conservador · 2%</button>
+                    <button type="button" class="roi-preset-chip is-selected" data-roi-lift="5" aria-pressed="true">Base · 5%</button>
+                    <button type="button" class="roi-preset-chip" data-roi-lift="10" aria-pressed="false">Otimista · 10%</button>
+                  </div>
+                </div>
+
                 <div class="form-field">
                   <label for="roi-sales-lift">Aumento estimado de vendas (%)</label>
                   <div class="roi-range-wrap">
@@ -864,16 +932,11 @@
                 </div>
 
                 <div class="form-field">
-                  <label for="roi-plan-cost">Valor simulado do plano / ação (R$)</label>
-                  <input type="number" id="roi-plan-cost" class="form-control" min="1" step="10" value="400">
-                </div>
-
-                <div class="form-field">
                   <label for="roi-ticket-activation">Transações com aumento do ticket (%)</label>
                   <input type="number" id="roi-ticket-activation" class="form-control" min="0" max="100" step="1" value="10">
                 </div>
 
-                <div class="form-field form-field--full">
+                <div class="form-field">
                   <label for="roi-ticket-lift">Aumento percentual no ticket médio (%)</label>
                   <input type="number" id="roi-ticket-lift" class="form-control" min="0" step="0.5" value="5">
                 </div>
@@ -881,7 +944,7 @@
             </div>
 
             <p class="roi-inline-disclosure">
-              Estimativa matemática editável com premissas ilustrativas (5% de aumento de vendas, 30% de margem e investimento simulado de R$ 400). Não constitui garantia de retorno financeiro.
+              Estimativa matemática editável com premissas ilustrativas (5% de aumento de vendas, 30% de margem e plano avulso de R$ 499 por 1 mês). Os percentuais de aumento de vendas são hipóteses suas, não resultados prometidos. Não constitui garantia de retorno financeiro.
             </p>
           </div>
 
@@ -899,29 +962,35 @@
 
               <div class="roi-highlight-box">
                 <div>
-                  <span class="roi-highlight-label">ROI líquido estimado</span>
-                  <span class="roi-multiple-pill" id="roi-out-multiple">R$ 3,75 de margem adicional para cada R$ 1 investido</span>
+                  <span class="roi-highlight-label">ROI líquido estimado · <span id="roi-out-plan-name">Avulso (1 mês)</span></span>
+                  <span class="roi-multiple-pill" id="roi-out-multiple">R$ 3,01 de margem adicional para cada R$ 1 investido</span>
                 </div>
-                <strong class="roi-highlight-value" id="roi-out-roi-pct">275%</strong>
+                <strong class="roi-highlight-value" id="roi-out-roi-pct">201%</strong>
               </div>
 
               <p class="roi-formula-box" id="roi-out-formula">
-                Cálculo do ROI líquido: (R$ 1.500 − R$ 400) ÷ R$ 400 = 275% (incremento líquido estimado: R$ 1.100).
+                Cálculo do ROI líquido em 1 mês: (R$ 1.500 − R$ 499) ÷ R$ 499 = 201% (incremento líquido estimado: R$ 1.001).
               </p>
 
-              <div class="roi-visual-bars" aria-label="Comparativo proporcional entre investimento, margem extra e faturamento adicional">
+              <div class="roi-breakeven" role="status" aria-live="polite">
+                <strong class="roi-breakeven__title">Ponto de equilíbrio</strong>
+                <span id="roi-out-breakeven">O plano se paga com 1,7% a mais de vendas: R$ 1.663 extras por mês, cerca de 48 vendas no ticket médio atual.</span>
+                <span id="roi-out-payback">Com estas premissas, a margem adicional cobre o plano em cerca de 10 dias de campanha.</span>
+              </div>
+
+              <div class="roi-visual-bars" aria-label="Comparativo proporcional entre investimento, margem extra e faturamento adicional no período do plano">
                 <div class="roi-bar-row">
                   <div class="roi-bar-head">
-                    <span>Investimento simulado</span>
-                    <strong id="roi-bar-plan-val">R$ 400</strong>
+                    <span>Valor do plano</span>
+                    <strong id="roi-bar-plan-val">R$ 499</strong>
                   </div>
                   <div class="roi-bar-track">
-                    <div class="roi-bar-fill roi-bar-fill--plan" id="roi-bar-plan" style="width: 8%;"></div>
+                    <div class="roi-bar-fill roi-bar-fill--plan" id="roi-bar-plan" style="width: 10%;"></div>
                   </div>
                 </div>
                 <div class="roi-bar-row">
                   <div class="roi-bar-head">
-                    <span>Margem adicional estimada</span>
+                    <span>Margem adicional no período</span>
                     <strong id="roi-bar-margin-val">R$ 1.500</strong>
                   </div>
                   <div class="roi-bar-track">
@@ -930,7 +999,7 @@
                 </div>
                 <div class="roi-bar-row">
                   <div class="roi-bar-head">
-                    <span>Aumento de faturamento</span>
+                    <span>Aumento de faturamento no período</span>
                     <strong id="roi-bar-revenue-val">R$ 5.000</strong>
                   </div>
                   <div class="roi-bar-track">
@@ -941,20 +1010,20 @@
 
               <div class="roi-kpi-grid roi-kpi-grid--4">
                 <div class="roi-kpi-item">
-                  <span class="roi-kpi-label">Aumento de faturamento</span>
+                  <span class="roi-kpi-label">Aumento de faturamento <span data-roi-period>em 1 mês</span></span>
                   <strong class="roi-kpi-val" id="roi-out-revenue-increase">R$ 5.000</strong>
                 </div>
                 <div class="roi-kpi-item">
-                  <span class="roi-kpi-label">Margem adicional</span>
+                  <span class="roi-kpi-label">Margem adicional <span data-roi-period>em 1 mês</span></span>
                   <strong class="roi-kpi-val" id="roi-out-extra-margin">R$ 1.500</strong>
                 </div>
                 <div class="roi-kpi-item">
-                  <span class="roi-kpi-label">Investimento simulado</span>
-                  <strong class="roi-kpi-val" id="roi-out-plan-cost">R$ 400</strong>
+                  <span class="roi-kpi-label">Valor do plano</span>
+                  <strong class="roi-kpi-val" id="roi-out-plan-cost">R$ 499</strong>
                 </div>
                 <div class="roi-kpi-item">
                   <span class="roi-kpi-label">Incremento líquido</span>
-                  <strong class="roi-kpi-val" id="roi-out-net-increment">R$ 1.100</strong>
+                  <strong class="roi-kpi-val" id="roi-out-net-increment">R$ 1.001</strong>
                 </div>
               </div>
 
@@ -964,7 +1033,7 @@
             </div>
 
             <div class="roi-results-card roi-results-card--ticket">
-              <h3>Simulação isolada de efeito no ticket médio</h3>
+              <h3>Simulação isolada de efeito no ticket médio (por mês)</h3>
 
               <div class="roi-kpi-grid roi-kpi-grid--2">
                 <div class="roi-kpi-item roi-kpi-item--light">
@@ -996,6 +1065,73 @@
               </a>
               <a href="/calculadora-roi/" class="btn btn--outline" data-track="home_roi_table_cta">Ver tabela completa dos 24 segmentos <span aria-hidden="true">→</span></a>
             </div>
+          </div>
+        </div>
+
+        <div class="roi-results-card roi-results-card--compare">
+          <h3>Os quatro planos com as suas premissas</h3>
+          <p class="roi-compare-intro">Mesmo faturamento, margem e aumento de vendas aplicados a cada plano. A linha destacada é o plano selecionado.</p>
+          <div class="table-wrapper" role="region" aria-label="Comparativo dos quatro planos PromoClicks com as premissas da simulação" tabindex="0">
+            <table class="comparison-table roi-compare-table">
+              <thead>
+                <tr>
+                  <th scope="col">Plano</th>
+                  <th scope="col">Valor do plano</th>
+                  <th scope="col">Equivale por mês</th>
+                  <th scope="col">Margem adicional no período</th>
+                  <th scope="col">Incremento líquido</th>
+                  <th scope="col">ROI líquido</th>
+                  <th scope="col">Vendas a mais para se pagar</th>
+                  <th scope="col">Ação</th>
+                </tr>
+              </thead>
+              <tbody id="roi-plan-compare-body">
+                    <tr data-roi-plan-row="avulso" class="is-current">
+                      <th scope="row">Avulso</th>
+                      <td>R$ 499</td>
+                      <td>R$ 499</td>
+                      <td>R$ 1.500</td>
+                      <td>R$ 1.001</td>
+                      <td><strong>201%</strong></td>
+                      <td>1,7%</td>
+                      <td><button type="button" class="roi-load-btn" data-roi-plan-load="avulso">Simular</button></td>
+                    </tr>
+                    <tr data-roi-plan-row="3-meses">
+                      <th scope="row">3 meses</th>
+                      <td>R$ 1.049</td>
+                      <td>R$ 349</td>
+                      <td>R$ 4.500</td>
+                      <td>R$ 3.451</td>
+                      <td><strong>329%</strong></td>
+                      <td>1,2%</td>
+                      <td><button type="button" class="roi-load-btn" data-roi-plan-load="3-meses">Simular</button></td>
+                    </tr>
+                    <tr data-roi-plan-row="6-meses">
+                      <th scope="row">6 meses</th>
+                      <td>R$ 1.799</td>
+                      <td>R$ 299</td>
+                      <td>R$ 9.000</td>
+                      <td>R$ 7.201</td>
+                      <td><strong>400%</strong></td>
+                      <td>1%</td>
+                      <td><button type="button" class="roi-load-btn" data-roi-plan-load="6-meses">Simular</button></td>
+                    </tr>
+                    <tr data-roi-plan-row="12-meses">
+                      <th scope="row">12 meses</th>
+                      <td>R$ 2.399</td>
+                      <td>R$ 199</td>
+                      <td>R$ 18.000</td>
+                      <td>R$ 15.601</td>
+                      <td><strong>650%</strong></td>
+                      <td>0,7%</td>
+                      <td><button type="button" class="roi-load-btn" data-roi-plan-load="12-meses">Simular</button></td>
+                    </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="roi-share-row">
+            <button type="button" class="btn btn--outline btn--sm" id="roi-share-btn">Copiar link desta simulação</button>
+            <span class="roi-share-status" id="roi-share-status" role="status" aria-live="polite"></span>
           </div>
         </div>
       </div>
@@ -1088,7 +1224,7 @@
             Ver página PromoClicks na Mídia <span aria-hidden="true">→</span>
           </a>
           <a href="/blog/" class="btn btn--outline">
-            Ler os 16 guias do Blog <span aria-hidden="true">→</span>
+            Ler os 22 guias do Blog <span aria-hidden="true">→</span>
           </a>
           <a href="/glossario/" class="btn btn--outline">
             Glossário SPA/MF (20 termos) <span aria-hidden="true">→</span>
@@ -1390,6 +1526,6 @@
 
   <script src="/assets/js/analytics.js?v=2.0" defer></script>
   <script src="/assets/js/main.js?v=4.2" defer></script>
-  <script src="/assets/js/roi-calculator.js?v=2.1" defer></script>
+  <script src="/assets/js/roi-calculator.js?v=3.0" defer></script>
 </body>
 </html>

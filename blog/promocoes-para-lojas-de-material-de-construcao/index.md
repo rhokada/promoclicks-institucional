@@ -4,7 +4,7 @@
 
 - **Categoria:** Aplicação por Segmento
 - **Autor:** Roberto Okada (https://promoclicks.com.br/blog/autor/roberto-okada/)
-- **Publicado em:** 2026-12-13 | **Atualizado em:** 2026-12-16 | **Leitura:** 9 min de leitura
+- **Publicado em:** 2026-12-13 | **Atualizado em:** 2026-12-24 | **Leitura:** 9 min de leitura
 - **Artigo completo:** https://promoclicks.com.br/blog/promocoes-para-lojas-de-material-de-construcao/
 
 Principais pontos para material de construção
@@ -39,7 +39,7 @@ Principais pontos para material de construção
 
 ### 3. Simulação Ilustrativa para Material de Construção
 
-        No cenário de referência da Calculadora de ROI (Material de Construção) (/calculadora-roi/?segmento=material-de-construcao) — faturamento mensal de R$ 180 mil e ticket médio R$ 350 —, um ganho ilustrativo de 5% nas vendas (R$ 9.000 extras/mês) com 30% de margem produz R$ 2.700 de margem extra simulada diante de um investimento de R$ 400 em campanha coletiva (/servicos/campanhas-coletivas/).
+        No cenário de referência da Calculadora de ROI (Material de Construção) (/calculadora-roi/?segmento=material-de-construcao) — faturamento mensal de R$ 180 mil e ticket médio R$ 350 —, um ganho ilustrativo de 5% nas vendas (R$ 9.000 extras/mês) com 30% de margem produz R$ 2.700 de margem extra simulada diante do plano avulso de R$ 499 em campanha coletiva (/servicos/campanhas-coletivas/).
 
 ### 4. Perguntas Frequentes de Lojistas de Construção
 

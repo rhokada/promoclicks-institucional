@@ -1,15 +1,51 @@
 /**
- * PromoClicks — Motor Matemático e Segmentos da Calculadora de ROI
+ * PromoClicks — Motor Matemático, Planos e Segmentos da Calculadora de ROI
  * Valores de referência baseados em simulação estimada com premissas editáveis.
  */
+
+/**
+ * Planos comerciais PromoClicks (valores informados pela empresa em dezembro de 2026).
+ * `totalPrice` é o valor do plano para todo o período; `monthlyEquivalent` é a referência
+ * mensal divulgada comercialmente (total ÷ meses, sem os centavos).
+ */
+export const ROI_PLANS = [
+  { id: 'avulso', name: 'Avulso', months: 1, totalPrice: 499, monthlyEquivalent: 499 },
+  { id: '3-meses', name: '3 meses', months: 3, totalPrice: 1049, monthlyEquivalent: 349 },
+  { id: '6-meses', name: '6 meses', months: 6, totalPrice: 1799, monthlyEquivalent: 299 },
+  { id: '12-meses', name: '12 meses', months: 12, totalPrice: 2399, monthlyEquivalent: 199 }
+];
+
+export const ROI_DEFAULT_PLAN_ID = 'avulso';
 
 export const ROI_DEFAULTS = {
   salesLiftPct: 5,
   contributionMarginPct: 30,
-  planCost: 400,
+  planCost: 499,
+  planMonths: 1,
   ticketActivationPct: 10,
   ticketLiftPct: 5
 };
+
+export function getRoiPlanById(planId) {
+  return ROI_PLANS.find((plan) => plan.id === planId) || null;
+}
+
+/** Rótulo de duração de um plano: "1 mês de campanha", "3 meses de campanha". */
+export function getPlanDurationLabel(plan) {
+  return `${plan.months} ${plan.months === 1 ? 'mês' : 'meses'} de campanha`;
+}
+
+/**
+ * Economia de um plano frente à contratação do plano avulso pelo mesmo número de meses.
+ * Ex.: 3 meses avulsos = 3 × R$ 499 = R$ 1.497; plano de 3 meses = R$ 1.049 (economia de R$ 448).
+ */
+export function getPlanSavings(plan) {
+  const single = ROI_PLANS.find((p) => p.months === 1);
+  if (!single || plan.months <= 1) return { amount: 0, pct: 0, singleTotal: plan.totalPrice };
+  const singleTotal = single.totalPrice * plan.months;
+  const amount = singleTotal - plan.totalPrice;
+  return { amount, pct: singleTotal > 0 ? (amount / singleTotal) * 100 : 0, singleTotal };
+}
 
 export const ROI_SEGMENTS = [
   { id: 'minimercado', name: 'Minimercado / Mercearia', monthlyRevenue: 100000, averageTicket: 35 },
@@ -45,11 +81,15 @@ function sanitizeNonNegative(val, fallback = 0) {
 }
 
 /**
- * Calcula o cenário completo de ROI com base nas fórmulas de referência:
- * - Qtd média de transações = Faturamento / Ticket médio
- * - Aumento de faturamento = Faturamento * (% aumento vendas)
- * - Margem extra = Aumento de faturamento * (% margem de contribuição)
- * - ROI = (Margem extra - Plano) / Plano
+ * Calcula o cenário completo de ROI. Faturamento, margem e ticket são mensais; o plano tem
+ * um valor total e uma duração em meses, e o ROI compara os dois no mesmo período:
+ * - Qtd média de transações (mês) = Faturamento / Ticket médio
+ * - Aumento de faturamento (mês) = Faturamento * (% aumento vendas)
+ * - Margem extra (mês) = Aumento de faturamento * (% margem de contribuição)
+ * - Margem extra no período = Margem extra (mês) * meses do plano
+ * - ROI líquido = (Margem extra no período - Valor do plano) / Valor do plano
+ * - Ponto de equilíbrio (mês) = Valor do plano / meses / (% margem de contribuição)
+ * - Dias para o plano se pagar = Valor do plano / (Margem extra do mês / 30)
  * - Transações com aumento de ticket = Qtd transações * (% ativação ticket)
  * - Incremento médio do ticket = Ticket médio * (% aumento ticket)
  * - Aumento extra do faturamento = Transações ativadas * Incremento médio do ticket
@@ -60,13 +100,24 @@ export function calculateRoiScenario(input = {}) {
   const salesLiftPct = sanitizeNonNegative(input.salesLiftPct, ROI_DEFAULTS.salesLiftPct);
   const contributionMarginPct = sanitizeNonNegative(input.contributionMarginPct, ROI_DEFAULTS.contributionMarginPct);
   const planCost = sanitizeNonNegative(input.planCost, ROI_DEFAULTS.planCost);
+  const planMonths = Math.max(1, Math.round(sanitizeNonNegative(input.planMonths, ROI_DEFAULTS.planMonths)) || 1);
   const ticketActivationPct = sanitizeNonNegative(input.ticketActivationPct, ROI_DEFAULTS.ticketActivationPct);
   const ticketLiftPct = sanitizeNonNegative(input.ticketLiftPct, ROI_DEFAULTS.ticketLiftPct);
 
   const avgTransactions = averageTicket > 0 ? monthlyRevenue / averageTicket : 0;
   const revenueIncrease = monthlyRevenue * (salesLiftPct / 100);
   const extraMargin = revenueIncrease * (contributionMarginPct / 100);
-  const roiPct = planCost > 0 ? ((extraMargin - planCost) / planCost) * 100 : 0;
+  const revenueIncreasePeriod = revenueIncrease * planMonths;
+  const extraMarginPeriod = extraMargin * planMonths;
+  const netIncrement = extraMarginPeriod - planCost;
+  const roiPct = planCost > 0 ? (netIncrement / planCost) * 100 : 0;
+  const marginPerReal = planCost > 0 ? extraMarginPeriod / planCost : 0;
+
+  const breakEvenMonthlyRevenue = contributionMarginPct > 0 ? planCost / planMonths / (contributionMarginPct / 100) : 0;
+  const breakEvenSalesLiftPct = monthlyRevenue > 0 ? (breakEvenMonthlyRevenue / monthlyRevenue) * 100 : 0;
+  const breakEvenTransactions = averageTicket > 0 ? breakEvenMonthlyRevenue / averageTicket : 0;
+  const paybackDays = extraMargin > 0 ? planCost / (extraMargin / 30) : null;
+
   const ticketActivatedTransactions = avgTransactions * (ticketActivationPct / 100);
   const ticketAvgIncrement = averageTicket * (ticketLiftPct / 100);
   const ticketExtraRevenue = ticketActivatedTransactions * ticketAvgIncrement;
@@ -78,15 +129,32 @@ export function calculateRoiScenario(input = {}) {
     salesLiftPct,
     contributionMarginPct,
     planCost,
+    planMonths,
     ticketActivationPct,
     ticketLiftPct,
     avgTransactions,
     revenueIncrease,
     extraMargin,
+    revenueIncreasePeriod,
+    extraMarginPeriod,
+    netIncrement,
     roiPct,
+    marginPerReal,
+    breakEvenMonthlyRevenue,
+    breakEvenSalesLiftPct,
+    breakEvenTransactions,
+    paybackDays,
     ticketActivatedTransactions,
     ticketAvgIncrement,
     ticketExtraRevenue,
     totalCombinedRevenueIncrease
   };
+}
+
+/** Cenário de um segmento/premissa para cada um dos planos comerciais. */
+export function calculatePlanComparison(input = {}) {
+  return ROI_PLANS.map((plan) => ({
+    plan,
+    result: calculateRoiScenario({ ...input, planCost: plan.totalPrice, planMonths: plan.months })
+  }));
 }

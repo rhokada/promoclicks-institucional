@@ -38,6 +38,60 @@ const ROUTE_OG_CARDS = [
     subtitle: 'Promoções comerciais (Lei 5.768/71) separadas das regras de apostas de quota fixa',
     footerUrl: 'promoclicks.com.br/atualizacoes-spa-mf/',
     footerTag: 'Promoções Comerciais · SPA/MF + DOU'
+  },
+  {
+    slug: 'blog--quanto-custa-fazer-uma-promocao-comercial',
+    background: 'assets/images/editorial/servicos-dados-analytics-varejo.jpg',
+    badge: 'Planos e preços · Guia de custos',
+    title: 'Quanto custa fazer uma promoção comercial?',
+    subtitle: 'Planos de R$ 499 a R$ 2.399, prêmios, taxa de fiscalização e retorno',
+    footerUrl: 'promoclicks.com.br/blog/',
+    footerTag: 'Estratégia Promocional B2B'
+  },
+  {
+    slug: 'blog--calendario-promocional-2027-datas-e-prazos-spa-mf',
+    background: 'assets/images/editorial/servicos-coletivas-comercio-local.jpg',
+    badge: 'Calendário 2027 · Prazos SPA/MF',
+    title: 'Calendário promocional 2027: datas do varejo e prazos de protocolo.',
+    subtitle: 'A janela de 40 a 120 dias para autorizar cada campanha no SCPC',
+    footerUrl: 'promoclicks.com.br/blog/',
+    footerTag: 'Varejo & Sazonalidade'
+  },
+  {
+    slug: 'blog--promocoes-para-padarias-acougues-e-hortifrutis',
+    background: 'assets/images/editorial/hero-laticinios-alimentos.jpg',
+    badge: 'Aplicação por segmento · Alimentação',
+    title: 'Promoções para padarias, açougues e hortifrútis.',
+    subtitle: 'Como transformar a compra do dia a dia em cliente fiel',
+    footerUrl: 'promoclicks.com.br/blog/',
+    footerTag: 'Aplicação por Segmento'
+  },
+  {
+    slug: 'blog--promocoes-para-lojas-de-cosmeticos-e-perfumarias',
+    background: 'assets/images/editorial/hero-beleza-cosmeticos.jpg',
+    badge: 'Aplicação por segmento · Beleza',
+    title: 'Promoções para lojas de cosméticos e perfumarias.',
+    subtitle: 'Recompra, datas de presente e ticket maior com campanha autorizada',
+    footerUrl: 'promoclicks.com.br/blog/',
+    footerTag: 'Aplicação por Segmento'
+  },
+  {
+    slug: 'blog--promocoes-para-lojas-de-moveis-eletro-e-oticas',
+    background: 'assets/images/editorial/servicos-exclusivas-flagship-store.jpg',
+    badge: 'Aplicação por segmento · Alto valor',
+    title: 'Promoções para lojas de móveis, eletro e óticas.',
+    subtitle: 'Como decidir a venda de maior valor e manter o carnê em dia',
+    footerUrl: 'promoclicks.com.br/blog/',
+    footerTag: 'Aplicação por Segmento'
+  },
+  {
+    slug: 'blog--promocao-de-volta-as-aulas-para-papelarias-e-escolas',
+    background: 'assets/images/editorial/hero-educacao-cooperativas.jpg',
+    badge: 'Aplicação por segmento · Educação',
+    title: 'Promoção de volta às aulas para papelarias e escolas.',
+    subtitle: 'Prazos de protocolo, mecânicas para a lista de material e mensalidade em dia',
+    footerUrl: 'promoclicks.com.br/blog/',
+    footerTag: 'Aplicação por Segmento'
   }
 ];
 

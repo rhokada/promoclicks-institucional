@@ -4,7 +4,7 @@
 
 - **Categoria:** Aplicação por Segmento
 - **Autor:** Roberto Okada (https://promoclicks.com.br/blog/autor/roberto-okada/)
-- **Publicado em:** 2026-12-08 | **Atualizado em:** 2026-12-16 | **Leitura:** 9 min de leitura
+- **Publicado em:** 2026-12-08 | **Atualizado em:** 2026-12-24 | **Leitura:** 9 min de leitura
 - **Artigo completo:** https://promoclicks.com.br/blog/promocoes-para-supermercados-e-minimercados/
 
 Principais pontos para mercados e mercearias
@@ -56,11 +56,11 @@ Principais pontos para mercados e mercearias
 
 ### 3. Simulação Matemática Ilustrativa: Minimercado vs. Supermercado de Bairro
 
-        Na Calculadora de ROI PromoClicks (/calculadora-roi/?segmento=minimercado), utilizando apenas 5% de aumento ilustrativo de vendas, 30% de margem de contribuição e um investimento simulado de R$ 400:
+        Na Calculadora de ROI PromoClicks (/calculadora-roi/?segmento=minimercado), utilizando apenas 5% de aumento ilustrativo de vendas, 30% de margem de contribuição e o plano avulso de R$ 499 (1 mês de campanha):
 
-          - Minimercado (R$ 100 mil/mês, ticket R$ 35): +R$ 5.000 em vendas, +R$ 1.500 em margem extra e 275% de ROI simulado (simular este segmento (/calculadora-roi/?segmento=minimercado)).
+          - Minimercado (R$ 100 mil/mês, ticket R$ 35): +R$ 5.000 em vendas, +R$ 1.500 em margem extra e 201% de ROI simulado (simular este segmento (/calculadora-roi/?segmento=minimercado)).
 
-          - Supermercado de bairro (R$ 500 mil/mês, ticket R$ 120): +R$ 25.000 em vendas, +R$ 7.500 em margem extra e 1.775% de ROI simulado (carregar no simulador (/calculadora-roi/?segmento=supermercado)).
+          - Supermercado de bairro (R$ 500 mil/mês, ticket R$ 120): +R$ 25.000 em vendas, +R$ 7.500 em margem extra e 1.403% de ROI simulado (carregar no simulador (/calculadora-roi/?segmento=supermercado)).
 
 ### 4. Exemplos Reais e Próximos Ciclos
 
@@ -70,7 +70,7 @@ Principais pontos para mercados e mercearias
 
 #### Um minimercado de bairro consegue pagar uma campanha regulamentada na SPA/MF sem sacrificar o caixa?
 
-            Sim. Em uma campanha coletiva regulamentada, o investimento unitário da loja costuma ser inferior ao próprio prêmio principal (R$ 400 simulados na calculadora geram ROI estimado de 275% com apenas 5% de aumento de vendas em um mercado de R$ 100 mil/mês), com regulamento e taxa GRU rateados.
+            Sim. Em uma campanha coletiva regulamentada, o investimento unitário da loja costuma ser inferior ao próprio prêmio principal (o plano avulso de R$ 499 gera ROI estimado de 201% na calculadora com apenas 5% de aumento de vendas em um mercado de R$ 100 mil/mês), com regulamento e taxa GRU rateados.
 
 #### Como usar a promoção para girar padaria, açougue e hortifrúti antes do vencimento?
 
