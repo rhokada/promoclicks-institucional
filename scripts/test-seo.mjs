@@ -768,6 +768,60 @@ function runTests() {
   const distJsForSpa = readFileSync(join(DIST, 'assets', 'js', 'main.js'), 'utf8');
   assert.equal(distJsForSpa.includes('data-spa-root') && distJsForSpa.includes('atualizações oficiais'), true, 'main.js deve conter o módulo de filtros da central');
 
+  // 9. Contato pelo WhatsApp, navegação, busca interna e calculadora de prazo
+  const contactHtml = readFileSync(join(DIST, 'contato', 'index.html'), 'utf8');
+  const contactCard = contactHtml.slice(contactHtml.indexOf('id="formulario-comercial"'), contactHtml.indexOf('Canais diretos separados por necessidade'));
+  assert.equal(contactCard.includes('id="contact-form"'), true, 'Contato deve conter o formulário comercial');
+  assert.equal(contactCard.includes('mailto:'), false, 'O fluxo do formulário não pode oferecer envio por e-mail (apenas WhatsApp)');
+  assert.equal(/Enviar por E-mail|Preparar resumo/.test(contactHtml), false, 'Contato não deve manter o fluxo antigo de resumo por e-mail');
+  assert.equal(contactCard.includes('wa.me/' + SITE_CONFIG.channels.whatsappCommercialVerified), true, 'Formulário deve apontar para o WhatsApp comercial oficial');
+  assert.equal(contactCard.includes('Enviar pelo WhatsApp'), true, 'Botão do formulário deve enviar pelo WhatsApp');
+  for (const email of [SITE_CONFIG.channels.commercialEmail, NATAL_PREMIADO_2026.consumerSupportEmail]) {
+    assert.equal(contactHtml.includes('mailto:' + email), true, `Contato deve manter o e-mail ${email} publicado`);
+  }
+  for (const fieldId of ['field-cnpj', 'field-uf', 'field-cidade', 'contact-cities-list', 'contact-form-config']) {
+    assert.equal(contactCard.includes(`id="${fieldId}"`), true, `Formulário deve conter #${fieldId}`);
+  }
+  assert.equal((contactCard.match(/<option value="[A-Z]{2}">/g) || []).length, 27, 'Formulário deve listar as 27 UFs');
+  const contactConfig = JSON.parse(contactCard.match(/id="contact-form-config">([\s\S]*?)<\/script>/)[1]);
+  assert.equal(contactConfig.cnpjEndpoint, 'https://brasilapi.com.br/api/cnpj/v1/', 'Consulta de CNPJ deve usar a BrasilAPI');
+  assert.equal(contactConfig.citiesEndpoint, 'https://servicodados.ibge.gov.br/api/v1/localidades/estados/', 'Lista de cidades deve usar a API de Localidades do IBGE');
+  const roiSegmentIds = new Set(ROI_SEGMENTS.map((segment) => segment.id));
+  for (const [cnae, segment] of Object.entries(contactConfig.cnaeSegments)) {
+    assert.equal(/^\d{4}(\d{3})?$/.test(cnae) && roiSegmentIds.has(segment.id), true, `Mapa CNAE → segmento inválido em ${cnae}`);
+  }
+
+  assert.equal(SITE_CONFIG.channels.commercialEmail.length > 0 && homeHtml.includes('mailto:' + SITE_CONFIG.channels.commercialEmail), true, 'Rodapé deve manter o e-mail comercial');
+  for (const marker of ['id="nav-dropdown-solucoes"', 'id="nav-dropdown-recursos"', 'id="nav-dropdown-consumidor"', 'href="/calculadora-roi/#precos"', 'id="site-search-open"', 'id="site-search"']) {
+    assert.equal(homeHtml.includes(marker), true, `Cabeçalho deve conter ${marker}`);
+  }
+  assert.equal((homeHtml.match(/data-submenu-toggle/g) || []).length, 3, 'Menu deve ter três grupos com submenu');
+
+  const searchIndex = JSON.parse(readFileSync(join(DIST, 'assets', 'data', 'search-index.json'), 'utf8'));
+  assert.equal(searchIndex.length >= 100, true, 'Índice de busca deve cobrir páginas, artigos, cases e glossário');
+  for (const item of searchIndex) {
+    assert.equal(Boolean(item.u && item.t && item.d && item.c), true, `Item de busca incompleto: ${item.u}`);
+    assert.equal(/noindex/i.test(SITE_CONFIG.routes[item.u]?.robots || ''), false, `Busca não deve listar página noindex: ${item.u}`);
+  }
+  for (const post of BLOG_POSTS) {
+    assert.equal(searchIndex.some((item) => item.u === post.path), true, `Busca deve listar o artigo ${post.slug}`);
+  }
+  assert.equal(searchIndex.some((item) => item.u === '/calculadora-roi/#precos'), true, 'Busca deve ter atalho para planos e preços');
+
+  const firstPostHtml = readFileSync(join(DIST, BLOG_POSTS[0].outputFile), 'utf8');
+  assert.equal(firstPostHtml.includes('data-whatsapp-base="https://wa.me/' + SITE_CONFIG.channels.whatsappCommercialVerified + '"'), true, 'Dúvidas do blog devem seguir para o WhatsApp comercial');
+  assert.equal(firstPostHtml.includes('Publicar comentário'), false, 'Blog não deve prometer publicação de comentários');
+
+  const calendarHtml = readFileSync(join(DIST, 'blog', 'calendario-promocional-2027-datas-e-prazos-spa-mf', 'index.html'), 'utf8');
+  assert.equal(calendarHtml.includes('id="calculadora-de-prazo"') && calendarHtml.includes('data-min-days="40"') && calendarHtml.includes('data-max-days="120"'), true, 'Artigo do calendário deve conter a calculadora de prazo (40 a 120 dias)');
+  assert.equal(calendarHtml.includes('https://brasilapi.com.br/api/feriados/v1/'), true, 'Calculadora de prazo deve consultar os feriados na BrasilAPI');
+
+  const distMainJs = readFileSync(join(DIST, 'assets', 'js', 'main.js'), 'utf8');
+  for (const marker of ['data-protocol-tool', 'site-search-input', 'contact_cnpj_lookup', 'data-submenu-toggle']) {
+    assert.equal(distMainJs.includes(marker), true, `main.js publicado deve conter ${marker}`);
+  }
+  assert.equal(distMainJs.includes('promoclicks_blog_comments_v1_') && !distMainJs.includes('localStorage.setItem(storageKey'), true, 'main.js deve apenas limpar (nunca gravar) comentários locais antigos');
+
   console.log('✔ Suíte scripts/test-seo.mjs concluída com sucesso (todos os assertions passaram).');
 }
 

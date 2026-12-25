@@ -67,7 +67,7 @@
   <!-- Preload da Imagem LCP (PageSpeed Insights Mobile & Desktop) -->
   <link rel="preload" as="image" href="/assets/images/editorial/hero-contato-480w.webp" imagesrcset="/assets/images/editorial/hero-contato-480w.webp 480w, /assets/images/editorial/hero-contato-800w.webp 800w, /assets/images/editorial/hero-contato-1200w.webp 1200w" imagesizes="100vw" fetchpriority="high">
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=5.7">
+  <link rel="stylesheet" href="/assets/css/main.css?v=5.8">
   <link rel="alternate" type="application/rss+xml" title="Blog PromoClicks — RSS" href="https://promoclicks.com.br/feed.xml">
   <!-- Descoberta de Agentes de IA e Catálogos de Recursos (RFC 8288, RFC 9727, ARD & llmstxt.org) -->
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Documentation">
@@ -104,30 +104,19 @@
         </div>
 
         <div class="site-nav-list">
-          <!-- Início -->
-          <a class="nav-link" href="/"  style="--nav-i: 1">
-            <span>Início</span>
-          </a>
-
-          <!-- Quem somos -->
-          <a class="nav-link" href="/quem-somos/"  style="--nav-i: 2">
-            <span>Quem somos</span>
-          </a>
-
-          <!-- Serviços com Dropdown Desktop & Accordion Mobile -->
-          <div class="nav-item-dropdown is-expanded" id="nav-dropdown-servicos" style="--nav-i: 3">
+          <!-- Soluções (para empresas) -->
+          <div class="nav-item-dropdown is-expanded" id="nav-dropdown-solucoes" style="--nav-i: 1">
             <div class="nav-link-dropdown-wrap">
-              <a class="nav-link nav-link--parent" href="/servicos/" >
-                <span>Serviços</span>
+              <a class="nav-link nav-link--parent" href="/servicos/">
+                <span>Soluções</span>
                 <span class="dropdown-chevron" aria-hidden="true">▾</span>
               </a>
-              <button type="button" class="mobile-submenu-toggle" id="mobile-services-toggle" aria-expanded="true" aria-label="Recolher submenu de serviços">
+              <button type="button" class="mobile-submenu-toggle" data-submenu-toggle data-submenu-label="soluções" aria-expanded="true" aria-controls="nav-submenu-solucoes" aria-label="Recolher submenu de soluções">
                 <span class="chevron-arrow" aria-hidden="true">▾</span>
               </button>
             </div>
 
-            <!-- Dropdown Card Desktop & Submenu Mobile -->
-            <div class="nav-dropdown-menu" id="services-submenu">
+            <div class="nav-dropdown-menu" id="nav-submenu-solucoes">
               <a class="dropdown-item" href="/servicos/campanhas-coletivas/">
                 <span class="dropdown-item-num">01</span>
                 <div class="dropdown-item-text">
@@ -149,47 +138,124 @@
                   <span class="dropdown-item-desc">Validação antifraude de cupons e relatórios SPA em tempo real.</span>
                 </div>
               </a>
-              <a class="dropdown-item" href="/calculadora-roi/">
-                <span class="dropdown-item-num">04</span>
-                <div class="dropdown-item-text">
-                  <strong class="dropdown-item-title">Calculadora de ROI</strong>
-                  <span class="dropdown-item-desc">Simule faturamento extra, margem e ROI por segmento comercial.</span>
-                </div>
-              </a>
               <div class="dropdown-footer">
-                <a href="/servicos/" class="dropdown-footer-link">Ver visão geral dos serviços <span aria-hidden="true">→</span></a>
+                <a href="/servicos/" class="dropdown-footer-link">Ver visão geral das soluções <span aria-hidden="true">→</span></a>
               </div>
             </div>
           </div>
 
-          <!-- Natal Premiado -->
-          <a class="nav-link" href="/natal-premiado/"  style="--nav-i: 4">
-            <span>Natal Premiado</span>
-            <span class="nav-badge-pill" aria-hidden="true">2026</span>
+          <!-- Planos e preços -->
+          <a class="nav-link" href="/calculadora-roi/#precos"  style="--nav-i: 2">
+            <span>Planos e preços</span>
           </a>
 
           <!-- Cases -->
-          <a class="nav-link" href="/cases/"  style="--nav-i: 5">
+          <a class="nav-link" href="/cases/"  style="--nav-i: 3">
             <span>Cases</span>
           </a>
 
-          <!-- Na Mídia -->
-          <a class="nav-link" href="/na-midia/"  style="--nav-i: 6">
-            <span>Na Mídia</span>
+          <!-- Recursos: conteúdo e ferramentas -->
+          <div class="nav-item-dropdown is-collapsed" id="nav-dropdown-recursos" style="--nav-i: 4">
+            <div class="nav-link-dropdown-wrap">
+              <a class="nav-link nav-link--parent" href="/blog/">
+                <span>Recursos</span>
+                <span class="dropdown-chevron" aria-hidden="true">▾</span>
+              </a>
+              <button type="button" class="mobile-submenu-toggle" data-submenu-toggle data-submenu-label="recursos" aria-expanded="false" aria-controls="nav-submenu-recursos" aria-label="Expandir submenu de recursos">
+                <span class="chevron-arrow" aria-hidden="true">▾</span>
+              </button>
+            </div>
+
+            <div class="nav-dropdown-menu" id="nav-submenu-recursos">
+              <a class="dropdown-item" href="/blog/">
+                <span class="dropdown-item-num">01</span>
+                <div class="dropdown-item-text">
+                  <strong class="dropdown-item-title">Blog e guias</strong>
+                  <span class="dropdown-item-desc">Regulamentação SPA/MF, guias por segmento e estratégia promocional.</span>
+                </div>
+              </a>
+              <a class="dropdown-item" href="/calculadora-roi/">
+                <span class="dropdown-item-num">02</span>
+                <div class="dropdown-item-text">
+                  <strong class="dropdown-item-title">Calculadora de ROI</strong>
+                  <span class="dropdown-item-desc">Simule faturamento extra, margem e retorno por segmento e por plano.</span>
+                </div>
+              </a>
+              <a class="dropdown-item" href="/blog/calendario-promocional-2027-datas-e-prazos-spa-mf/#calculadora-de-prazo">
+                <span class="dropdown-item-num">03</span>
+                <div class="dropdown-item-text">
+                  <strong class="dropdown-item-title">Prazo de protocolo</strong>
+                  <span class="dropdown-item-desc">Informe o início da campanha e veja a janela de protocolo no SCPC.</span>
+                </div>
+              </a>
+              <a class="dropdown-item" href="/glossario/">
+                <span class="dropdown-item-num">04</span>
+                <div class="dropdown-item-text">
+                  <strong class="dropdown-item-title">Glossário promocional</strong>
+                  <span class="dropdown-item-desc">Termos da SPA/MF explicados em linguagem direta.</span>
+                </div>
+              </a>
+              <a class="dropdown-item" href="/atualizacoes-spa-mf/">
+                <span class="dropdown-item-num">05</span>
+                <div class="dropdown-item-text">
+                  <strong class="dropdown-item-title">Atualizações da SPA/MF</strong>
+                  <span class="dropdown-item-desc">Normas e mudanças regulatórias acompanhadas pela equipe.</span>
+                </div>
+              </a>
+              <a class="dropdown-item" href="/na-midia/">
+                <span class="dropdown-item-num">06</span>
+                <div class="dropdown-item-text">
+                  <strong class="dropdown-item-title">Na Mídia</strong>
+                  <span class="dropdown-item-desc">Reportagens verificadas sobre a PromoClicks.</span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Quem somos -->
+          <a class="nav-link" href="/quem-somos/"  style="--nav-i: 5">
+            <span>Quem somos</span>
           </a>
 
-          <!-- Blog -->
-          <a class="nav-link" href="/blog/"  style="--nav-i: 7">
-            <span>Blog</span>
-          </a>
+          <!-- Consumidor: campanha vigente, participação e regulamento -->
+          <div class="nav-item-dropdown is-collapsed" id="nav-dropdown-consumidor" style="--nav-i: 6">
+            <div class="nav-link-dropdown-wrap">
+              <a class="nav-link nav-link--parent" href="/participe/#consumidor">
+                <span>Sou consumidor</span>
+                <span class="dropdown-chevron" aria-hidden="true">▾</span>
+              </a>
+              <button type="button" class="mobile-submenu-toggle" data-submenu-toggle data-submenu-label="sou consumidor" aria-expanded="false" aria-controls="nav-submenu-consumidor" aria-label="Expandir submenu de sou consumidor">
+                <span class="chevron-arrow" aria-hidden="true">▾</span>
+              </button>
+            </div>
 
-          <!-- Participe -->
-          <a class="nav-link" href="/participe/"  style="--nav-i: 8">
-            <span>Participe</span>
-          </a>
+            <div class="nav-dropdown-menu" id="nav-submenu-consumidor">
+              <a class="dropdown-item" href="/natal-premiado/">
+                <span class="dropdown-item-num">01</span>
+                <div class="dropdown-item-text">
+                  <strong class="dropdown-item-title">Natal Premiado 2026</strong>
+                  <span class="dropdown-item-desc">Campanha coletiva com Certificado de Autorização SPA/MF nº 04.054723/2026.</span>
+                </div>
+              </a>
+              <a class="dropdown-item" href="/participe/">
+                <span class="dropdown-item-num">02</span>
+                <div class="dropdown-item-text">
+                  <strong class="dropdown-item-title">Como participar</strong>
+                  <span class="dropdown-item-desc">Passo a passo para cadastrar a compra e concorrer.</span>
+                </div>
+              </a>
+              <a class="dropdown-item" href="/regulamento/">
+                <span class="dropdown-item-num">03</span>
+                <div class="dropdown-item-text">
+                  <strong class="dropdown-item-title">Regulamento e documentos</strong>
+                  <span class="dropdown-item-desc">Resumo das regras, prazos e documentos oficiais da campanha.</span>
+                </div>
+              </a>
+            </div>
+          </div>
 
-          <!-- Contato -->
-          <a class="nav-link nav-link--active" href="/contato/" aria-current="page" style="--nav-i: 9">
+          <!-- Contato (visível no drawer mobile; no desktop o botão do cabeçalho cumpre a função) -->
+          <a class="nav-link nav-link--drawer-only nav-link--active" href="/contato/" aria-current="page" style="--nav-i: 7">
             <span>Contato</span>
           </a>
         </div>
@@ -213,6 +279,11 @@
 
       <div class="nav-backdrop" id="nav-backdrop" aria-hidden="true"></div>
 
+      <!-- Busca no site -->
+      <button type="button" class="header-search-btn" id="site-search-open" aria-label="Buscar no site" aria-haspopup="dialog" aria-controls="site-search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      </button>
+
       <!-- Ações Desktop do Header -->
       <div class="header-actions">
         <a href="/contato/?assunto=Quero+planejar+uma+campanha" class="btn btn--primary header-cta" data-track="commercial_cta_click" data-track-label="Header: Planejar Campanha">
@@ -226,6 +297,29 @@
       </button>
     </div>
   </header>
+  <div class="site-search" id="site-search" role="dialog" aria-modal="true" aria-labelledby="site-search-title" data-search-index="/assets/data/search-index.json?v=20261224" hidden>
+    <div class="site-search__backdrop" data-search-close></div>
+    <div class="site-search__panel">
+      <div class="site-search__head">
+        <label id="site-search-title" for="site-search-input" class="site-search__label">Buscar no site</label>
+        <button type="button" class="site-search__close" data-search-close aria-label="Fechar busca">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <input type="search" id="site-search-input" class="site-search__input" placeholder="Ex.: taxa de fiscalização, farmácia, prazo" autocomplete="off" enterkeyhint="search" aria-controls="site-search-results" aria-describedby="site-search-status">
+      <p class="site-search__status" id="site-search-status" role="status" aria-live="polite">Digite ao menos 2 letras para buscar em páginas, artigos, cases e glossário.</p>
+      <ul class="site-search__results" id="site-search-results"></ul>
+      <div class="site-search__quick" id="site-search-quick">
+        <span class="site-search__quick-label">Atalhos</span>
+        <a class="site-search__quick-link" href="/calculadora-roi/#precos">Planos e preços</a>
+        <a class="site-search__quick-link" href="/calculadora-roi/">Calculadora de ROI</a>
+        <a class="site-search__quick-link" href="/blog/calendario-promocional-2027-datas-e-prazos-spa-mf/#calculadora-de-prazo">Prazo de protocolo</a>
+        <a class="site-search__quick-link" href="/glossario/">Glossário</a>
+        <a class="site-search__quick-link" href="/atualizacoes-spa-mf/">Atualizações da SPA/MF</a>
+        <a class="site-search__quick-link" href="/contato/">Contato</a>
+      </div>
+    </div>
+  </div>
   <nav class="breadcrumb-bar" aria-label="Localização na estrutura do site">
     <div class="container">
       <ol class="breadcrumb-list"><li><a href="/">Início</a></li><li><span aria-current="page">Contato</span></li></ol>
@@ -248,7 +342,7 @@
           
         <h1>Solicite uma proposta de campanha promocional ou fale com nossa equipe</h1>
         <p class="lead">
-          Escolha primeiro o seu perfil para seguir pelo canal correto: <strong>empresas e lojistas</strong> (proposta comercial em 2 etapas) ou <strong>consumidores participantes</strong> (suporte direto do Natal Premiado 2026).
+          Escolha primeiro o seu perfil para seguir pelo canal correto: <strong>empresas e lojistas</strong> (proposta pelo WhatsApp comercial) ou <strong>consumidores participantes</strong> (suporte direto do Natal Premiado 2026).
         </p>
         <div class="cta-group cta-group--centered">
           <a href="#formulario-comercial" class="btn btn--primary" data-track="commercial_cta_click" data-track-label="contato_hero_empresa">
@@ -280,21 +374,21 @@
         </div>
 
         <div class="contact-layout" style="margin-top: 2rem;">
-          <!-- Coluna do Formulário Comercial (1. Preparar resumo -> 2. Enviar por e-mail) -->
+          <!-- Coluna do Formulário Comercial (envio direto pelo WhatsApp) -->
           <div class="form-card" id="formulario-comercial">
-            <div class="contact-stepper" aria-label="Etapas do atendimento por resumo">
-              <span class="contact-stepper__step is-current">1. Preparar resumo</span>
+            <div class="contact-stepper" aria-label="Etapas do atendimento">
+              <span class="contact-stepper__step is-current">1. Preencher</span>
               <span aria-hidden="true">→</span>
-              <span class="contact-stepper__step">2. Enviar por e-mail</span>
+              <span class="contact-stepper__step">2. Enviar pelo WhatsApp</span>
             </div>
-            <h2 style="font-size: 1.65rem; margin-bottom: 0.35rem;">Preparar resumo para proposta comercial</h2>
-            <p style="font-size: 0.98rem; margin-bottom: 1.25rem;">
-              <strong>Atenção:</strong> preencher e clicar em “Preparar resumo” <strong>não conclui o envio automaticamente</strong>. O resumo é gerado apenas no seu navegador para você conferir e clicar na <strong>Etapa 2 (Enviar por E-mail)</strong> ou enviar pelo WhatsApp.
+            <h2 class="form-card__title">Solicitar proposta pelo WhatsApp</h2>
+            <p class="form-card__intro">
+              Preencha os dados e toque em enviar: o WhatsApp abre com a mensagem pronta para o nosso comercial (<strong>+55 (15) 3247-1698</strong>). Nada é transmitido antes de você confirmar o envio no próprio WhatsApp.
             </p>
 
             <form id="contact-form" novalidate
               toolname="solicitar_proposta_campanha"
-              tooldescription="Prepara resumo de solicitação comercial para campanhas promocionais coletivas ou exclusivas da PromoClicks.">
+              tooldescription="Monta a solicitação comercial de campanha promocional coletiva ou exclusiva e abre o WhatsApp da PromoClicks com a mensagem pronta.">
               <div class="form-grid">
                 <div class="form-field form-field--full">
                   <label for="field-perfil">Seu perfil <span class="req" aria-hidden="true">*</span></label>
@@ -312,19 +406,10 @@
                 </div>
 
                 <div class="form-field">
-                  <label for="field-email">E-mail profissional ou de contato <span class="req" aria-hidden="true">*</span></label>
-                  <input type="email" id="field-email" name="email" class="form-control" placeholder="voce@empresa.com.br" autocomplete="email" required toolparamdescription="E-mail profissional ou corporativo para recebimento da proposta e contato">
-                </div>
-
-                <div class="form-field">
-                  <label for="field-telefone">Telefone / WhatsApp com DDD <span class="req" aria-hidden="true">*</span></label>
-                  <input type="tel" id="field-telefone" name="telefone" class="form-control" placeholder="(00) 00000-0000" autocomplete="tel" required toolparamdescription="Telefone celular ou WhatsApp com DDD para contato direto">
-                </div>
-
-                <div class="form-field">
                   <label for="field-assunto">Assunto principal <span class="req" aria-hidden="true">*</span></label>
                   <select id="field-assunto" name="assunto" class="form-control" required toolparamdescription="Assunto da solicitação: Experimente Gratis, Campanha Coletiva, Campanha Exclusiva, Inteligência de Dados, Parceria Comercial ou Dúvida de Consumidor">
                     <option value="Quero incluir minha empresa / loja em uma campanha" selected>Quero incluir minha empresa / loja em uma campanha</option>
+                    <option value="Planos PromoClicks">Planos e preços (avulso, 3, 6 ou 12 meses)</option>
                     <option value="Experimente Gratis">1 mês grátis de teste (solicitações até 31/01/2027)</option>
                     <option value="Campanha Coletiva">Interesse em próximas Campanhas Coletivas</option>
                     <option value="Campanha Exclusiva">Orçamento de Campanha Exclusiva para Marca ou Indústria</option>
@@ -335,56 +420,110 @@
                   </select>
                 </div>
 
-                <!-- Campos Condicionais B2B (Empresa e Cidade) -->
+                <!-- Campos condicionais B2B: CNPJ (BrasilAPI), empresa, UF e cidade (IBGE) -->
+                <div class="form-field conditional-group" id="group-cnpj">
+                  <label for="field-cnpj">CNPJ <span class="form-optional">(opcional)</span></label>
+                  <input type="text" id="field-cnpj" name="cnpj" class="form-control" placeholder="00.000.000/0000-00" maxlength="18" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="cnpj-hint cnpj-status" toolparamdescription="CNPJ do estabelecimento (opcional)">
+                  <span class="form-hint" id="cnpj-hint">Com um CNPJ válido, preenchemos empresa e cidade pela base pública da Receita Federal (consulta feita do seu navegador à BrasilAPI).</span>
+                  <span class="form-status-line" id="cnpj-status" role="status" aria-live="polite"></span>
+                </div>
+
                 <div class="form-field conditional-group" id="group-empresa">
-                  <label for="field-empresa">Nome da Empresa / Loja</label>
+                  <label for="field-empresa">Nome da Empresa / Loja <span class="req" aria-hidden="true">*</span></label>
                   <input type="text" id="field-empresa" name="empresa" class="form-control" placeholder="Nome fantasia do estabelecimento" autocomplete="organization" toolparamdescription="Nome fantasia ou razão social da empresa ou estabelecimento">
+                  <a class="form-hint form-hint--link" id="cnpj-segment-hint" href="/calculadora-roi/" hidden></a>
+                </div>
+
+                <div class="form-field conditional-group" id="group-uf">
+                  <label for="field-uf">Estado (UF)</label>
+                  <select id="field-uf" name="uf" class="form-control" autocomplete="address-level1" toolparamdescription="Sigla do estado (UF) do estabelecimento">
+                    <option value="" selected>Selecione</option>
+                    <option value="AC">Acre (AC)</option>
+                    <option value="AL">Alagoas (AL)</option>
+                    <option value="AP">Amapá (AP)</option>
+                    <option value="AM">Amazonas (AM)</option>
+                    <option value="BA">Bahia (BA)</option>
+                    <option value="CE">Ceará (CE)</option>
+                    <option value="DF">Distrito Federal (DF)</option>
+                    <option value="ES">Espírito Santo (ES)</option>
+                    <option value="GO">Goiás (GO)</option>
+                    <option value="MA">Maranhão (MA)</option>
+                    <option value="MT">Mato Grosso (MT)</option>
+                    <option value="MS">Mato Grosso do Sul (MS)</option>
+                    <option value="MG">Minas Gerais (MG)</option>
+                    <option value="PA">Pará (PA)</option>
+                    <option value="PB">Paraíba (PB)</option>
+                    <option value="PR">Paraná (PR)</option>
+                    <option value="PE">Pernambuco (PE)</option>
+                    <option value="PI">Piauí (PI)</option>
+                    <option value="RJ">Rio de Janeiro (RJ)</option>
+                    <option value="RN">Rio Grande do Norte (RN)</option>
+                    <option value="RS">Rio Grande do Sul (RS)</option>
+                    <option value="RO">Rondônia (RO)</option>
+                    <option value="RR">Roraima (RR)</option>
+                    <option value="SC">Santa Catarina (SC)</option>
+                    <option value="SP">São Paulo (SP)</option>
+                    <option value="SE">Sergipe (SE)</option>
+                    <option value="TO">Tocantins (TO)</option>
+                  </select>
                 </div>
 
                 <div class="form-field conditional-group" id="group-cidade">
-                  <label for="field-cidade">Cidade / UF</label>
-                  <input type="text" id="field-cidade" name="cidade" class="form-control" placeholder="Ex.: São Paulo / SP" toolparamdescription="Cidade e Estado (UF) do estabelecimento comercial">
+                  <label for="field-cidade">Cidade</label>
+                  <input type="text" id="field-cidade" name="cidade" class="form-control" list="contact-cities-list" placeholder="Escolha o estado e digite a cidade" autocomplete="address-level2" aria-describedby="cidade-status" toolparamdescription="Cidade do estabelecimento comercial">
+                  <datalist id="contact-cities-list"></datalist>
+                  <span class="form-status-line" id="cidade-status" role="status" aria-live="polite"></span>
                 </div>
 
                 <div class="form-field form-field--full">
-                  <label for="field-mensagem">Mensagem ou objetivos da campanha <span class="req" aria-hidden="true">*</span></label>
-                  <textarea id="field-mensagem" name="mensagem" class="form-control" placeholder="Conte brevemente sobre o seu estabelecimento, segmento ou dúvida para direcionarmos o atendimento..." required toolparamdescription="Detalhes do briefing, número de pontos de venda, dúvidas sobre regulamentação SPA ou solicitação"></textarea>
+                  <label for="field-mensagem">Mensagem ou objetivos da campanha <span class="form-optional">(opcional)</span></label>
+                  <textarea id="field-mensagem" name="mensagem" class="form-control" placeholder="Conte brevemente sobre o seu estabelecimento, segmento ou dúvida para direcionarmos o atendimento..." toolparamdescription="Detalhes do briefing, número de pontos de venda, dúvidas sobre regulamentação SPA ou solicitação"></textarea>
+                </div>
+
+                <div class="form-field form-field--full">
+                  <label for="field-email">E-mail para receber a proposta <span class="form-optional">(opcional)</span></label>
+                  <input type="email" id="field-email" name="email" class="form-control" placeholder="voce@empresa.com.br" autocomplete="email" toolparamdescription="E-mail profissional para recebimento da proposta (opcional)">
                 </div>
 
                 <div class="form-field form-field--full">
                   <label class="checkbox-row" for="field-consentimento">
                     <input type="checkbox" id="field-consentimento" name="consentimento" required>
                     <span>
-                      Entendo que este passo apenas prepara o resumo localmente e concordo com a <a href="/politica-de-privacidade/" style="text-decoration: underline; font-weight: 600;">Política de Privacidade (LGPD)</a>. <span class="req" aria-hidden="true">*</span>
+                      Concordo em enviar estes dados pelo WhatsApp à PromoClicks e com a <a href="/politica-de-privacidade/" class="form-inline-link">Política de Privacidade (LGPD)</a>. <span class="req" aria-hidden="true">*</span>
                     </span>
                   </label>
                 </div>
               </div>
 
-              <div class="cta-group" style="margin-top: 1.5rem;">
-                <button type="submit" class="btn btn--primary" style="width: 100%;">
-                  Etapa 1: Preparar resumo (não envia ainda) <span aria-hidden="true">→</span>
+              <div class="cta-group form-card__actions">
+                <button type="submit" class="btn btn--whatsapp btn--full" data-track="whatsapp_click" data-track-label="contato_form_enviar_whatsapp">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                  <span>Enviar pelo WhatsApp</span>
+                  <span aria-hidden="true">↗</span>
                 </button>
               </div>
+              <script type="application/json" id="contact-form-config">{"whatsappBase":"https://wa.me/551532471698","cnpjEndpoint":"https://brasilapi.com.br/api/cnpj/v1/","citiesEndpoint":"https://servicodados.ibge.gov.br/api/v1/localidades/estados/","cnaeSegments":{"1091":{"id":"padaria","name":"Padaria"},"4530":{"id":"autopecas","name":"Autopeças"},"4635":{"id":"distribuidora-de-bebidas","name":"Distribuidora de bebidas"},"4711":{"id":"supermercado","name":"Supermercado de bairro"},"4712":{"id":"minimercado","name":"Minimercado / Mercearia"},"4723":{"id":"distribuidora-de-bebidas","name":"Distribuidora de bebidas"},"4724":{"id":"hortifruti","name":"Hortifruti"},"4731":{"id":"posto-de-combustiveis","name":"Posto de combustíveis"},"4741":{"id":"material-de-construcao","name":"Material de construção"},"4742":{"id":"material-de-construcao","name":"Material de construção"},"4743":{"id":"material-de-construcao","name":"Material de construção"},"4744":{"id":"material-de-construcao","name":"Material de construção"},"4751":{"id":"eletronicos-e-celulares","name":"Eletrônicos e celulares"},"4752":{"id":"eletronicos-e-celulares","name":"Eletrônicos e celulares"},"4753":{"id":"eletrodomesticos","name":"Eletrodomésticos"},"4754":{"id":"loja-de-moveis","name":"Loja de móveis"},"4759":{"id":"utilidades-domesticas","name":"Utilidades domésticas"},"4761":{"id":"papelaria","name":"Papelaria"},"4772":{"id":"cosmeticos-perfumaria","name":"Cosméticos / Perfumaria"},"4774":{"id":"otica","name":"Ótica"},"4781":{"id":"loja-de-roupas","name":"Loja de roupas"},"4782":{"id":"loja-de-calcados","name":"Loja de calçados"},"4721102":{"id":"padaria","name":"Padaria"},"4722901":{"id":"acougue","name":"Açougue"},"4729602":{"id":"loja-de-conveniencia","name":"Loja de conveniência"},"4771701":{"id":"farmacia","name":"Farmácia"},"4771702":{"id":"farmacia","name":"Farmácia"},"4771703":{"id":"farmacia","name":"Farmácia"},"4789004":{"id":"pet-shop","name":"Pet shop"},"5611201":{"id":"restaurante","name":"Restaurante"},"5611203":{"id":"lanchonete","name":"Lanchonete"}}}</script>
             </form>
 
-            <!-- Painel de Retorno Transparente (Etapa 2 obrigatória) -->
+            <!-- Painel de retorno: o WhatsApp foi aberto com a mensagem pronta -->
             <div class="form-feedback" id="form-feedback" role="status" aria-live="polite" tabindex="-1" hidden>
-              <h3>Etapa 1 concluída — falta enviar sua solicitação</h3>
-              <p id="feedback-intro" style="font-size: 1rem; margin-bottom: 0.75rem;"></p>
-              <div class="cta-group" style="margin-bottom: 1.25rem;">
-                <a href="mailto:contato@promoclicks.com.br" class="btn btn--primary" id="email-summary-btn" data-track="mailto_proposal_click" data-track-label="contato_enviar_email">
-                  Etapa 2: Enviar por E-mail (contato@promoclicks.com.br) <span aria-hidden="true">↗</span>
+              <h3>Falta só confirmar o envio no WhatsApp</h3>
+              <p id="feedback-intro" class="form-feedback__intro"></p>
+              <div class="cta-group form-feedback__actions">
+                <a href="https://wa.me/551532471698" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp" id="whatsapp-summary-btn" data-track="whatsapp_click" data-track-label="contato_form_reabrir_whatsapp">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                  <span>Abrir o WhatsApp com a mensagem</span>
+                  <span aria-hidden="true">↗</span>
                 </a>
-                <button type="button" class="btn btn--outline" id="copy-summary-btn" data-track="contact_copy_summary" data-track-label="Copiar resumo do contato">
-                  Copiar texto do resumo
+                <button type="button" class="btn btn--outline" id="copy-summary-btn" data-track="contact_copy_summary" data-track-label="Copiar mensagem do contato">
+                  Copiar mensagem
                 </button>
               </div>
-              <p id="consumer-support-note" style="font-size: 0.9rem; margin-bottom: 0.75rem;" hidden>
-                Para suporte do Natal Premiado 2026, utilize também o portal <a href="https://natalpremiado.promoclicks.com.br/contato" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;" data-track="portal_access_click" data-track-label="contato_feedback_suporte">natalpremiado.promoclicks.com.br/contato ↗</a> (natalpremiado@promoclicks.com.br).
+              <p id="consumer-support-note" class="form-feedback__note" hidden>
+                Para suporte do Natal Premiado 2026, você também pode usar o portal <a href="https://natalpremiado.promoclicks.com.br/contato" target="_blank" rel="noopener noreferrer" class="form-inline-link" data-track="portal_access_click" data-track-label="contato_feedback_suporte">natalpremiado.promoclicks.com.br/contato ↗</a> ou o e-mail natalpremiado@promoclicks.com.br.
               </p>
-              <p style="font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--color-text-muted);">
-                <strong>Resumo gerado localmente (nenhum dado foi transmitido pela web):</strong>
+              <p class="form-feedback__note">
+                <strong>Mensagem montada no seu navegador:</strong>
               </p>
               <pre class="summary-box" id="form-summary-box"></pre>
             </div>
@@ -552,7 +691,7 @@
         </span>
         <div>
           <p class="cookie-banner__title" id="cookie-banner-title">Privacidade e Política de Cookies (LGPD)</p>
-          <p class="cookie-banner__desc">Utilizamos cookies essenciais para o funcionamento do site e cookies analíticos opcionais (GA4) para melhorar sua navegação. Consulte nossa <a href="/politica-de-privacidade/">Política de Privacidade</a>.</p>
+          <p class="cookie-banner__desc">Usamos cookies essenciais e, se você permitir, cookies analíticos (GA4). Veja a <a href="/politica-de-privacidade/">Política de Privacidade</a>.</p>
         </div>
       </div>
 
@@ -613,6 +752,6 @@
   </div>
 
   <script src="/assets/js/analytics.js?v=2.0" defer></script>
-  <script src="/assets/js/main.js?v=4.2" defer></script>
+  <script src="/assets/js/main.js?v=4.3" defer></script>
 </body>
 </html>

@@ -12,6 +12,7 @@ import { GLOSSARY_TERMS } from '../config/glossaryConfig.mjs';
 import { CASES_CATALOG } from '../config/casesConfig.mjs';
 import { renderResponsiveImage, renderCompactBrandsStrip, renderClientLogosTrustStrip } from '../components/layoutComponents.mjs';
 import { renderAuthorityPillars } from '../components/interactiveComponents.mjs';
+import { renderContactFormCard } from '../components/contactFormComponents.mjs';
 import {
   BRAND_HTML,
   renderTimeStampBar,
@@ -887,7 +888,7 @@ export function getContatoContent() {
       bodyHtml: `
         <h1>${h1}</h1>
         <p class="lead">
-          Escolha primeiro o seu perfil para seguir pelo canal correto: <strong>empresas e lojistas</strong> (proposta comercial em 2 etapas) ou <strong>consumidores participantes</strong> (suporte direto do Natal Premiado 2026).
+          Escolha primeiro o seu perfil para seguir pelo canal correto: <strong>empresas e lojistas</strong> (proposta pelo WhatsApp comercial) ou <strong>consumidores participantes</strong> (suporte direto do Natal Premiado 2026).
         </p>
         <div class="cta-group cta-group--centered">
           <a href="#formulario-comercial" class="btn btn--primary" data-track="commercial_cta_click" data-track-label="contato_hero_empresa">
@@ -917,117 +918,7 @@ export function getContatoContent() {
         </div>
 
         <div class="contact-layout" style="margin-top: 2rem;">
-          <!-- Coluna do Formulário Comercial (1. Preparar resumo -> 2. Enviar por e-mail) -->
-          <div class="form-card" id="formulario-comercial">
-            <div class="contact-stepper" aria-label="Etapas do atendimento por resumo">
-              <span class="contact-stepper__step is-current">1. Preparar resumo</span>
-              <span aria-hidden="true">→</span>
-              <span class="contact-stepper__step">2. Enviar por e-mail</span>
-            </div>
-            <h2 style="font-size: 1.65rem; margin-bottom: 0.35rem;">Preparar resumo para proposta comercial</h2>
-            <p style="font-size: 0.98rem; margin-bottom: 1.25rem;">
-              <strong>Atenção:</strong> preencher e clicar em “Preparar resumo” <strong>não conclui o envio automaticamente</strong>. O resumo é gerado apenas no seu navegador para você conferir e clicar na <strong>Etapa 2 (Enviar por E-mail)</strong> ou enviar pelo WhatsApp.
-            </p>
-
-            <form id="contact-form" novalidate
-              toolname="solicitar_proposta_campanha"
-              tooldescription="Prepara resumo de solicitação comercial para campanhas promocionais coletivas ou exclusivas da PromoClicks.">
-              <div class="form-grid">
-                <div class="form-field form-field--full">
-                  <label for="field-perfil">Seu perfil <span class="req" aria-hidden="true">*</span></label>
-                  <select id="field-perfil" name="perfil" class="form-control" required toolparamdescription="Perfil do interessado: Lojista, Marca ou Rede, Parceiro ou Consumidor">
-                    <option value="Lojista" selected>Lojista / Estabelecimento Comercial</option>
-                    <option value="Marca ou Rede">Gestor de Marca / Rede / Shopping / Indústria</option>
-                    <option value="Parceiro">Agência / Associação / Parceiro Comercial</option>
-                    <option value="Consumidor">Consumidor Participante (dúvida sobre Natal Premiado)</option>
-                  </select>
-                </div>
-
-                <div class="form-field">
-                  <label for="field-nome">Nome completo <span class="req" aria-hidden="true">*</span></label>
-                  <input type="text" id="field-nome" name="nome" class="form-control" placeholder="Seu nome e sobrenome" autocomplete="name" required toolparamdescription="Nome completo do responsável comercial, lojista ou contato">
-                </div>
-
-                <div class="form-field">
-                  <label for="field-email">E-mail profissional ou de contato <span class="req" aria-hidden="true">*</span></label>
-                  <input type="email" id="field-email" name="email" class="form-control" placeholder="voce@empresa.com.br" autocomplete="email" required toolparamdescription="E-mail profissional ou corporativo para recebimento da proposta e contato">
-                </div>
-
-                <div class="form-field">
-                  <label for="field-telefone">Telefone / WhatsApp com DDD <span class="req" aria-hidden="true">*</span></label>
-                  <input type="tel" id="field-telefone" name="telefone" class="form-control" placeholder="(00) 00000-0000" autocomplete="tel" required toolparamdescription="Telefone celular ou WhatsApp com DDD para contato direto">
-                </div>
-
-                <div class="form-field">
-                  <label for="field-assunto">Assunto principal <span class="req" aria-hidden="true">*</span></label>
-                  <select id="field-assunto" name="assunto" class="form-control" required toolparamdescription="Assunto da solicitação: Experimente Gratis, Campanha Coletiva, Campanha Exclusiva, Inteligência de Dados, Parceria Comercial ou Dúvida de Consumidor">
-                    <option value="Quero incluir minha empresa / loja em uma campanha" selected>Quero incluir minha empresa / loja em uma campanha</option>
-                    <option value="Experimente Gratis">1 mês grátis de teste (solicitações até 31/01/2027)</option>
-                    <option value="Campanha Coletiva">Interesse em próximas Campanhas Coletivas</option>
-                    <option value="Campanha Exclusiva">Orçamento de Campanha Exclusiva para Marca ou Indústria</option>
-                    <option value="Inteligencia de Dados">Inteligência de Dados Aplicada ao Varejo</option>
-                    <option value="Parceria Comercial">Parceria com Associação Comercial / Agência / Advocacia</option>
-                    <option value="Duvida de Consumidor">Dúvida de Consumidor sobre participação (Natal Premiado 2026)</option>
-                    <option value="Outro Assunto">Outro assunto institucional</option>
-                  </select>
-                </div>
-
-                <!-- Campos Condicionais B2B (Empresa e Cidade) -->
-                <div class="form-field conditional-group" id="group-empresa">
-                  <label for="field-empresa">Nome da Empresa / Loja</label>
-                  <input type="text" id="field-empresa" name="empresa" class="form-control" placeholder="Nome fantasia do estabelecimento" autocomplete="organization" toolparamdescription="Nome fantasia ou razão social da empresa ou estabelecimento">
-                </div>
-
-                <div class="form-field conditional-group" id="group-cidade">
-                  <label for="field-cidade">Cidade / UF</label>
-                  <input type="text" id="field-cidade" name="cidade" class="form-control" placeholder="Ex.: São Paulo / SP" toolparamdescription="Cidade e Estado (UF) do estabelecimento comercial">
-                </div>
-
-                <div class="form-field form-field--full">
-                  <label for="field-mensagem">Mensagem ou objetivos da campanha <span class="req" aria-hidden="true">*</span></label>
-                  <textarea id="field-mensagem" name="mensagem" class="form-control" placeholder="Conte brevemente sobre o seu estabelecimento, segmento ou dúvida para direcionarmos o atendimento..." required toolparamdescription="Detalhes do briefing, número de pontos de venda, dúvidas sobre regulamentação SPA ou solicitação"></textarea>
-                </div>
-
-                <div class="form-field form-field--full">
-                  <label class="checkbox-row" for="field-consentimento">
-                    <input type="checkbox" id="field-consentimento" name="consentimento" required>
-                    <span>
-                      Entendo que este passo apenas prepara o resumo localmente e concordo com a <a href="/politica-de-privacidade/" style="text-decoration: underline; font-weight: 600;">Política de Privacidade (LGPD)</a>. <span class="req" aria-hidden="true">*</span>
-                    </span>
-                  </label>
-                </div>
-              </div>
-
-              <div class="cta-group" style="margin-top: 1.5rem;">
-                <button type="submit" class="btn btn--primary" style="width: 100%;">
-                  Etapa 1: Preparar resumo (não envia ainda) <span aria-hidden="true">→</span>
-                </button>
-              </div>
-            </form>
-
-            <!-- Painel de Retorno Transparente (Etapa 2 obrigatória) -->
-            <div class="form-feedback" id="form-feedback" role="status" aria-live="polite" tabindex="-1" hidden>
-              <h3>Etapa 1 concluída — falta enviar sua solicitação</h3>
-              <p id="feedback-intro" style="font-size: 1rem; margin-bottom: 0.75rem;"></p>
-              <div class="cta-group" style="margin-bottom: 1.25rem;">
-                <a href="mailto:${SITE_CONFIG.channels.commercialEmail}" class="btn btn--primary" id="email-summary-btn" data-track="mailto_proposal_click" data-track-label="contato_enviar_email">
-                  Etapa 2: Enviar por E-mail (${SITE_CONFIG.channels.commercialEmail}) <span aria-hidden="true">↗</span>
-                </a>
-                <button type="button" class="btn btn--outline" id="copy-summary-btn" data-track="contact_copy_summary" data-track-label="Copiar resumo do contato">
-                  Copiar texto do resumo
-                </button>
-              </div>
-              <p id="consumer-support-note" style="font-size: 0.9rem; margin-bottom: 0.75rem;" hidden>
-                Para suporte do Natal Premiado 2026, utilize também o portal <a href="${NATAL_PREMIADO_2026.consumerSupportUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;" data-track="portal_access_click" data-track-label="contato_feedback_suporte">natalpremiado.promoclicks.com.br/contato ↗</a> (${NATAL_PREMIADO_2026.consumerSupportEmail}).
-              </p>
-              <p style="font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--color-text-muted);">
-                <strong>Resumo gerado localmente (nenhum dado foi transmitido pela web):</strong>
-              </p>
-              <pre class="summary-box" id="form-summary-box"></pre>
-            </div>
-          </div>
-
-          <!-- Coluna de Canais Diretos e Separação do Suporte ao Consumidor -->
+          ${renderContactFormCard()}<!-- Coluna de Canais Diretos e Separação do Suporte ao Consumidor -->
           <div>
             <h2>Canais diretos separados por necessidade</h2>
             <p>

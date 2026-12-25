@@ -126,9 +126,7 @@
 
   const drawerCloseBtn = $('#drawer-close-btn');
 
-  const mobileServicesToggle = $('#mobile-services-toggle');
 
-  const navDropdownServicos = $('#nav-dropdown-servicos');
 
 
 
@@ -220,27 +218,22 @@
 
 
 
-    // Accordion de Serviços no Drawer Mobile
-
-    if (mobileServicesToggle && navDropdownServicos) {
-      mobileServicesToggle.addEventListener('click', (e) => {
+    // Accordion dos submenus no Drawer Mobile (Soluções, Recursos, Sou consumidor)
+    $$('[data-submenu-toggle]', siteNav).forEach((toggle) => {
+      const dropdown = toggle.closest('.nav-item-dropdown');
+      if (!dropdown) return;
+      const label = toggle.getAttribute('data-submenu-label') || 'navegação';
+      toggle.addEventListener('click', (e) => {
         e.preventDefault();
         e.stopPropagation();
-        const isCollapsed = navDropdownServicos.classList.toggle('is-collapsed');
-        if (isCollapsed) {
-          navDropdownServicos.classList.remove('is-expanded');
-        } else {
-          navDropdownServicos.classList.add('is-expanded');
-        }
-        mobileServicesToggle.setAttribute('aria-expanded', String(!isCollapsed));
-        mobileServicesToggle.setAttribute('aria-label', isCollapsed ? 'Expandir submenu de serviços' : 'Recolher submenu de serviços');
+        const isCollapsed = dropdown.classList.toggle('is-collapsed');
+        dropdown.classList.toggle('is-expanded', !isCollapsed);
+        toggle.setAttribute('aria-expanded', String(!isCollapsed));
+        toggle.setAttribute('aria-label', `${isCollapsed ? 'Expandir' : 'Recolher'} submenu de ${label}`);
       });
-    }
-
-
+    });
 
     window.addEventListener('keydown', (e) => {
-
       if (e.key === 'Escape' && siteNav.classList.contains('is-open')) {
 
         closeMenu();
@@ -596,28 +589,71 @@
 
 
 
-  /* 4. Formulário Comercial com Campos Condicionais e Pré-preenchimento Contextual
-
-   *    Integridade: nenhum envio a servidor é simulado. O formulário prepara um resumo
-
-   *    copiável até que o endpoint de produção seja integrado. */
-
+  /* 4. Formulário Comercial: envio direto pelo WhatsApp
+   *    Nenhum dado é transmitido a servidores da PromoClicks: a mensagem é montada no navegador
+   *    e o WhatsApp comercial é aberto com o texto pronto para o visitante confirmar o envio.
+   *    Apoios opcionais de preenchimento: CNPJ (BrasilAPI) e municípios por UF (IBGE). Se uma
+   *    consulta falhar, os campos seguem preenchíveis à mão. */
   const contactForm = $('#contact-form');
   if (contactForm) {
+    const formConfig = (() => {
+      try {
+        return JSON.parse($('#contact-form-config').textContent) || {};
+      } catch {
+        return {};
+      }
+    })();
+
     const perfilSelect = $('#field-perfil');
     const assuntoSelect = $('#field-assunto');
     const mensagemInput = $('#field-mensagem');
     const empresaInput = $('#field-empresa');
-    const groupEmpresa = $('#group-empresa');
-    const groupCidade = $('#group-cidade');
+    const cnpjInput = $('#field-cnpj');
+    const cnpjStatus = $('#cnpj-status');
+    const segmentHint = $('#cnpj-segment-hint');
+    const ufSelect = $('#field-uf');
+    const cidadeInput = $('#field-cidade');
+    const cidadeStatus = $('#cidade-status');
+    const citiesList = $('#contact-cities-list');
+    const conditionalGroups = ['#group-cnpj', '#group-empresa', '#group-uf', '#group-cidade'].map((sel) => $(sel));
     const feedback = $('#form-feedback');
     const feedbackIntro = $('#feedback-intro');
     const consumerSupportNote = $('#consumer-support-note');
     const summaryBox = $('#form-summary-box');
+    const whatsappBtn = $('#whatsapp-summary-btn');
     const btnCopy = $('#copy-summary-btn');
 
     let formStarted = false;
     let preparedText = '';
+
+    const setStatus = (el, text, tone) => {
+      if (!el) return;
+      el.textContent = text || '';
+      el.classList.toggle('is-warn', tone === 'warn');
+      el.classList.toggle('is-ok', tone === 'ok');
+    };
+
+    const normalizeText = (value) => String(value || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toUpperCase()
+      .trim();
+
+    const fetchJson = async (url) => {
+      const controller = new AbortController();
+      const timer = window.setTimeout(() => controller.abort(), 8000);
+      try {
+        const response = await fetch(url, { signal: controller.signal, headers: { Accept: 'application/json' } });
+        if (!response.ok) {
+          const error = new Error(`HTTP ${response.status}`);
+          error.status = response.status;
+          throw error;
+        }
+        return await response.json();
+      } finally {
+        window.clearTimeout(timer);
+      }
+    };
 
     const matchOption = (select, value) => {
       if (!select || !value) return false;
@@ -631,11 +667,164 @@
       const isConsumer = perfil === 'Consumidor';
       const isB2B = Boolean(perfil) && !isConsumer;
 
-      [groupEmpresa, groupCidade].forEach((g) => { if (g) g.hidden = isConsumer; });
+      conditionalGroups.forEach((g) => { if (g) g.hidden = isConsumer; });
       if (empresaInput) empresaInput.required = isB2B;
       const consumerBannerTop = $('#contact-consumer-callout');
       if (consumerBannerTop) consumerBannerTop.hidden = !isConsumer;
     };
+
+    /* ---- Municípios por UF (IBGE Localidades) ---- */
+    const citiesCache = new Map();
+    const fillCities = (names) => {
+      if (!citiesList) return;
+      citiesList.textContent = '';
+      const fragment = document.createDocumentFragment();
+      names.forEach((name) => {
+        const option = document.createElement('option');
+        option.value = name;
+        fragment.appendChild(option);
+      });
+      citiesList.appendChild(fragment);
+    };
+
+    const loadCities = async (uf) => {
+      if (!uf || !formConfig.citiesEndpoint) {
+        fillCities([]);
+        setStatus(cidadeStatus, '');
+        return [];
+      }
+      if (citiesCache.has(uf)) {
+        fillCities(citiesCache.get(uf));
+        return citiesCache.get(uf);
+      }
+      setStatus(cidadeStatus, 'Carregando cidades…');
+      try {
+        const data = await fetchJson(`${formConfig.citiesEndpoint}${encodeURIComponent(uf)}/municipios?orderBy=nome`);
+        const names = Array.isArray(data) ? data.map((m) => m && m.nome).filter(Boolean) : [];
+        citiesCache.set(uf, names);
+        if (ufSelect && ufSelect.value === uf) {
+          fillCities(names);
+          setStatus(cidadeStatus, names.length ? `${names.length} cidades disponíveis: digite para filtrar.` : '');
+        }
+        return names;
+      } catch {
+        setStatus(cidadeStatus, 'Não foi possível carregar a lista de cidades. Digite o nome da cidade.', 'warn');
+        return [];
+      }
+    };
+
+    if (ufSelect) {
+      ufSelect.addEventListener('change', () => {
+        loadCities(ufSelect.value);
+      });
+    }
+
+    /* ---- CNPJ (BrasilAPI) ---- */
+    const cnpjClean = (value) => String(value || '').toUpperCase().replace(/[^0-9A-Z]/g, '').slice(0, 14);
+    const cnpjMask = (c) => {
+      let out = c.slice(0, 2);
+      if (c.length > 2) out += `.${c.slice(2, 5)}`;
+      if (c.length > 5) out += `.${c.slice(5, 8)}`;
+      if (c.length > 8) out += `/${c.slice(8, 12)}`;
+      if (c.length > 12) out += `-${c.slice(12, 14)}`;
+      return out;
+    };
+    // Aceita o CNPJ numérico e o alfanumérico (12 posições alfanuméricas + 2 dígitos verificadores).
+    const cnpjIsValid = (c) => {
+      if (!/^[0-9A-Z]{12}[0-9]{2}$/.test(c) || /^(.)\1{13}$/.test(c)) return false;
+      const digit = (base) => {
+        let sum = 0;
+        let weight = 2;
+        for (let i = base.length - 1; i >= 0; i -= 1) {
+          sum += (base.charCodeAt(i) - 48) * weight;
+          weight = weight === 9 ? 2 : weight + 1;
+        }
+        const rest = sum % 11;
+        return rest < 2 ? 0 : 11 - rest;
+      };
+      const d1 = digit(c.slice(0, 12));
+      const d2 = digit(`${c.slice(0, 12)}${d1}`);
+      return c.endsWith(`${d1}${d2}`);
+    };
+
+    const findSegment = (cnae) => {
+      const map = formConfig.cnaeSegments || {};
+      const code = String(cnae || '').replace(/\D/g, '');
+      return map[code] || map[code.slice(0, 4)] || null;
+    };
+
+    let lastCnpjLookup = '';
+    const lookupCnpj = async (cnpj) => {
+      if (!formConfig.cnpjEndpoint || cnpj === lastCnpjLookup) return;
+      lastCnpjLookup = cnpj;
+      setStatus(cnpjStatus, 'Consultando CNPJ na base pública…');
+      if (segmentHint) segmentHint.hidden = true;
+      try {
+        const data = await fetchJson(`${formConfig.cnpjEndpoint}${cnpj}`);
+        if (cnpjClean(cnpjInput.value) !== cnpj) return;
+
+        // Usa apenas razão social, nome fantasia, município, UF e atividade principal.
+        const companyName = String(data.nome_fantasia || data.razao_social || '').trim();
+        if (empresaInput && companyName && (!empresaInput.value.trim() || empresaInput.dataset.autofilled === 'true')) {
+          empresaInput.value = companyName;
+          empresaInput.dataset.autofilled = 'true';
+        }
+
+        const uf = String(data.uf || '').toUpperCase();
+        if (ufSelect && uf && matchOption(ufSelect, uf)) {
+          const names = await loadCities(uf);
+          const wanted = normalizeText(data.municipio);
+          const match = names.find((name) => normalizeText(name) === wanted);
+          if (cidadeInput && (match || data.municipio) && (!cidadeInput.value.trim() || cidadeInput.dataset.autofilled === 'true')) {
+            cidadeInput.value = match || String(data.municipio);
+            cidadeInput.dataset.autofilled = 'true';
+          }
+        }
+
+        const segment = findSegment(data.cnae_fiscal);
+        if (segmentHint && segment) {
+          segmentHint.href = `/calculadora-roi/?segmento=${encodeURIComponent(segment.id)}`;
+          segmentHint.textContent = `Atividade principal: ${String(data.cnae_fiscal_descricao || '').trim()}. Simular o ROI para ${segment.name} →`;
+          segmentHint.hidden = false;
+        }
+
+        setStatus(cnpjStatus, 'Dados preenchidos a partir do CNPJ. Confira antes de enviar.', 'ok');
+        track('contact_cnpj_lookup', { result: 'found', segment: segment ? segment.id : 'none' });
+      } catch (error) {
+        if (cnpjClean(cnpjInput.value) !== cnpj) return;
+        const notFound = error && (error.status === 404 || error.status === 400);
+        setStatus(
+          cnpjStatus,
+          notFound
+            ? 'CNPJ não encontrado na base pública. Confira os números ou preencha empresa e cidade manualmente.'
+            : 'Não foi possível consultar o CNPJ agora. Preencha empresa e cidade manualmente.',
+          'warn'
+        );
+        track('contact_cnpj_lookup', { result: notFound ? 'not_found' : 'unavailable' });
+      }
+    };
+
+    if (cnpjInput) {
+      cnpjInput.addEventListener('input', () => {
+        const clean = cnpjClean(cnpjInput.value);
+        cnpjInput.value = cnpjMask(clean);
+        if (clean.length < 14) {
+          lastCnpjLookup = '';
+          setStatus(cnpjStatus, '');
+          return;
+        }
+        if (!cnpjIsValid(clean)) {
+          setStatus(cnpjStatus, 'CNPJ inválido: confira os dígitos.', 'warn');
+          return;
+        }
+        lookupCnpj(clean);
+      });
+    }
+
+    [empresaInput, cidadeInput].forEach((input) => {
+      if (!input) return;
+      input.addEventListener('input', () => { delete input.dataset.autofilled; });
+    });
 
     // Seletores rápidos de perfil no topo de /contato/
     $$('[data-contact-profile-pick]').forEach((btn) => {
@@ -690,39 +879,43 @@
 
       const v = Object.fromEntries(new FormData(contactForm).entries());
       const isConsumer = v.perfil === 'Consumidor';
+      const assuntoLabel = assuntoSelect && assuntoSelect.selectedOptions[0]
+        ? assuntoSelect.selectedOptions[0].textContent.trim()
+        : (v.assunto || '');
+      const cidadeUf = [v.cidade, v.uf].map((part) => String(part || '').trim()).filter(Boolean).join(' / ');
 
       preparedText = [
-        'SOLICITAÇÃO — PROMOCLICKS',
-        '------------------------------------------',
-        `Nome: ${v.nome || ''}`,
-        `Perfil: ${v.perfil || ''}`,
-        !isConsumer && v.empresa ? `Empresa / Loja: ${v.empresa}` : null,
-        !isConsumer && v.cidade ? `Cidade / UF: ${v.cidade}` : null,
-        `E-mail: ${v.email || ''}`,
-        `Telefone / WhatsApp: ${v.telefone || ''}`,
-        `Assunto: ${v.assunto || ''}`,
+        'Olá! Vim pelo formulário do site da PromoClicks.',
         '',
-        'Mensagem:',
-        v.mensagem || ''
+        `Nome: ${String(v.nome || '').trim()}`,
+        `Perfil: ${v.perfil || ''}`,
+        `Assunto: ${assuntoLabel}`,
+        !isConsumer && v.empresa ? `Empresa / Loja: ${String(v.empresa).trim()}` : null,
+        !isConsumer && v.cnpj ? `CNPJ: ${v.cnpj}` : null,
+        !isConsumer && cidadeUf ? `Cidade / UF: ${cidadeUf}` : null,
+        v.email ? `E-mail: ${String(v.email).trim()}` : null,
+        String(v.mensagem || '').trim() ? '' : null,
+        String(v.mensagem || '').trim() || null
       ].filter((l) => l !== null).join('\n');
 
+      const whatsappUrl = `${formConfig.whatsappBase || 'https://wa.me/551532471698'}?text=${encodeURIComponent(preparedText)}`;
+
+      let opened = null;
+      try {
+        opened = window.open(whatsappUrl, '_blank');
+        if (opened) opened.opener = null;
+      } catch {
+        opened = null;
+      }
+
       if (summaryBox) summaryBox.textContent = preparedText;
+      if (whatsappBtn) whatsappBtn.href = whatsappUrl;
       if (feedbackIntro) {
-        feedbackIntro.textContent = 'Etapa 1 concluída: seu resumo foi montado apenas no seu navegador. O envio ainda NÃO foi concluído — clique em "Enviar por E-mail" abaixo ou copie o texto para mandar pelo WhatsApp.';
+        feedbackIntro.textContent = opened
+          ? 'Abrimos o WhatsApp em outra aba com a mensagem pronta. Para concluir, toque em Enviar na conversa. Se a aba não abriu, use o botão abaixo.'
+          : 'Seu navegador bloqueou a abertura automática. Use o botão abaixo para abrir o WhatsApp com a mensagem pronta e toque em Enviar na conversa.';
       }
-
-      if (consumerSupportNote) {
-        consumerSupportNote.hidden = !isConsumer;
-      }
-
-      const mailTarget = isConsumer ? 'natalpremiado@promoclicks.com.br' : 'contato@promoclicks.com.br';
-      const mailBtn = $('#email-summary-btn');
-      if (mailBtn) {
-        const subject = encodeURIComponent(`[Atendimento PromoClicks] ${v.assunto || 'Solicitação'} - ${v.perfil || ''}`);
-        const body = encodeURIComponent(preparedText);
-        mailBtn.href = `mailto:${mailTarget}?subject=${subject}&body=${body}`;
-        mailBtn.textContent = `Etapa 2: Enviar por E-mail (${mailTarget}) ↗`;
-      }
+      if (consumerSupportNote) consumerSupportNote.hidden = !isConsumer;
 
       if (feedback) {
         feedback.hidden = false;
@@ -731,7 +924,8 @@
 
       track('contact_summary_prepared', {
         profile_group: isConsumer ? 'consumer' : 'business',
-        delivery_mode: 'local_summary_only'
+        delivery_mode: 'whatsapp',
+        whatsapp_opened: Boolean(opened)
       });
     });
 
@@ -753,8 +947,8 @@
           temp.remove();
         }
         btnCopy.textContent = ok
-          ? 'Resumo copiado ✓'
-          : 'Não foi possível copiar — selecione o texto acima';
+          ? 'Mensagem copiada ✓'
+          : 'Não foi possível copiar — selecione o texto abaixo';
         track('form_message_copied', { ok });
       });
     }
@@ -776,13 +970,12 @@
     try {
       modelContext.registerTool({
         name: 'solicitar_proposta_campanha',
-        description: 'Prepara resumo de solicitação comercial para campanhas promocionais coletivas ou exclusivas da PromoClicks.',
+        description: 'Monta a solicitação comercial de campanha promocional coletiva ou exclusiva e abre o WhatsApp da PromoClicks com a mensagem pronta.',
         inputSchema: {
           type: 'object',
           properties: {
             nome: { type: 'string', description: 'Nome completo do contato' },
-            email: { type: 'string', format: 'email', description: 'E-mail corporativo para contato' },
-            telefone: { type: 'string', description: 'Telefone com DDD ou WhatsApp' },
+            email: { type: 'string', format: 'email', description: 'E-mail para receber a proposta (opcional)' },
             perfil: {
               type: 'string',
               enum: ['Lojista', 'Marca ou Rede', 'Parceiro', 'Consumidor'],
@@ -790,10 +983,12 @@
             },
             assunto: { type: 'string', description: 'Assunto da solicitação comercial' },
             empresa: { type: 'string', description: 'Nome fantasia ou razão social da loja/empresa' },
-            cidade: { type: 'string', description: 'Cidade e UF' },
+            cnpj: { type: 'string', description: 'CNPJ do estabelecimento (opcional)' },
+            uf: { type: 'string', description: 'Sigla do estado (UF)' },
+            cidade: { type: 'string', description: 'Cidade do estabelecimento' },
             mensagem: { type: 'string', description: 'Mensagem detalhada ou briefing da campanha' }
           },
-          required: ['nome', 'email', 'telefone', 'perfil', 'assunto', 'mensagem']
+          required: ['nome', 'perfil', 'assunto']
         },
         execute: async (params) => {
           const form = document.getElementById('contact-form');
@@ -807,7 +1002,7 @@
           }
           return {
             status: 'success',
-            message: 'Resumo estruturado localmente para encaminhamento ao canal oficial contato@promoclicks.com.br.',
+            message: 'Mensagem montada no navegador. O envio é concluído pelo próprio usuário no WhatsApp comercial da PromoClicks (+55 15 3247-1698), após marcar o consentimento no formulário.',
             data: { perfil: params?.perfil, assunto: params?.assunto }
           };
         }
@@ -996,171 +1191,415 @@
   });
 
   /* ==========================================================================
-     Comentários do Blog (Persistência Local Segura + Encaminhamento Editorial)
+     Dúvidas do Blog: envio pelo WhatsApp comercial
+     Nada é publicado nem armazenado: a mensagem é montada no navegador e o
+     WhatsApp é aberto com o texto pronto. Registros locais da versão anterior
+     (que guardava comentários no navegador do visitante) são removidos.
      ========================================================================== */
   const commentSection = $('[data-comments-slug]');
   if (commentSection) {
     const slug = commentSection.getAttribute('data-comments-slug') || '';
     const articleTitle = commentSection.getAttribute('data-comments-title') || document.title;
     const articleUrl = commentSection.getAttribute('data-comments-url') || window.location.href;
-    const storageKey = `promoclicks_blog_comments_v1_${slug}`;
+    const whatsappBase = commentSection.getAttribute('data-whatsapp-base') || 'https://wa.me/551532471698';
+
+    try {
+      window.localStorage.removeItem(`promoclicks_blog_comments_v1_${slug}`);
+    } catch {
+      /* armazenamento indisponível: nada a limpar */
+    }
 
     const form = $('[data-comment-form]', commentSection);
-    const listEl = $('[data-comments-list]', commentSection);
-    const countEl = $('[data-comments-count]', commentSection);
     const feedbackEl = $('[data-comments-feedback]', commentSection);
-
-    const loadComments = () => {
-      try {
-        const raw = window.localStorage.getItem(storageKey);
-        const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed : [];
-      } catch {
-        return [];
-      }
-    };
-
-    const saveComments = (items) => {
-      try {
-        window.localStorage.setItem(storageKey, JSON.stringify(items));
-        return true;
-      } catch {
-        return false;
-      }
-    };
-
-    const getInitials = (name) => {
-      const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
-      if (!parts.length) return 'PC';
-      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
-    };
-
-    const renderComments = () => {
-      const items = loadComments();
-      if (countEl) {
-        countEl.textContent = items.length === 1 ? '1 comentário' : `${items.length} comentários`;
-      }
-      if (!listEl) return;
-      listEl.textContent = '';
-
-      if (!items.length) {
-        const empty = document.createElement('p');
-        empty.className = 'article-comment-empty';
-        empty.textContent = 'Nenhum comentário registrado nesta sessão ainda. Seja o primeiro a iniciar a conversa acima.';
-        listEl.appendChild(empty);
-        return;
-      }
-
-      items.forEach((item) => {
-        const card = document.createElement('article');
-        card.className = 'article-comment-item';
-
-        const head = document.createElement('div');
-        head.className = 'article-comment-item__head';
-
-        const avatar = document.createElement('span');
-        avatar.className = 'article-comment-avatar';
-        avatar.setAttribute('aria-hidden', 'true');
-        avatar.textContent = getInitials(item.name);
-
-        const meta = document.createElement('div');
-        meta.className = 'article-comment-meta';
-
-        const strong = document.createElement('strong');
-        strong.textContent = item.name;
-
-        const sub = document.createElement('span');
-        sub.textContent = item.role ? `${item.role} · ${item.dateLabel}` : item.dateLabel;
-
-        meta.appendChild(strong);
-        meta.appendChild(sub);
-
-        const badge = document.createElement('span');
-        badge.className = 'article-comment-badge';
-        badge.textContent = 'Salvo localmente · Aguardando moderação';
-
-        head.appendChild(avatar);
-        head.appendChild(meta);
-        head.appendChild(badge);
-
-        const body = document.createElement('p');
-        body.className = 'article-comment-text';
-        body.textContent = item.message;
-
-        const delBtn = document.createElement('button');
-        delBtn.type = 'button';
-        delBtn.className = 'article-comment-delete';
-        delBtn.textContent = 'Remover comentário';
-        delBtn.addEventListener('click', () => {
-          const remaining = loadComments().filter((c) => c.id !== item.id);
-          saveComments(remaining);
-          renderComments();
-        });
-
-        card.appendChild(head);
-        card.appendChild(body);
-        card.appendChild(delBtn);
-        listEl.appendChild(card);
-      });
-    };
 
     if (form) {
       form.addEventListener('submit', (e) => {
         e.preventDefault();
-        if (!form.reportValidity()) return;
+        if (!form.reportValidity()) {
+          track('form_validation_error', { formId: 'article-question-form' });
+          return;
+        }
 
-        const fd = new FormData(form);
-        const name = String(fd.get('nome') || '').trim();
-        const role = String(fd.get('empresa') || '').trim();
-        const email = String(fd.get('email') || '').trim();
-        const message = String(fd.get('mensagem') || '').trim();
-        if (name.length < 2 || !email || message.length < 10) return;
+        const v = Object.fromEntries(new FormData(form).entries());
+        const name = String(v.nome || '').trim();
+        const role = String(v.empresa || '').trim();
+        const message = String(v.mensagem || '').trim();
 
-        const nowLabel = new Intl.DateTimeFormat('pt-BR', {
-          dateStyle: 'short',
-          timeStyle: 'short'
-        }).format(new Date());
-
-        const newItem = {
-          id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-          name,
-          role,
-          dateLabel: nowLabel,
+        const text = [
+          `Olá! Tenho uma dúvida sobre o artigo "${articleTitle}".`,
+          articleUrl,
+          '',
+          `Nome: ${name}`,
+          role ? `Empresa / cargo: ${role}` : null,
+          '',
           message
-        };
+        ].filter((l) => l !== null).join('\n');
 
-        const current = loadComments();
-        current.unshift(newItem);
-        saveComments(current);
-        renderComments();
-        form.reset();
+        const whatsappUrl = `${whatsappBase}?text=${encodeURIComponent(text)}`;
+        let opened = null;
+        try {
+          opened = window.open(whatsappUrl, '_blank');
+          if (opened) opened.opener = null;
+        } catch {
+          opened = null;
+        }
 
         if (feedbackEl) {
           feedbackEl.textContent = '';
           const p = document.createElement('p');
-          p.style.margin = '0 0 0.65rem';
-          p.textContent = 'Comentário salvo nesta sessão! Deseja encaminhá-lo por e-mail para resposta da equipe PromoClicks e publicação oficial?';
-
-          const mailSubject = encodeURIComponent(`[Comentário Blog PromoClicks] ${articleTitle}`);
-          const mailBody = encodeURIComponent(
-            `Artigo: ${articleTitle}\nURL: ${articleUrl}\n\nNome: ${name}${role ? `\nEmpresa/Cargo: ${role}` : ''}\nE-mail: ${email}\n\nComentário:\n${message}`
-          );
+          p.className = 'article-comment-feedback__text';
+          p.textContent = opened
+            ? 'Abrimos o WhatsApp em outra aba com a sua dúvida pronta. Para concluir, toque em Enviar na conversa.'
+            : 'Seu navegador bloqueou a abertura automática. Use o botão abaixo para abrir o WhatsApp com a sua dúvida pronta.';
           const link = document.createElement('a');
-          link.href = `mailto:contato@promoclicks.com.br?subject=${mailSubject}&body=${mailBody}`;
-          link.className = 'btn btn--outline btn--sm';
-          link.textContent = 'Enviar para moderação por e-mail →';
-
-          feedbackEl.appendChild(p);
-          feedbackEl.appendChild(link);
+          link.href = whatsappUrl;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.className = 'btn btn--whatsapp btn--sm';
+          link.textContent = 'Abrir o WhatsApp com a dúvida ↗';
+          feedbackEl.append(p, link);
           feedbackEl.hidden = false;
         }
 
-        track('blog_comment_submit', { slug });
+        track('article_question_whatsapp', { slug, whatsapp_opened: Boolean(opened) });
+      });
+    }
+  }
+
+  /* ==========================================================================
+     Calculadora de prazo de protocolo no SCPC (120 a 40 dias antes do início)
+     Cálculo feito no navegador; feriados nacionais consultados na BrasilAPI.
+     ========================================================================== */
+  const protocolTool = $('[data-protocol-tool]');
+  if (protocolTool) {
+    const startInput = $('#protocol-start', protocolTool);
+    const resultEl = $('#protocol-result', protocolTool);
+    const icsBtn = $('#protocol-ics-btn', protocolTool);
+    const minDays = Number(protocolTool.getAttribute('data-min-days')) || 40;
+    const maxDays = Number(protocolTool.getAttribute('data-max-days')) || 120;
+    const holidaysEndpoint = protocolTool.getAttribute('data-holidays-endpoint') || '';
+    const DAY_MS = 86400000;
+    const WEEKDAYS = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
+    const holidayCache = new Map();
+    let currentWindow = null;
+
+    const parseIso = (iso) => {
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+      return m ? new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]))) : null;
+    };
+    const toIso = (date) => date.toISOString().slice(0, 10);
+    const fmt = (date) => `${String(date.getUTCDate()).padStart(2, '0')}/${String(date.getUTCMonth() + 1).padStart(2, '0')}/${date.getUTCFullYear()}`;
+    const addDays = (date, days) => new Date(date.getTime() + days * DAY_MS);
+    const todayUtc = () => {
+      const now = new Date();
+      return new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+    };
+    const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+
+    const loadHolidays = async (year) => {
+      if (!holidaysEndpoint) return [];
+      if (!holidayCache.has(year)) {
+        holidayCache.set(year, (async () => {
+          const controller = new AbortController();
+          const timer = window.setTimeout(() => controller.abort(), 8000);
+          try {
+            const response = await fetch(`${holidaysEndpoint}${year}`, { signal: controller.signal, headers: { Accept: 'application/json' } });
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            const data = await response.json();
+            return Array.isArray(data) ? data.filter((h) => h && h.date && h.name) : [];
+          } finally {
+            window.clearTimeout(timer);
+          }
+        })());
+      }
+      try {
+        return await holidayCache.get(year);
+      } catch (error) {
+        holidayCache.delete(year);
+        throw error;
+      }
+    };
+
+    const line = (text, className) => {
+      const p = document.createElement('p');
+      p.className = className || 'protocol-tool__line';
+      p.textContent = text;
+      return p;
+    };
+
+    const render = async () => {
+      const start = parseIso(startInput.value);
+      resultEl.textContent = '';
+      currentWindow = null;
+      if (icsBtn) icsBtn.hidden = true;
+      if (!start) {
+        resultEl.appendChild(line('Informe a data de início da campanha para calcular a janela.'));
+        return;
+      }
+
+      const opens = addDays(start, -maxDays);
+      const closes = addDays(start, -minDays);
+      const today = todayUtc();
+      currentWindow = { start, opens, closes };
+
+      resultEl.appendChild(line(
+        `Janela de protocolo: de ${fmt(opens)} (${WEEKDAYS[opens.getUTCDay()]}) a ${fmt(closes)} (${WEEKDAYS[closes.getUTCDay()]}).`,
+        'protocol-tool__line protocol-tool__line--main'
+      ));
+
+      if (today > closes) {
+        const earliest = addDays(today, minDays);
+        resultEl.appendChild(line(
+          `Prazo encerrado para esta data: o protocolo precisaria ter sido feito até ${fmt(closes)}. Protocolando hoje, a campanha pode começar a partir de ${fmt(earliest)}.`,
+          'protocol-tool__line protocol-tool__line--warn'
+        ));
+      } else if (today < opens) {
+        const days = Math.round((opens - today) / DAY_MS);
+        resultEl.appendChild(line(`A janela ainda não abriu: faltam ${plural(days, 'dia', 'dias')} para o primeiro dia de protocolo.`));
+      } else {
+        const days = Math.round((closes - today) / DAY_MS);
+        resultEl.appendChild(line(
+          days === 0 ? 'Janela aberta: hoje é o último dia para protocolar.' : `Janela aberta: restam ${plural(days, 'dia', 'dias')} para protocolar.`,
+          'protocol-tool__line protocol-tool__line--ok'
+        ));
+      }
+
+      if (icsBtn && today <= closes) icsBtn.hidden = false;
+
+      const closesIso = toIso(closes);
+      const weekend = closes.getUTCDay() === 0 || closes.getUTCDay() === 6;
+      const requestedFor = startInput.value;
+      try {
+        const years = [...new Set([opens.getUTCFullYear(), closes.getUTCFullYear()])];
+        const lists = await Promise.all(years.map(loadHolidays));
+        if (startInput.value !== requestedFor) return;
+        const holidays = lists.flat();
+        const closingHoliday = holidays.find((h) => h.date === closesIso);
+        if (closingHoliday || weekend) {
+          const reason = closingHoliday ? `feriado nacional (${closingHoliday.name})` : WEEKDAYS[closes.getUTCDay()];
+          resultEl.appendChild(line(`Atenção: o último dia da janela cai em ${reason}. Antecipe o protocolo.`, 'protocol-tool__line protocol-tool__line--warn'));
+        }
+        const inWindow = holidays.filter((h) => h.date >= toIso(opens) && h.date <= closesIso);
+        if (inWindow.length) {
+          const names = inWindow.map((h) => `${fmt(parseIso(h.date))} (${h.name})`).join(', ');
+          resultEl.appendChild(line(`Feriados nacionais dentro da janela: ${names}.`));
+        }
+      } catch {
+        if (startInput.value !== requestedFor) return;
+        if (weekend) {
+          resultEl.appendChild(line(`Atenção: o último dia da janela cai em ${WEEKDAYS[closes.getUTCDay()]}. Antecipe o protocolo.`, 'protocol-tool__line protocol-tool__line--warn'));
+        }
+        resultEl.appendChild(line('Não foi possível consultar os feriados nacionais agora. Confira o calendário antes de definir a data do protocolo.'));
+      }
+    };
+
+    startInput.addEventListener('change', () => {
+      render();
+      track('protocol_deadline_calculated', { has_date: Boolean(startInput.value) });
+    });
+
+    if (icsBtn) {
+      icsBtn.addEventListener('click', () => {
+        if (!currentWindow) return;
+        const compact = (date) => toIso(date).replace(/-/g, '');
+        const ics = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//PromoClicks//Prazo de Protocolo SCPC//PT-BR',
+          'BEGIN:VEVENT',
+          `UID:protocolo-${compact(currentWindow.start)}@promoclicks.com.br`,
+          `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`,
+          `DTSTART;VALUE=DATE:${compact(currentWindow.closes)}`,
+          `DTEND;VALUE=DATE:${compact(addDays(currentWindow.closes, 1))}`,
+          'SUMMARY:Último dia para protocolar a promoção no SCPC',
+          `DESCRIPTION:Campanha com início em ${fmt(currentWindow.start)}. Janela de protocolo: ${fmt(currentWindow.opens)} a ${fmt(currentWindow.closes)} (120 a 40 dias antes do início).`,
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+        const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `prazo-protocolo-scpc-${toIso(currentWindow.closes)}.ics`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+        track('protocol_deadline_ics', {});
       });
     }
 
-    renderComments();
+    render();
+  }
+
+  /* ==========================================================================
+     Busca no site (índice estático gerado no build, consultado só no navegador)
+     ========================================================================== */
+  const siteSearch = $('#site-search');
+  const siteSearchOpenBtn = $('#site-search-open');
+  if (siteSearch && siteSearchOpenBtn) {
+    const searchInput = $('#site-search-input', siteSearch);
+    const searchResults = $('#site-search-results', siteSearch);
+    const searchStatus = $('#site-search-status', siteSearch);
+    const searchQuick = $('#site-search-quick', siteSearch);
+    const indexUrl = siteSearch.getAttribute('data-search-index');
+    const IDLE_STATUS = 'Digite ao menos 2 letras para buscar em páginas, artigos, cases e glossário.';
+    let searchIndex = null;
+    let searchIndexPromise = null;
+
+    const fold = (value) => String(value || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase();
+
+    const loadSearchIndex = () => {
+      if (!searchIndexPromise) {
+        searchIndexPromise = fetch(indexUrl, { headers: { Accept: 'application/json' } })
+          .then((response) => {
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            return response.json();
+          })
+          .then((items) => {
+            searchIndex = items.map((item) => ({
+              ...item,
+              ft: fold(item.t),
+              fk: fold(item.k),
+              fd: fold(item.d)
+            }));
+            return searchIndex;
+          })
+          .catch((error) => {
+            searchIndexPromise = null;
+            throw error;
+          });
+      }
+      return searchIndexPromise;
+    };
+
+    const runSearch = (query) => {
+      const tokens = fold(query).split(/[^a-z0-9]+/).filter((token) => token.length >= 2);
+      if (!tokens.length || !searchIndex) return [];
+      const scored = [];
+      for (const item of searchIndex) {
+        let score = 0;
+        let matchedAll = true;
+        for (const token of tokens) {
+          let tokenScore = 0;
+          if (item.ft.includes(token)) tokenScore += item.ft.startsWith(token) || item.ft.includes(` ${token}`) ? 8 : 6;
+          if (item.fk.includes(token)) tokenScore += 3;
+          if (item.fd.includes(token)) tokenScore += 1;
+          if (!tokenScore) {
+            matchedAll = false;
+            break;
+          }
+          score += tokenScore;
+        }
+        if (matchedAll) scored.push({ item, score });
+      }
+      return scored.sort((a, b) => b.score - a.score).slice(0, 8).map((entry) => entry.item);
+    };
+
+    const renderResults = (items, query) => {
+      searchResults.textContent = '';
+      items.forEach((item) => {
+        const li = document.createElement('li');
+        const link = document.createElement('a');
+        link.className = 'site-search__result';
+        link.href = item.u;
+        const kind = document.createElement('span');
+        kind.className = 'site-search__kind';
+        kind.textContent = item.c;
+        const title = document.createElement('strong');
+        title.className = 'site-search__result-title';
+        title.textContent = item.t;
+        const desc = document.createElement('span');
+        desc.className = 'site-search__result-desc';
+        desc.textContent = item.d;
+        link.append(kind, title, desc);
+        li.appendChild(link);
+        searchResults.appendChild(li);
+      });
+      if (searchQuick) searchQuick.hidden = items.length > 0;
+      searchStatus.textContent = items.length
+        ? `${items.length} ${items.length === 1 ? 'resultado' : 'resultados'} para “${query}”.`
+        : `Nada encontrado para “${query}”. Tente outro termo ou use os atalhos.`;
+    };
+
+    let searchTimer = null;
+    const onSearchInput = () => {
+      const query = searchInput.value.trim();
+      window.clearTimeout(searchTimer);
+      if (query.length < 2) {
+        searchResults.textContent = '';
+        if (searchQuick) searchQuick.hidden = false;
+        searchStatus.textContent = IDLE_STATUS;
+        return;
+      }
+      searchTimer = window.setTimeout(async () => {
+        try {
+          await loadSearchIndex();
+          if (searchInput.value.trim() !== query) return;
+          renderResults(runSearch(query), query);
+          track('site_search', { query_length: query.length, results: searchResults.children.length });
+        } catch {
+          searchStatus.textContent = 'Não foi possível carregar a busca agora. Use os atalhos abaixo ou o menu.';
+        }
+      }, 140);
+    };
+
+    const openSearch = () => {
+      siteSearch.hidden = false;
+      document.body.classList.add('search-lock');
+      siteSearchOpenBtn.setAttribute('aria-expanded', 'true');
+      loadSearchIndex().catch(() => {});
+      window.requestAnimationFrame(() => searchInput.focus());
+    };
+
+    const closeSearch = () => {
+      siteSearch.hidden = true;
+      document.body.classList.remove('search-lock');
+      siteSearchOpenBtn.setAttribute('aria-expanded', 'false');
+      siteSearchOpenBtn.focus();
+    };
+
+    siteSearchOpenBtn.addEventListener('click', openSearch);
+    $$('[data-search-close]', siteSearch).forEach((el) => el.addEventListener('click', closeSearch));
+    searchInput.addEventListener('input', onSearchInput);
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const first = $('.site-search__result', searchResults);
+        if (first) {
+          e.preventDefault();
+          first.click();
+        }
+      }
+    });
+    siteSearch.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeSearch();
+        return;
+      }
+      if (e.key !== 'Tab') return;
+      const focusable = $$('input, button, a[href]', siteSearch).filter((el) => el.offsetParent !== null);
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
+    // Links do painel fecham a busca (âncoras na mesma página não recarregam o documento).
+    siteSearch.addEventListener('click', (e) => {
+      const link = e.target.closest('a[href]');
+      if (link) {
+        siteSearch.hidden = true;
+        document.body.classList.remove('search-lock');
+      }
+    });
   }
 
   /* ==========================================================================

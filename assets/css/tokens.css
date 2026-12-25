@@ -64,7 +64,7 @@
   --touch-target: 48px;
 
   /* Bordas, Pílulas e Sombras (Geometria da Marca) */
-  --radius-sm: 10px;
+  --radius-sm: 12px;
   --radius-md: 16px;
   --radius-lg: 24px;
   --radius-pill: 999px;

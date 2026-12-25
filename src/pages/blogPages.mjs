@@ -317,13 +317,12 @@ function renderArticlePagination(slug) {
 function renderArticleComments(post) {
   const canonicalUrl = `${SITE_CONFIG.baseUrl}${post.path}`;
   return `
-    <section class="article-comments" id="comentarios" aria-labelledby="comentarios-titulo" data-comments-slug="${post.slug}" data-comments-title="${post.h1.replace(/"/g, '&quot;')}" data-comments-url="${canonicalUrl}">
+    <section class="article-comments" id="comentarios" aria-labelledby="comentarios-titulo" data-comments-slug="${post.slug}" data-comments-title="${post.h1.replace(/"/g, '&quot;')}" data-comments-url="${canonicalUrl}" data-whatsapp-base="https://wa.me/${SITE_CONFIG.channels.whatsappCommercialVerified}">
       <div class="article-comments__header">
-        <h2 id="comentarios-titulo" class="article-comments__title">Comentários e dúvidas sobre este artigo</h2>
-        <span class="article-comments__count" data-comments-count>0 comentários</span>
+        <h2 id="comentarios-titulo" class="article-comments__title">Ficou com dúvida sobre este artigo?</h2>
       </div>
       <p class="article-comments__note">
-        Deixe sua dúvida técnica ou comentário sobre o tema. O registro fica salvo imediatamente nesta sessão do seu navegador e você pode encaminhá-lo à nossa equipe editorial para resposta e moderação.
+        Envie sua pergunta pelo WhatsApp comercial (${SITE_CONFIG.channels.whatsappCommercialDisplay}): a mensagem já segue com o título do artigo e a equipe responde na própria conversa. Se preferir e-mail, escreva para <a href="mailto:${SITE_CONFIG.channels.commercialEmail}">${SITE_CONFIG.channels.commercialEmail}</a>.
       </p>
       <form class="article-comment-form" data-comment-form novalidate>
         <div class="article-comment-form__row">
@@ -337,22 +336,15 @@ function renderArticleComments(post) {
           </div>
         </div>
         <div class="article-comment-field">
-          <label for="comment-email">E-mail para resposta * (não exibido publicamente — LGPD)</label>
-          <input type="email" id="comment-email" name="email" required maxlength="120" autocomplete="email" placeholder="voce@suaempresa.com.br">
-        </div>
-        <div class="article-comment-field">
-          <label for="comment-message">Seu comentário ou pergunta *</label>
+          <label for="comment-message">Sua dúvida *</label>
           <textarea id="comment-message" name="mensagem" rows="4" required minlength="10" maxlength="1000" placeholder="Escreva sua dúvida sobre regulamentação SPA/MF, campanha coletiva, PDV ou ROI..."></textarea>
-          <span class="article-comment-field__hint">Mínimo de 10 caracteres. Ao enviar, você concorda com nossa <a href="/politica-de-privacidade/">Política de Privacidade</a>.</span>
+          <span class="article-comment-field__hint">Mínimo de 10 caracteres. Nada é publicado no site: a mensagem é montada no seu navegador e enviada por você no WhatsApp. Veja a <a href="/politica-de-privacidade/">Política de Privacidade</a>.</span>
         </div>
         <div class="article-comment-actions">
-          <button type="submit" class="btn btn--primary btn--sm">Publicar comentário</button>
+          <button type="submit" class="btn btn--whatsapp btn--sm" data-track="whatsapp_click" data-track-label="blog_duvida_whatsapp">Enviar dúvida pelo WhatsApp <span aria-hidden="true">↗</span></button>
         </div>
       </form>
       <div class="article-comment-feedback" data-comments-feedback role="status" aria-live="polite" hidden></div>
-      <div class="article-comment-list" data-comments-list>
-        <p class="article-comment-empty">Nenhum comentário registrado nesta sessão ainda. Seja o primeiro a iniciar a conversa acima.</p>
-      </div>
     </section>
   `;
 }
@@ -377,7 +369,7 @@ function renderArticleStickySidebar(post, sections) {
   const navItems = [
     ...sections,
     ...(hasRefs ? [{ id: 'referencias-oficiais', label: 'Fontes oficiais e referências' }] : []),
-    { id: 'comentarios', label: 'Comentários e dúvidas' }
+    { id: 'comentarios', label: 'Enviar uma dúvida' }
   ];
 
   const listHtml = navItems

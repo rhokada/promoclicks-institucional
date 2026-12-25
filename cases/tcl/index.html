@@ -67,7 +67,7 @@
   <!-- Preload da Imagem LCP (PageSpeed Insights Mobile & Desktop) -->
   <link rel="preload" as="image" href="/assets/images/editorial/servicos-exclusivas-flagship-store-480w.webp" imagesrcset="/assets/images/editorial/servicos-exclusivas-flagship-store-480w.webp 480w, /assets/images/editorial/servicos-exclusivas-flagship-store-800w.webp 800w, /assets/images/editorial/servicos-exclusivas-flagship-store-1200w.webp 1200w" imagesizes="100vw" fetchpriority="high">
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=5.7">
+  <link rel="stylesheet" href="/assets/css/main.css?v=5.8">
   <link rel="alternate" type="application/rss+xml" title="Blog PromoClicks — RSS" href="https://promoclicks.com.br/feed.xml">
   <!-- Descoberta de Agentes de IA e Catálogos de Recursos (RFC 8288, RFC 9727, ARD & llmstxt.org) -->
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Documentation">
@@ -104,30 +104,19 @@
         </div>
 
         <div class="site-nav-list">
-          <!-- Início -->
-          <a class="nav-link" href="/"  style="--nav-i: 1">
-            <span>Início</span>
-          </a>
-
-          <!-- Quem somos -->
-          <a class="nav-link" href="/quem-somos/"  style="--nav-i: 2">
-            <span>Quem somos</span>
-          </a>
-
-          <!-- Serviços com Dropdown Desktop & Accordion Mobile -->
-          <div class="nav-item-dropdown is-expanded" id="nav-dropdown-servicos" style="--nav-i: 3">
+          <!-- Soluções (para empresas) -->
+          <div class="nav-item-dropdown is-expanded" id="nav-dropdown-solucoes" style="--nav-i: 1">
             <div class="nav-link-dropdown-wrap">
-              <a class="nav-link nav-link--parent" href="/servicos/" >
-                <span>Serviços</span>
+              <a class="nav-link nav-link--parent" href="/servicos/">
+                <span>Soluções</span>
                 <span class="dropdown-chevron" aria-hidden="true">▾</span>
               </a>
-              <button type="button" class="mobile-submenu-toggle" id="mobile-services-toggle" aria-expanded="true" aria-label="Recolher submenu de serviços">
+              <button type="button" class="mobile-submenu-toggle" data-submenu-toggle data-submenu-label="soluções" aria-expanded="true" aria-controls="nav-submenu-solucoes" aria-label="Recolher submenu de soluções">
                 <span class="chevron-arrow" aria-hidden="true">▾</span>
               </button>
             </div>
 
-            <!-- Dropdown Card Desktop & Submenu Mobile -->
-            <div class="nav-dropdown-menu" id="services-submenu">
+            <div class="nav-dropdown-menu" id="nav-submenu-solucoes">
               <a class="dropdown-item" href="/servicos/campanhas-coletivas/">
                 <span class="dropdown-item-num">01</span>
                 <div class="dropdown-item-text">
@@ -149,47 +138,124 @@
                   <span class="dropdown-item-desc">Validação antifraude de cupons e relatórios SPA em tempo real.</span>
                 </div>
               </a>
-              <a class="dropdown-item" href="/calculadora-roi/">
-                <span class="dropdown-item-num">04</span>
-                <div class="dropdown-item-text">
-                  <strong class="dropdown-item-title">Calculadora de ROI</strong>
-                  <span class="dropdown-item-desc">Simule faturamento extra, margem e ROI por segmento comercial.</span>
-                </div>
-              </a>
               <div class="dropdown-footer">
-                <a href="/servicos/" class="dropdown-footer-link">Ver visão geral dos serviços <span aria-hidden="true">→</span></a>
+                <a href="/servicos/" class="dropdown-footer-link">Ver visão geral das soluções <span aria-hidden="true">→</span></a>
               </div>
             </div>
           </div>
 
-          <!-- Natal Premiado -->
-          <a class="nav-link" href="/natal-premiado/"  style="--nav-i: 4">
-            <span>Natal Premiado</span>
-            <span class="nav-badge-pill" aria-hidden="true">2026</span>
+          <!-- Planos e preços -->
+          <a class="nav-link" href="/calculadora-roi/#precos"  style="--nav-i: 2">
+            <span>Planos e preços</span>
           </a>
 
           <!-- Cases -->
-          <a class="nav-link" href="/cases/"  style="--nav-i: 5">
+          <a class="nav-link nav-link--active" href="/cases/" aria-current="page" style="--nav-i: 3">
             <span>Cases</span>
           </a>
 
-          <!-- Na Mídia -->
-          <a class="nav-link" href="/na-midia/"  style="--nav-i: 6">
-            <span>Na Mídia</span>
+          <!-- Recursos: conteúdo e ferramentas -->
+          <div class="nav-item-dropdown is-collapsed" id="nav-dropdown-recursos" style="--nav-i: 4">
+            <div class="nav-link-dropdown-wrap">
+              <a class="nav-link nav-link--parent" href="/blog/">
+                <span>Recursos</span>
+                <span class="dropdown-chevron" aria-hidden="true">▾</span>
+              </a>
+              <button type="button" class="mobile-submenu-toggle" data-submenu-toggle data-submenu-label="recursos" aria-expanded="false" aria-controls="nav-submenu-recursos" aria-label="Expandir submenu de recursos">
+                <span class="chevron-arrow" aria-hidden="true">▾</span>
+              </button>
+            </div>
+
+            <div class="nav-dropdown-menu" id="nav-submenu-recursos">
+              <a class="dropdown-item" href="/blog/">
+                <span class="dropdown-item-num">01</span>
+                <div class="dropdown-item-text">
+                  <strong class="dropdown-item-title">Blog e guias</strong>
+                  <span class="dropdown-item-desc">Regulamentação SPA/MF, guias por segmento e estratégia promocional.</span>
+                </div>
+              </a>
+              <a class="dropdown-item" href="/calculadora-roi/">
+                <span class="dropdown-item-num">02</span>
+                <div class="dropdown-item-text">
+                  <strong class="dropdown-item-title">Calculadora de ROI</strong>
+                  <span class="dropdown-item-desc">Simule faturamento extra, margem e retorno por segmento e por plano.</span>
+                </div>
+              </a>
+              <a class="dropdown-item" href="/blog/calendario-promocional-2027-datas-e-prazos-spa-mf/#calculadora-de-prazo">
+                <span class="dropdown-item-num">03</span>
+                <div class="dropdown-item-text">
+                  <strong class="dropdown-item-title">Prazo de protocolo</strong>
+                  <span class="dropdown-item-desc">Informe o início da campanha e veja a janela de protocolo no SCPC.</span>
+                </div>
+              </a>
+              <a class="dropdown-item" href="/glossario/">
+                <span class="dropdown-item-num">04</span>
+                <div class="dropdown-item-text">
+                  <strong class="dropdown-item-title">Glossário promocional</strong>
+                  <span class="dropdown-item-desc">Termos da SPA/MF explicados em linguagem direta.</span>
+                </div>
+              </a>
+              <a class="dropdown-item" href="/atualizacoes-spa-mf/">
+                <span class="dropdown-item-num">05</span>
+                <div class="dropdown-item-text">
+                  <strong class="dropdown-item-title">Atualizações da SPA/MF</strong>
+                  <span class="dropdown-item-desc">Normas e mudanças regulatórias acompanhadas pela equipe.</span>
+                </div>
+              </a>
+              <a class="dropdown-item" href="/na-midia/">
+                <span class="dropdown-item-num">06</span>
+                <div class="dropdown-item-text">
+                  <strong class="dropdown-item-title">Na Mídia</strong>
+                  <span class="dropdown-item-desc">Reportagens verificadas sobre a PromoClicks.</span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Quem somos -->
+          <a class="nav-link" href="/quem-somos/"  style="--nav-i: 5">
+            <span>Quem somos</span>
           </a>
 
-          <!-- Blog -->
-          <a class="nav-link" href="/blog/"  style="--nav-i: 7">
-            <span>Blog</span>
-          </a>
+          <!-- Consumidor: campanha vigente, participação e regulamento -->
+          <div class="nav-item-dropdown is-collapsed" id="nav-dropdown-consumidor" style="--nav-i: 6">
+            <div class="nav-link-dropdown-wrap">
+              <a class="nav-link nav-link--parent" href="/participe/#consumidor">
+                <span>Sou consumidor</span>
+                <span class="dropdown-chevron" aria-hidden="true">▾</span>
+              </a>
+              <button type="button" class="mobile-submenu-toggle" data-submenu-toggle data-submenu-label="sou consumidor" aria-expanded="false" aria-controls="nav-submenu-consumidor" aria-label="Expandir submenu de sou consumidor">
+                <span class="chevron-arrow" aria-hidden="true">▾</span>
+              </button>
+            </div>
 
-          <!-- Participe -->
-          <a class="nav-link" href="/participe/"  style="--nav-i: 8">
-            <span>Participe</span>
-          </a>
+            <div class="nav-dropdown-menu" id="nav-submenu-consumidor">
+              <a class="dropdown-item" href="/natal-premiado/">
+                <span class="dropdown-item-num">01</span>
+                <div class="dropdown-item-text">
+                  <strong class="dropdown-item-title">Natal Premiado 2026</strong>
+                  <span class="dropdown-item-desc">Campanha coletiva com Certificado de Autorização SPA/MF nº 04.054723/2026.</span>
+                </div>
+              </a>
+              <a class="dropdown-item" href="/participe/">
+                <span class="dropdown-item-num">02</span>
+                <div class="dropdown-item-text">
+                  <strong class="dropdown-item-title">Como participar</strong>
+                  <span class="dropdown-item-desc">Passo a passo para cadastrar a compra e concorrer.</span>
+                </div>
+              </a>
+              <a class="dropdown-item" href="/regulamento/">
+                <span class="dropdown-item-num">03</span>
+                <div class="dropdown-item-text">
+                  <strong class="dropdown-item-title">Regulamento e documentos</strong>
+                  <span class="dropdown-item-desc">Resumo das regras, prazos e documentos oficiais da campanha.</span>
+                </div>
+              </a>
+            </div>
+          </div>
 
-          <!-- Contato -->
-          <a class="nav-link" href="/contato/"  style="--nav-i: 9">
+          <!-- Contato (visível no drawer mobile; no desktop o botão do cabeçalho cumpre a função) -->
+          <a class="nav-link nav-link--drawer-only" href="/contato/"  style="--nav-i: 7">
             <span>Contato</span>
           </a>
         </div>
@@ -213,6 +279,11 @@
 
       <div class="nav-backdrop" id="nav-backdrop" aria-hidden="true"></div>
 
+      <!-- Busca no site -->
+      <button type="button" class="header-search-btn" id="site-search-open" aria-label="Buscar no site" aria-haspopup="dialog" aria-controls="site-search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      </button>
+
       <!-- Ações Desktop do Header -->
       <div class="header-actions">
         <a href="/contato/?assunto=Quero+planejar+uma+campanha" class="btn btn--primary header-cta" data-track="commercial_cta_click" data-track-label="Header: Planejar Campanha">
@@ -226,6 +297,29 @@
       </button>
     </div>
   </header>
+  <div class="site-search" id="site-search" role="dialog" aria-modal="true" aria-labelledby="site-search-title" data-search-index="/assets/data/search-index.json?v=20261224" hidden>
+    <div class="site-search__backdrop" data-search-close></div>
+    <div class="site-search__panel">
+      <div class="site-search__head">
+        <label id="site-search-title" for="site-search-input" class="site-search__label">Buscar no site</label>
+        <button type="button" class="site-search__close" data-search-close aria-label="Fechar busca">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <input type="search" id="site-search-input" class="site-search__input" placeholder="Ex.: taxa de fiscalização, farmácia, prazo" autocomplete="off" enterkeyhint="search" aria-controls="site-search-results" aria-describedby="site-search-status">
+      <p class="site-search__status" id="site-search-status" role="status" aria-live="polite">Digite ao menos 2 letras para buscar em páginas, artigos, cases e glossário.</p>
+      <ul class="site-search__results" id="site-search-results"></ul>
+      <div class="site-search__quick" id="site-search-quick">
+        <span class="site-search__quick-label">Atalhos</span>
+        <a class="site-search__quick-link" href="/calculadora-roi/#precos">Planos e preços</a>
+        <a class="site-search__quick-link" href="/calculadora-roi/">Calculadora de ROI</a>
+        <a class="site-search__quick-link" href="/blog/calendario-promocional-2027-datas-e-prazos-spa-mf/#calculadora-de-prazo">Prazo de protocolo</a>
+        <a class="site-search__quick-link" href="/glossario/">Glossário</a>
+        <a class="site-search__quick-link" href="/atualizacoes-spa-mf/">Atualizações da SPA/MF</a>
+        <a class="site-search__quick-link" href="/contato/">Contato</a>
+      </div>
+    </div>
+  </div>
   <nav class="breadcrumb-bar" aria-label="Localização na estrutura do site">
     <div class="container">
       <ol class="breadcrumb-list"><li><a href="/">Início</a></li><li><a href="/cases/">Cases de Sucesso</a></li><li><span aria-current="page">TCL</span></li></ol>
@@ -612,7 +706,7 @@
         </span>
         <div>
           <p class="cookie-banner__title" id="cookie-banner-title">Privacidade e Política de Cookies (LGPD)</p>
-          <p class="cookie-banner__desc">Utilizamos cookies essenciais para o funcionamento do site e cookies analíticos opcionais (GA4) para melhorar sua navegação. Consulte nossa <a href="/politica-de-privacidade/">Política de Privacidade</a>.</p>
+          <p class="cookie-banner__desc">Usamos cookies essenciais e, se você permitir, cookies analíticos (GA4). Veja a <a href="/politica-de-privacidade/">Política de Privacidade</a>.</p>
         </div>
       </div>
 
@@ -673,6 +767,6 @@
   </div>
 
   <script src="/assets/js/analytics.js?v=2.0" defer></script>
-  <script src="/assets/js/main.js?v=4.2" defer></script>
+  <script src="/assets/js/main.js?v=4.3" defer></script>
 </body>
 </html>

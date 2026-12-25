@@ -9,6 +9,13 @@ import { CLIENT_LOGOS, CLIENT_CASE_FILTERS, BLOG_POSTS } from '../config/blogCon
 import { CASES_CATALOG } from '../config/casesConfig.mjs';
 import { generateJsonLdForRoute } from '../seo/schemaGenerator.mjs';
 
+// Versão do índice de busca: acompanha a data de modificação mais recente entre as rotas.
+const SEARCH_INDEX_VERSION = Object.values(SITE_CONFIG.routes)
+  .map((route) => route.lastModified || '')
+  .sort()
+  .pop()
+  .replace(/-/g, '');
+
 const CASE_LCP_MAP = Object.fromEntries(
   CASES_CATALOG.map((item) => [`/cases/${item.slug}/`, item.heroImageSlug])
 );
@@ -136,7 +143,7 @@ ${blogPost.keywords.slice(0, 5).map((kw) => `  <meta property="article:tag" cont
 
   <link rel="preload" as="image" href="/assets/images/brand/promoclicks-logo-horizontal-light.webp" type="image/webp" fetchpriority="high">${lcpPreload}
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=5.7">
+  <link rel="stylesheet" href="/assets/css/main.css?v=5.8">
   <link rel="alternate" type="application/rss+xml" title="Blog PromoClicks — RSS" href="${SITE_CONFIG.baseUrl}/feed.xml">${route.path === '/atualizacoes-spa-mf/' ? `\n  <link rel="alternate" type="application/rss+xml" title="Atualizações da SPA/MF — RSS" href="${SITE_CONFIG.baseUrl}/spa-mf-feed.xml">` : ''}
   <!-- Descoberta de Agentes de IA e Catálogos de Recursos (RFC 8288, RFC 9727, ARD & llmstxt.org) -->
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Documentation">
@@ -147,10 +154,62 @@ ${blogPost.keywords.slice(0, 5).map((kw) => `  <meta property="article:tag" cont
 </head>`;
 }
 
+const CALENDAR_TOOL_PATH = '/blog/calendario-promocional-2027-datas-e-prazos-spa-mf/#calculadora-de-prazo';
+
+function renderNavDropdown({ id, label, href, isActive, navIndex, expanded, items, footer, currentPath }) {
+  const itemsHtml = items
+    .map((item, idx) => {
+      const itemPath = item.href.split('#')[0];
+      const itemActive = itemPath === currentPath && !item.href.includes('#');
+      return `<a class="dropdown-item${itemActive ? ' dropdown-item--active' : ''}" href="${item.href}">
+                <span class="dropdown-item-num">${String(idx + 1).padStart(2, '0')}</span>
+                <div class="dropdown-item-text">
+                  <strong class="dropdown-item-title">${item.title}</strong>
+                  <span class="dropdown-item-desc">${item.desc}</span>
+                </div>
+              </a>`;
+    })
+    .join('\n              ');
+  const footerHtml = footer
+    ? `
+              <div class="dropdown-footer">
+                <a href="${footer.href}" class="dropdown-footer-link">${footer.label} <span aria-hidden="true">→</span></a>
+              </div>`
+    : '';
+  const lowerLabel = label.toLowerCase();
+
+  return `<div class="nav-item-dropdown ${expanded ? 'is-expanded' : 'is-collapsed'}${isActive ? ' is-active' : ''}" id="nav-dropdown-${id}" style="--nav-i: ${navIndex}">
+            <div class="nav-link-dropdown-wrap">
+              <a class="nav-link nav-link--parent${isActive ? ' nav-link--active' : ''}" href="${href}">
+                <span>${label}</span>
+                <span class="dropdown-chevron" aria-hidden="true">▾</span>
+              </a>
+              <button type="button" class="mobile-submenu-toggle" data-submenu-toggle data-submenu-label="${lowerLabel}" aria-expanded="${expanded ? 'true' : 'false'}" aria-controls="nav-submenu-${id}" aria-label="${expanded ? 'Recolher' : 'Expandir'} submenu de ${lowerLabel}">
+                <span class="chevron-arrow" aria-hidden="true">▾</span>
+              </button>
+            </div>
+
+            <div class="nav-dropdown-menu" id="nav-submenu-${id}">
+              ${itemsHtml}${footerHtml}
+            </div>
+          </div>`;
+}
+
 export function renderHeader(currentPath) {
   const isCurrent = (p) => p === currentPath;
   const isServicos = currentPath.startsWith('/servicos/');
-  const isBlog = currentPath.startsWith('/blog/') && currentPath !== '/blog/autor/roberto-okada/';
+  const isCases = currentPath.startsWith('/cases/');
+  const isRecursos =
+    (currentPath.startsWith('/blog/') && currentPath !== '/blog/autor/roberto-okada/') ||
+    currentPath.startsWith('/glossario/') ||
+    isCurrent('/atualizacoes-spa-mf/') ||
+    isCurrent('/na-midia/');
+  const isQuemSomos = isCurrent('/quem-somos/') || isCurrent('/a-promoclicks-e-confiavel/') || isCurrent('/blog/autor/roberto-okada/');
+  const isConsumidor = isCurrent('/natal-premiado/') || isCurrent('/participe/') || isCurrent('/regulamento/');
+  const navLink = (href, label, active, navIndex, extraClass = '') =>
+    `<a class="nav-link${extraClass}${active ? ' nav-link--active' : ''}" href="${href}" ${active ? 'aria-current="page"' : ''} style="--nav-i: ${navIndex}">
+            <span>${label}</span>
+          </a>`;
 
   return `<a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
   <div class="header-scroll-progress" id="header-scroll-progress" aria-hidden="true"></div>
@@ -179,94 +238,69 @@ export function renderHeader(currentPath) {
         </div>
 
         <div class="site-nav-list">
-          <!-- Início -->
-          <a class="nav-link${isCurrent('/') ? ' nav-link--active' : ''}" href="/" ${isCurrent('/') ? 'aria-current="page"' : ''} style="--nav-i: 1">
-            <span>Início</span>
-          </a>
+          <!-- Soluções (para empresas) -->
+          ${renderNavDropdown({
+            id: 'solucoes',
+            label: 'Soluções',
+            href: '/servicos/',
+            isActive: isServicos,
+            navIndex: 1,
+            expanded: true,
+            currentPath,
+            items: [
+              { href: '/servicos/campanhas-coletivas/', title: 'Campanhas Coletivas', desc: 'Estrutura jurídica, operacional e premiação compartilhadas entre empresas participantes.' },
+              { href: '/servicos/campanhas-exclusivas/', title: 'Campanhas Exclusivas', desc: 'Ações sob medida para marcas, indústrias e grandes redes.' },
+              { href: '/servicos/inteligencia-de-dados/', title: 'Inteligência de Dados', desc: 'Validação antifraude de cupons e relatórios SPA em tempo real.' }
+            ],
+            footer: { href: '/servicos/', label: 'Ver visão geral das soluções' }
+          })}
 
-          <!-- Quem somos -->
-          <a class="nav-link${isCurrent('/quem-somos/') ? ' nav-link--active' : ''}" href="/quem-somos/" ${isCurrent('/quem-somos/') ? 'aria-current="page"' : ''} style="--nav-i: 2">
-            <span>Quem somos</span>
-          </a>
-
-          <!-- Serviços com Dropdown Desktop & Accordion Mobile -->
-          <div class="nav-item-dropdown is-expanded${isServicos ? ' is-active' : ''}" id="nav-dropdown-servicos" style="--nav-i: 3">
-            <div class="nav-link-dropdown-wrap">
-              <a class="nav-link nav-link--parent${isServicos ? ' nav-link--active' : ''}" href="/servicos/" ${isServicos ? 'aria-current="page"' : ''}>
-                <span>Serviços</span>
-                <span class="dropdown-chevron" aria-hidden="true">▾</span>
-              </a>
-              <button type="button" class="mobile-submenu-toggle" id="mobile-services-toggle" aria-expanded="true" aria-label="Recolher submenu de serviços">
-                <span class="chevron-arrow" aria-hidden="true">▾</span>
-              </button>
-            </div>
-
-            <!-- Dropdown Card Desktop & Submenu Mobile -->
-            <div class="nav-dropdown-menu" id="services-submenu">
-              <a class="dropdown-item${isCurrent('/servicos/campanhas-coletivas/') ? ' dropdown-item--active' : ''}" href="/servicos/campanhas-coletivas/">
-                <span class="dropdown-item-num">01</span>
-                <div class="dropdown-item-text">
-                  <strong class="dropdown-item-title">Campanhas Coletivas</strong>
-                  <span class="dropdown-item-desc">Estrutura jurídica, operacional e premiação compartilhadas entre empresas participantes.</span>
-                </div>
-              </a>
-              <a class="dropdown-item${isCurrent('/servicos/campanhas-exclusivas/') ? ' dropdown-item--active' : ''}" href="/servicos/campanhas-exclusivas/">
-                <span class="dropdown-item-num">02</span>
-                <div class="dropdown-item-text">
-                  <strong class="dropdown-item-title">Campanhas Exclusivas</strong>
-                  <span class="dropdown-item-desc">Ações sob medida para marcas, indústrias e grandes redes.</span>
-                </div>
-              </a>
-              <a class="dropdown-item${isCurrent('/servicos/inteligencia-de-dados/') ? ' dropdown-item--active' : ''}" href="/servicos/inteligencia-de-dados/">
-                <span class="dropdown-item-num">03</span>
-                <div class="dropdown-item-text">
-                  <strong class="dropdown-item-title">Inteligência de Dados</strong>
-                  <span class="dropdown-item-desc">Validação antifraude de cupons e relatórios SPA em tempo real.</span>
-                </div>
-              </a>
-              <a class="dropdown-item${isCurrent('/calculadora-roi/') ? ' dropdown-item--active' : ''}" href="/calculadora-roi/">
-                <span class="dropdown-item-num">04</span>
-                <div class="dropdown-item-text">
-                  <strong class="dropdown-item-title">Calculadora de ROI</strong>
-                  <span class="dropdown-item-desc">Simule faturamento extra, margem e ROI por segmento comercial.</span>
-                </div>
-              </a>
-              <div class="dropdown-footer">
-                <a href="/servicos/" class="dropdown-footer-link">Ver visão geral dos serviços <span aria-hidden="true">→</span></a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Natal Premiado -->
-          <a class="nav-link${isCurrent('/natal-premiado/') ? ' nav-link--active' : ''}" href="/natal-premiado/" ${isCurrent('/natal-premiado/') ? 'aria-current="page"' : ''} style="--nav-i: 4">
-            <span>Natal Premiado</span>
-            <span class="nav-badge-pill" aria-hidden="true">2026</span>
-          </a>
+          <!-- Planos e preços -->
+          ${navLink('/calculadora-roi/#precos', 'Planos e preços', isCurrent('/calculadora-roi/'), 2)}
 
           <!-- Cases -->
-          <a class="nav-link${isCurrent('/cases/') ? ' nav-link--active' : ''}" href="/cases/" ${isCurrent('/cases/') ? 'aria-current="page"' : ''} style="--nav-i: 5">
-            <span>Cases</span>
-          </a>
+          ${navLink('/cases/', 'Cases', isCases, 3)}
 
-          <!-- Na Mídia -->
-          <a class="nav-link${isCurrent('/na-midia/') ? ' nav-link--active' : ''}" href="/na-midia/" ${isCurrent('/na-midia/') ? 'aria-current="page"' : ''} style="--nav-i: 6">
-            <span>Na Mídia</span>
-          </a>
+          <!-- Recursos: conteúdo e ferramentas -->
+          ${renderNavDropdown({
+            id: 'recursos',
+            label: 'Recursos',
+            href: '/blog/',
+            isActive: isRecursos,
+            navIndex: 4,
+            expanded: false,
+            currentPath,
+            items: [
+              { href: '/blog/', title: 'Blog e guias', desc: 'Regulamentação SPA/MF, guias por segmento e estratégia promocional.' },
+              { href: '/calculadora-roi/', title: 'Calculadora de ROI', desc: 'Simule faturamento extra, margem e retorno por segmento e por plano.' },
+              { href: CALENDAR_TOOL_PATH, title: 'Prazo de protocolo', desc: 'Informe o início da campanha e veja a janela de protocolo no SCPC.' },
+              { href: '/glossario/', title: 'Glossário promocional', desc: 'Termos da SPA/MF explicados em linguagem direta.' },
+              { href: '/atualizacoes-spa-mf/', title: 'Atualizações da SPA/MF', desc: 'Normas e mudanças regulatórias acompanhadas pela equipe.' },
+              { href: '/na-midia/', title: 'Na Mídia', desc: 'Reportagens verificadas sobre a PromoClicks.' }
+            ]
+          })}
 
-          <!-- Blog -->
-          <a class="nav-link${isBlog ? ' nav-link--active' : ''}" href="/blog/" ${isBlog ? 'aria-current="page"' : ''} style="--nav-i: 7">
-            <span>Blog</span>
-          </a>
+          <!-- Quem somos -->
+          ${navLink('/quem-somos/', 'Quem somos', isQuemSomos, 5)}
 
-          <!-- Participe -->
-          <a class="nav-link${isCurrent('/participe/') ? ' nav-link--active' : ''}" href="/participe/" ${isCurrent('/participe/') ? 'aria-current="page"' : ''} style="--nav-i: 8">
-            <span>Participe</span>
-          </a>
+          <!-- Consumidor: campanha vigente, participação e regulamento -->
+          ${renderNavDropdown({
+            id: 'consumidor',
+            label: 'Sou consumidor',
+            href: '/participe/#consumidor',
+            isActive: isConsumidor,
+            navIndex: 6,
+            expanded: false,
+            currentPath,
+            items: [
+              { href: '/natal-premiado/', title: 'Natal Premiado 2026', desc: `Campanha coletiva com ${NATAL_PREMIADO_2026.certificateFull}.` },
+              { href: '/participe/', title: 'Como participar', desc: 'Passo a passo para cadastrar a compra e concorrer.' },
+              { href: '/regulamento/', title: 'Regulamento e documentos', desc: 'Resumo das regras, prazos e documentos oficiais da campanha.' }
+            ]
+          })}
 
-          <!-- Contato -->
-          <a class="nav-link${isCurrent('/contato/') ? ' nav-link--active' : ''}" href="/contato/" ${isCurrent('/contato/') ? 'aria-current="page"' : ''} style="--nav-i: 9">
-            <span>Contato</span>
-          </a>
+          <!-- Contato (visível no drawer mobile; no desktop o botão do cabeçalho cumpre a função) -->
+          ${navLink('/contato/', 'Contato', isCurrent('/contato/'), 7, ' nav-link--drawer-only')}
         </div>
 
         <!-- Rodapé Comercial do Drawer Mobile -->
@@ -288,6 +322,11 @@ export function renderHeader(currentPath) {
 
       <div class="nav-backdrop" id="nav-backdrop" aria-hidden="true"></div>
 
+      <!-- Busca no site -->
+      <button type="button" class="header-search-btn" id="site-search-open" aria-label="Buscar no site" aria-haspopup="dialog" aria-controls="site-search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      </button>
+
       <!-- Ações Desktop do Header -->
       <div class="header-actions">
         <a href="/contato/?assunto=Quero+planejar+uma+campanha" class="btn btn--primary header-cta" data-track="commercial_cta_click" data-track-label="Header: Planejar Campanha">
@@ -301,6 +340,36 @@ export function renderHeader(currentPath) {
       </button>
     </div>
   </header>`;
+}
+
+export function renderSiteSearch() {
+  const quickLinks = [
+    ['/calculadora-roi/#precos', 'Planos e preços'],
+    ['/calculadora-roi/', 'Calculadora de ROI'],
+    [CALENDAR_TOOL_PATH, 'Prazo de protocolo'],
+    ['/glossario/', 'Glossário'],
+    ['/atualizacoes-spa-mf/', 'Atualizações da SPA/MF'],
+    ['/contato/', 'Contato']
+  ];
+  return `
+  <div class="site-search" id="site-search" role="dialog" aria-modal="true" aria-labelledby="site-search-title" data-search-index="/assets/data/search-index.json?v=${SEARCH_INDEX_VERSION}" hidden>
+    <div class="site-search__backdrop" data-search-close></div>
+    <div class="site-search__panel">
+      <div class="site-search__head">
+        <label id="site-search-title" for="site-search-input" class="site-search__label">Buscar no site</label>
+        <button type="button" class="site-search__close" data-search-close aria-label="Fechar busca">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <input type="search" id="site-search-input" class="site-search__input" placeholder="Ex.: taxa de fiscalização, farmácia, prazo" autocomplete="off" enterkeyhint="search" aria-controls="site-search-results" aria-describedby="site-search-status">
+      <p class="site-search__status" id="site-search-status" role="status" aria-live="polite">Digite ao menos 2 letras para buscar em páginas, artigos, cases e glossário.</p>
+      <ul class="site-search__results" id="site-search-results"></ul>
+      <div class="site-search__quick" id="site-search-quick">
+        <span class="site-search__quick-label">Atalhos</span>
+        ${quickLinks.map(([href, label]) => `<a class="site-search__quick-link" href="${href}">${label}</a>`).join('\n        ')}
+      </div>
+    </div>
+  </div>`;
 }
 
 export function renderBreadcrumbs(routeKey, customRoute = null) {
@@ -639,7 +708,7 @@ export function renderFooter(currentPath = '') {
         </span>
         <div>
           <p class="cookie-banner__title" id="cookie-banner-title">Privacidade e Política de Cookies (LGPD)</p>
-          <p class="cookie-banner__desc">Utilizamos cookies essenciais para o funcionamento do site e cookies analíticos opcionais (GA4) para melhorar sua navegação. Consulte nossa <a href="/politica-de-privacidade/">Política de Privacidade</a>.</p>
+          <p class="cookie-banner__desc">Usamos cookies essenciais e, se você permitir, cookies analíticos (GA4). Veja a <a href="/politica-de-privacidade/">Política de Privacidade</a>.</p>
         </div>
       </div>
 
@@ -700,7 +769,7 @@ export function renderFooter(currentPath = '') {
   </div>
 
   <script src="/assets/js/analytics.js?v=2.0" defer></script>
-  <script src="/assets/js/main.js?v=4.2" defer></script>${roiScriptTag}`;
+  <script src="/assets/js/main.js?v=4.3" defer></script>${roiScriptTag}`;
 }
 
 function renderBioCookieAndScripts() {
@@ -712,7 +781,7 @@ function renderBioCookieAndScripts() {
         </span>
         <div>
           <p class="cookie-banner__title" id="cookie-banner-title">Privacidade e Política de Cookies (LGPD)</p>
-          <p class="cookie-banner__desc">Utilizamos cookies essenciais para o funcionamento do site e cookies analíticos opcionais (GA4). Consulte nossa <a href="/politica-de-privacidade/">Política de Privacidade</a>.</p>
+          <p class="cookie-banner__desc">Usamos cookies essenciais e, se você permitir, cookies analíticos (GA4). Veja a <a href="/politica-de-privacidade/">Política de Privacidade</a>.</p>
         </div>
       </div>
 
@@ -748,7 +817,7 @@ function renderBioCookieAndScripts() {
     </div>
   </aside>
   <script src="/assets/js/analytics.js?v=2.0" defer></script>
-  <script src="/assets/js/main.js?v=4.2" defer></script>`;
+  <script src="/assets/js/main.js?v=4.3" defer></script>`;
 }
 
 export function renderPageLayout(routeKey, mainContentHtml, customRoute = null) {
@@ -770,7 +839,7 @@ ${renderHead(routeKey, route)}
 <html lang="pt-BR">
 ${renderHead(routeKey, route)}
 <body>
-  ${renderHeader(route.path)}
+  ${renderHeader(route.path)}${renderSiteSearch()}
   ${renderBreadcrumbs(routeKey, route)}
   <main id="conteudo-principal">
     ${mainContentHtml}

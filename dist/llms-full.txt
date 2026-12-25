@@ -2740,7 +2740,7 @@ O custo em quatro linhas
 ### Calendário promocional 2027: as datas do varejo e o prazo para autorizar cada campanha.
 - URL: https://promoclicks.com.br/blog/calendario-promocional-2027-datas-e-prazos-spa-mf/
 - Categoria: Varejo & Sazonalidade | Autor: Roberto Okada
-- Publicado em: 2026-12-24 | Atualizado em: 2026-12-24 | Leitura: 4 min de leitura
+- Publicado em: 2026-12-24 | Atualizado em: 2026-12-24 | Leitura: 5 min de leitura
 
 O que guardar deste calendário
 
@@ -2769,6 +2769,17 @@ O que guardar deste calendário
         A Portaria SEAE/ME nº 7.638/2022 (https://www.in.gov.br/en/web/dou/-/portaria-seae/me-n-7.638-de-18-de-outubro-de-2022-437720665) fixa a janela: o protocolo completo precisa entrar no SCPC (https://scpc.seae.fazenda.gov.br/) de 120 a 40 dias antes da data prevista de início da campanha, com o regulamento, o plano de operação e a taxa de fiscalização (/glossario/taxa-gru/) recolhida. Pedidos enviados com menos de 40 dias de antecedência são recusados pelo sistema.
 
         Na prática, a data que manda no planejamento não é a data comemorativa: é o primeiro dia da campanha. Uma promoção de Dia das Mães costuma começar semanas antes do domingo, e é desse primeiro dia que se contam os 40 dias. O passo a passo do pedido está no guia de regulamentação SPA/MF (/blog/como-funciona-regulamentacao-spa-campanhas-promocionais/).
+
+#### Calcule a janela de protocolo da sua campanha
+
+          Informe o primeiro dia da campanha. O cálculo é feito no seu navegador e os feriados nacionais vêm da base pública da BrasilAPI.
+
+            Início previsto da campanha
+
+            Janela de protocolo: de 10/12/2026 (quinta-feira) a 28/02/2027 (domingo).
+
+          Salvar o último dia na agenda (.ics)
+          Regra aplicada: protocolo de 120 a 40 dias antes do início da campanha (Portaria SEAE/ME nº 7.638/2022). Confirme as datas no SCPC antes de protocolar.
 
 ### 2. Datas de 2027 e a janela de protocolo de cada uma
 

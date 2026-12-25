@@ -20,6 +20,7 @@ import { renderPageLayout } from '../src/components/layoutComponents.mjs';
 import { PAGE_RENDERERS } from '../src/pages/pagesContent.mjs';
 import { generateAgentReadyArtifacts } from '../src/agent/agentReadyGenerator.mjs';
 import { writeProductionCss } from './lib/cssPipeline.mjs';
+import { buildSearchIndex } from '../src/search/searchIndex.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
@@ -283,6 +284,9 @@ const headersTxt = [
   '  Content-Type: application/json; charset=utf-8',
   '  Cache-Control: public, max-age=3600',
   '  Access-Control-Allow-Origin: *',
+  '/assets/data/*',
+  '  Content-Type: application/json; charset=utf-8',
+  '  Cache-Control: public, max-age=86400, stale-while-revalidate=604800',
   '/assets/css/*',
   '  Cache-Control: public, max-age=31536000, stale-while-revalidate=86400',
   '/assets/js/*',
@@ -316,6 +320,14 @@ for (const [relPath, content] of Object.entries(artifacts)) {
   writeFileSync(rootPath, content, 'utf8');
 }
 console.log(`✔ Gerados ${Object.keys(artifacts).length} artefatos para IA & Agentes autônomos.`);
+
+// 7b. Índice estático da busca interna (consultado apenas no navegador)
+const searchIndexJson = JSON.stringify(buildSearchIndex());
+for (const base of [DIST, ROOT]) {
+  mkdirSync(join(base, 'assets', 'data'), { recursive: true });
+  writeFileSync(join(base, 'assets', 'data', 'search-index.json'), searchIndexJson, 'utf8');
+}
+console.log('✔ Índice de busca gerado: ' + JSON.parse(searchIndexJson).length + ' itens.');
 
 // 8. CSS de produção: embute @imports, minifica e poda seletores sem uso (fonte legível segue em assets/css/)
 writeProductionCss(ROOT, DIST);

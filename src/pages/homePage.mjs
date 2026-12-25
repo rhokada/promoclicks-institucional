@@ -76,7 +76,7 @@ export function getHomeContent() {
             </a>
           </div>
           <p class="hero-offer-condition" role="note">
-            <strong>Condição do mês grátis:</strong> válido para solicitações comerciais feitas em Janeiro de 2027 (expira em Fevereiro de 2027), garantindo 1 mês gratuito de teste na plataforma. Após o teste, a adesão a planos pagos é opcional e sem cobrança automática.
+            <strong>Mês grátis:</strong> para solicitações feitas em janeiro de 2027 (expira em fevereiro). Depois do teste, contratar um plano é opcional e sem cobrança automática.
           </p>
           <div class="hero-consumer-bar" role="region" aria-label="Acesso direto para consumidores participantes">
             <span class="hero-consumer-bar__text">

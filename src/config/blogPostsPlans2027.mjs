@@ -277,6 +277,26 @@ const calendarTable = () => `
           </table>
         </div>`;
 
+/** Calculadora interativa de prazo: o resultado inicial é renderizado no servidor (exemplo do Dia das Mães) e recalculado no navegador. */
+const isoDate = (date) => date.toISOString().slice(0, 10);
+const protocolTool = () => {
+  const example = retailDate('maes');
+  return `
+<div class="protocol-tool" id="calculadora-de-prazo" data-protocol-tool data-min-days="${PROTOCOL_MIN_DAYS}" data-max-days="${PROTOCOL_MAX_DAYS}" data-holidays-endpoint="https://brasilapi.com.br/api/feriados/v1/">
+  <h3 class="protocol-tool__title">Calcule a janela de protocolo da sua campanha</h3>
+  <p class="protocol-tool__intro">Informe o primeiro dia da campanha. O cálculo é feito no seu navegador e os feriados nacionais vêm da base pública da BrasilAPI.</p>
+  <div class="protocol-tool__field">
+    <label for="protocol-start">Início previsto da campanha</label>
+    <input type="date" id="protocol-start" class="protocol-tool__input" value="${isoDate(example.start)}" min="2026-01-01" max="2035-12-31">
+  </div>
+  <div class="protocol-tool__result" id="protocol-result" role="status" aria-live="polite">
+    <p class="protocol-tool__line protocol-tool__line--main">Janela de protocolo: de ${dmy(example.window.opens)} (${weekday(example.window.opens)}) a ${dmy(example.window.closes)} (${weekday(example.window.closes)}).</p>
+  </div>
+  <button type="button" class="btn btn--outline btn--sm" id="protocol-ics-btn" hidden>Salvar o último dia na agenda (.ics)</button>
+  <p class="protocol-tool__note">Regra aplicada: protocolo de ${PROTOCOL_MAX_DAYS} a ${PROTOCOL_MIN_DAYS} dias antes do início da campanha (Portaria SEAE/ME nº 7.638/2022). Confirme as datas no SCPC antes de protocolar.</p>
+</div>`;
+};
+
 /* ------------------------------------------------------------------ fontes oficiais (URLs já usadas no site) */
 
 const REF = {
@@ -633,7 +653,8 @@ ${plansForSegmentTable('minimercado')}
         title: 'A regra dos 40 a 120 dias',
         html: `
 <p>A ${ext(REF.portaria7638, 'Portaria SEAE/ME nº 7.638/2022')} fixa a janela: o protocolo completo precisa entrar no ${ext(REF.scpc, 'SCPC')} de 120 a 40 dias antes da data prevista de início da campanha, com o regulamento, o plano de operação e a <a href="/glossario/taxa-gru/">taxa de fiscalização</a> recolhida. Pedidos enviados com menos de 40 dias de antecedência são recusados pelo sistema.</p>
-<p>Na prática, a data que manda no planejamento não é a data comemorativa: é o primeiro dia da campanha. Uma promoção de Dia das Mães costuma começar semanas antes do domingo, e é desse primeiro dia que se contam os 40 dias. O passo a passo do pedido está no <a href="/blog/como-funciona-regulamentacao-spa-campanhas-promocionais/">guia de regulamentação SPA/MF</a>.</p>`
+<p>Na prática, a data que manda no planejamento não é a data comemorativa: é o primeiro dia da campanha. Uma promoção de Dia das Mães costuma começar semanas antes do domingo, e é desse primeiro dia que se contam os 40 dias. O passo a passo do pedido está no <a href="/blog/como-funciona-regulamentacao-spa-campanhas-promocionais/">guia de regulamentação SPA/MF</a>.</p>
+${protocolTool()}`
       },
       {
         id: 'datas-2027',
