@@ -13,7 +13,7 @@ Resumo executivo (Edição 2026 · Conferido em 17/12/2026)
 
             - Hipótese de planejamento vs. resultado apurado: qualquer projeção de aumento de vendas ou lucro é uma hipótese de simulação que varia por segmento, margem e execução no caixa — resultados consolidados só existem após o encerramento e conferência de cada loja.
 
-            - Próximos passos: consumidores com compras elegíveis até 25/12/2026 devem cadastrar o comprovante no portal oficial ↗ (https://natalpremiado.promoclicks.com.br/novo-cadastro); lojistas interessados podem planejar entrada na próxima edição coletiva → (/servicos/campanhas-coletivas/).
+            - Próximos passos: compras e cadastros foram encerrados em 25/12/2026 às 23h59; consumidores acompanham a extração (30/12/2026) e a apuração (04/01/2027) no portal oficial ↗ (https://natalpremiado.promoclicks.com.br/home); lojistas interessados podem planejar entrada na próxima edição coletiva → (/servicos/campanhas-coletivas/).
 
           Neste artigo
 
@@ -104,8 +104,8 @@ Resumo executivo (Edição 2026 · Conferido em 17/12/2026)
 
 #### Próximos passos para empresas e consumidores
 
-          Lojistas: planeje sua participação na próxima edição coletiva de 2027. Consumidores (até 25/12/2026 às 23h59): cadastre seu comprovante diretamente no portal oficial.
+          Lojistas: planeje sua participação na próxima edição coletiva de 2027. Consumidores: compras e cadastros foram encerrados em 25/12/2026 às 23h59; acompanhe a extração da Loteria Federal (30/12/2026) e a apuração (04/01/2027 às 18h00) no portal oficial.
 
             Planejar próxima edição coletiva → (/contato/?perfil=Lojista&assunto=Campanha+Coletiva)
-            Cadastrar minha compra (2026) ↗ (https://natalpremiado.promoclicks.com.br/novo-cadastro)
+            Acompanhar apuração ↗ (https://natalpremiado.promoclicks.com.br/home)
             Simular cenário de ROI → (/calculadora-roi/)

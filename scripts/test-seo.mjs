@@ -464,14 +464,29 @@ function runTests() {
 
   // Verificações P0 da auditoria de SEO e UX
   const natalP0Html = readFileSync(join(DIST, 'natal-premiado', 'index.html'), 'utf8');
-  assert.equal(natalP0Html.includes('Cadastrar minha compra'), true, 'P0 /natal-premiado/ deve priorizar "Cadastrar minha compra"');
-  assert.equal(natalP0Html.includes('Já tenho cadastro'), true, 'P0 /natal-premiado/ deve exibir "Já tenho cadastro"');
+  // A chamada principal acompanha a fase vigente: cadastro enquanto as compras valem; apuração depois do prazo.
+  const registrationOpenNow = getCampaignPhase(NATAL_PREMIADO_2026).phase === 'participation_active';
+  if (registrationOpenNow) {
+    assert.equal(natalP0Html.includes('Cadastrar minha compra'), true, 'P0 /natal-premiado/ deve priorizar "Cadastrar minha compra"');
+    assert.equal(natalP0Html.includes('Já tenho cadastro'), true, 'P0 /natal-premiado/ deve exibir "Já tenho cadastro"');
+  } else {
+    assert.equal(natalP0Html.includes('Cadastrar minha compra'), false, 'Com o cadastro encerrado, /natal-premiado/ não deve convidar a cadastrar compra');
+    assert.equal(natalP0Html.includes('Acompanhar apuração'), true, 'Com o cadastro encerrado, /natal-premiado/ deve orientar a acompanhar a apuração');
+    for (const closedPage of ['index.html', join('regulamento', 'index.html'), join('blog', 'como-lojistas-lucram-no-natal-premiado', 'index.html')]) {
+      const closedHtml = readFileSync(join(DIST, closedPage), 'utf8').replace(/<[^>]+>/g, ' ');
+      assert.equal(closedHtml.includes('Cadastrar minha compra'), false, `Com o cadastro encerrado, ${closedPage} não deve exibir "Cadastrar minha compra"`);
+    }
+  }
   assert.equal(natalP0Html.includes('Ver regulamento'), true, 'P0 /natal-premiado/ deve exibir "Ver regulamento"');
   assert.equal(natalP0Html.includes('Quero uma campanha como esta'), true, 'P0 /natal-premiado/ deve manter entrada comercial em segundo plano');
 
   const participeP0Html = readFileSync(join(DIST, 'participe', 'index.html'), 'utf8');
   assert.equal(participeP0Html.includes('role="tablist"'), false, 'P0 /participe/ não deve duplicar âncoras com abas tablist');
-  assert.equal(participeP0Html.includes('Cadastrar minha compra'), true, 'P0 /participe/ deve exibir caminho claro "Cadastrar minha compra"');
+  assert.equal(
+    participeP0Html.replace(/<[^>]+>/g, ' ').includes(registrationOpenNow ? 'Cadastrar minha compra' : 'Acompanhar Natal Premiado 2026'),
+    true,
+    'P0 /participe/ deve exibir o caminho do consumidor conforme a fase vigente'
+  );
   assert.equal(participeP0Html.includes('Planejar uma campanha'), true, 'P0 /participe/ deve exibir caminho claro "Planejar uma campanha"');
 
   const regP0Html = readFileSync(join(DIST, 'regulamento', 'index.html'), 'utf8');

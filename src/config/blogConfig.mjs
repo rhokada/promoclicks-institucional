@@ -967,7 +967,7 @@ export const BLOG_POSTS = [
           <ul class="article-checklist">
             <li><strong>Edição Natal Premiado 2026 em andamento:</strong> 14 empresas participantes sob o <strong>Certificado SPA/MF nº 04.054723/2026</strong>; cadastro de compras aberto de <strong>01/12/2026 a 25/12/2026 até às 23h59 (horário de Brasília)</strong>.</li>
             <li><strong>Hipótese de planejamento vs. resultado apurado:</strong> qualquer projeção de aumento de vendas ou lucro é uma <em>hipótese de simulação</em> que varia por segmento, margem e execução no caixa — resultados consolidados só existem após o encerramento e conferência de cada loja.</li>
-            <li><strong>Próximos passos:</strong> consumidores com compras elegíveis até 25/12/2026 devem <a href="https://natalpremiado.promoclicks.com.br/novo-cadastro" target="_blank" rel="noopener noreferrer">cadastrar o comprovante no portal oficial ↗</a>; lojistas interessados podem planejar entrada na <a href="/servicos/campanhas-coletivas/">próxima edição coletiva →</a>.</li>
+            <li><strong>Próximos passos:</strong> compras e cadastros foram encerrados em 25/12/2026 às 23h59; consumidores acompanham a extração (30/12/2026) e a apuração (04/01/2027) no <a href="https://natalpremiado.promoclicks.com.br/home" target="_blank" rel="noopener noreferrer">portal oficial ↗</a>; lojistas interessados podem planejar entrada na <a href="/servicos/campanhas-coletivas/">próxima edição coletiva →</a>.</li>
           </ul>
         </div>
 
@@ -1048,10 +1048,10 @@ export const BLOG_POSTS = [
 
         <div class="article-cta-box">
           <h3>Próximos passos para empresas e consumidores</h3>
-          <p><strong>Lojistas:</strong> planeje sua participação na próxima edição coletiva de 2027. <strong>Consumidores (até 25/12/2026 às 23h59):</strong> cadastre seu comprovante diretamente no portal oficial.</p>
+          <p><strong>Lojistas:</strong> planeje sua participação na próxima edição coletiva de 2027. <strong>Consumidores:</strong> compras e cadastros foram encerrados em 25/12/2026 às 23h59; acompanhe a extração da Loteria Federal (30/12/2026) e a apuração (04/01/2027 às 18h00) no portal oficial.</p>
           <div class="cta-group">
             <a href="/contato/?perfil=Lojista&amp;assunto=Campanha+Coletiva" class="btn btn--primary">Planejar próxima edição coletiva <span aria-hidden="true">→</span></a>
-            <a href="https://natalpremiado.promoclicks.com.br/novo-cadastro" target="_blank" rel="noopener noreferrer" class="btn btn--outline" data-track="portal_access_click" data-track-label="blog_natal_register">Cadastrar minha compra (2026) <span aria-hidden="true">↗</span></a>
+            <a href="https://natalpremiado.promoclicks.com.br/home" target="_blank" rel="noopener noreferrer" class="btn btn--outline" data-track="portal_access_click" data-track-label="blog_natal_apuracao">Acompanhar apuração <span aria-hidden="true">↗</span></a>
             <a href="/calculadora-roi/" class="btn btn--outline">Simular cenário de ROI <span aria-hidden="true">→</span></a>
           </div>
         </div>

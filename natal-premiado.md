@@ -3,7 +3,7 @@
 > Nesta edição, 14 empresas aderiram à campanha Natal Premiado (Certificado de Autorização SPA/MF nº 04.054723/2026), oferecendo aos clientes a chance de concorrer a partir de R$ 50,00 em compras.
 
 ## Fatos Oficiais Verificados
-- **Status:** Edição 2026 em andamento · Cadastro de compras aberto até 25/12/2026 às 23h59 (horário de Brasília)
+- **Status:** Compras e cadastros encerrados em 25/12/2026 · Acompanhamento de sorteio e apuração
 - **Certificado:** Certificado de Autorização SPA/MF nº 04.054723/2026
 - **Promotora:** BIG DATA HELIX TECNOLOGIA LTDA (CNPJ 26.702.873/0001-30)
 - **Vigência:** 01/12/2026 a 04/01/2027

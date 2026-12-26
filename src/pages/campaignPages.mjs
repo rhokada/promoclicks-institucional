@@ -249,7 +249,9 @@ export function getRegulamentoContent() {
 
           <div class="cta-group" style="margin-top: 2rem;">
             <a href="${NATAL_PREMIADO_2026.regulationUrl}" target="_blank" rel="noopener noreferrer" class="btn btn--primary" data-track="portal_access_click" data-track-label="regulamento_portal">Ler Regulamento Completo no Portal <span aria-hidden="true">↗</span></a>
-            <a href="${NATAL_PREMIADO_2026.registrationUrl}" target="_blank" rel="noopener noreferrer" class="btn btn--outline" data-track="portal_access_click" data-track-label="regulamento_cadastro">Cadastrar minha compra <span aria-hidden="true">↗</span></a>
+            ${getCampaignPhase(NATAL_PREMIADO_2026).phase === 'participation_active'
+              ? `<a href="${NATAL_PREMIADO_2026.registrationUrl}" target="_blank" rel="noopener noreferrer" class="btn btn--outline" data-track="portal_access_click" data-track-label="regulamento_cadastro">Cadastrar minha compra <span aria-hidden="true">↗</span></a>`
+              : `<a href="${NATAL_PREMIADO_2026.portalHomeUrl}" target="_blank" rel="noopener noreferrer" class="btn btn--outline" data-track="portal_access_click" data-track-label="regulamento_apuracao">Acompanhar apuração <span aria-hidden="true">↗</span></a>`}
             <a href="/natal-premiado/" class="btn btn--outline">Voltar para Natal Premiado 2026 <span aria-hidden="true">→</span></a>
           </div>
         </div>
