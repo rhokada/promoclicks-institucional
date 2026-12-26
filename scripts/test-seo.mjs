@@ -879,6 +879,22 @@ function runTests() {
   const chipPost = BLOG_POSTS.find((post) => (post.definedEntities || []).some((entity) => entity.id === 'campanha-coletiva'));
   assert.equal(readFileSync(join(DIST, chipPost.outputFile), 'utf8').includes('<a href="/glossario/campanha-coletiva/" class="article-entity-chip">'), true, 'Conceitos-chave devem apontar para a página própria do termo quando ela existe');
 
+  // 11. Taxa da promoção comercial: tabela do Decreto nº 12.307/2024 (em vigor desde 01/01/2025)
+  const feeTable2025 = ['R$ 34,00', 'R$ 166,00', 'R$ 334,00', 'R$ 1.666,00', 'R$ 4.166,00', 'R$ 13.334,00', 'R$ 41.666,00', 'R$ 83.334,00'];
+  const feePages = [join('glossario', 'taxa-gru', 'index.html'), join('blog', 'como-funciona-regulamentacao-spa-campanhas-promocionais', 'index.html')];
+  for (const feePage of feePages) {
+    const feeHtml = readFileSync(join(DIST, feePage), 'utf8');
+    for (const value of feeTable2025) {
+      assert.equal(feeHtml.includes(value), true, `${feePage} deve trazer o valor ${value} da tabela vigente`);
+    }
+    assert.equal(feeHtml.includes('12.307/2024'), true, `${feePage} deve citar o Decreto nº 12.307/2024`);
+  }
+  const outdatedFeeValues = /R\$\s?27,00|R\$\s?133,00|R\$\s?267,00|R\$\s?1\.333,00|R\$\s?3\.333,00|R\$\s?10\.667,00|R\$\s?66\.667,00/;
+  for (const target of [...htmlTargets, ...extraTargets]) {
+    if (!existsSync(target)) continue;
+    assert.equal(outdatedFeeValues.test(readFileSync(target, 'utf8')), false, `Tabela de taxa anterior a 2025 encontrada em ${target}`);
+  }
+
   console.log('✔ Suíte scripts/test-seo.mjs concluída com sucesso (todos os assertions passaram).');
 }
 

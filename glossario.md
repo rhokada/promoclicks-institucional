@@ -1,6 +1,6 @@
 # Glossário de Promoções Comerciais, SPA/MF e Estratégia de Varejo | PromoClicks
 
-Publicado em: 2026-12-14 | Atualizado em: 2026-12-23
+Publicado em: 2026-12-14 | Atualizado em: 2026-12-27
 
 ## Adimplência Premiada
 Adimplência premiada é a promoção comercial regulamentada pela SPA/MF em que empresas recompensam clientes que mantêm mensalidades, faturas ou parcelas pagas até o vencimento com números da sorte para sorteios oficiais.
@@ -84,8 +84,8 @@ Gamificação no ponto de venda (PDV) é a aplicação de mecânicas interativas
 
 ## GRU — Taxa de Fiscalização SPA/MF
 A Taxa de Fiscalização (GRU) é o tributo federal obrigatório pago por meio da Guia de Recolhimento da União para protocolar um pedido de autorização de promoção comercial no SCPC, calculado em faixas progressivas sobre o valor total dos prêmios.
-- **Base legal:** Medida Provisória nº 2.158-35/2001 (art. 50 e Anexo I), Lei nº 5.768/1971 e normas operacionais da Secretaria de Prêmios e Apostas do Ministério da Fazenda (SPA/MF).
-- **Detalhamento:** Sem o pagamento confirmado da GRU, o processo protocolado no SCPC não entra em análise técnica. A tabela vigente divide a taxa em faixas conforme o somatório de mercado dos prêmios ofertados — começando em R$ 27,00 (para prêmios de até R$ 1.000,00) e chegando a R$ 66.667,00 (para premiações acima de R$ 500.000,00) — e o valor não é devolvido caso a campanha seja indeferida por erro documental ou cancelada pela promotora.
+- **Base legal:** Medida Provisória nº 2.158-35/2001 (art. 50 e Anexo I, com valores atualizados pelo Decreto nº 12.307/2024), Lei nº 5.768/1971 e normas operacionais da Secretaria de Prêmios e Apostas do Ministério da Fazenda (SPA/MF).
+- **Detalhamento:** Sem o pagamento confirmado da GRU, o processo protocolado no SCPC não entra em análise técnica. A tabela vigente desde 1º de janeiro de 2025 (Decreto nº 12.307/2024) divide a taxa em faixas conforme o valor da promoção comercial — começando em R$ 34,00 (para promoções de até R$ 1.000,00) e chegando a R$ 83.334,00 (para promoções de valor igual ou superior a R$ 1.667.000,01) — e o valor não é devolvido caso a campanha seja indeferida por erro documental ou cancelada pela promotora.
 - **Exemplo prático:** Uma loja que planeje sozinha R$ 15.000 em prêmios arca integralmente com a taxa GRU da faixa correspondente e assessoria; ao aderir a uma campanha coletiva, o custo da taxa e da homologação é compartilhado entre todas as participantes.
 - **Artigo relacionado:** https://promoclicks.com.br/blog/como-funciona-regulamentacao-spa-campanhas-promocionais/
 - **Página dedicada:** https://promoclicks.com.br/glossario/taxa-gru/

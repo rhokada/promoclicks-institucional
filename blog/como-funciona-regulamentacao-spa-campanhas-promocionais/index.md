@@ -4,7 +4,7 @@
 
 - **Categoria:** Legislação & Compliance SPA
 - **Autor:** Roberto Okada (https://promoclicks.com.br/blog/autor/roberto-okada/)
-- **Publicado em:** 2026-10-15 | **Atualizado em:** 2026-12-17 | **Leitura:** 10 min de leitura
+- **Publicado em:** 2026-10-15 | **Atualizado em:** 2026-12-27 | **Leitura:** 10 min de leitura
 - **Artigo completo:** https://promoclicks.com.br/blog/como-funciona-regulamentacao-spa-campanhas-promocionais/
 
 Resumo direto e fontes oficiais
@@ -69,26 +69,28 @@ Resumo direto e fontes oficiais
 
         O protocolo completo precisa entrar no SCPC dentro da janela legal de 40 a 120 dias antes da data prevista de início da campanha. Pedidos enviados com menos de 40 dias de antecedência são recusados pelo sistema.
 
-        Para iniciar a análise técnica, exige-se o recolhimento da Taxa de Fiscalização por Guia de Recolhimento da União (GRU), escalonada conforme o valor total dos prêmios distribuídos:
+        Para iniciar a análise técnica, exige-se o recolhimento da Taxa de Fiscalização por Guia de Recolhimento da União (GRU), escalonada conforme o valor da promoção comercial. Os valores abaixo são os do Anexo I da Medida Provisória nº 2.158-35/2001, atualizados pelo Decreto nº 12.307/2024 (https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/decreto/D12307.htm) e em vigor desde 1º de janeiro de 2025:
 
             |
 
-                Valor Total dos Prêmios (R$)
+                Valor da Promoção Comercial (R$)
                 | Taxa de Fiscalização SPA/MF (GRU)
 
-              | Até R$ 1.000,00 | R$ 27,00
+              | Até R$ 1.000,00 | R$ 34,00
 
-              | De R$ 1.000,01 a R$ 5.000,00 | R$ 133,00
+              | De R$ 1.000,01 a R$ 5.000,00 | R$ 166,00
 
-              | De R$ 5.000,01 a R$ 10.000,00 | R$ 267,00
+              | De R$ 5.000,01 a R$ 10.000,00 | R$ 334,00
 
-              | De R$ 10.000,01 a R$ 50.000,00 | R$ 1.333,00
+              | De R$ 10.000,01 a R$ 50.000,00 | R$ 1.666,00
 
-              | De R$ 50.000,01 a R$ 100.000,00 | R$ 3.333,00
+              | De R$ 50.000,01 a R$ 100.000,00 | R$ 4.166,00
 
-              | De R$ 100.000,01 a R$ 500.000,00 | R$ 10.667,00
+              | De R$ 100.000,01 a R$ 500.000,00 | R$ 13.334,00
 
-              | Acima de R$ 500.000,01 | R$ 66.667,00
+              | De R$ 500.000,01 a R$ 1.667.000,00 | R$ 41.666,00
+
+              | Igual ou superior a R$ 1.667.000,01 | R$ 83.334,00
 
 ### 4. Checklist Documental e Prestação de Contas em 30 Dias
 

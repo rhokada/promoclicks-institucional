@@ -335,7 +335,7 @@ export const BLOG_POSTS = [
     category: 'Legislação & Compliance SPA',
     categorySlug: 'compliance',
     publishedAt: '2026-10-15',
-    updatedAt: '2026-12-17',
+    updatedAt: '2026-12-27',
     readingTime: '10 min de leitura',
     timeRequired: 'PT10M',
     breadcrumbLabel: 'Regulamentação SPA/MF',
@@ -368,6 +368,11 @@ export const BLOG_POSTS = [
         label: 'SCPC — Sistema de Controle de Promoções Comerciais para protocolo e prestação de contas',
         source: 'Ministério da Fazenda',
         url: 'https://scpc.seae.fazenda.gov.br/'
+      },
+      {
+        label: 'Decreto nº 12.307, de 11 de dezembro de 2024 — Atualiza os valores da taxa (Anexo I da MP nº 2.158-35/2001) a partir de 1º de janeiro de 2025',
+        source: 'Presidência da República (Planalto)',
+        url: 'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/decreto/D12307.htm'
       },
       {
         label: 'Loteria Federal — Extrações oficiais utilizadas para apuração transparente de sorteios comerciais',
@@ -464,24 +469,25 @@ export const BLOG_POSTS = [
 
         <h2 id="prazos-taxas-scpc">3. Prazos de Protocolo no SCPC e Tabela Oficial de Taxas (GRU)</h2>
         <p>O protocolo completo precisa entrar no <strong>SCPC</strong> dentro da janela legal de <strong>40 a 120 dias antes da data prevista de início</strong> da campanha. Pedidos enviados com menos de 40 dias de antecedência são recusados pelo sistema.</p>
-        <p>Para iniciar a análise técnica, exige-se o recolhimento da <strong>Taxa de Fiscalização</strong> por Guia de Recolhimento da União (GRU), escalonada conforme o valor total dos prêmios distribuídos:</p>
+        <p>Para iniciar a análise técnica, exige-se o recolhimento da <strong>Taxa de Fiscalização</strong> por Guia de Recolhimento da União (GRU), escalonada conforme o valor da promoção comercial. Os valores abaixo são os do Anexo I da Medida Provisória nº 2.158-35/2001, atualizados pelo <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/decreto/D12307.htm" target="_blank" rel="noopener noreferrer">Decreto nº 12.307/2024</a> e em vigor desde 1º de janeiro de 2025:</p>
 
         <div class="table-wrapper">
           <table class="data-table">
             <thead>
               <tr>
-                <th scope="col">Valor Total dos Prêmios (R$)</th>
+                <th scope="col">Valor da Promoção Comercial (R$)</th>
                 <th scope="col">Taxa de Fiscalização SPA/MF (GRU)</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td>Até R$ 1.000,00</td><td>R$ 27,00</td></tr>
-              <tr><td>De R$ 1.000,01 a R$ 5.000,00</td><td>R$ 133,00</td></tr>
-              <tr><td>De R$ 5.000,01 a R$ 10.000,00</td><td>R$ 267,00</td></tr>
-              <tr><td>De R$ 10.000,01 a R$ 50.000,00</td><td>R$ 1.333,00</td></tr>
-              <tr><td>De R$ 50.000,01 a R$ 100.000,00</td><td>R$ 3.333,00</td></tr>
-              <tr><td>De R$ 100.000,01 a R$ 500.000,00</td><td>R$ 10.667,00</td></tr>
-              <tr><td>Acima de R$ 500.000,01</td><td>R$ 66.667,00</td></tr>
+              <tr><td>Até R$ 1.000,00</td><td>R$ 34,00</td></tr>
+              <tr><td>De R$ 1.000,01 a R$ 5.000,00</td><td>R$ 166,00</td></tr>
+              <tr><td>De R$ 5.000,01 a R$ 10.000,00</td><td>R$ 334,00</td></tr>
+              <tr><td>De R$ 10.000,01 a R$ 50.000,00</td><td>R$ 1.666,00</td></tr>
+              <tr><td>De R$ 50.000,01 a R$ 100.000,00</td><td>R$ 4.166,00</td></tr>
+              <tr><td>De R$ 100.000,01 a R$ 500.000,00</td><td>R$ 13.334,00</td></tr>
+              <tr><td>De R$ 500.000,01 a R$ 1.667.000,00</td><td>R$ 41.666,00</td></tr>
+              <tr><td>Igual ou superior a R$ 1.667.000,01</td><td>R$ 83.334,00</td></tr>
             </tbody>
           </table>
         </div>

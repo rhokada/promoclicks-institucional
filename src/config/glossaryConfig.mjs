@@ -5,7 +5,7 @@
  */
 
 export const GLOSSARY_PUBLISHED_AT = '2026-12-14';
-export const GLOSSARY_UPDATED_AT = '2026-12-23';
+export const GLOSSARY_UPDATED_AT = '2026-12-27';
 
 export const GLOSSARY_TERMS = [
   {
@@ -228,9 +228,9 @@ export const GLOSSARY_TERMS = [
     shortDefinition:
       'A Taxa de Fiscalização (GRU) é o tributo federal obrigatório pago por meio da Guia de Recolhimento da União para protocolar um pedido de autorização de promoção comercial no SCPC, calculado em faixas progressivas sobre o valor total dos prêmios.',
     legalBasis:
-      'Medida Provisória nº 2.158-35/2001 (art. 50 e Anexo I), Lei nº 5.768/1971 e normas operacionais da Secretaria de Prêmios e Apostas do Ministério da Fazenda (SPA/MF).',
+      'Medida Provisória nº 2.158-35/2001 (art. 50 e Anexo I, com valores atualizados pelo Decreto nº 12.307/2024), Lei nº 5.768/1971 e normas operacionais da Secretaria de Prêmios e Apostas do Ministério da Fazenda (SPA/MF).',
     detailedDefinition:
-      'Sem o pagamento confirmado da GRU, o processo protocolado no SCPC não entra em análise técnica. A tabela vigente divide a taxa em faixas conforme o somatório de mercado dos prêmios ofertados — começando em R$ 27,00 (para prêmios de até R$ 1.000,00) e chegando a R$ 66.667,00 (para premiações acima de R$ 500.000,00) — e o valor não é devolvido caso a campanha seja indeferida por erro documental ou cancelada pela promotora.',
+      'Sem o pagamento confirmado da GRU, o processo protocolado no SCPC não entra em análise técnica. A tabela vigente desde 1º de janeiro de 2025 (Decreto nº 12.307/2024) divide a taxa em faixas conforme o valor da promoção comercial — começando em R$ 34,00 (para promoções de até R$ 1.000,00) e chegando a R$ 83.334,00 (para promoções de valor igual ou superior a R$ 1.667.000,01) — e o valor não é devolvido caso a campanha seja indeferida por erro documental ou cancelada pela promotora.',
     retailExample:
       'Uma loja que planeje sozinha R$ 15.000 em prêmios arca integralmente com a taxa GRU da faixa correspondente e assessoria; ao aderir a uma campanha coletiva, o custo da taxa e da homologação é compartilhado entre todas as participantes.',
     relatedArticlePath: '/blog/como-funciona-regulamentacao-spa-campanhas-promocionais/',
@@ -459,10 +459,10 @@ export const GLOSSARY_DEDICATED_TERMS = [
     primaryKeyword: 'taxa GRU promocao comercial SPA MF',
     secondaryKeywords: ['tabela taxa fiscalizacao SCPC', 'valor GRU sorteio legalizado', 'MP 2158-35 art 50'],
     publishedAt: '2026-12-20',
-    updatedAt: '2026-12-20',
+    updatedAt: '2026-12-27',
     checklist: [
       'Instituída pelo art. 50 da Medida Provisória nº 2.158-35/2001 para custear a análise e fiscalização federal.',
-      'O valor da GRU varia conforme o valor total de mercado dos prêmios ofertados na campanha (de R$ 27,00 até R$ 66.667,00).',
+      'O valor da GRU varia conforme o valor da promoção comercial: de R$ 34,00 a R$ 83.334,00, na tabela do Decreto nº 12.307/2024, em vigor desde 1º de janeiro de 2025.',
       'A quitação da GRU é pré-requisito para a análise do processo no SCPC; o tributo não é reembolsável em caso de indeferimento.',
       'Em campanhas coletivas, a GRU do certificado único é compartilhada entre todas as empresas participantes.'
     ],
@@ -470,7 +470,7 @@ export const GLOSSARY_DEDICATED_TERMS = [
       {
         heading: 'Faixas de valores da Taxa de Fiscalização (GRU)',
         bodyHtml:
-          '<p>A tabela federal definida pelo Anexo I da <strong>MP nº 2.158-35/2001</strong> aplica faixas escalonadas conforme a soma dos prêmios: até R$ 1.000,00 (<strong>R$ 27,00</strong>); de R$ 1.000,01 a R$ 5.000,00 (<strong>R$ 133,00</strong>); de R$ 5.000,01 a R$ 10.000,00 (<strong>R$ 267,00</strong>); de R$ 10.000,01 a R$ 50.000,00 (<strong>R$ 1.333,00</strong>); de R$ 50.000,01 a R$ 100.000,00 (<strong>R$ 3.333,00</strong>); de R$ 100.000,01 a R$ 500.000,00 (<strong>R$ 10.667,00</strong>); e acima de R$ 500.000,00 (<strong>R$ 66.667,00</strong>).</p><p>Antes de protocolar, é recomendável revisar as faixas atualizadas diretamente no portal da <a href="/glossario/spa-mf/">SPA/MF</a> e conferir nosso <a href="/blog/como-funciona-regulamentacao-spa-campanhas-promocionais/">guia completo de autorização SPA/MF</a>.</p>'
+          '<p>A tabela federal do Anexo I da <strong>MP nº 2.158-35/2001</strong>, com os valores atualizados pelo <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/decreto/D12307.htm" target="_blank" rel="noopener noreferrer">Decreto nº 12.307/2024</a> e em vigor desde 1º de janeiro de 2025, aplica faixas conforme o valor da promoção comercial: até R$ 1.000,00 (<strong>R$ 34,00</strong>); de R$ 1.000,01 a R$ 5.000,00 (<strong>R$ 166,00</strong>); de R$ 5.000,01 a R$ 10.000,00 (<strong>R$ 334,00</strong>); de R$ 10.000,01 a R$ 50.000,00 (<strong>R$ 1.666,00</strong>); de R$ 50.000,01 a R$ 100.000,00 (<strong>R$ 4.166,00</strong>); de R$ 100.000,01 a R$ 500.000,00 (<strong>R$ 13.334,00</strong>); de R$ 500.000,01 a R$ 1.667.000,00 (<strong>R$ 41.666,00</strong>); e igual ou superior a R$ 1.667.000,01 (<strong>R$ 83.334,00</strong>).</p><p>Antes de protocolar, é recomendável revisar as faixas atualizadas diretamente no portal da <a href="/glossario/spa-mf/">SPA/MF</a> e conferir nosso <a href="/blog/como-funciona-regulamentacao-spa-campanhas-promocionais/">guia completo de autorização SPA/MF</a>.</p>'
       },
       {
         heading: 'Impacto no orçamento e como otimizar o custo no varejo',

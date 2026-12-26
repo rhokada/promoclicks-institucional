@@ -318,7 +318,7 @@ Parâmetros de referência por segmento (24 setores):
 ---
 
 ## 6. Glossário Completo de Promoções Comerciais e SPA/MF (20 termos) (https://promoclicks.com.br/glossario/)
-Publicado em: 2026-12-14 | Atualizado em: 2026-12-23
+Publicado em: 2026-12-14 | Atualizado em: 2026-12-27
 
 ### Adimplência Premiada (Varejo & Recorrência)
 Adimplência premiada é a promoção comercial regulamentada pela SPA/MF em que empresas recompensam clientes que mantêm mensalidades, faturas ou parcelas pagas até o vencimento com números da sorte para sorteios oficiais.
@@ -402,8 +402,8 @@ Gamificação no ponto de venda (PDV) é a aplicação de mecânicas interativas
 
 ### GRU — Taxa de Fiscalização SPA/MF (Legislação & Compliance)
 A Taxa de Fiscalização (GRU) é o tributo federal obrigatório pago por meio da Guia de Recolhimento da União para protocolar um pedido de autorização de promoção comercial no SCPC, calculado em faixas progressivas sobre o valor total dos prêmios.
-- **Base legal:** Medida Provisória nº 2.158-35/2001 (art. 50 e Anexo I), Lei nº 5.768/1971 e normas operacionais da Secretaria de Prêmios e Apostas do Ministério da Fazenda (SPA/MF).
-- **Detalhamento técnico:** Sem o pagamento confirmado da GRU, o processo protocolado no SCPC não entra em análise técnica. A tabela vigente divide a taxa em faixas conforme o somatório de mercado dos prêmios ofertados — começando em R$ 27,00 (para prêmios de até R$ 1.000,00) e chegando a R$ 66.667,00 (para premiações acima de R$ 500.000,00) — e o valor não é devolvido caso a campanha seja indeferida por erro documental ou cancelada pela promotora.
+- **Base legal:** Medida Provisória nº 2.158-35/2001 (art. 50 e Anexo I, com valores atualizados pelo Decreto nº 12.307/2024), Lei nº 5.768/1971 e normas operacionais da Secretaria de Prêmios e Apostas do Ministério da Fazenda (SPA/MF).
+- **Detalhamento técnico:** Sem o pagamento confirmado da GRU, o processo protocolado no SCPC não entra em análise técnica. A tabela vigente desde 1º de janeiro de 2025 (Decreto nº 12.307/2024) divide a taxa em faixas conforme o valor da promoção comercial — começando em R$ 34,00 (para promoções de até R$ 1.000,00) e chegando a R$ 83.334,00 (para promoções de valor igual ou superior a R$ 1.667.000,01) — e o valor não é devolvido caso a campanha seja indeferida por erro documental ou cancelada pela promotora.
 - **Exemplo prático no varejo:** Uma loja que planeje sozinha R$ 15.000 em prêmios arca integralmente com a taxa GRU da faixa correspondente e assessoria; ao aderir a uma campanha coletiva, o custo da taxa e da homologação é compartilhado entre todas as participantes.
 - **Artigo relacionado:** https://promoclicks.com.br/blog/como-funciona-regulamentacao-spa-campanhas-promocionais/
 - Página dedicada: https://promoclicks.com.br/glossario/taxa-gru/
@@ -493,18 +493,18 @@ O processo exige protocolo entre 40 e 120 dias antes do início da ação no SCP
 - **Qual a diferença entre SPA/MF para varejo e licença de casa de apostas (Bets)?** A licença de apostas de quota fixa (Lei nº 14.790/23) destinava-se a operadoras de apostas onerosas, atividade proibida pela Medida Provisória nº 1.394/2026. Já o varejo e a indústria solicitam apenas um Certificado de Autorização de Promoção Comercial (Lei nº 5.768/71) por campanha no SCPC, sem cobrança pela participação do cliente.
 
 ### Guia do Termo: Taxa GRU (Taxa de Fiscalização da SPA/MF para Promoções Comerciais) (https://promoclicks.com.br/glossario/taxa-gru/)
-Publicado em: 2026-12-20 | Atualizado em: 2026-12-20
+Publicado em: 2026-12-20 | Atualizado em: 2026-12-27
 
 Veja como funciona o cálculo progressivo da Guia de Recolhimento da União (GRU) exigida no SCPC para autorizar sorteios e promoções comerciais.
 
 **Pontos essenciais:**
 - Instituída pelo art. 50 da Medida Provisória nº 2.158-35/2001 para custear a análise e fiscalização federal.
-- O valor da GRU varia conforme o valor total de mercado dos prêmios ofertados na campanha (de R$ 27,00 até R$ 66.667,00).
+- O valor da GRU varia conforme o valor da promoção comercial: de R$ 34,00 a R$ 83.334,00, na tabela do Decreto nº 12.307/2024, em vigor desde 1º de janeiro de 2025.
 - A quitação da GRU é pré-requisito para a análise do processo no SCPC; o tributo não é reembolsável em caso de indeferimento.
 - Em campanhas coletivas, a GRU do certificado único é compartilhada entre todas as empresas participantes.
 
 #### Faixas de valores da Taxa de Fiscalização (GRU)
-A tabela federal definida pelo Anexo I da MP nº 2.158-35/2001 aplica faixas escalonadas conforme a soma dos prêmios: até R$ 1.000,00 (R$ 27,00); de R$ 1.000,01 a R$ 5.000,00 (R$ 133,00); de R$ 5.000,01 a R$ 10.000,00 (R$ 267,00); de R$ 10.000,01 a R$ 50.000,00 (R$ 1.333,00); de R$ 50.000,01 a R$ 100.000,00 (R$ 3.333,00); de R$ 100.000,01 a R$ 500.000,00 (R$ 10.667,00); e acima de R$ 500.000,00 (R$ 66.667,00).
+A tabela federal do Anexo I da MP nº 2.158-35/2001, com os valores atualizados pelo Decreto nº 12.307/2024 (https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/decreto/D12307.htm) e em vigor desde 1º de janeiro de 2025, aplica faixas conforme o valor da promoção comercial: até R$ 1.000,00 (R$ 34,00); de R$ 1.000,01 a R$ 5.000,00 (R$ 166,00); de R$ 5.000,01 a R$ 10.000,00 (R$ 334,00); de R$ 10.000,01 a R$ 50.000,00 (R$ 1.666,00); de R$ 50.000,01 a R$ 100.000,00 (R$ 4.166,00); de R$ 100.000,01 a R$ 500.000,00 (R$ 13.334,00); de R$ 500.000,01 a R$ 1.667.000,00 (R$ 41.666,00); e igual ou superior a R$ 1.667.000,01 (R$ 83.334,00).
 
 Antes de protocolar, é recomendável revisar as faixas atualizadas diretamente no portal da SPA/MF (/glossario/spa-mf/) e conferir nosso guia completo de autorização SPA/MF (/blog/como-funciona-regulamentacao-spa-campanhas-promocionais/).
 
@@ -1223,7 +1223,7 @@ Os resumos e a leitura de impacto são editoriais da PromoClicks e não substitu
 ### Como Solicitar Autorização para uma Promoção Comercial na SPA/MF (Lei nº 5.768/71).
 - URL: https://promoclicks.com.br/blog/como-funciona-regulamentacao-spa-campanhas-promocionais/
 - Categoria: Legislação & Compliance SPA | Autor: Roberto Okada
-- Publicado em: 2026-10-15 | Atualizado em: 2026-12-17 | Leitura: 10 min de leitura
+- Publicado em: 2026-10-15 | Atualizado em: 2026-12-27 | Leitura: 10 min de leitura
 
 Resumo direto e fontes oficiais
 
@@ -1287,26 +1287,28 @@ Resumo direto e fontes oficiais
 
         O protocolo completo precisa entrar no SCPC dentro da janela legal de 40 a 120 dias antes da data prevista de início da campanha. Pedidos enviados com menos de 40 dias de antecedência são recusados pelo sistema.
 
-        Para iniciar a análise técnica, exige-se o recolhimento da Taxa de Fiscalização por Guia de Recolhimento da União (GRU), escalonada conforme o valor total dos prêmios distribuídos:
+        Para iniciar a análise técnica, exige-se o recolhimento da Taxa de Fiscalização por Guia de Recolhimento da União (GRU), escalonada conforme o valor da promoção comercial. Os valores abaixo são os do Anexo I da Medida Provisória nº 2.158-35/2001, atualizados pelo Decreto nº 12.307/2024 (https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/decreto/D12307.htm) e em vigor desde 1º de janeiro de 2025:
 
             |
 
-                Valor Total dos Prêmios (R$)
+                Valor da Promoção Comercial (R$)
                 | Taxa de Fiscalização SPA/MF (GRU)
 
-              | Até R$ 1.000,00 | R$ 27,00
+              | Até R$ 1.000,00 | R$ 34,00
 
-              | De R$ 1.000,01 a R$ 5.000,00 | R$ 133,00
+              | De R$ 1.000,01 a R$ 5.000,00 | R$ 166,00
 
-              | De R$ 5.000,01 a R$ 10.000,00 | R$ 267,00
+              | De R$ 5.000,01 a R$ 10.000,00 | R$ 334,00
 
-              | De R$ 10.000,01 a R$ 50.000,00 | R$ 1.333,00
+              | De R$ 10.000,01 a R$ 50.000,00 | R$ 1.666,00
 
-              | De R$ 50.000,01 a R$ 100.000,00 | R$ 3.333,00
+              | De R$ 50.000,01 a R$ 100.000,00 | R$ 4.166,00
 
-              | De R$ 100.000,01 a R$ 500.000,00 | R$ 10.667,00
+              | De R$ 100.000,01 a R$ 500.000,00 | R$ 13.334,00
 
-              | Acima de R$ 500.000,01 | R$ 66.667,00
+              | De R$ 500.000,01 a R$ 1.667.000,00 | R$ 41.666,00
+
+              | Igual ou superior a R$ 1.667.000,01 | R$ 83.334,00
 
 ### 4. Checklist Documental e Prestação de Contas em 30 Dias
 
