@@ -18,7 +18,7 @@ Publicado em: 2026-12-20 | Atualizado em: 2026-12-20
 O fluxo completo no SCPC (scpc.seae.fazenda.gov.br) compreende quatro marcos formais: (1) cadastro da mandatária e das aderentes com regularidade fiscal; (2) submissão do plano de operação, mecânica, séries da Loteria Federal e regulamento com quitação da GRU (/glossario/taxa-gru/); (3) emissão do Certificado de Autorização SPA/MF que libera a publicidade; e (4) upload da ata de apuração, recibos dos contemplados e DARF na prestação de contas em até 30 dias.
 
 ## Erros mais comuns que atrasam a liberação no SCPC
-Os principais motivos de ofício de exigência ou indeferimento são: protocolo fora da janela de 40 a 120 dias, inclusão de produtos vedados pelo art. 10 do Decreto nº 70.951/72 (como medicamentos), descrição ambígua da regra de aproximação da Loteria Federal ou menção a entrega de moeda corrente em espécie em vez de Cartão Pré-Pago sem saque (/glossario/#cartao-pre-pago-sem-saque). A equipe da PromoClicks gerencia integralmente esse protocolo em campanhas exclusivas (/servicos/campanhas-exclusivas/) e coletivas (/servicos/campanhas-coletivas/).
+Os principais motivos de ofício de exigência ou indeferimento são: protocolo fora da janela de 40 a 120 dias, inclusão de produtos vedados pelo art. 10 do Decreto nº 70.951/72 (como medicamentos), descrição ambígua da regra de aproximação da Loteria Federal ou menção a entrega de moeda corrente em espécie em vez de Cartão Pré-Pago sem saque (/glossario/cartao-pre-pago-sem-saque/). A equipe da PromoClicks gerencia integralmente esse protocolo em campanhas exclusivas (/servicos/campanhas-exclusivas/) e coletivas (/servicos/campanhas-coletivas/).
 
 ## Perguntas Frequentes
 ### Posso começar a divulgar a promoção assim que protocolar no SCPC?

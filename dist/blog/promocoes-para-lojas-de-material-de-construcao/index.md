@@ -11,7 +11,7 @@ Principais pontos para material de construção
 
             - Orçamentos de obra pesada têm margem comprimida; a campanha protege o lucro ao transformar a compra inicial em retorno nas fases de acabamento, tintas e ferramentas.
 
-            - Como os tickets são altos (ex.: R$ 350+ de média), a regra de múltiplos acumula grande volume de números da sorte (/glossario/#numero-da-sorte) no fechamento na mesma loja.
+            - Como os tickets são altos (ex.: R$ 350+ de média), a regra de múltiplos acumula grande volume de números da sorte (/glossario/numero-da-sorte/) no fechamento na mesma loja.
 
             - Em períodos chuvosos de menor giro de obra bruta, ações focadas em reforma interna e eletros/iluminação sustentam o fluxo de caixa.
 

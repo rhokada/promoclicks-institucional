@@ -15,7 +15,7 @@ Principais pontos para vendas de maior valor
 
             - Lojas com crediário próprio usam a adimplência premiada (/blog/inadimplencia-no-brasil-campanhas-de-adimplencia-premiada/) para incentivar a parcela em dia.
 
-            - O prêmio não pode ser convertido em moeda corrente (Decreto nº 70.951/72, art. 15, § 5º); por isso campanhas usam bens ou cartão pré-pago sem saque (/glossario/#cartao-pre-pago-sem-saque).
+            - O prêmio não pode ser convertido em moeda corrente (Decreto nº 70.951/72, art. 15, § 5º); por isso campanhas usam bens ou cartão pré-pago sem saque (/glossario/cartao-pre-pago-sem-saque/).
 
           Neste artigo
 

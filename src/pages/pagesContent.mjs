@@ -34,6 +34,10 @@ import { getBlogHubContent, getBlogPostContent } from './blogPages.mjs';
 import { getGlossarioContent, getGlossaryTermPageContent } from './glossaryPages.mjs';
 import { getAtualizacoesSpaMfContent } from './spaUpdatesPage.mjs';
 import { getPoliticaPrivacidadeContent, getTermosUsoContent, get404Content } from './legalPages.mjs';
+import { renderRelatedReading } from '../components/clusterComponents.mjs';
+
+/** Acrescenta ao fim da página as leituras do cluster definidas em contentClusters.mjs. */
+const withReading = (path, render) => () => `${render()}${renderRelatedReading(path)}`;
 
 export { BRAND_HTML } from './pageHelpers.mjs';
 export { renderRoiSimulatorSection, getCalculadoraRoiContent } from './roiPages.mjs';
@@ -54,14 +58,14 @@ export const PAGE_RENDERERS = {
   '/a-promoclicks-e-confiavel/': getConfiavelContent,
   '/na-midia/': getNaMidiaContent,
   '/blog/autor/roberto-okada/': getAuthorRobertoOkadaContent,
-  '/servicos/': getServicosContent,
-  '/servicos/campanhas-coletivas/': getServicoColetivasContent,
-  '/servicos/campanhas-exclusivas/': getServicoExclusivasContent,
-  '/servicos/inteligencia-de-dados/': getServicoDadosContent,
-  '/calculadora-roi/': getCalculadoraRoiContent,
-  '/natal-premiado/': getNatalPremiadoContent,
-  '/cases/': getCasesContent,
-  ...Object.fromEntries(CASES_CATALOG.map((c) => [`/cases/${c.slug}/`, () => getCasePageContent(c.slug)])),
+  '/servicos/': withReading('/servicos/', getServicosContent),
+  '/servicos/campanhas-coletivas/': withReading('/servicos/campanhas-coletivas/', getServicoColetivasContent),
+  '/servicos/campanhas-exclusivas/': withReading('/servicos/campanhas-exclusivas/', getServicoExclusivasContent),
+  '/servicos/inteligencia-de-dados/': withReading('/servicos/inteligencia-de-dados/', getServicoDadosContent),
+  '/calculadora-roi/': withReading('/calculadora-roi/', getCalculadoraRoiContent),
+  '/natal-premiado/': withReading('/natal-premiado/', getNatalPremiadoContent),
+  '/cases/': withReading('/cases/', getCasesContent),
+  ...Object.fromEntries(CASES_CATALOG.map((c) => [`/cases/${c.slug}/`, withReading(`/cases/${c.slug}/`, () => getCasePageContent(c.slug))])),
   '/participe/': getParticipeContent,
   '/contato/': getContatoContent,
   '/links/': getLinksBioContent,

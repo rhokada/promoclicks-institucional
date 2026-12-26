@@ -13,7 +13,7 @@ Principais pontos para mercados e mercearias
 
             - Use a regra de múltiplo de compra (ex.: a cada R$ 50,00) para estimular a inclusão de itens de maior margem (padaria, hortifrúti embalado e bazar).
 
-            - Capture base digital auditada via QR Code de NFC-e/SAT sem instalar aplicativo e respeitando a LGPD (/glossario/#lgpd-promocoes).
+            - Capture base digital auditada via QR Code de NFC-e/SAT sem instalar aplicativo e respeitando a LGPD (/glossario/lgpd-em-promocoes/).
 
           Neste artigo
 

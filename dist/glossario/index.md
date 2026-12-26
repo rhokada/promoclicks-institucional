@@ -30,6 +30,7 @@ Campanha promocional coletiva é uma promoção comercial autorizada pela SPA/MF
 - **Detalhamento:** A estrutura compartilhada elimina a barreira financeira que impedia pequenos e médios lojistas de operar sorteios legalizados com prêmios expressivos. Uma promotora mandatária conduz o protocolo no SCPC, a auditoria fiscal e a prestação de contas final, enquanto cada estabelecimento participante recebe URL própria (/SUALOJA) e QR Code de balcão sem precisar integrar ou alterar seu ERP ou frente de caixa.
 - **Exemplo prático:** Catorze empresas de segmentos distintos aderem à mesma campanha sazonal legalizada, investindo uma fração do prêmio principal enquanto cada loja ativa seus próprios clientes no balcão com materiais personalizados.
 - **Artigo relacionado:** https://promoclicks.com.br/blog/campanhas-coletivas-vs-exclusivas-qual-escolher/
+- **Página dedicada:** https://promoclicks.com.br/glossario/campanha-coletiva/
 
 ## Campanha Comunitária de Comércio Local
 Campanha comunitária de comércio local é uma promoção comercial coletiva articulada entre lojas de bairro, galerias, associações comerciais (ACEs/CDLs) ou polos regionais para estimular compras dentro da economia local.
@@ -51,6 +52,7 @@ Cartão pré-pago sem função saque ou transferência é o instrumento de premi
 - **Detalhamento:** Como a legislação brasileira proíbe que promoções comerciais distribuam moeda corrente em espécie ou depósitos livremente sacáveis, o cartão pré-pago bandeirado (físico ou virtual) com bloqueio técnico de saque em caixa eletrônico e transferência bancária oferece a solução mais aderente: garante segurança jurídica total na prestação de contas no SCPC e altíssima atratividade percebida pelo consumidor contemplado.
 - **Exemplo prático:** Em vez de anunciar "R$ 5.000 em dinheiro" (prática irregular sujeita a multa), o lojista ou campanha coletiva homologa "1 Cartão Pré-Pago carregado com R$ 5.000,00, sem função saque ou transferência", utilizável livremente em compras.
 - **Artigo relacionado:** https://promoclicks.com.br/blog/como-funciona-regulamentacao-spa-campanhas-promocionais/
+- **Página dedicada:** https://promoclicks.com.br/glossario/cartao-pre-pago-sem-saque/
 
 ## Certificado de Autorização SPA/MF
 Certificado de Autorização SPA/MF é o número oficial emitido pelo Ministério da Fazenda no SCPC que comprova que uma promoção comercial foi analisada, teve taxa GRU quitada e está legalmente liberada para divulgação pública.
@@ -101,6 +103,7 @@ LGPD em promoções comerciais é a aplicação da Lei Geral de Proteção de Da
 - **Detalhamento:** Em campanhas promocionais, existem duas finalidades jurídicas distintas que não devem ser misturadas: a execução do regulamento e cumprimento de obrigação legal perante a SPA/MF (identificação do participante, validação do cupom fiscal e entrega do prêmio) e o envio futuro de ofertas comerciais (opt-in livre e revogável). Separar essas autorizações no cadastro protege o controlador contra sanções da ANPD e garante uma base CRM limpa e utilizável.
 - **Exemplo prático:** No formulário de cadastro de cupom da loja, o consumidor aceita o regulamento obrigatório do sorteio e encontra uma caixa separada e opcional para receber ofertas por WhatsApp ou e-mail após o fim da campanha.
 - **Artigo relacionado:** https://promoclicks.com.br/blog/gamificacao-no-pdv-aumento-ticket-medio-engajamento/
+- **Página dedicada:** https://promoclicks.com.br/glossario/lgpd-em-promocoes/
 
 ## Loteria Federal na Apuração de Sorteios
 Loteria Federal na apuração de sorteios é o mecanismo oficial pelo qual os resultados públicos das extrações da Caixa Econômica Federal determinam, por fórmula matemática prévia em regulamento, os números da sorte contemplados na promoção.
@@ -115,6 +118,7 @@ Número da sorte é o identificador alfanumérico único atribuído ao consumido
 - **Detalhamento:** Cada série normalmente contém 100.000 números (de 00.000 a 99.999), distribuídos de forma aleatória ou sequencial controlada pela plataforma tecnológica até o encerramento do prazo oficial de participação. O sistema também aplica travas automáticas de antifraude — como bloqueio de chave NFC-e duplicada, verificação do CNPJ participante e limites máximos por CPF — garantindo isonomia matemática entre todos os concorrentes.
 - **Exemplo prático:** Em uma campanha com regra "a cada R$ 50 = 1 número da sorte", um cliente que cadastra uma NFC-e válida de R$ 160,00 recebe 3 números da sorte distintos (ex.: série 02, elementos 14.890, 52.311 e 87.004) e guarda ou descarta o saldo de R$ 10 conforme o regulamento.
 - **Artigo relacionado:** https://promoclicks.com.br/blog/como-lojistas-lucram-no-natal-premiado/
+- **Página dedicada:** https://promoclicks.com.br/glossario/numero-da-sorte/
 
 ## Prestação de Contas na SPA/MF (30 dias)
 Prestação de contas na SPA/MF é o procedimento obrigatório realizado no SCPC em até 30 dias após a entrega dos prêmios para comprovar que todos os ganhadores receberam seus prêmios e que os tributos devidos foram recolhidos.

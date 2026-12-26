@@ -33,6 +33,8 @@ import {
   getSpaUpdateScopes
 } from '../src/config/spaUpdatesConfig.mjs';
 import { validateInternalHref } from './seoValidators.mjs';
+import { SEGMENT_GUIDE_RING, SEGMENT_PILLAR_SLUG, getPageReading, getRelatedPosts } from '../src/config/contentClusters.mjs';
+import { GLOSSARY_DEDICATED_TERMS } from '../src/config/glossaryConfig.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
@@ -331,7 +333,7 @@ function runTests() {
     const wordCount = [term.shortDefinition, term.legalBasis, term.detailedDefinition, term.retailExample].join(' ').trim().split(/\s+/).length;
     assert.equal(wordCount >= 80, true, `Termo ${term.id} deve ter pelo menos 80 palavras (${wordCount})`);
   }
-  for (const slug of ['spa-mf', 'taxa-gru', 'scpc', 'adimplencia-premiada']) {
+  for (const slug of ['spa-mf', 'taxa-gru', 'scpc', 'adimplencia-premiada', 'campanha-coletiva', 'lgpd-em-promocoes', 'numero-da-sorte', 'cartao-pre-pago-sem-saque']) {
     const termPath = join(DIST, 'glossario', slug, 'index.html');
     assert.equal(existsSync(termPath), true, `Página dedicada /glossario/${slug}/ deve existir em dist/`);
     const termHtml = readFileSync(termPath, 'utf8');
@@ -836,6 +838,46 @@ function runTests() {
     assert.equal(distMainJs.includes(marker), true, `main.js publicado deve conter ${marker}`);
   }
   assert.equal(distMainJs.includes('promoclicks_blog_comments_v1_') && !distMainJs.includes('localStorage.setItem(storageKey'), true, 'main.js deve apenas limpar (nunca gravar) comentários locais antigos');
+
+  // 10. Clusters de conteúdo: relacionados por tema, leituras das páginas comerciais e termos do glossário
+  const relatedInbound = Object.fromEntries(BLOG_POSTS.map((post) => [post.slug, 0]));
+  for (const post of BLOG_POSTS) {
+    const related = getRelatedPosts(post);
+    assert.equal(related.length, 3, `Artigo ${post.slug} deve recomendar 3 artigos relacionados`);
+    assert.equal(related.some((other) => other.slug === post.slug), false, `Artigo ${post.slug} não pode recomendar a si mesmo`);
+    assert.equal(new Set(related.map((other) => other.slug)).size, 3, `Relacionados de ${post.slug} não podem se repetir`);
+    const postHtml = readFileSync(join(DIST, post.outputFile), 'utf8');
+    for (const other of related) {
+      relatedInbound[other.slug] += 1;
+      assert.equal(postHtml.includes(`<a href="${other.path}">${other.h1}</a>`), true, `Artigo ${post.slug} deve exibir o relacionado ${other.slug}`);
+    }
+    if (SEGMENT_GUIDE_RING.includes(post.slug)) {
+      assert.equal(related[0].slug, SEGMENT_PILLAR_SLUG, `Guia de segmento ${post.slug} deve recomendar primeiro o artigo-pilar`);
+    }
+  }
+  for (const [slug, count] of Object.entries(relatedInbound)) {
+    assert.equal(count >= 2, true, `Artigo ${slug} deve ser recomendado por ao menos 2 outros artigos (${count})`);
+  }
+  assert.equal(SEGMENT_GUIDE_RING.length, BLOG_POSTS.filter((post) => post.categorySlug === 'segmentos').length - 1, 'Todo guia de segmento deve estar no anel de recomendações');
+
+  for (const path of ['/servicos/', '/servicos/campanhas-coletivas/', '/servicos/campanhas-exclusivas/', '/servicos/inteligencia-de-dados/', '/calculadora-roi/', '/cases/', '/natal-premiado/', ...CASES_CATALOG.map((item) => `/cases/${item.slug}/`)]) {
+    const reading = getPageReading(path);
+    assert.equal(Boolean(reading && reading.links.length >= 3), true, `${path} deve ter ao menos 3 leituras relacionadas`);
+    const pageHtml = readFileSync(join(DIST, SITE_CONFIG.routes[path].outputFile), 'utf8');
+    assert.equal(pageHtml.includes('class="related-reading"'), true, `${path} deve exibir o bloco de leituras relacionadas`);
+    for (const link of reading.links) {
+      assert.equal(pageHtml.includes(`href="${link.href}"`), true, `${path} deve linkar ${link.href}`);
+    }
+  }
+
+  assert.equal(GLOSSARY_DEDICATED_TERMS.length, 8, 'Glossário deve ter 8 termos com página própria');
+  for (const termPage of GLOSSARY_DEDICATED_TERMS) {
+    const baseTerm = GLOSSARY_TERMS.find((term) => term.id === termPage.termId);
+    assert.equal(Boolean(baseTerm && baseTerm.dedicatedPath === termPage.path && termPage.shortLabel), true, `Termo ${termPage.slug} deve apontar para a própria página e ter rótulo curto`);
+    assert.equal(termPage.title.length <= 60 && termPage.description.length >= 120 && termPage.description.length <= 160, true, `Título e descrição de ${termPage.slug} devem respeitar os limites`);
+  }
+  const chipPost = BLOG_POSTS.find((post) => (post.definedEntities || []).some((entity) => entity.id === 'campanha-coletiva'));
+  assert.equal(readFileSync(join(DIST, chipPost.outputFile), 'utf8').includes('<a href="/glossario/campanha-coletiva/" class="article-entity-chip">'), true, 'Conceitos-chave devem apontar para a página própria do termo quando ela existe');
 
   console.log('✔ Suíte scripts/test-seo.mjs concluída com sucesso (todos os assertions passaram).');
 }

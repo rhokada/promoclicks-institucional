@@ -69,6 +69,8 @@ export const GLOSSARY_TERMS = [
   },
   {
     id: 'campanha-coletiva',
+    dedicatedSlug: 'campanha-coletiva',
+    dedicatedPath: '/glossario/campanha-coletiva/',
     letter: 'C',
     term: 'Campanha Promocional Coletiva',
     category: 'Estratégia B2B',
@@ -124,6 +126,8 @@ export const GLOSSARY_TERMS = [
   },
   {
     id: 'cartao-pre-pago-sem-saque',
+    dedicatedSlug: 'cartao-pre-pago-sem-saque',
+    dedicatedPath: '/glossario/cartao-pre-pago-sem-saque/',
     letter: 'C',
     term: 'Cartão Pré-Pago sem Função Saque/Transferência',
     category: 'Legislação & Compliance',
@@ -256,6 +260,8 @@ export const GLOSSARY_TERMS = [
   },
   {
     id: 'lgpd-promocoes',
+    dedicatedSlug: 'lgpd-em-promocoes',
+    dedicatedPath: '/glossario/lgpd-em-promocoes/',
     letter: 'L',
     term: 'LGPD em Promoções Comerciais (Lei nº 13.709/2018)',
     category: 'Gamificação & Dados',
@@ -294,6 +300,8 @@ export const GLOSSARY_TERMS = [
   },
   {
     id: 'numero-da-sorte',
+    dedicatedSlug: 'numero-da-sorte',
+    dedicatedPath: '/glossario/numero-da-sorte/',
     letter: 'N',
     term: 'Número da Sorte (Série + Elemento Sorteável)',
     category: 'Operação & Tecnologia',
@@ -394,6 +402,7 @@ export const GLOSSARY_DEDICATED_TERMS = [
   {
     slug: 'spa-mf',
     termId: 'spa-mf',
+    shortLabel: 'SPA/MF',
     path: '/glossario/spa-mf/',
     outputFile: 'glossario/spa-mf/index.html',
     title: 'SPA/MF: o que é e o que regula | Glossário PromoClicks',
@@ -439,6 +448,7 @@ export const GLOSSARY_DEDICATED_TERMS = [
   {
     slug: 'taxa-gru',
     termId: 'gru-taxa-fiscalizacao',
+    shortLabel: 'Taxa GRU',
     path: '/glossario/taxa-gru/',
     outputFile: 'glossario/taxa-gru/index.html',
     title: 'Taxa GRU SPA/MF: Valores e Faixas | Glossário PromoClicks',
@@ -483,6 +493,7 @@ export const GLOSSARY_DEDICATED_TERMS = [
   },
   {
     slug: 'scpc',
+    shortLabel: 'SCPC',
     termId: 'scpc-sistema-promocoes',
     path: '/glossario/scpc/',
     outputFile: 'glossario/scpc/index.html',
@@ -510,7 +521,7 @@ export const GLOSSARY_DEDICATED_TERMS = [
       {
         heading: 'Erros mais comuns que atrasam a liberação no SCPC',
         bodyHtml:
-          '<p>Os principais motivos de ofício de exigência ou indeferimento são: protocolo fora da janela de 40 a 120 dias, inclusão de produtos vedados pelo art. 10 do Decreto nº 70.951/72 (como medicamentos), descrição ambígua da regra de aproximação da Loteria Federal ou menção a entrega de moeda corrente em espécie em vez de <a href="/glossario/#cartao-pre-pago-sem-saque">Cartão Pré-Pago sem saque</a>. A equipe da PromoClicks gerencia integralmente esse protocolo em <a href="/servicos/campanhas-exclusivas/">campanhas exclusivas</a> e <a href="/servicos/campanhas-coletivas/">coletivas</a>.</p>'
+          '<p>Os principais motivos de ofício de exigência ou indeferimento são: protocolo fora da janela de 40 a 120 dias, inclusão de produtos vedados pelo art. 10 do Decreto nº 70.951/72 (como medicamentos), descrição ambígua da regra de aproximação da Loteria Federal ou menção a entrega de moeda corrente em espécie em vez de <a href="/glossario/cartao-pre-pago-sem-saque/">Cartão Pré-Pago sem saque</a>. A equipe da PromoClicks gerencia integralmente esse protocolo em <a href="/servicos/campanhas-exclusivas/">campanhas exclusivas</a> e <a href="/servicos/campanhas-coletivas/">coletivas</a>.</p>'
       }
     ],
     faqs: [
@@ -528,6 +539,7 @@ export const GLOSSARY_DEDICATED_TERMS = [
   },
   {
     slug: 'adimplencia-premiada',
+    shortLabel: 'Adimplência Premiada',
     termId: 'adimplencia-premiada',
     path: '/glossario/adimplencia-premiada/',
     outputFile: 'glossario/adimplencia-premiada/index.html',
@@ -570,6 +582,215 @@ export const GLOSSARY_DEDICATED_TERMS = [
           'É possível contemplar critérios de regularização desde que as regras de elegibilidade, datas de corte e comprovação de quitação constem expressamente no regulamento aprovado no SCPC, medindo separadamente pontualidade e recuperação.'
       }
     ]
+  },
+  {
+    slug: 'campanha-coletiva',
+    termId: 'campanha-coletiva',
+    shortLabel: 'Campanha Coletiva',
+    path: '/glossario/campanha-coletiva/',
+    outputFile: 'glossario/campanha-coletiva/index.html',
+    title: 'O que é Campanha Coletiva? | Glossário PromoClicks',
+    description:
+      'Campanha promocional coletiva: várias empresas sob um mesmo Certificado de Autorização SPA/MF, com promotora mandatária e premiação compartilhada.',
+    h1: 'Campanha Promocional Coletiva (promoção comercial com várias empresas)',
+    lead: 'Entenda como várias empresas participam de uma mesma promoção autorizada pela SPA/MF, quem responde pelo processo e o que cada loja recebe.',
+    primaryKeyword: 'o que e campanha promocional coletiva',
+    secondaryKeywords: ['campanha coletiva de lojistas', 'promocao comercial coletiva SPA MF', 'empresa mandataria promocao comercial'],
+    publishedAt: '2026-12-27',
+    updatedAt: '2026-12-27',
+    checklist: [
+      'Várias empresas compartilham o mesmo Certificado de Autorização, o regulamento, a plataforma, a taxa de fiscalização e a premiação principal.',
+      'Uma promotora mandatária conduz o protocolo no SCPC, a auditoria fiscal e a prestação de contas perante o órgão fiscalizador.',
+      'Cada estabelecimento participante recebe página própria (/SUALOJA) e QR Code de balcão, sem integrar nem alterar ERP ou frente de caixa.',
+      'O Natal Premiado 2026 (Certificado de Autorização SPA/MF nº 04.054723/2026) reuniu 14 empresas participantes nesse formato.'
+    ],
+    sections: [
+      {
+        heading: 'Quem faz o quê em uma campanha coletiva',
+        bodyHtml:
+          '<p>A campanha coletiva tem dois papéis. A <strong>promotora mandatária</strong> responde pela campanha perante o órgão fiscalizador: protocola o pedido no <a href="/glossario/scpc/">SCPC</a>, cuida do regulamento, da auditoria dos comprovantes e da <a href="/glossario/#prestacao-de-contas-spa">prestação de contas</a>. As <strong>empresas aderentes</strong> constam da lista formal de participantes, divulgam a campanha e ativam os próprios clientes no balcão.</p><p>Na prática, a loja recebe uma página própria e um QR Code. O consumidor aponta a câmera, cadastra o comprovante da compra e recebe o <a href="/glossario/numero-da-sorte/">número da sorte</a>, sem que a loja precise integrar o sistema de caixa.</p>'
+      },
+      {
+        heading: 'Coletiva, comunitária e exclusiva: como se relacionam',
+        bodyHtml:
+          '<p>A <a href="/glossario/#campanha-comunitaria">campanha comunitária</a> é uma campanha coletiva articulada entre comércios de uma mesma região, como lojas de bairro, galerias e associações comerciais. Já a <a href="/glossario/#campanha-exclusiva">campanha exclusiva</a> é desenhada para uma única marca, indústria, rede ou shopping, com identidade, regras e prêmios próprios.</p><p>O comparativo <a href="/blog/campanhas-coletivas-vs-exclusivas-qual-escolher/">Campanha coletiva ou exclusiva: qual escolher</a> detalha os critérios de decisão, e o guia de <a href="/blog/campanhas-comunitarias-e-coletivas-no-varejo/">campanhas comunitárias e coletivas no varejo</a> mostra a aplicação no comércio local.</p>'
+      },
+      {
+        heading: 'Quando o formato coletivo faz sentido',
+        bodyHtml:
+          '<p>O formato compartilhado costuma ser a porta de entrada de pequenos e médios lojistas, porque a estrutura jurídica, a plataforma e a premiação são divididas entre as participantes. Para estimar o retorno com os números da sua loja, use a <a href="/calculadora-roi/">Calculadora de ROI</a> e compare os <a href="/calculadora-roi/#precos">planos por tempo de campanha</a>. As condições de participação estão em <a href="/servicos/campanhas-coletivas/">Campanhas Coletivas</a>.</p>'
+      }
+    ],
+    faqs: [
+      {
+        question: 'Minha loja precisa protocolar algo na SPA/MF para participar de uma campanha coletiva?',
+        answer:
+          'Não é a loja que protocola. A promotora mandatária conduz o protocolo no SCPC e a prestação de contas; a empresa participante integra a lista formal de aderentes da campanha.'
+      },
+      {
+        question: 'Preciso integrar meu sistema de caixa para participar?',
+        answer:
+          'Não. Cada loja recebe uma página própria e um QR Code de balcão. O consumidor cadastra o comprovante pelo celular, sem integração com ERP ou frente de caixa.'
+      },
+      {
+        question: 'Qual a diferença entre campanha coletiva e campanha exclusiva?',
+        answer:
+          'Na coletiva, várias empresas compartilham o mesmo Certificado de Autorização, o regulamento, a plataforma e a premiação principal. Na exclusiva, o projeto é desenhado para uma única marca, indústria, rede ou shopping, com identidade, regras e prêmios próprios.'
+      }
+    ]
+  },
+  {
+    slug: 'lgpd-em-promocoes',
+    termId: 'lgpd-promocoes',
+    shortLabel: 'LGPD em Promoções',
+    path: '/glossario/lgpd-em-promocoes/',
+    outputFile: 'glossario/lgpd-em-promocoes/index.html',
+    title: 'LGPD em Promoções Comerciais | Glossário PromoClicks',
+    description:
+      'Como a LGPD (Lei nº 13.709/2018) se aplica a sorteios e promoções comerciais: finalidades separadas, opt-in para ofertas e direitos do titular.',
+    h1: 'LGPD em Promoções Comerciais (Lei nº 13.709/2018)',
+    lead: 'Veja como tratar dados de participantes e comprovantes fiscais em campanhas promocionais sem misturar a execução do regulamento com o envio de ofertas.',
+    primaryKeyword: 'LGPD em promocoes comerciais',
+    secondaryKeywords: ['LGPD sorteio cadastro de participantes', 'consentimento em promocao comercial', 'Lei 13709 2018 promocoes'],
+    publishedAt: '2026-12-27',
+    updatedAt: '2026-12-27',
+    checklist: [
+      'A Lei nº 13.709/2018 vale para todo tratamento de dados pessoais dos participantes, incluindo cadastro e comprovantes fiscais.',
+      'São duas finalidades distintas: executar o regulamento e cumprir obrigação perante a SPA/MF; e enviar ofertas comerciais no futuro.',
+      'O envio de ofertas depende de opt-in livre e revogável, em caixa separada do aceite do regulamento.',
+      'O cadastro deve pedir apenas os campos necessários, e o cumprimento da lei é fiscalizado pela ANPD.'
+    ],
+    sections: [
+      {
+        heading: 'Duas finalidades que não se misturam',
+        bodyHtml:
+          '<p>Em uma campanha promocional, os dados do participante servem a duas finalidades jurídicas diferentes. A primeira é a <strong>execução do regulamento e o cumprimento de obrigação legal perante a SPA/MF</strong>: identificar o participante, validar o comprovante fiscal e entregar o prêmio. A segunda é o <strong>envio futuro de ofertas comerciais</strong>, que depende de opt-in livre e revogável.</p><p>Separar essas autorizações no cadastro protege a empresa responsável pelos dados e resulta em uma base de clientes que pode de fato ser usada depois da campanha.</p>'
+      },
+      {
+        heading: 'O que o formulário de cadastro deve ter',
+        bodyHtml:
+          '<ul class="check-list"><li>Apenas os campos necessários para identificar o participante e validar o comprovante (princípio da necessidade).</li><li>Aceite do regulamento do sorteio, que é obrigatório para participar.</li><li>Caixa separada e opcional para receber ofertas por WhatsApp ou e-mail depois da campanha.</li><li>Informação clara sobre a finalidade de cada dado e acesso à política de privacidade.</li></ul><p>Os princípios da finalidade, da necessidade e da segurança e os direitos do titular estão nos arts. 6º, 7º, 8º e 18 da <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener noreferrer">Lei nº 13.709/2018</a>.</p>'
+      },
+      {
+        heading: 'O que a base formada permite depois da campanha',
+        bodyHtml:
+          '<p>A comunicação posterior só alcança quem marcou a autorização para receber ofertas. Com esse cuidado, a campanha deixa um ativo utilizável: o artigo sobre <a href="/blog/gamificacao-no-pdv-aumento-ticket-medio-engajamento/">gamificação no ponto de venda</a> trata da governança dos dados no cadastro, e a solução de <a href="/servicos/inteligencia-de-dados/">Inteligência de Dados</a> mostra como os indicadores da campanha são apresentados.</p>'
+      }
+    ],
+    faqs: [
+      {
+        question: 'Posso usar os dados da promoção para enviar ofertas depois?',
+        answer:
+          'Apenas para quem marcou a autorização específica e opcional para receber ofertas. O aceite do regulamento cobre a participação na promoção, não a comunicação comercial futura.'
+      },
+      {
+        question: 'O cadastro no sorteio depende do consentimento do participante?',
+        answer:
+          'A identificação do participante, a validação do comprovante fiscal e a entrega do prêmio se apoiam na execução do regulamento e no cumprimento de obrigação legal perante a SPA/MF. O consentimento, livre e revogável, é exigido para a finalidade separada de receber ofertas comerciais.'
+      }
+    ]
+  },
+  {
+    slug: 'numero-da-sorte',
+    termId: 'numero-da-sorte',
+    shortLabel: 'Número da Sorte',
+    path: '/glossario/numero-da-sorte/',
+    outputFile: 'glossario/numero-da-sorte/index.html',
+    title: 'O que é Número da Sorte? | Glossário PromoClicks',
+    description:
+      'Número da sorte em promoções comerciais: série e elemento sorteável, regra de atribuição por valor de compra, travas antifraude e apuração pela Loteria Federal.',
+    h1: 'Número da Sorte (série + elemento sorteável)',
+    lead: 'Entenda como o número da sorte é formado, quando o consumidor o recebe e como ele entra na apuração de um sorteio autorizado.',
+    primaryKeyword: 'o que e numero da sorte promocao comercial',
+    secondaryKeywords: ['numero da sorte serie e elemento sorteavel', 'como funciona numero da sorte sorteio', 'apuracao Loteria Federal promocao'],
+    publishedAt: '2026-12-27',
+    updatedAt: '2026-12-27',
+    checklist: [
+      'É atribuído ao consumidor depois da validação de um comprovante fiscal elegível.',
+      'É composto pelo número da série e pelo elemento sorteável usado na apuração pela Loteria Federal.',
+      'O regulamento homologado define o total de séries, a faixa de elementos sorteáveis e os limites de atribuição por CPF.',
+      'No Natal Premiado 2026, cada R$ 50,00 em compras gerava 1 número da sorte.'
+    ],
+    sections: [
+      {
+        heading: 'Como o número é formado',
+        bodyHtml:
+          '<p>O número da sorte tem duas partes: a <strong>série</strong> e o <strong>elemento sorteável</strong>. Cada série normalmente contém 100.000 números, de 00.000 a 99.999, distribuídos pela plataforma até o fim do prazo oficial de participação. A quantidade de séries e a faixa de elementos constam do regulamento homologado no <a href="/glossario/scpc/">SCPC</a>.</p>'
+      },
+      {
+        heading: 'Como a regra de atribuição funciona',
+        bodyHtml:
+          '<p>O regulamento define quanto de compra gera cada número. Em uma campanha com a regra "a cada R$ 50,00 = 1 número da sorte", um cliente que cadastra um comprovante válido de R$ 160,00 recebe 3 números distintos; o tratamento do saldo de R$ 10,00 segue o que o regulamento estabelecer. A regra usada no Natal Premiado 2026 está explicada em <a href="/blog/como-lojistas-lucram-no-natal-premiado/">Como lojistas lucram no Natal Premiado</a>.</p>'
+      },
+      {
+        heading: 'Travas antifraude e apuração',
+        bodyHtml:
+          '<p>A plataforma aplica travas automáticas antes de atribuir o número: bloqueio de chave de NFC-e duplicada, verificação do CNPJ da empresa participante e limites máximos por CPF. Na apuração, os resultados da extração da <a href="/glossario/#loteria-federal-apuracao">Loteria Federal</a> determinam os números contemplados, conforme a fórmula prevista no regulamento.</p>'
+      }
+    ],
+    faqs: [
+      {
+        question: 'Quantos números da sorte uma compra gera?',
+        answer:
+          'Depende da regra do regulamento. Em uma campanha em que cada R$ 50,00 gera 1 número, uma compra de R$ 160,00 gera 3 números; o tratamento do saldo de R$ 10,00 segue o que o regulamento definir.'
+      },
+      {
+        question: 'O mesmo comprovante fiscal pode ser cadastrado duas vezes?',
+        answer:
+          'Não. A plataforma bloqueia chaves de NFC-e duplicadas, confere se o CNPJ emissor é de uma empresa participante e aplica os limites por CPF previstos no regulamento.'
+      }
+    ]
+  },
+  {
+    slug: 'cartao-pre-pago-sem-saque',
+    termId: 'cartao-pre-pago-sem-saque',
+    shortLabel: 'Cartão Pré-Pago sem Saque',
+    path: '/glossario/cartao-pre-pago-sem-saque/',
+    outputFile: 'glossario/cartao-pre-pago-sem-saque/index.html',
+    title: 'Cartão Pré-Pago sem Saque | Glossário PromoClicks',
+    description:
+      'Por que promoções comerciais premiam com cartão pré-pago sem função saque ou transferência: o Decreto nº 70.951/72 veda converter o prêmio em moeda corrente.',
+    h1: 'Cartão Pré-Pago sem Função Saque ou Transferência',
+    lead: 'Entenda por que o cartão pré-pago bloqueado para saque e transferência é usado como prêmio em promoções autorizadas e como ele deve ser descrito.',
+    primaryKeyword: 'cartao pre-pago sem funcao saque promocao comercial',
+    secondaryKeywords: ['premio em cartao pre-pago sorteio', 'Decreto 70951 72 art 15 paragrafo 5', 'premiacao em moeda corrente vedada'],
+    publishedAt: '2026-12-27',
+    updatedAt: '2026-12-27',
+    checklist: [
+      'O Decreto nº 70.951/1972 (art. 15, § 5º) veda a conversão da premiação em moeda corrente.',
+      'O cartão pré-pago com bloqueio de saque e de transferência entrega poder de compra sem distribuir valor em espécie.',
+      'A descrição do prêmio deve trazer a restrição: sem função saque e/ou transferência.',
+      'No Natal Premiado 2026, o prêmio principal foi um Cartão Pré-Pago de R$ 1.000,00 sem função saque e/ou transferência.'
+    ],
+    sections: [
+      {
+        heading: 'Por que a premiação não pode ser em moeda corrente',
+        bodyHtml:
+          '<p>O <a href="https://www.planalto.gov.br/ccivil_03/decreto/antigos/d70951.htm" target="_blank" rel="noopener noreferrer">Decreto nº 70.951/1972</a>, que regulamenta a Lei nº 5.768/1971, veda no art. 15, § 5º, a conversão do prêmio em moeda corrente. Por isso as promoções autorizadas premiam com bens, serviços ou instrumentos de compra, e não com valores em espécie ou depósitos de livre saque.</p>'
+      },
+      {
+        heading: 'Como o cartão pré-pago resolve a restrição',
+        bodyHtml:
+          '<p>O cartão pré-pago bandeirado, físico ou virtual, é emitido com bloqueio técnico de saque em caixa eletrônico e de transferência bancária. O ganhador usa o saldo em compras, e a empresa promotora comprova a entrega do prêmio na <a href="/glossario/#prestacao-de-contas-spa">prestação de contas</a>.</p>'
+      },
+      {
+        heading: 'Como descrever o prêmio no regulamento e na divulgação',
+        bodyHtml:
+          '<p>A descrição precisa deixar a restrição explícita. Em vez de anunciar um valor em espécie, a campanha homologa e divulga, por exemplo, "1 Cartão Pré-Pago carregado com R$ 5.000,00, sem função saque ou transferência". As regras de premiação estão detalhadas no <a href="/blog/como-funciona-regulamentacao-spa-campanhas-promocionais/">guia de autorização SPA/MF</a>.</p>'
+      }
+    ],
+    faqs: [
+      {
+        question: 'O ganhador pode sacar ou transferir o valor do cartão?',
+        answer:
+          'Não. O cartão é emitido com bloqueio de saque em caixa eletrônico e de transferência bancária; o saldo é usado em compras.'
+      },
+      {
+        question: 'Posso anunciar a premiação como valor em espécie?',
+        answer:
+          'Não. O Decreto nº 70.951/1972 veda a conversão do prêmio em moeda corrente. A comunicação deve descrever o prêmio como cartão pré-pago carregado com o valor, sem função saque ou transferência.'
+      }
+    ]
   }
 ];
 
@@ -590,7 +811,7 @@ export const GLOSSARY_TERM_ROUTES_MAP = Object.fromEntries(
       breadcrumbs: [
         { name: 'Início', path: '/' },
         { name: 'Glossário', path: '/glossario/' },
-        { name: item.slug === 'spa-mf' ? 'SPA/MF' : item.slug === 'taxa-gru' ? 'Taxa GRU' : item.slug === 'scpc' ? 'SCPC' : 'Adimplência Premiada', path: item.path }
+        { name: item.shortLabel, path: item.path }
       ]
     }
   ])

@@ -348,6 +348,7 @@ Campanha promocional coletiva é uma promoção comercial autorizada pela SPA/MF
 - **Detalhamento técnico:** A estrutura compartilhada elimina a barreira financeira que impedia pequenos e médios lojistas de operar sorteios legalizados com prêmios expressivos. Uma promotora mandatária conduz o protocolo no SCPC, a auditoria fiscal e a prestação de contas final, enquanto cada estabelecimento participante recebe URL própria (/SUALOJA) e QR Code de balcão sem precisar integrar ou alterar seu ERP ou frente de caixa.
 - **Exemplo prático no varejo:** Catorze empresas de segmentos distintos aderem à mesma campanha sazonal legalizada, investindo uma fração do prêmio principal enquanto cada loja ativa seus próprios clientes no balcão com materiais personalizados.
 - **Artigo relacionado:** https://promoclicks.com.br/blog/campanhas-coletivas-vs-exclusivas-qual-escolher/
+- Página dedicada: https://promoclicks.com.br/glossario/campanha-coletiva/
 
 ### Campanha Comunitária de Comércio Local (Estratégia B2B)
 Campanha comunitária de comércio local é uma promoção comercial coletiva articulada entre lojas de bairro, galerias, associações comerciais (ACEs/CDLs) ou polos regionais para estimular compras dentro da economia local.
@@ -369,6 +370,7 @@ Cartão pré-pago sem função saque ou transferência é o instrumento de premi
 - **Detalhamento técnico:** Como a legislação brasileira proíbe que promoções comerciais distribuam moeda corrente em espécie ou depósitos livremente sacáveis, o cartão pré-pago bandeirado (físico ou virtual) com bloqueio técnico de saque em caixa eletrônico e transferência bancária oferece a solução mais aderente: garante segurança jurídica total na prestação de contas no SCPC e altíssima atratividade percebida pelo consumidor contemplado.
 - **Exemplo prático no varejo:** Em vez de anunciar "R$ 5.000 em dinheiro" (prática irregular sujeita a multa), o lojista ou campanha coletiva homologa "1 Cartão Pré-Pago carregado com R$ 5.000,00, sem função saque ou transferência", utilizável livremente em compras.
 - **Artigo relacionado:** https://promoclicks.com.br/blog/como-funciona-regulamentacao-spa-campanhas-promocionais/
+- Página dedicada: https://promoclicks.com.br/glossario/cartao-pre-pago-sem-saque/
 
 ### Certificado de Autorização SPA/MF (Legislação & Compliance)
 Certificado de Autorização SPA/MF é o número oficial emitido pelo Ministério da Fazenda no SCPC que comprova que uma promoção comercial foi analisada, teve taxa GRU quitada e está legalmente liberada para divulgação pública.
@@ -419,6 +421,7 @@ LGPD em promoções comerciais é a aplicação da Lei Geral de Proteção de Da
 - **Detalhamento técnico:** Em campanhas promocionais, existem duas finalidades jurídicas distintas que não devem ser misturadas: a execução do regulamento e cumprimento de obrigação legal perante a SPA/MF (identificação do participante, validação do cupom fiscal e entrega do prêmio) e o envio futuro de ofertas comerciais (opt-in livre e revogável). Separar essas autorizações no cadastro protege o controlador contra sanções da ANPD e garante uma base CRM limpa e utilizável.
 - **Exemplo prático no varejo:** No formulário de cadastro de cupom da loja, o consumidor aceita o regulamento obrigatório do sorteio e encontra uma caixa separada e opcional para receber ofertas por WhatsApp ou e-mail após o fim da campanha.
 - **Artigo relacionado:** https://promoclicks.com.br/blog/gamificacao-no-pdv-aumento-ticket-medio-engajamento/
+- Página dedicada: https://promoclicks.com.br/glossario/lgpd-em-promocoes/
 
 ### Loteria Federal na Apuração de Sorteios (Legislação & Compliance)
 Loteria Federal na apuração de sorteios é o mecanismo oficial pelo qual os resultados públicos das extrações da Caixa Econômica Federal determinam, por fórmula matemática prévia em regulamento, os números da sorte contemplados na promoção.
@@ -433,6 +436,7 @@ Número da sorte é o identificador alfanumérico único atribuído ao consumido
 - **Detalhamento técnico:** Cada série normalmente contém 100.000 números (de 00.000 a 99.999), distribuídos de forma aleatória ou sequencial controlada pela plataforma tecnológica até o encerramento do prazo oficial de participação. O sistema também aplica travas automáticas de antifraude — como bloqueio de chave NFC-e duplicada, verificação do CNPJ participante e limites máximos por CPF — garantindo isonomia matemática entre todos os concorrentes.
 - **Exemplo prático no varejo:** Em uma campanha com regra "a cada R$ 50 = 1 número da sorte", um cliente que cadastra uma NFC-e válida de R$ 160,00 recebe 3 números da sorte distintos (ex.: série 02, elementos 14.890, 52.311 e 87.004) e guarda ou descarta o saldo de R$ 10 conforme o regulamento.
 - **Artigo relacionado:** https://promoclicks.com.br/blog/como-lojistas-lucram-no-natal-premiado/
+- Página dedicada: https://promoclicks.com.br/glossario/numero-da-sorte/
 
 ### Prestação de Contas na SPA/MF (30 dias) (Legislação & Compliance)
 Prestação de contas na SPA/MF é o procedimento obrigatório realizado no SCPC em até 30 dias após a entrega dos prêmios para comprovar que todos os ganhadores receberam seus prêmios e que os tributos devidos foram recolhidos.
@@ -526,7 +530,7 @@ Conheça o sistema federal onde empresas protocolam regulamentos, quitam a GRU, 
 O fluxo completo no SCPC (scpc.seae.fazenda.gov.br) compreende quatro marcos formais: (1) cadastro da mandatária e das aderentes com regularidade fiscal; (2) submissão do plano de operação, mecânica, séries da Loteria Federal e regulamento com quitação da GRU (/glossario/taxa-gru/); (3) emissão do Certificado de Autorização SPA/MF que libera a publicidade; e (4) upload da ata de apuração, recibos dos contemplados e DARF na prestação de contas em até 30 dias.
 
 #### Erros mais comuns que atrasam a liberação no SCPC
-Os principais motivos de ofício de exigência ou indeferimento são: protocolo fora da janela de 40 a 120 dias, inclusão de produtos vedados pelo art. 10 do Decreto nº 70.951/72 (como medicamentos), descrição ambígua da regra de aproximação da Loteria Federal ou menção a entrega de moeda corrente em espécie em vez de Cartão Pré-Pago sem saque (/glossario/#cartao-pre-pago-sem-saque). A equipe da PromoClicks gerencia integralmente esse protocolo em campanhas exclusivas (/servicos/campanhas-exclusivas/) e coletivas (/servicos/campanhas-coletivas/).
+Os principais motivos de ofício de exigência ou indeferimento são: protocolo fora da janela de 40 a 120 dias, inclusão de produtos vedados pelo art. 10 do Decreto nº 70.951/72 (como medicamentos), descrição ambígua da regra de aproximação da Loteria Federal ou menção a entrega de moeda corrente em espécie em vez de Cartão Pré-Pago sem saque (/glossario/cartao-pre-pago-sem-saque/). A equipe da PromoClicks gerencia integralmente esse protocolo em campanhas exclusivas (/servicos/campanhas-exclusivas/) e coletivas (/servicos/campanhas-coletivas/).
 
 **FAQ:**
 - **Posso começar a divulgar a promoção assim que protocolar no SCPC?** Não. O protocolo apenas inicia a análise técnica. A divulgação pública e a coleta de participações só podem começar após a emissão formal do número do Certificado de Autorização SPA/MF.
@@ -552,6 +556,113 @@ Para operar sem riscos, o regulamento protocolado no SCPC (/glossario/scpc/) pre
 **FAQ:**
 - **Adimplência premiada precisa de autorização da SPA/MF mesmo restrita a clientes ativos?** Sim. Campanhas fechadas à base de clientes ativos que distribuem prêmios mediante sorteio para incentivar o pagamento pontual enquadram-se na Lei nº 5.768/71 e exigem Certificado de Autorização SPA/MF.
 - **Posso incluir clientes em atraso que renegociarem a dívida na mesma campanha?** É possível contemplar critérios de regularização desde que as regras de elegibilidade, datas de corte e comprovação de quitação constem expressamente no regulamento aprovado no SCPC, medindo separadamente pontualidade e recuperação.
+
+### Guia do Termo: Campanha Promocional Coletiva (promoção comercial com várias empresas) (https://promoclicks.com.br/glossario/campanha-coletiva/)
+Publicado em: 2026-12-27 | Atualizado em: 2026-12-27
+
+Entenda como várias empresas participam de uma mesma promoção autorizada pela SPA/MF, quem responde pelo processo e o que cada loja recebe.
+
+**Pontos essenciais:**
+- Várias empresas compartilham o mesmo Certificado de Autorização, o regulamento, a plataforma, a taxa de fiscalização e a premiação principal.
+- Uma promotora mandatária conduz o protocolo no SCPC, a auditoria fiscal e a prestação de contas perante o órgão fiscalizador.
+- Cada estabelecimento participante recebe página própria (/SUALOJA) e QR Code de balcão, sem integrar nem alterar ERP ou frente de caixa.
+- O Natal Premiado 2026 (Certificado de Autorização SPA/MF nº 04.054723/2026) reuniu 14 empresas participantes nesse formato.
+
+#### Quem faz o quê em uma campanha coletiva
+A campanha coletiva tem dois papéis. A promotora mandatária responde pela campanha perante o órgão fiscalizador: protocola o pedido no SCPC (/glossario/scpc/), cuida do regulamento, da auditoria dos comprovantes e da prestação de contas (/glossario/#prestacao-de-contas-spa). As empresas aderentes constam da lista formal de participantes, divulgam a campanha e ativam os próprios clientes no balcão.
+
+Na prática, a loja recebe uma página própria e um QR Code. O consumidor aponta a câmera, cadastra o comprovante da compra e recebe o número da sorte (/glossario/numero-da-sorte/), sem que a loja precise integrar o sistema de caixa.
+
+#### Coletiva, comunitária e exclusiva: como se relacionam
+A campanha comunitária (/glossario/#campanha-comunitaria) é uma campanha coletiva articulada entre comércios de uma mesma região, como lojas de bairro, galerias e associações comerciais. Já a campanha exclusiva (/glossario/#campanha-exclusiva) é desenhada para uma única marca, indústria, rede ou shopping, com identidade, regras e prêmios próprios.
+
+O comparativo Campanha coletiva ou exclusiva: qual escolher (/blog/campanhas-coletivas-vs-exclusivas-qual-escolher/) detalha os critérios de decisão, e o guia de campanhas comunitárias e coletivas no varejo (/blog/campanhas-comunitarias-e-coletivas-no-varejo/) mostra a aplicação no comércio local.
+
+#### Quando o formato coletivo faz sentido
+O formato compartilhado costuma ser a porta de entrada de pequenos e médios lojistas, porque a estrutura jurídica, a plataforma e a premiação são divididas entre as participantes. Para estimar o retorno com os números da sua loja, use a Calculadora de ROI (/calculadora-roi/) e compare os planos por tempo de campanha (/calculadora-roi/#precos). As condições de participação estão em Campanhas Coletivas (/servicos/campanhas-coletivas/).
+
+**FAQ:**
+- **Minha loja precisa protocolar algo na SPA/MF para participar de uma campanha coletiva?** Não é a loja que protocola. A promotora mandatária conduz o protocolo no SCPC e a prestação de contas; a empresa participante integra a lista formal de aderentes da campanha.
+- **Preciso integrar meu sistema de caixa para participar?** Não. Cada loja recebe uma página própria e um QR Code de balcão. O consumidor cadastra o comprovante pelo celular, sem integração com ERP ou frente de caixa.
+- **Qual a diferença entre campanha coletiva e campanha exclusiva?** Na coletiva, várias empresas compartilham o mesmo Certificado de Autorização, o regulamento, a plataforma e a premiação principal. Na exclusiva, o projeto é desenhado para uma única marca, indústria, rede ou shopping, com identidade, regras e prêmios próprios.
+
+### Guia do Termo: LGPD em Promoções Comerciais (Lei nº 13.709/2018) (https://promoclicks.com.br/glossario/lgpd-em-promocoes/)
+Publicado em: 2026-12-27 | Atualizado em: 2026-12-27
+
+Veja como tratar dados de participantes e comprovantes fiscais em campanhas promocionais sem misturar a execução do regulamento com o envio de ofertas.
+
+**Pontos essenciais:**
+- A Lei nº 13.709/2018 vale para todo tratamento de dados pessoais dos participantes, incluindo cadastro e comprovantes fiscais.
+- São duas finalidades distintas: executar o regulamento e cumprir obrigação perante a SPA/MF; e enviar ofertas comerciais no futuro.
+- O envio de ofertas depende de opt-in livre e revogável, em caixa separada do aceite do regulamento.
+- O cadastro deve pedir apenas os campos necessários, e o cumprimento da lei é fiscalizado pela ANPD.
+
+#### Duas finalidades que não se misturam
+Em uma campanha promocional, os dados do participante servem a duas finalidades jurídicas diferentes. A primeira é a execução do regulamento e o cumprimento de obrigação legal perante a SPA/MF: identificar o participante, validar o comprovante fiscal e entregar o prêmio. A segunda é o envio futuro de ofertas comerciais, que depende de opt-in livre e revogável.
+
+Separar essas autorizações no cadastro protege a empresa responsável pelos dados e resulta em uma base de clientes que pode de fato ser usada depois da campanha.
+
+#### O que o formulário de cadastro deve ter
+- Apenas os campos necessários para identificar o participante e validar o comprovante (princípio da necessidade).
+- Aceite do regulamento do sorteio, que é obrigatório para participar.
+- Caixa separada e opcional para receber ofertas por WhatsApp ou e-mail depois da campanha.
+- Informação clara sobre a finalidade de cada dado e acesso à política de privacidade.
+Os princípios da finalidade, da necessidade e da segurança e os direitos do titular estão nos arts. 6º, 7º, 8º e 18 da Lei nº 13.709/2018 (https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm).
+
+#### O que a base formada permite depois da campanha
+A comunicação posterior só alcança quem marcou a autorização para receber ofertas. Com esse cuidado, a campanha deixa um ativo utilizável: o artigo sobre gamificação no ponto de venda (/blog/gamificacao-no-pdv-aumento-ticket-medio-engajamento/) trata da governança dos dados no cadastro, e a solução de Inteligência de Dados (/servicos/inteligencia-de-dados/) mostra como os indicadores da campanha são apresentados.
+
+**FAQ:**
+- **Posso usar os dados da promoção para enviar ofertas depois?** Apenas para quem marcou a autorização específica e opcional para receber ofertas. O aceite do regulamento cobre a participação na promoção, não a comunicação comercial futura.
+- **O cadastro no sorteio depende do consentimento do participante?** A identificação do participante, a validação do comprovante fiscal e a entrega do prêmio se apoiam na execução do regulamento e no cumprimento de obrigação legal perante a SPA/MF. O consentimento, livre e revogável, é exigido para a finalidade separada de receber ofertas comerciais.
+
+### Guia do Termo: Número da Sorte (série + elemento sorteável) (https://promoclicks.com.br/glossario/numero-da-sorte/)
+Publicado em: 2026-12-27 | Atualizado em: 2026-12-27
+
+Entenda como o número da sorte é formado, quando o consumidor o recebe e como ele entra na apuração de um sorteio autorizado.
+
+**Pontos essenciais:**
+- É atribuído ao consumidor depois da validação de um comprovante fiscal elegível.
+- É composto pelo número da série e pelo elemento sorteável usado na apuração pela Loteria Federal.
+- O regulamento homologado define o total de séries, a faixa de elementos sorteáveis e os limites de atribuição por CPF.
+- No Natal Premiado 2026, cada R$ 50,00 em compras gerava 1 número da sorte.
+
+#### Como o número é formado
+O número da sorte tem duas partes: a série e o elemento sorteável. Cada série normalmente contém 100.000 números, de 00.000 a 99.999, distribuídos pela plataforma até o fim do prazo oficial de participação. A quantidade de séries e a faixa de elementos constam do regulamento homologado no SCPC (/glossario/scpc/).
+
+#### Como a regra de atribuição funciona
+O regulamento define quanto de compra gera cada número. Em uma campanha com a regra "a cada R$ 50,00 = 1 número da sorte", um cliente que cadastra um comprovante válido de R$ 160,00 recebe 3 números distintos; o tratamento do saldo de R$ 10,00 segue o que o regulamento estabelecer. A regra usada no Natal Premiado 2026 está explicada em Como lojistas lucram no Natal Premiado (/blog/como-lojistas-lucram-no-natal-premiado/).
+
+#### Travas antifraude e apuração
+A plataforma aplica travas automáticas antes de atribuir o número: bloqueio de chave de NFC-e duplicada, verificação do CNPJ da empresa participante e limites máximos por CPF. Na apuração, os resultados da extração da Loteria Federal (/glossario/#loteria-federal-apuracao) determinam os números contemplados, conforme a fórmula prevista no regulamento.
+
+**FAQ:**
+- **Quantos números da sorte uma compra gera?** Depende da regra do regulamento. Em uma campanha em que cada R$ 50,00 gera 1 número, uma compra de R$ 160,00 gera 3 números; o tratamento do saldo de R$ 10,00 segue o que o regulamento definir.
+- **O mesmo comprovante fiscal pode ser cadastrado duas vezes?** Não. A plataforma bloqueia chaves de NFC-e duplicadas, confere se o CNPJ emissor é de uma empresa participante e aplica os limites por CPF previstos no regulamento.
+
+### Guia do Termo: Cartão Pré-Pago sem Função Saque ou Transferência (https://promoclicks.com.br/glossario/cartao-pre-pago-sem-saque/)
+Publicado em: 2026-12-27 | Atualizado em: 2026-12-27
+
+Entenda por que o cartão pré-pago bloqueado para saque e transferência é usado como prêmio em promoções autorizadas e como ele deve ser descrito.
+
+**Pontos essenciais:**
+- O Decreto nº 70.951/1972 (art. 15, § 5º) veda a conversão da premiação em moeda corrente.
+- O cartão pré-pago com bloqueio de saque e de transferência entrega poder de compra sem distribuir valor em espécie.
+- A descrição do prêmio deve trazer a restrição: sem função saque e/ou transferência.
+- No Natal Premiado 2026, o prêmio principal foi um Cartão Pré-Pago de R$ 1.000,00 sem função saque e/ou transferência.
+
+#### Por que a premiação não pode ser em moeda corrente
+O Decreto nº 70.951/1972 (https://www.planalto.gov.br/ccivil_03/decreto/antigos/d70951.htm), que regulamenta a Lei nº 5.768/1971, veda no art. 15, § 5º, a conversão do prêmio em moeda corrente. Por isso as promoções autorizadas premiam com bens, serviços ou instrumentos de compra, e não com valores em espécie ou depósitos de livre saque.
+
+#### Como o cartão pré-pago resolve a restrição
+O cartão pré-pago bandeirado, físico ou virtual, é emitido com bloqueio técnico de saque em caixa eletrônico e de transferência bancária. O ganhador usa o saldo em compras, e a empresa promotora comprova a entrega do prêmio na prestação de contas (/glossario/#prestacao-de-contas-spa).
+
+#### Como descrever o prêmio no regulamento e na divulgação
+A descrição precisa deixar a restrição explícita. Em vez de anunciar um valor em espécie, a campanha homologa e divulga, por exemplo, "1 Cartão Pré-Pago carregado com R$ 5.000,00, sem função saque ou transferência". As regras de premiação estão detalhadas no guia de autorização SPA/MF (/blog/como-funciona-regulamentacao-spa-campanhas-promocionais/).
+
+**FAQ:**
+- **O ganhador pode sacar ou transferir o valor do cartão?** Não. O cartão é emitido com bloqueio de saque em caixa eletrônico e de transferência bancária; o saldo é usado em compras.
+- **Posso anunciar a premiação como valor em espécie?** Não. O Decreto nº 70.951/1972 veda a conversão do prêmio em moeda corrente. A comunicação deve descrever o prêmio como cartão pré-pago carregado com o valor, sem função saque ou transferência.
 
 ### FAQs do Glossário
 - **Qual a diferença entre a SPA/MF e o antigo SEAE / SECAP na liberação de sorteios?** A Secretaria de Prêmios e Apostas do Ministério da Fazenda (SPA/MF), estruturada pelo Decreto nº 11.907/2024, assumiu oficialmente as competências anteriormente exercidas por órgãos como SEAE e SECAP na análise, autorização e fiscalização de promoções comerciais via SCPC.
@@ -1614,7 +1725,7 @@ Resumo direto para a SERP (o que você precisa saber)
 
           - Autorização prévia e análise jurídica: verificação documental, societária e fiscal antes do início de qualquer campanha promocional.
 
-          - Normatização técnica: definição de parâmetros para planos de operação, regulamentos claros ao consumidor e meios legais de premiação (Cartão Pré-Pago sem saque (/glossario/#cartao-pre-pago-sem-saque), mercadorias e serviços).
+          - Normatização técnica: definição de parâmetros para planos de operação, regulamentos claros ao consumidor e meios legais de premiação (Cartão Pré-Pago sem saque (/glossario/cartao-pre-pago-sem-saque/), mercadorias e serviços).
 
           - Monitoramento e apuração: exigência de lastro auditável (como extrações da Loteria Federal) e conferência de entregas aos contemplados.
 
@@ -1688,11 +1799,11 @@ Resumo direto para a SERP (o que você precisa saber)
 
 Principais pontos deste guia
 
-            - Campanhas comunitárias (/glossario/#campanha-comunitaria) e coletivas (/glossario/#campanha-coletiva) retêm o consumo no bairro ao entregar premiação forte com investimento rateado.
+            - Campanhas comunitárias (/glossario/#campanha-comunitaria) e coletivas (/glossario/campanha-coletiva/) retêm o consumo no bairro ao entregar premiação forte com investimento rateado.
 
             - A governança legal via SPA/MF (/glossario/#spa-mf) é centralizada em uma única empresa mandatária, evitando que dezenas de lojas paguem assessoria jurídica individual.
 
-            - Cada estabelecimento preserva autonomia com link dedicado, display de balcão, validação sem app e proteção integral pela LGPD (/glossario/#lgpd-promocoes).
+            - Cada estabelecimento preserva autonomia com link dedicado, display de balcão, validação sem app e proteção integral pela LGPD (/glossario/lgpd-em-promocoes/).
 
           Neste artigo
 
@@ -1856,7 +1967,7 @@ Principais pontos deste guia
 
             - Descontos lineares de pontualidade reduzem margem de toda a base; já a Adimplência Premiada (/glossario/#adimplencia-premiada) cria incentivo com orçamento fechado e auditável.
 
-            - Operações desse porte precisam obrigatoriamente de autorização prévia na SPA/MF (/glossario/#spa-mf), apuração pela Loteria Federal e rigoroso respeito à LGPD (/glossario/#lgpd-promocoes).
+            - Operações desse porte precisam obrigatoriamente de autorização prévia na SPA/MF (/glossario/#spa-mf), apuração pela Loteria Federal e rigoroso respeito à LGPD (/glossario/lgpd-em-promocoes/).
 
           Neste artigo
 
@@ -1888,13 +1999,13 @@ Principais pontos deste guia
 
         Em projetos estruturados com a PromoClicks — seja via Campanha Exclusiva (/servicos/campanhas-exclusivas/) para grandes redes e cooperativas ou em ciclos específicos —, a lógica operacional é direta:
 
-          - Critério objetivo no regulamento SPA/MF: clientes pessoa física ou jurídica sem parcelas vencidas até a data de corte mensal recebem 1 ou mais números da sorte (/glossario/#numero-da-sorte) vinculados às extrações da Loteria Federal.
+          - Critério objetivo no regulamento SPA/MF: clientes pessoa física ou jurídica sem parcelas vencidas até a data de corte mensal recebem 1 ou mais números da sorte (/glossario/numero-da-sorte/) vinculados às extrações da Loteria Federal.
 
           - Comunicação na régua preventiva (D-5 e D-1): lembretes por WhatsApp, SMS e e-mail deixam de soar apenas como cobrança e passam a destacar: *"Mantenha sua parcela em dia até amanhã para garantir seu número da sorte oficial"*.
 
           - Aceleradores sem custo extra de ERP: pagamento via Pix ou débito automático e atualização cadastral voluntária podem render números adicionais previstos no regulamento.
 
-          - Premiação conforme o Decreto nº 70.951/72: entrega via Cartão Pré-Pago sem saque/transferência (/glossario/#cartao-pre-pago-sem-saque), bens duráveis ou quitação de mercadorias/serviços compatíveis com as normas federais.
+          - Premiação conforme o Decreto nº 70.951/72: entrega via Cartão Pré-Pago sem saque/transferência (/glossario/cartao-pre-pago-sem-saque/), bens duráveis ou quitação de mercadorias/serviços compatíveis com as normas federais.
 
 ### 4. Adimplência Premiada vs. Desconto de Pontualidade vs. Multa/Negativação
 
@@ -1944,7 +2055,7 @@ Principais pontos deste guia
 
 ---
 
-### Aplicação Prática por Segmento: Como Adaptar Promoções Comerciais para 8 Nichos do Varejo e Indústria.
+### Aplicação Prática por Segmento: Como Adaptar Promoções Comerciais a Cada Nicho do Varejo e da Indústria.
 - URL: https://promoclicks.com.br/blog/promocoes-comerciais-aplicadas-por-segmento-varejo/
 - Categoria: Aplicação por Segmento | Autor: Roberto Okada
 - Publicado em: 2026-12-05 | Atualizado em: 2026-12-24 | Leitura: 11 min de leitura
@@ -2053,7 +2164,7 @@ Principais pontos para mercados e mercearias
 
             - Use a regra de múltiplo de compra (ex.: a cada R$ 50,00) para estimular a inclusão de itens de maior margem (padaria, hortifrúti embalado e bazar).
 
-            - Capture base digital auditada via QR Code de NFC-e/SAT sem instalar aplicativo e respeitando a LGPD (/glossario/#lgpd-promocoes).
+            - Capture base digital auditada via QR Code de NFC-e/SAT sem instalar aplicativo e respeitando a LGPD (/glossario/lgpd-em-promocoes/).
 
           Neste artigo
 
@@ -2318,7 +2429,7 @@ Principais pontos para moda, vestuário e calçados
 
           - Estímulo a combos no caixa: "Sua blusa fechou em R$ 135,00. Levando este cinto/acessório de R$ 25,00, sua compra passa de R$ 150,00 e garante 3 números da sorte!".
 
-          - Retenção ativa entre coleções: cada compra validada constrói histórico consentido conforme a LGPD (/glossario/#lgpd-promocoes) para convidar a cliente na chegada das novas araras.
+          - Retenção ativa entre coleções: cada compra validada constrói histórico consentido conforme a LGPD (/glossario/lgpd-em-promocoes/) para convidar a cliente na chegada das novas araras.
 
 ### 3. Simulação para Lojas de Roupas e Calçados
 
@@ -2428,7 +2539,7 @@ Principais pontos para material de construção
 
             - Orçamentos de obra pesada têm margem comprimida; a campanha protege o lucro ao transformar a compra inicial em retorno nas fases de acabamento, tintas e ferramentas.
 
-            - Como os tickets são altos (ex.: R$ 350+ de média), a regra de múltiplos acumula grande volume de números da sorte (/glossario/#numero-da-sorte) no fechamento na mesma loja.
+            - Como os tickets são altos (ex.: R$ 350+ de média), a regra de múltiplos acumula grande volume de números da sorte (/glossario/numero-da-sorte/) no fechamento na mesma loja.
 
             - Em períodos chuvosos de menor giro de obra bruta, ações focadas em reforma interna e eletros/iluminação sustentam o fluxo de caixa.
 
@@ -2827,7 +2938,7 @@ O que guardar deste calendário
 
 ### 4. Loja pequena: como entrar no calendário sem protocolar sozinha
 
-        Protocolar uma campanha própria exige regulamento, plano de operação, recolhimento da taxa de fiscalização e prestação de contas. Na campanha coletiva (/glossario/#campanha-coletiva), uma promotora mandatária conduz o protocolo no SCPC e cada loja participante recebe página própria e QR Code de balcão, sem integrar o sistema de caixa.
+        Protocolar uma campanha própria exige regulamento, plano de operação, recolhimento da taxa de fiscalização e prestação de contas. Na campanha coletiva (/glossario/campanha-coletiva/), uma promotora mandatária conduz o protocolo no SCPC e cada loja participante recebe página própria e QR Code de balcão, sem integrar o sistema de caixa.
 
         Foi o formato do Natal Premiado 2026 (Certificado SPA/MF nº 04.054723/2026), com 14 empresas participantes. Solicitações feitas em janeiro de 2027 podem testar a plataforma por 1 mês sem custo; depois do teste, a contratação de um plano é opcional e sem cobrança automática.
 
@@ -2892,7 +3003,7 @@ Principais pontos para alimentação de bairro
 
 ### 2. Mecânicas que funcionam no balcão
 
-          - Régua acima do ticket médio: no Natal Premiado 2026, cada R$ 50,00 em compras gerava 1 número da sorte (/glossario/#numero-da-sorte). Em uma loja com ticket médio abaixo disso, a régua incentiva o cliente a completar a compra.
+          - Régua acima do ticket médio: no Natal Premiado 2026, cada R$ 50,00 em compras gerava 1 número da sorte (/glossario/numero-da-sorte/). Em uma loja com ticket médio abaixo disso, a régua incentiva o cliente a completar a compra.
 
           - QR Code no caixa e na balança: o cadastro acontece no celular do cliente, na hora do pagamento, sem integração com o sistema da loja.
 
@@ -2972,7 +3083,7 @@ Principais pontos para lojas de beleza
 
             - No cenário de referência de Cosméticos / Perfumaria, o plano avulso se paga com 3,3% a mais de vendas no mês.
 
-            - O cadastro com consentimento forma a base para avisar da próxima data comemorativa, dentro da LGPD (/glossario/#lgpd-promocoes).
+            - O cadastro com consentimento forma a base para avisar da próxima data comemorativa, dentro da LGPD (/glossario/lgpd-em-promocoes/).
 
           Neste artigo
 
@@ -3086,7 +3197,7 @@ Principais pontos para vendas de maior valor
 
             - Lojas com crediário próprio usam a adimplência premiada (/blog/inadimplencia-no-brasil-campanhas-de-adimplencia-premiada/) para incentivar a parcela em dia.
 
-            - O prêmio não pode ser convertido em moeda corrente (Decreto nº 70.951/72, art. 15, § 5º); por isso campanhas usam bens ou cartão pré-pago sem saque (/glossario/#cartao-pre-pago-sem-saque).
+            - O prêmio não pode ser convertido em moeda corrente (Decreto nº 70.951/72, art. 15, § 5º); por isso campanhas usam bens ou cartão pré-pago sem saque (/glossario/cartao-pre-pago-sem-saque/).
 
           Neste artigo
 

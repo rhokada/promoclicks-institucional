@@ -199,7 +199,7 @@ export function getGlossaryTermPageContent(slug) {
           <h2>Outros termos aprofundados no Glossário PromoClicks</h2>
           <div class="cta-group" style="margin-top: 1rem;">
             ${siblingTerms
-              .map((s) => `<a href="${s.path}" class="btn btn--outline btn--sm">${s.slug === 'spa-mf' ? 'SPA/MF' : s.slug === 'taxa-gru' ? 'Taxa GRU' : s.slug === 'scpc' ? 'SCPC' : 'Adimplência Premiada'} <span aria-hidden="true">→</span></a>`)
+              .map((s) => `<a href="${s.path}" class="btn btn--outline btn--sm">${s.shortLabel} <span aria-hidden="true">→</span></a>`)
               .join('\n            ')}
             <a href="/atualizacoes-spa-mf/" class="btn btn--outline btn--sm">Atualizações da SPA/MF <span aria-hidden="true">→</span></a>
             <a href="/glossario/" class="btn btn--outline btn--sm">← Glossário completo (${GLOSSARY_TERMS.length} termos)</a>

@@ -92,6 +92,42 @@ const ROUTE_OG_CARDS = [
     subtitle: 'Prazos de protocolo, mecânicas para a lista de material e mensalidade em dia',
     footerUrl: 'promoclicks.com.br/blog/',
     footerTag: 'Aplicação por Segmento'
+  },
+  {
+    slug: 'glossario--campanha-coletiva',
+    background: 'assets/images/editorial/hero-glossario.jpg',
+    badge: 'Glossário · Definição técnica',
+    title: 'O que é campanha promocional coletiva?',
+    subtitle: 'Várias empresas sob um mesmo Certificado de Autorização SPA/MF',
+    footerUrl: 'promoclicks.com.br/glossario/',
+    footerTag: 'Promoções Comerciais · SPA/MF'
+  },
+  {
+    slug: 'glossario--lgpd-em-promocoes',
+    background: 'assets/images/editorial/hero-glossario.jpg',
+    badge: 'Glossário · Definição técnica',
+    title: 'LGPD em promoções comerciais.',
+    subtitle: 'Finalidades separadas, opt-in para ofertas e direitos do titular',
+    footerUrl: 'promoclicks.com.br/glossario/',
+    footerTag: 'Promoções Comerciais · SPA/MF'
+  },
+  {
+    slug: 'glossario--numero-da-sorte',
+    background: 'assets/images/editorial/hero-glossario.jpg',
+    badge: 'Glossário · Definição técnica',
+    title: 'O que é número da sorte?',
+    subtitle: 'Série, elemento sorteável, regra de atribuição e apuração',
+    footerUrl: 'promoclicks.com.br/glossario/',
+    footerTag: 'Promoções Comerciais · SPA/MF'
+  },
+  {
+    slug: 'glossario--cartao-pre-pago-sem-saque',
+    background: 'assets/images/editorial/hero-glossario.jpg',
+    badge: 'Glossário · Definição técnica',
+    title: 'Cartão pré-pago sem função saque.',
+    subtitle: 'Por que o prêmio não pode ser convertido em moeda corrente',
+    footerUrl: 'promoclicks.com.br/glossario/',
+    footerTag: 'Promoções Comerciais · SPA/MF'
   }
 ];
 

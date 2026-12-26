@@ -35,7 +35,7 @@ Principais pontos para alimentação de bairro
 
 ### 2. Mecânicas que funcionam no balcão
 
-          - Régua acima do ticket médio: no Natal Premiado 2026, cada R$ 50,00 em compras gerava 1 número da sorte (/glossario/#numero-da-sorte). Em uma loja com ticket médio abaixo disso, a régua incentiva o cliente a completar a compra.
+          - Régua acima do ticket médio: no Natal Premiado 2026, cada R$ 50,00 em compras gerava 1 número da sorte (/glossario/numero-da-sorte/). Em uma loja com ticket médio abaixo disso, a régua incentiva o cliente a completar a compra.
 
           - QR Code no caixa e na balança: o cadastro acontece no celular do cliente, na hora do pagamento, sem integração com o sistema da loja.
 

@@ -1180,7 +1180,7 @@ export const BLOG_POSTS = [
         <h2 id="competencias-spa">2. Os Quatro Pilares de Atuação da Secretaria</h2>
         <ul class="article-checklist">
           <li><strong>Autorização prévia e análise jurídica:</strong> verificação documental, societária e fiscal antes do início de qualquer campanha promocional.</li>
-          <li><strong>Normatização técnica:</strong> definição de parâmetros para planos de operação, regulamentos claros ao consumidor e meios legais de premiação (<a href="/glossario/#cartao-pre-pago-sem-saque">Cartão Pré-Pago sem saque</a>, mercadorias e serviços).</li>
+          <li><strong>Normatização técnica:</strong> definição de parâmetros para planos de operação, regulamentos claros ao consumidor e meios legais de premiação (<a href="/glossario/cartao-pre-pago-sem-saque/">Cartão Pré-Pago sem saque</a>, mercadorias e serviços).</li>
           <li><strong>Monitoramento e apuração:</strong> exigência de lastro auditável (como extrações da Loteria Federal) e conferência de entregas aos contemplados.</li>
           <li><strong>Fiscalização sancionadora:</strong> atuação contra campanhas clandestinas, incluindo aplicação de multas administrativas e proibição temporária de promover ações comerciais.</li>
         </ul>
@@ -1331,9 +1331,9 @@ export const BLOG_POSTS = [
         <div class="article-takeaways">
           <p class="article-toc__title">Principais pontos deste guia</p>
           <ul class="article-checklist">
-            <li><a href="/glossario/#campanha-comunitaria">Campanhas comunitárias</a> e <a href="/glossario/#campanha-coletiva">coletivas</a> retêm o consumo no bairro ao entregar premiação forte com investimento rateado.</li>
+            <li><a href="/glossario/#campanha-comunitaria">Campanhas comunitárias</a> e <a href="/glossario/campanha-coletiva/">coletivas</a> retêm o consumo no bairro ao entregar premiação forte com investimento rateado.</li>
             <li>A governança legal via <a href="/glossario/#spa-mf">SPA/MF</a> é centralizada em uma única empresa mandatária, evitando que dezenas de lojas paguem assessoria jurídica individual.</li>
-            <li>Cada estabelecimento preserva autonomia com link dedicado, display de balcão, validação sem app e proteção integral pela <a href="/glossario/#lgpd-promocoes">LGPD</a>.</li>
+            <li>Cada estabelecimento preserva autonomia com link dedicado, display de balcão, validação sem app e proteção integral pela <a href="/glossario/lgpd-em-promocoes/">LGPD</a>.</li>
           </ul>
         </div>
 
@@ -1652,7 +1652,7 @@ export const BLOG_POSTS = [
           <ul class="article-checklist">
             <li>A inadimplência recorrente exige réguas preventivas baseadas em <strong>reforço positivo</strong>: em vez de apenas multar quem atrasa, premiar quem paga até o vencimento melhora o relacionamento e a liquidez do caixa.</li>
             <li>Descontos lineares de pontualidade reduzem margem de toda a base; já a <a href="/glossario/#adimplencia-premiada">Adimplência Premiada</a> cria incentivo com orçamento fechado e auditável.</li>
-            <li>Operações desse porte precisam obrigatoriamente de autorização prévia na <a href="/glossario/#spa-mf">SPA/MF</a>, apuração pela Loteria Federal e rigoroso respeito à <a href="/glossario/#lgpd-promocoes">LGPD</a>.</li>
+            <li>Operações desse porte precisam obrigatoriamente de autorização prévia na <a href="/glossario/#spa-mf">SPA/MF</a>, apuração pela Loteria Federal e rigoroso respeito à <a href="/glossario/lgpd-em-promocoes/">LGPD</a>.</li>
           </ul>
         </div>
 
@@ -1679,10 +1679,10 @@ export const BLOG_POSTS = [
         <h2 id="mecanica-adimplencia">3. Como Funciona na Prática uma Campanha de Adimplência Premiada</h2>
         <p>Em projetos estruturados com a PromoClicks — seja via <a href="/servicos/campanhas-exclusivas/">Campanha Exclusiva</a> para grandes redes e cooperativas ou em ciclos específicos —, a lógica operacional é direta:</p>
         <ul class="article-checklist">
-          <li><strong>Critério objetivo no regulamento SPA/MF:</strong> clientes pessoa física ou jurídica sem parcelas vencidas até a data de corte mensal recebem 1 ou mais <a href="/glossario/#numero-da-sorte">números da sorte</a> vinculados às extrações da Loteria Federal.</li>
+          <li><strong>Critério objetivo no regulamento SPA/MF:</strong> clientes pessoa física ou jurídica sem parcelas vencidas até a data de corte mensal recebem 1 ou mais <a href="/glossario/numero-da-sorte/">números da sorte</a> vinculados às extrações da Loteria Federal.</li>
           <li><strong>Comunicação na régua preventiva (D-5 e D-1):</strong> lembretes por WhatsApp, SMS e e-mail deixam de soar apenas como cobrança e passam a destacar: *"Mantenha sua parcela em dia até amanhã para garantir seu número da sorte oficial"*.</li>
           <li><strong>Aceleradores sem custo extra de ERP:</strong> pagamento via Pix ou débito automático e atualização cadastral voluntária podem render números adicionais previstos no regulamento.</li>
-          <li><strong>Premiação conforme o Decreto nº 70.951/72:</strong> entrega via <a href="/glossario/#cartao-pre-pago-sem-saque">Cartão Pré-Pago sem saque/transferência</a>, bens duráveis ou quitação de mercadorias/serviços compatíveis com as normas federais.</li>
+          <li><strong>Premiação conforme o Decreto nº 70.951/72:</strong> entrega via <a href="/glossario/cartao-pre-pago-sem-saque/">Cartão Pré-Pago sem saque/transferência</a>, bens duráveis ou quitação de mercadorias/serviços compatíveis com as normas federais.</li>
         </ul>
 
         <h2 id="comparativo-margem">4. Adimplência Premiada vs. Desconto de Pontualidade vs. Multa/Negativação</h2>
@@ -1738,7 +1738,7 @@ export const BLOG_POSTS = [
     slug: 'promocoes-comerciais-aplicadas-por-segmento-varejo',
     path: '/blog/promocoes-comerciais-aplicadas-por-segmento-varejo/',
     outputFile: 'blog/promocoes-comerciais-aplicadas-por-segmento-varejo/index.html',
-    title: 'Promoções Comerciais por Segmento: 8 Nichos | PromoClicks',
+    title: 'Promoções Comerciais por Segmento do Varejo | PromoClicks',
     description:
       'Veja como aplicar campanhas coletivas e exclusivas em mercados, farmácias, postos, moda, eletrônicos, pet shops, cooperativas e indústrias. Guia por segmento.',
     category: 'Aplicação por Segmento',
@@ -1767,10 +1767,10 @@ export const BLOG_POSTS = [
       width: 1376,
       height: 768
     },
-    h1: 'Aplicação Prática por Segmento: Como Adaptar Promoções Comerciais para 8 Nichos do Varejo e Indústria.',
+    h1: 'Aplicação Prática por Segmento: Como Adaptar Promoções Comerciais a Cada Nicho do Varejo e da Indústria.',
     lead: 'Cada setor possui um ticket médio, frequência de recompra e perfil de cupom fiscal próprio. Descubra como mercados, farmácias, postos, lojas de moda, eletrônicos, pet shops, cooperativas e indústrias configuram mecânicas na SPA/MF para maximizar giro e ROI.',
     excerpt:
-      'Guia prático de aplicação setorial em 8 segmentos comerciais (conectado aos 24 nichos da Calculadora de ROI): gatilho no caixa, formato coletivo vs. exclusivo e referências de cases.',
+      'Guia-pilar de aplicação setorial: matriz tática de 8 nichos, índice com os guias aprofundados de cada segmento e conexão com os 24 nichos da Calculadora de ROI: gatilho no caixa, formato coletivo vs. exclusivo e referências de cases.',
     keywords: [
       'promoção comercial por segmento varejo',
       'sorteio para supermercados e minimercados',
@@ -1984,7 +1984,7 @@ export const BLOG_POSTS = [
           <ul class="article-checklist">
             <li>Troque parte dos cortes semanais de margem na cesta básica por <strong>números da sorte vinculados à faixa do cupom</strong> (efeito meta-gradiente no caixa).</li>
             <li>Use a regra de múltiplo de compra (ex.: a cada R$ 50,00) para estimular a inclusão de itens de maior margem (padaria, hortifrúti embalado e bazar).</li>
-            <li>Capture base digital auditada via QR Code de NFC-e/SAT sem instalar aplicativo e respeitando a <a href="/glossario/#lgpd-promocoes">LGPD</a>.</li>
+            <li>Capture base digital auditada via QR Code de NFC-e/SAT sem instalar aplicativo e respeitando a <a href="/glossario/lgpd-em-promocoes/">LGPD</a>.</li>
           </ul>
         </div>
 
@@ -2455,7 +2455,7 @@ export const BLOG_POSTS = [
         <ul class="article-checklist">
           <li><strong>Experiência de provador e vitrine:</strong> placas discretas comunicam que compras a partir do valor mínimo geram números da sorte oficiais pela Loteria Federal (ex.: no <a href="/natal-premiado/">Natal Premiado 2026</a>, cada R$ 50,00 gera 1 número da sorte).</li>
           <li><strong>Estímulo a combos no caixa:</strong> "Sua blusa fechou em R$ 135,00. Levando este cinto/acessório de R$ 25,00, sua compra passa de R$ 150,00 e garante 3 números da sorte!".</li>
-          <li><strong>Retenção ativa entre coleções:</strong> cada compra validada constrói histórico consentido conforme a <a href="/glossario/#lgpd-promocoes">LGPD</a> para convidar a cliente na chegada das novas araras.</li>
+          <li><strong>Retenção ativa entre coleções:</strong> cada compra validada constrói histórico consentido conforme a <a href="/glossario/lgpd-em-promocoes/">LGPD</a> para convidar a cliente na chegada das novas araras.</li>
         </ul>
 
         <h2 id="simulacao-moda">3. Simulação para Lojas de Roupas e Calçados</h2>
@@ -2705,7 +2705,7 @@ export const BLOG_POSTS = [
           <p class="article-toc__title">Principais pontos para material de construção</p>
           <ul class="article-checklist">
             <li>Orçamentos de obra pesada têm margem comprimida; a campanha protege o lucro ao transformar a compra inicial em <strong>retorno nas fases de acabamento, tintas e ferramentas</strong>.</li>
-            <li>Como os tickets são altos (ex.: R$ 350+ de média), a regra de múltiplos acumula grande volume de <a href="/glossario/#numero-da-sorte">números da sorte</a> no fechamento na mesma loja.</li>
+            <li>Como os tickets são altos (ex.: R$ 350+ de média), a regra de múltiplos acumula grande volume de <a href="/glossario/numero-da-sorte/">números da sorte</a> no fechamento na mesma loja.</li>
             <li>Em períodos chuvosos de menor giro de obra bruta, ações focadas em reforma interna e eletros/iluminação sustentam o fluxo de caixa.</li>
           </ul>
         </div>

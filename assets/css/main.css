@@ -12233,3 +12233,114 @@ body.search-lock {
     min-height: 44px;
   }
 }
+
+/* ==========================================================================
+   Leituras relacionadas (links internos por cluster de conteúdo)
+   ========================================================================== */
+.related-reading__title {
+  margin: 0 0 0.4rem;
+  font-size: var(--text-xl);
+}
+
+.related-reading__intro {
+  margin: 0 0 1.25rem;
+  max-width: 70ch;
+  color: var(--pc-text-muted);
+}
+
+.related-reading__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px;
+}
+
+.related-reading__item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+  padding: 16px;
+  border: 1px solid var(--pc-border-light);
+  border-radius: 16px;
+  background: #FFFFFF;
+  color: var(--pc-ink);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.related-reading__item:hover,
+.related-reading__item:focus-visible {
+  border-color: var(--pc-red);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+.related-reading__kind {
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 49, 49, 0.08);
+  color: var(--pc-red);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.related-reading__name {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.related-reading__desc {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--pc-text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.related-reading__chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 1.25rem;
+}
+
+.related-reading__chips-label {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--pc-charcoal);
+}
+
+.related-reading__chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--pc-border-light);
+  border-radius: var(--radius-pill);
+  background: #FFFFFF;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--pc-charcoal);
+}
+
+.related-reading__chip:hover,
+.related-reading__chip:focus-visible {
+  border-color: var(--pc-red);
+  color: var(--pc-red);
+}
+
+.related-reading-section {
+  border-top: 1px solid var(--pc-border-light);
+}
+
+.related-reading {
+  width: 100%;
+}

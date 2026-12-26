@@ -35,7 +35,7 @@ Principais pontos para moda, vestuário e calçados
 
           - Estímulo a combos no caixa: "Sua blusa fechou em R$ 135,00. Levando este cinto/acessório de R$ 25,00, sua compra passa de R$ 150,00 e garante 3 números da sorte!".
 
-          - Retenção ativa entre coleções: cada compra validada constrói histórico consentido conforme a LGPD (/glossario/#lgpd-promocoes) para convidar a cliente na chegada das novas araras.
+          - Retenção ativa entre coleções: cada compra validada constrói histórico consentido conforme a LGPD (/glossario/lgpd-em-promocoes/) para convidar a cliente na chegada das novas araras.
 
 ### 3. Simulação para Lojas de Roupas e Calçados
 

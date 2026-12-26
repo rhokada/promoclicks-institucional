@@ -1,4 +1,4 @@
-# Aplicação Prática por Segmento: Como Adaptar Promoções Comerciais para 8 Nichos do Varejo e Indústria.
+# Aplicação Prática por Segmento: Como Adaptar Promoções Comerciais a Cada Nicho do Varejo e da Indústria.
 
 > Cada setor possui um ticket médio, frequência de recompra e perfil de cupom fiscal próprio. Descubra como mercados, farmácias, postos, lojas de moda, eletrônicos, pet shops, cooperativas e indústrias configuram mecânicas na SPA/MF para maximizar giro e ROI.
 

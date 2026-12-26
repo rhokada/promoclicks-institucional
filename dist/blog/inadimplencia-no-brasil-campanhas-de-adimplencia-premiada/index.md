@@ -13,7 +13,7 @@ Principais pontos deste guia
 
             - Descontos lineares de pontualidade reduzem margem de toda a base; já a Adimplência Premiada (/glossario/#adimplencia-premiada) cria incentivo com orçamento fechado e auditável.
 
-            - Operações desse porte precisam obrigatoriamente de autorização prévia na SPA/MF (/glossario/#spa-mf), apuração pela Loteria Federal e rigoroso respeito à LGPD (/glossario/#lgpd-promocoes).
+            - Operações desse porte precisam obrigatoriamente de autorização prévia na SPA/MF (/glossario/#spa-mf), apuração pela Loteria Federal e rigoroso respeito à LGPD (/glossario/lgpd-em-promocoes/).
 
           Neste artigo
 
@@ -45,13 +45,13 @@ Principais pontos deste guia
 
         Em projetos estruturados com a PromoClicks — seja via Campanha Exclusiva (/servicos/campanhas-exclusivas/) para grandes redes e cooperativas ou em ciclos específicos —, a lógica operacional é direta:
 
-          - Critério objetivo no regulamento SPA/MF: clientes pessoa física ou jurídica sem parcelas vencidas até a data de corte mensal recebem 1 ou mais números da sorte (/glossario/#numero-da-sorte) vinculados às extrações da Loteria Federal.
+          - Critério objetivo no regulamento SPA/MF: clientes pessoa física ou jurídica sem parcelas vencidas até a data de corte mensal recebem 1 ou mais números da sorte (/glossario/numero-da-sorte/) vinculados às extrações da Loteria Federal.
 
           - Comunicação na régua preventiva (D-5 e D-1): lembretes por WhatsApp, SMS e e-mail deixam de soar apenas como cobrança e passam a destacar: *"Mantenha sua parcela em dia até amanhã para garantir seu número da sorte oficial"*.
 
           - Aceleradores sem custo extra de ERP: pagamento via Pix ou débito automático e atualização cadastral voluntária podem render números adicionais previstos no regulamento.
 
-          - Premiação conforme o Decreto nº 70.951/72: entrega via Cartão Pré-Pago sem saque/transferência (/glossario/#cartao-pre-pago-sem-saque), bens duráveis ou quitação de mercadorias/serviços compatíveis com as normas federais.
+          - Premiação conforme o Decreto nº 70.951/72: entrega via Cartão Pré-Pago sem saque/transferência (/glossario/cartao-pre-pago-sem-saque/), bens duráveis ou quitação de mercadorias/serviços compatíveis com as normas federais.
 
 ### 4. Adimplência Premiada vs. Desconto de Pontualidade vs. Multa/Negativação
 

@@ -583,12 +583,17 @@ export function generateJsonLdForRoute(routeKey, customRoute = null) {
           '@type': 'SpeakableSpecification',
           cssSelector: ['.blog-article-hero h1', '.blog-article-hero .lead', '.article-takeaways']
         },
-        about: (post.definedEntities || []).map((entity) => ({
-          '@type': 'DefinedTerm',
-          '@id': `${SITE_CONFIG.baseUrl}/glossario/#${entity.id}`,
-          name: entity.label,
-          url: `${SITE_CONFIG.baseUrl}/glossario/#${entity.id}`
-        })),
+        about: (post.definedEntities || []).map((entity) => {
+          const glossaryTerm = GLOSSARY_TERMS.find((term) => term.id === entity.id);
+          return {
+            '@type': 'DefinedTerm',
+            '@id': `${SITE_CONFIG.baseUrl}/glossario/#${entity.id}`,
+            name: entity.label,
+            url: glossaryTerm && glossaryTerm.dedicatedPath
+              ? `${SITE_CONFIG.baseUrl}${glossaryTerm.dedicatedPath}`
+              : `${SITE_CONFIG.baseUrl}/glossario/#${entity.id}`
+          };
+        }),
         citation: (post.externalReferences || []).map((ref) => ref.url),
         author: {
           '@id': `${SITE_CONFIG.baseUrl}${SITE_CONFIG.ceo.authorPath}#person`

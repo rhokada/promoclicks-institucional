@@ -39,7 +39,7 @@ Resumo direto para a SERP (o que você precisa saber)
 
           - Autorização prévia e análise jurídica: verificação documental, societária e fiscal antes do início de qualquer campanha promocional.
 
-          - Normatização técnica: definição de parâmetros para planos de operação, regulamentos claros ao consumidor e meios legais de premiação (Cartão Pré-Pago sem saque (/glossario/#cartao-pre-pago-sem-saque), mercadorias e serviços).
+          - Normatização técnica: definição de parâmetros para planos de operação, regulamentos claros ao consumidor e meios legais de premiação (Cartão Pré-Pago sem saque (/glossario/cartao-pre-pago-sem-saque/), mercadorias e serviços).
 
           - Monitoramento e apuração: exigência de lastro auditável (como extrações da Loteria Federal) e conferência de entregas aos contemplados.
 

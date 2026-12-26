@@ -680,7 +680,7 @@ ${calendarTable()}
         id: 'loja-pequena',
         title: 'Loja pequena: como entrar no calendário sem protocolar sozinha',
         html: `
-<p>Protocolar uma campanha própria exige regulamento, plano de operação, recolhimento da taxa de fiscalização e prestação de contas. Na <a href="/glossario/#campanha-coletiva">campanha coletiva</a>, uma promotora mandatária conduz o protocolo no SCPC e cada loja participante recebe página própria e QR Code de balcão, sem integrar o sistema de caixa.</p>
+<p>Protocolar uma campanha própria exige regulamento, plano de operação, recolhimento da taxa de fiscalização e prestação de contas. Na <a href="/glossario/campanha-coletiva/">campanha coletiva</a>, uma promotora mandatária conduz o protocolo no SCPC e cada loja participante recebe página própria e QR Code de balcão, sem integrar o sistema de caixa.</p>
 <p>Foi o formato do Natal Premiado 2026 (Certificado SPA/MF nº 04.054723/2026), com 14 empresas participantes. ${TRIAL_NOTE}</p>`
       }
     ],
@@ -756,7 +756,7 @@ ${calendarTable()}
         title: 'Mecânicas que funcionam no balcão',
         html: `
 <ul class="article-checklist">
-  <li><strong>Régua acima do ticket médio:</strong> no Natal Premiado 2026, cada R$ 50,00 em compras gerava 1 <a href="/glossario/#numero-da-sorte">número da sorte</a>. Em uma loja com ticket médio abaixo disso, a régua incentiva o cliente a completar a compra.</li>
+  <li><strong>Régua acima do ticket médio:</strong> no Natal Premiado 2026, cada R$ 50,00 em compras gerava 1 <a href="/glossario/numero-da-sorte/">número da sorte</a>. Em uma loja com ticket médio abaixo disso, a régua incentiva o cliente a completar a compra.</li>
   <li><strong>QR Code no caixa e na balança:</strong> o cadastro acontece no celular do cliente, na hora do pagamento, sem integração com o sistema da loja.</li>
   <li><strong>Campanha com os vizinhos:</strong> em uma campanha coletiva, a estrutura e a premiação são compartilhadas, e o cliente que compra pão de manhã lembra do açougue e do hortifrúti participantes na hora do almoço.</li>
   <li><strong>Dias fracos:</strong> em campanha exclusiva, o regulamento pode prever regras específicas para dias e horários de menor movimento.</li>
@@ -832,7 +832,7 @@ ${segmentsTable(['padaria', 'acougue', 'hortifruti'])}
       'A promoção dá um motivo para o cliente <strong>repor o produto na loja física</strong>, e não no primeiro anúncio que aparecer.',
       `Para o Dia das Mães de 2027 (${longDate(maes.date)}), uma campanha que comece ${LEAD_IN_DAYS} dias antes precisa ser protocolada até <strong>${dmy(maes.window.closes)}</strong>.`,
       `No cenário de referência de Cosméticos / Perfumaria, o plano avulso se paga com <strong>${pct1(cosmeticos.breakEvenSalesLiftPct)}% a mais de vendas</strong> no mês.`,
-      'O cadastro com consentimento forma a base para avisar da próxima data comemorativa, dentro da <a href="/glossario/#lgpd-promocoes">LGPD</a>.'
+      'O cadastro com consentimento forma a base para avisar da próxima data comemorativa, dentro da <a href="/glossario/lgpd-em-promocoes/">LGPD</a>.'
     ],
     sections: [
       {
@@ -932,7 +932,7 @@ ${plansForSegmentTable('cosmeticos-perfumaria')}
       `Na loja de móveis de referência, <strong>${whole(Math.ceil(moveis.breakEvenTransactions))} vendas a mais no mês</strong> pagam o plano avulso de ${money(PLAN_SINGLE.totalPrice)}.`,
       'Quando o cliente está entre duas lojas com preço parecido, o número da sorte é o <strong>argumento de fechamento</strong> que não mexe no desconto.',
       'Lojas com crediário próprio usam a <a href="/blog/inadimplencia-no-brasil-campanhas-de-adimplencia-premiada/">adimplência premiada</a> para incentivar a parcela em dia.',
-      'O prêmio não pode ser convertido em moeda corrente (Decreto nº 70.951/72, art. 15, § 5º); por isso campanhas usam bens ou <a href="/glossario/#cartao-pre-pago-sem-saque">cartão pré-pago sem saque</a>.'
+      'O prêmio não pode ser convertido em moeda corrente (Decreto nº 70.951/72, art. 15, § 5º); por isso campanhas usam bens ou <a href="/glossario/cartao-pre-pago-sem-saque/">cartão pré-pago sem saque</a>.'
     ],
     sections: [
       {

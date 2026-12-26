@@ -92,7 +92,7 @@ O que guardar deste calendário
 
 ### 4. Loja pequena: como entrar no calendário sem protocolar sozinha
 
-        Protocolar uma campanha própria exige regulamento, plano de operação, recolhimento da taxa de fiscalização e prestação de contas. Na campanha coletiva (/glossario/#campanha-coletiva), uma promotora mandatária conduz o protocolo no SCPC e cada loja participante recebe página própria e QR Code de balcão, sem integrar o sistema de caixa.
+        Protocolar uma campanha própria exige regulamento, plano de operação, recolhimento da taxa de fiscalização e prestação de contas. Na campanha coletiva (/glossario/campanha-coletiva/), uma promotora mandatária conduz o protocolo no SCPC e cada loja participante recebe página própria e QR Code de balcão, sem integrar o sistema de caixa.
 
         Foi o formato do Natal Premiado 2026 (Certificado SPA/MF nº 04.054723/2026), com 14 empresas participantes. Solicitações feitas em janeiro de 2027 podem testar a plataforma por 1 mês sem custo; depois do teste, a contratação de um plano é opcional e sem cobrança automática.
 

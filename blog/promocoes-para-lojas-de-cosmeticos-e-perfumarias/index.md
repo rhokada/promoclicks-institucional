@@ -15,7 +15,7 @@ Principais pontos para lojas de beleza
 
             - No cenário de referência de Cosméticos / Perfumaria, o plano avulso se paga com 3,3% a mais de vendas no mês.
 
-            - O cadastro com consentimento forma a base para avisar da próxima data comemorativa, dentro da LGPD (/glossario/#lgpd-promocoes).
+            - O cadastro com consentimento forma a base para avisar da próxima data comemorativa, dentro da LGPD (/glossario/lgpd-em-promocoes/).
 
           Neste artigo
 

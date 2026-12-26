@@ -9,11 +9,11 @@
 
 Principais pontos deste guia
 
-            - Campanhas comunitárias (/glossario/#campanha-comunitaria) e coletivas (/glossario/#campanha-coletiva) retêm o consumo no bairro ao entregar premiação forte com investimento rateado.
+            - Campanhas comunitárias (/glossario/#campanha-comunitaria) e coletivas (/glossario/campanha-coletiva/) retêm o consumo no bairro ao entregar premiação forte com investimento rateado.
 
             - A governança legal via SPA/MF (/glossario/#spa-mf) é centralizada em uma única empresa mandatária, evitando que dezenas de lojas paguem assessoria jurídica individual.
 
-            - Cada estabelecimento preserva autonomia com link dedicado, display de balcão, validação sem app e proteção integral pela LGPD (/glossario/#lgpd-promocoes).
+            - Cada estabelecimento preserva autonomia com link dedicado, display de balcão, validação sem app e proteção integral pela LGPD (/glossario/lgpd-em-promocoes/).
 
           Neste artigo
 

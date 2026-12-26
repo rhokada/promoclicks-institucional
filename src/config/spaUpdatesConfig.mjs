@@ -98,7 +98,7 @@ const REL = {
   glossarioPrestacao: { path: '/glossario/#prestacao-de-contas-spa', label: 'Prestação de contas' },
   glossarioCertificado: { path: '/glossario/#certificado-de-autorizacao', label: 'Certificado de autorização' },
   glossarioApostas: { path: '/glossario/#aposta-quota-fixa-vs-promocao', label: 'Aposta x promoção comercial' },
-  glossarioLgpd: { path: '/glossario/#lgpd-promocoes', label: 'LGPD em promoções' },
+  glossarioLgpd: { path: '/glossario/lgpd-em-promocoes/', label: 'LGPD em promoções' },
   glossarioComunitaria: { path: '/glossario/#campanha-comunitaria', label: 'Campanha comunitária' },
   blogSpa: { path: '/blog/o-que-e-secretaria-de-premios-e-apostas-spa-mf/', label: 'Guia da SPA/MF' },
   blogRegulamentacao: {
@@ -809,7 +809,7 @@ export const SPA_UPDATES = [
       'https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas/promocao-comercial/arquivos/sei_47975438_nota_tecnica_338-nota-tecnica-de-uso-de-simbolos.pdf',
     officialSourceLabel: 'SPA/MF, PDF',
     relatedPromoClicksPaths: [
-      { path: '/glossario/#cartao-pre-pago-sem-saque', label: 'Cartão pré-pago sem saque' },
+      { path: '/glossario/cartao-pre-pago-sem-saque/', label: 'Cartão pré-pago sem saque' },
       REL.blogRegulamentacao
     ],
     keywords: ['cifrão', 'dinheiro', 'cédulas', 'material de divulgação', 'publicidade', 'arte da campanha', 'redes sociais'],

@@ -7,6 +7,7 @@ import { SITE_CONFIG, getCommercialWhatsappUrl } from '../config/siteConfig.mjs'
 import { BLOG_POSTS, getBlogPostBySlug } from '../config/blogConfig.mjs';
 import { GLOSSARY_TERMS } from '../config/glossaryConfig.mjs';
 import { BLOG_SUPPLEMENTS } from '../config/blogSupplements.mjs';
+import { getRelatedPosts } from '../config/contentClusters.mjs';
 import { renderClientLogosTrustStrip } from '../components/layoutComponents.mjs';
 import { formatIsoDatePtBr, renderEditorialHero } from './pageHelpers.mjs';
 
@@ -151,7 +152,10 @@ function renderArticleEntitiesStrip(post) {
     <div class="article-entities" role="region" aria-label="Entidades e conceitos-chave deste guia">
       <p class="article-entities__title">Conceitos-chave abordados neste guia</p>
       <div class="article-entities__list">
-        ${entities.map((e) => `<a href="/glossario/#${e.id}" class="article-entity-chip">${e.label}</a>`).join('')}
+        ${entities.map((e) => {
+          const term = GLOSSARY_TERMS.find((t) => t.id === e.id);
+          return `<a href="${term && term.dedicatedPath ? term.dedicatedPath : `/glossario/#${e.id}`}" class="article-entity-chip">${e.label}</a>`;
+        }).join('')}
       </div>
       <p class="article-glossary-cta">Quer ver a definição rápida de cada conceito? Confira o <a href="/glossario/">Glossário Técnico PromoClicks</a>.</p>
     </div>
@@ -460,7 +464,7 @@ export function getBlogPostContent(slug) {
     supplementHtml
   );
   const sections = extractArticleSections(composedContentHtml);
-  const relatedPosts = BLOG_POSTS.filter((p) => p.slug !== slug).slice(0, 3);
+  const relatedPosts = getRelatedPosts(post);
   const relatedCardsHtml = relatedPosts.map((rel) => `
     <article class="blog-card blog-card--compact">
       <a href="${rel.path}" class="blog-card__thumb-link" tabindex="-1" aria-hidden="true">
@@ -556,7 +560,7 @@ export function getBlogPostContent(slug) {
         <div class="container">
           <div class="section-header" style="margin-bottom: 2rem;">
             <div>
-              <h2>Artigos recomendados sobre estratégia promocional</h2>
+              <h2>Continue neste tema</h2>
             </div>
             <a href="/blog/" class="btn btn--secondary btn--sm">Ver todos os artigos <span aria-hidden="true">→</span></a>
           </div>
