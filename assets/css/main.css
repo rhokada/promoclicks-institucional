@@ -12344,3 +12344,43 @@ body.search-lock {
 .related-reading {
   width: 100%;
 }
+
+/* ==========================================================================
+   Planos: valor por mês em destaque, economia de pacote a pacote e valor cheio discreto
+   ========================================================================== */
+.plan-price-card__price {
+  font-size: clamp(2.15rem, 3.4vw, 2.75rem);
+}
+
+.plan-price-card__unit {
+  margin-left: 2px;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--pc-text-secondary);
+}
+
+.plan-price-card__saving {
+  flex: 0 0 auto;
+  margin: 0.6rem 0 0.35rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 12px;
+  background: #E7F6EC;
+  color: #14532D;
+}
+
+.plan-price-card__saving strong {
+  display: block;
+  font-size: 1rem;
+}
+
+.plan-price-card__saving--base {
+  background: var(--pc-surface-warm);
+  color: var(--pc-text-secondary);
+}
+
+.plan-price-card__total {
+  flex: 1;
+  margin: 0 0 0.9rem;
+  font-size: 0.875rem;
+  color: var(--pc-text-muted);
+}

@@ -12,7 +12,7 @@ import {
   calculatePlanComparison,
   calculateRoiScenario,
   getPlanDurationLabel,
-  getPlanSavings
+  getPlanStepSavings
 } from '../config/roiCalculatorConfig.mjs';
 import { renderBenefitIcon, renderEditorialHero } from './pageHelpers.mjs';
 
@@ -22,11 +22,12 @@ const fmtWhole = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 });
 
 const periodLabel = (months) => `${months} ${months === 1 ? 'mês' : 'meses'}`;
 
-/** Frase de economia de um plano frente ao avulso contratado pelo mesmo número de meses. */
-function describePlanSaving(plan) {
-  const saving = getPlanSavings(plan);
-  if (saving.amount <= 0) return 'Menor desembolso total entre os quatro planos';
-  return `Economia de ${fmtBrl.format(saving.amount)} (${Math.round(saving.pct)}%) frente a ${plan.months} meses no avulso`;
+/** Economia mensal de um pacote frente ao pacote imediatamente menor. */
+function renderPlanStepSaving(plan) {
+  const step = getPlanStepSavings(plan);
+  if (!step) return '<p class="plan-price-card__saving plan-price-card__saving--base">Preço de referência para comparar os pacotes</p>';
+  const previousLabel = step.previous.months === 1 ? 'o avulso' : `o plano de ${step.previous.name}`;
+  return `<p class="plan-price-card__saving"><strong>Economize ${fmtBrl.format(step.monthlyAmount)}/mês</strong> ${Math.round(step.pct)}% a menos que ${previousLabel}</p>`;
 }
 
 /** Mesmo texto gerado em assets/js/roi-calculator.js (mantidos em sincronia). */
@@ -58,16 +59,17 @@ export function renderPlansPricingSection() {
           <article class="plan-price-card">
             <h3>${plan.name}</h3>
             <p class="plan-price-card__duration">${getPlanDurationLabel(plan)}</p>
-            <p class="plan-price-card__price">${fmtBrl.format(plan.totalPrice)}</p>
-            <p class="plan-price-card__equiv">${plan.months === 1 ? 'valor do mês de campanha' : `equivale a ${fmtBrl.format(plan.monthlyEquivalent)}/mês`}</p>
-            <p class="plan-price-card__saving">${describePlanSaving(plan)}</p>
+            <p class="plan-price-card__price">${fmtBrl.format(plan.monthlyEquivalent)}<span class="plan-price-card__unit">/mês</span></p>
+            <p class="plan-price-card__equiv">por campanha</p>
+            ${renderPlanStepSaving(plan)}
+            <p class="plan-price-card__total">Valor cheio do plano: ${fmtBrl.format(plan.totalPrice)}</p>
             <button type="button" class="btn btn--outline btn--sm" data-roi-plan-load="${plan.id}" data-roi-scroll="true">Simular com este plano</button>
           </article>`).join('');
 
   const summary = ROI_PLANS.map((plan) =>
     plan.months === 1
-      ? `${plan.name.toLowerCase()} por ${fmtBrl.format(plan.totalPrice)} (${getPlanDurationLabel(plan)})`
-      : `${plan.name} por ${fmtBrl.format(plan.totalPrice)} (equivale a ${fmtBrl.format(plan.monthlyEquivalent)}/mês)`
+      ? `${plan.name.toLowerCase()} por ${fmtBrl.format(plan.monthlyEquivalent)}`
+      : `${plan.name} por ${fmtBrl.format(plan.monthlyEquivalent)}/mês`
   );
   const summaryText = `${summary.slice(0, -1).join(', ')} e ${summary.at(-1)}`;
 
@@ -79,14 +81,14 @@ export function renderPlansPricingSection() {
           <div>
             <h2>Planos e preços da PromoClicks</h2>
           </div>
-          <p>São quatro planos por tempo de campanha: ${summaryText}. Quanto maior o período, menor o valor equivalente por mês.</p>
+          <p>São quatro planos por tempo de campanha: ${summaryText}. Quanto maior o pacote, menos você paga por mês em cada campanha.</p>
         </div>
 
         <div class="plan-price-grid">${cards}
         </div>
 
         <p class="plan-price-note">
-          Valores informados pela PromoClicks em dezembro de 2026. O que cada plano inclui e as condições de contratação constam da proposta comercial.
+          Valores informados pela PromoClicks em dezembro de 2026. O valor por mês é o valor cheio do plano dividido pelos meses de campanha, sem os centavos. O que cada plano inclui e as condições de contratação constam da proposta comercial.
           Solicitações feitas em janeiro de 2027 podem testar a plataforma por 1 mês sem custo; depois do teste, a contratação de um plano é opcional e sem cobrança automática.
         </p>
 
@@ -135,16 +137,16 @@ export function renderRoiSimulatorSection({ isHome = false } = {}) {
                   <input type="radio" name="roi-plan" class="roi-plan-card__input" value="${plan.id}" data-plan-cost="${plan.totalPrice}" data-plan-months="${plan.months}"${plan.id === initialPlan.id ? ' checked' : ''}>
                   <span class="roi-plan-card__body">
                     <span class="roi-plan-card__name">${plan.name}</span>
-                    <span class="roi-plan-card__price">${fmtBrl.format(plan.totalPrice)}</span>
-                    <span class="roi-plan-card__equiv">${plan.months === 1 ? getPlanDurationLabel(plan) : `equivale a ${fmtBrl.format(plan.monthlyEquivalent)}/mês`}</span>
+                    <span class="roi-plan-card__price">${fmtBrl.format(plan.monthlyEquivalent)}/mês</span>
+                    <span class="roi-plan-card__equiv">valor cheio: ${fmtBrl.format(plan.totalPrice)}</span>
                   </span>
                 </label>`).join('');
 
   const comparisonRows = calculatePlanComparison(initialInput).map(({ plan, result }) => `
                     <tr data-roi-plan-row="${plan.id}"${plan.id === initialPlan.id ? ' class="is-current"' : ''}>
                       <th scope="row">${plan.name}</th>
+                      <td><strong>${fmtBrl.format(plan.monthlyEquivalent)}</strong></td>
                       <td>${fmtBrl.format(plan.totalPrice)}</td>
-                      <td>${fmtBrl.format(plan.monthlyEquivalent)}</td>
                       <td>${fmtBrl.format(result.extraMarginPeriod)}</td>
                       <td>${fmtBrl.format(result.netIncrement)}</td>
                       <td><strong>${fmtInt.format(Math.round(result.roiPct))}%</strong></td>
@@ -439,8 +441,8 @@ export function renderRoiSimulatorSection({ isHome = false } = {}) {
               <thead>
                 <tr>
                   <th scope="col">Plano</th>
-                  <th scope="col">Valor do plano</th>
-                  <th scope="col">Equivale por mês</th>
+                  <th scope="col">Valor por mês</th>
+                  <th scope="col">Valor cheio</th>
                   <th scope="col">Margem adicional no período</th>
                   <th scope="col">Incremento líquido</th>
                   <th scope="col">ROI líquido</th>

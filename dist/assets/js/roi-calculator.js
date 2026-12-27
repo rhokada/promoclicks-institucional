@@ -179,7 +179,7 @@
       if (!plan) return;
       const calc = compute({ ...base, planCost: plan.totalPrice, planMonths: plan.months });
       const cells = row.querySelectorAll('td');
-      // th = plano; td[0] valor, td[1] equivalente mensal (fixos); td[2..5] dependem das premissas
+      // th = plano; td[0] valor por mês, td[1] valor cheio (fixos); td[2..5] dependem das premissas
       if (cells[2]) cells[2].textContent = fmtCurrency.format(calc.extraMarginPeriod);
       if (cells[3]) cells[3].textContent = fmtCurrency.format(calc.netIncrement);
       if (cells[4]) {

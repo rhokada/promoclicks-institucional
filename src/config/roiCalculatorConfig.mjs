@@ -47,6 +47,18 @@ export function getPlanSavings(plan) {
   return { amount, pct: singleTotal > 0 ? (amount / singleTotal) * 100 : 0, singleTotal };
 }
 
+/**
+ * Economia mensal de um pacote frente ao pacote imediatamente menor, pelos valores mensais divulgados.
+ * Ex.: 3 meses (R$ 349/mês) frente ao avulso (R$ 499/mês) = R$ 150 a menos por mês (30%).
+ */
+export function getPlanStepSavings(plan) {
+  const index = ROI_PLANS.findIndex((p) => p.id === plan.id);
+  if (index <= 0) return null;
+  const previous = ROI_PLANS[index - 1];
+  const monthlyAmount = previous.monthlyEquivalent - plan.monthlyEquivalent;
+  return { previous, monthlyAmount, pct: (monthlyAmount / previous.monthlyEquivalent) * 100 };
+}
+
 export const ROI_SEGMENTS = [
   { id: 'minimercado', name: 'Minimercado / Mercearia', monthlyRevenue: 100000, averageTicket: 35 },
   { id: 'supermercado', name: 'Supermercado de bairro', monthlyRevenue: 500000, averageTicket: 120 },

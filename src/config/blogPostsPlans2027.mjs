@@ -15,7 +15,8 @@ import {
   calculatePlanComparison,
   calculateRoiScenario,
   getPlanDurationLabel,
-  getPlanSavings
+  getPlanSavings,
+  getPlanStepSavings
 } from './roiCalculatorConfig.mjs';
 
 const PUBLISHED_AT = '2026-12-24';
@@ -137,12 +138,11 @@ const plansForSegmentTable = (segmentId) => {
 /** Tabela de preços dos planos. */
 const plansPriceTable = () => {
   const rows = ROI_PLANS.map((plan) => {
-    const saving = getPlanSavings(plan);
-    const savingText =
-      saving.amount > 0
-        ? `${money(saving.amount)} (${Math.round(saving.pct)}%) frente a ${plan.months} meses no avulso`
-        : 'Referência de comparação';
-    return `<tr><td><strong>${plan.name}</strong></td><td>${getPlanDurationLabel(plan)}</td><td><strong>${money(plan.totalPrice)}</strong></td><td>${money(plan.monthlyEquivalent)}/mês</td><td>${savingText}</td></tr>`;
+    const step = getPlanStepSavings(plan);
+    const savingText = step
+      ? `${money(step.monthlyAmount)} por mês (${Math.round(step.pct)}%) frente ${step.previous.months === 1 ? 'ao avulso' : `ao plano de ${step.previous.name}`}`
+      : 'Referência de comparação';
+    return `<tr><td><strong>${plan.name}</strong></td><td>${getPlanDurationLabel(plan)}</td><td><strong>${money(plan.monthlyEquivalent)}/mês</strong></td><td>${savingText}</td><td>${money(plan.totalPrice)}</td></tr>`;
   }).join('\n                ');
   return `
         <div class="table-wrapper">
@@ -151,9 +151,9 @@ const plansPriceTable = () => {
               <tr>
                 <th scope="col">Plano</th>
                 <th scope="col">Tempo de campanha</th>
-                <th scope="col">Valor do plano</th>
-                <th scope="col">Equivale a</th>
-                <th scope="col">Economia</th>
+                <th scope="col">Valor por mês</th>
+                <th scope="col">Economia frente ao pacote anterior</th>
+                <th scope="col">Valor cheio</th>
               </tr>
             </thead>
             <tbody>
@@ -167,7 +167,7 @@ const PLANS_SENTENCE = (() => {
   const parts = ROI_PLANS.map((plan) =>
     plan.months === 1
       ? `${plan.name.toLowerCase()} por ${money(plan.totalPrice)} (1 mês de campanha)`
-      : `${plan.name} por ${money(plan.totalPrice)} (equivale a ${money(plan.monthlyEquivalent)}/mês)`
+      : `${plan.name} por ${money(plan.monthlyEquivalent)}/mês (valor cheio de ${money(plan.totalPrice)})`
   );
   return `${parts.slice(0, -1).join(', ')} e ${parts.at(-1)}`;
 })();
@@ -423,7 +423,7 @@ ${faqHtml}
     category: spec.category,
     categorySlug: spec.categorySlug,
     publishedAt: PUBLISHED_AT,
-    updatedAt: PUBLISHED_AT,
+    updatedAt: spec.updatedAt || PUBLISHED_AT,
     readingTime: `${minutes} min de leitura`,
     timeRequired: `PT${minutes}M`,
     breadcrumbLabel: spec.breadcrumbLabel,
@@ -493,6 +493,7 @@ const womensDay = utc(2027, 3, 8);
 export const BLOG_POSTS_PLANS_2027 = [
   buildPost({
     slug: 'quanto-custa-fazer-uma-promocao-comercial',
+    updatedAt: '2026-12-27',
     anchor: 'custos',
     title: 'Quanto Custa Fazer uma Promoção Comercial? | PromoClicks',
     description: `Veja o que compõe o custo de uma promoção comercial autorizada: plano da plataforma (de ${money(PLAN_SINGLE.totalPrice)} a ${money(PLAN_LONGEST.totalPrice)}), prêmios, taxa de fiscalização e IRRF.`,
@@ -518,7 +519,7 @@ export const BLOG_POSTS_PLANS_2027 = [
     references: [REF.mp2158, REF.decreto12307, REF.decreto70951, REF.lei5768, REF.spa],
     takeawaysTitle: 'O custo em quatro linhas',
     takeaways: [
-      `Os planos PromoClicks vão de <strong>${money(PLAN_SINGLE.totalPrice)}</strong> (avulso, 1 mês de campanha) a <strong>${money(PLAN_LONGEST.totalPrice)}</strong> (${PLAN_LONGEST.name}, o equivalente a ${money(PLAN_LONGEST.monthlyEquivalent)}/mês).`,
+      `Os planos PromoClicks custam <strong>${money(PLAN_SINGLE.monthlyEquivalent)} no avulso</strong> e chegam a <strong>${money(PLAN_LONGEST.monthlyEquivalent)}/mês</strong> no pacote de ${PLAN_LONGEST.name} (valor cheio de ${money(PLAN_LONGEST.totalPrice)}).`,
       'A <a href="/glossario/taxa-gru/">taxa de fiscalização</a> é do governo e varia com o valor total da promoção: de <strong>R$ 34,00 a R$ 83.334,00</strong>.',
       'Em <a href="/servicos/campanhas-coletivas/">campanha coletiva</a>, a estrutura e a premiação são compartilhadas entre as empresas participantes; em campanha exclusiva, a marca assume sozinha prêmios, taxa e operação.',
       `No cenário de referência de um minimercado, o plano avulso se paga com <strong>${pct1(miniSingle.breakEvenSalesLiftPct)}% a mais de vendas</strong> no mês.`

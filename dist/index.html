@@ -67,7 +67,7 @@
   <!-- Preload da Imagem LCP (PageSpeed Insights Mobile & Desktop) -->
   <link rel="preload" as="image" href="/assets/images/editorial/hero-bg-promoclicks-480w.webp" imagesrcset="/assets/images/editorial/hero-bg-promoclicks-480w.webp 480w, /assets/images/editorial/hero-bg-promoclicks-800w.webp 800w, /assets/images/editorial/hero-bg-promoclicks-1200w.webp 1200w" imagesizes="100vw" fetchpriority="high">
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=5.9">
+  <link rel="stylesheet" href="/assets/css/main.css?v=6.0">
   <link rel="alternate" type="application/rss+xml" title="Blog PromoClicks — RSS" href="https://promoclicks.com.br/feed.xml">
   <!-- Descoberta de Agentes de IA e Catálogos de Recursos (RFC 8288, RFC 9727, ARD & llmstxt.org) -->
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Documentation">
@@ -947,32 +947,32 @@
                   <input type="radio" name="roi-plan" class="roi-plan-card__input" value="avulso" data-plan-cost="499" data-plan-months="1" checked>
                   <span class="roi-plan-card__body">
                     <span class="roi-plan-card__name">Avulso</span>
-                    <span class="roi-plan-card__price">R$ 499</span>
-                    <span class="roi-plan-card__equiv">1 mês de campanha</span>
+                    <span class="roi-plan-card__price">R$ 499/mês</span>
+                    <span class="roi-plan-card__equiv">valor cheio: R$ 499</span>
                   </span>
                 </label>
                 <label class="roi-plan-card">
                   <input type="radio" name="roi-plan" class="roi-plan-card__input" value="3-meses" data-plan-cost="1049" data-plan-months="3">
                   <span class="roi-plan-card__body">
                     <span class="roi-plan-card__name">3 meses</span>
-                    <span class="roi-plan-card__price">R$ 1.049</span>
-                    <span class="roi-plan-card__equiv">equivale a R$ 349/mês</span>
+                    <span class="roi-plan-card__price">R$ 349/mês</span>
+                    <span class="roi-plan-card__equiv">valor cheio: R$ 1.049</span>
                   </span>
                 </label>
                 <label class="roi-plan-card">
                   <input type="radio" name="roi-plan" class="roi-plan-card__input" value="6-meses" data-plan-cost="1799" data-plan-months="6">
                   <span class="roi-plan-card__body">
                     <span class="roi-plan-card__name">6 meses</span>
-                    <span class="roi-plan-card__price">R$ 1.799</span>
-                    <span class="roi-plan-card__equiv">equivale a R$ 299/mês</span>
+                    <span class="roi-plan-card__price">R$ 299/mês</span>
+                    <span class="roi-plan-card__equiv">valor cheio: R$ 1.799</span>
                   </span>
                 </label>
                 <label class="roi-plan-card">
                   <input type="radio" name="roi-plan" class="roi-plan-card__input" value="12-meses" data-plan-cost="2399" data-plan-months="12">
                   <span class="roi-plan-card__body">
                     <span class="roi-plan-card__name">12 meses</span>
-                    <span class="roi-plan-card__price">R$ 2.399</span>
-                    <span class="roi-plan-card__equiv">equivale a R$ 199/mês</span>
+                    <span class="roi-plan-card__price">R$ 199/mês</span>
+                    <span class="roi-plan-card__equiv">valor cheio: R$ 2.399</span>
                   </span>
                 </label>
                   <label class="roi-plan-card">
@@ -1170,8 +1170,8 @@
               <thead>
                 <tr>
                   <th scope="col">Plano</th>
-                  <th scope="col">Valor do plano</th>
-                  <th scope="col">Equivale por mês</th>
+                  <th scope="col">Valor por mês</th>
+                  <th scope="col">Valor cheio</th>
                   <th scope="col">Margem adicional no período</th>
                   <th scope="col">Incremento líquido</th>
                   <th scope="col">ROI líquido</th>
@@ -1182,7 +1182,7 @@
               <tbody id="roi-plan-compare-body">
                     <tr data-roi-plan-row="avulso" class="is-current">
                       <th scope="row">Avulso</th>
-                      <td>R$ 499</td>
+                      <td><strong>R$ 499</strong></td>
                       <td>R$ 499</td>
                       <td>R$ 1.500</td>
                       <td>R$ 1.001</td>
@@ -1192,8 +1192,8 @@
                     </tr>
                     <tr data-roi-plan-row="3-meses">
                       <th scope="row">3 meses</th>
+                      <td><strong>R$ 349</strong></td>
                       <td>R$ 1.049</td>
-                      <td>R$ 349</td>
                       <td>R$ 4.500</td>
                       <td>R$ 3.451</td>
                       <td><strong>329%</strong></td>
@@ -1202,8 +1202,8 @@
                     </tr>
                     <tr data-roi-plan-row="6-meses">
                       <th scope="row">6 meses</th>
+                      <td><strong>R$ 299</strong></td>
                       <td>R$ 1.799</td>
-                      <td>R$ 299</td>
                       <td>R$ 9.000</td>
                       <td>R$ 7.201</td>
                       <td><strong>400%</strong></td>
@@ -1212,8 +1212,8 @@
                     </tr>
                     <tr data-roi-plan-row="12-meses">
                       <th scope="row">12 meses</th>
+                      <td><strong>R$ 199</strong></td>
                       <td>R$ 2.399</td>
-                      <td>R$ 199</td>
                       <td>R$ 18.000</td>
                       <td>R$ 15.601</td>
                       <td><strong>650%</strong></td>
@@ -1620,6 +1620,6 @@
 
   <script src="/assets/js/analytics.js?v=2.0" defer></script>
   <script src="/assets/js/main.js?v=4.3" defer></script>
-  <script src="/assets/js/roi-calculator.js?v=3.0" defer></script>
+  <script src="/assets/js/roi-calculator.js?v=3.1" defer></script>
 </body>
 </html>

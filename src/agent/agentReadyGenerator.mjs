@@ -605,7 +605,7 @@ ${plainBody}${postFaqs}`;
   const roiPlansMd = ROI_PLANS.map((plan) =>
     plan.months === 1
       ? `- **${plan.name}** (${getPlanDurationLabel(plan)}): R$ ${plan.totalPrice.toLocaleString('pt-BR')}`
-      : `- **${plan.name}** (${getPlanDurationLabel(plan)}): R$ ${plan.totalPrice.toLocaleString('pt-BR')}, equivale a R$ ${plan.monthlyEquivalent}/mês`
+      : `- **${plan.name}** (${getPlanDurationLabel(plan)}): R$ ${plan.monthlyEquivalent}/mês, valor cheio de R$ ${plan.totalPrice.toLocaleString('pt-BR')}`
   ).join('\n');
 
   const llmsFullTxt = `# PromoClicks — Documentação Integral Completa para Modelos de Linguagem e Agentes de IA (llms-full.txt)

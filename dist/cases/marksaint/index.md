@@ -1,6 +1,6 @@
 # Case MarkSaint | PromoClicks
 
-- **Publicado em:** 2026-12-21 | **Atualizado em:** 2026-12-21
+- **Publicado em:** 2026-12-21 | **Atualizado em:** 2026-12-27
 - **Segmento:** Marketing Digital, SEO & Serviços B2B
 - **Serviço relacionado:** [Campanhas Coletivas](https://promoclicks.com.br/servicos/campanhas-coletivas/)
 - **Resumo operacional:** Agência digital MarkSaint aderiu ao Natal Premiado 2026 (SPA/MF nº 04.054723/2026); partindo de 43% de inadimplência, praticamente quitou os devedores com o gatilho positivo da campanha, elevando faturamento e percepção de valor.

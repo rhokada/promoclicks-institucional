@@ -1145,7 +1145,17 @@ export const CASES_CATALOG = [
       '<strong>Percepção de valor do produto PromoClicks:</strong> validação prática, em operação real de serviços B2B, do impacto imediato da solução criada por Roberto H. Okada.',
       '<strong>Relato completo em formato editorial:</strong> <a href="/blog/case-marksaint-adimplencia-premiada-natal-2026/" style="text-decoration: underline;">Leia o artigo humanizado sobre o case MarkSaint →</a>.'
     ],
-    banners: [],
+    banners: [
+      {
+        slug: 'banner-marksaint-natal-premiado',
+        width: 1536,
+        height: 864,
+        title: 'Campanha MarkSaint no Natal Premiado 2026',
+        challenge: 'Reverter uma inadimplência de 43% na carteira sem desgastar o relacionamento com os clientes.',
+        result: 'Devedores praticamente quitados e novas contratações estimuladas durante dezembro de 2026. Participação encerrada em 25/12/2026.',
+        alt: 'Peça da MarkSaint no Natal Premiado 2026: concorra a R$ 1.000 em Cartão Pré-Pago sem função saque e/ou transferência, a cada R$ 50,00 em compras'
+      }
+    ],
     markdownSummary:
       'Agência digital MarkSaint aderiu ao Natal Premiado 2026 (SPA/MF nº 04.054723/2026); partindo de 43% de inadimplência, praticamente quitou os devedores com o gatilho positivo da campanha, elevando faturamento e percepção de valor.'
   }
@@ -1198,7 +1208,7 @@ export const CASE_LAST_MODIFIED_BY_SLUG = {
   'grupo-vamos': '2026-12-20',
   'grau-tecnico': '2026-12-20',
   dermaclub: '2026-12-20',
-  marksaint: '2026-12-21'
+  marksaint: '2026-12-27'
 };
 
 export function getCaseDates(slug) {

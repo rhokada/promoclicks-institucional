@@ -4,12 +4,12 @@
 
 - **Categoria:** Estratégia Promocional B2B
 - **Autor:** Roberto Okada (https://promoclicks.com.br/blog/autor/roberto-okada/)
-- **Publicado em:** 2026-12-24 | **Atualizado em:** 2026-12-24 | **Leitura:** 6 min de leitura
+- **Publicado em:** 2026-12-24 | **Atualizado em:** 2026-12-27 | **Leitura:** 7 min de leitura
 - **Artigo completo:** https://promoclicks.com.br/blog/quanto-custa-fazer-uma-promocao-comercial/
 
 O custo em quatro linhas
 
-            - Os planos PromoClicks vão de R$ 499 (avulso, 1 mês de campanha) a R$ 2.399 (12 meses, o equivalente a R$ 199/mês).
+            - Os planos PromoClicks custam R$ 499 no avulso e chegam a R$ 199/mês no pacote de 12 meses (valor cheio de R$ 2.399).
 
             - A taxa de fiscalização (/glossario/taxa-gru/) é do governo e varia com o valor total da promoção: de R$ 34,00 a R$ 83.334,00.
 
@@ -53,23 +53,23 @@ O custo em quatro linhas
 
 ### 2. Planos e preços da PromoClicks
 
-        A PromoClicks trabalha com quatro planos por tempo de campanha: avulso por R$ 499 (1 mês de campanha), 3 meses por R$ 1.049 (equivale a R$ 349/mês), 6 meses por R$ 1.799 (equivale a R$ 299/mês) e 12 meses por R$ 2.399 (equivale a R$ 199/mês).
+        A PromoClicks trabalha com quatro planos por tempo de campanha: avulso por R$ 499 (1 mês de campanha), 3 meses por R$ 349/mês (valor cheio de R$ 1.049), 6 meses por R$ 299/mês (valor cheio de R$ 1.799) e 12 meses por R$ 199/mês (valor cheio de R$ 2.399).
 
             |
 
                 Plano
                 | Tempo de campanha
-                | Valor do plano
-                | Equivale a
-                | Economia
+                | Valor por mês
+                | Economia frente ao pacote anterior
+                | Valor cheio
 
-                | Avulso | 1 mês de campanha | R$ 499 | R$ 499/mês | Referência de comparação
+                | Avulso | 1 mês de campanha | R$ 499/mês | Referência de comparação | R$ 499
 
-                | 3 meses | 3 meses de campanha | R$ 1.049 | R$ 349/mês | R$ 448 (30%) frente a 3 meses no avulso
+                | 3 meses | 3 meses de campanha | R$ 349/mês | R$ 150 por mês (30%) frente ao avulso | R$ 1.049
 
-                | 6 meses | 6 meses de campanha | R$ 1.799 | R$ 299/mês | R$ 1.195 (40%) frente a 6 meses no avulso
+                | 6 meses | 6 meses de campanha | R$ 299/mês | R$ 50 por mês (14%) frente ao plano de 3 meses | R$ 1.799
 
-                | 12 meses | 12 meses de campanha | R$ 2.399 | R$ 199/mês | R$ 3.589 (60%) frente a 12 meses no avulso
+                | 12 meses | 12 meses de campanha | R$ 199/mês | R$ 100 por mês (33%) frente ao plano de 6 meses | R$ 2.399
 
         Quanto maior o período contratado, menor o valor equivalente por mês: o plano de 12 meses custa R$ 3.589 a menos do que 12 meses contratados no avulso. Solicitações feitas em janeiro de 2027 podem testar a plataforma por 1 mês sem custo; depois do teste, a contratação de um plano é opcional e sem cobrança automática.
 
@@ -128,7 +128,7 @@ O custo em quatro linhas
 
 #### Quanto custa participar de uma campanha com a PromoClicks?
 
-            São quatro planos por tempo de campanha: avulso por R$ 499 (1 mês de campanha), 3 meses por R$ 1.049 (equivale a R$ 349/mês), 6 meses por R$ 1.799 (equivale a R$ 299/mês) e 12 meses por R$ 2.399 (equivale a R$ 199/mês). O que cada plano inclui consta da proposta comercial.
+            São quatro planos por tempo de campanha: avulso por R$ 499 (1 mês de campanha), 3 meses por R$ 349/mês (valor cheio de R$ 1.049), 6 meses por R$ 299/mês (valor cheio de R$ 1.799) e 12 meses por R$ 199/mês (valor cheio de R$ 2.399). O que cada plano inclui consta da proposta comercial.
 
 #### Qual é o valor da taxa de fiscalização de uma promoção comercial?
 

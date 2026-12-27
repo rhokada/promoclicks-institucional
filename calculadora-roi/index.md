@@ -11,8 +11,8 @@
 Valores informados pela empresa em dezembro de 2026. O que cada plano inclui e as condições de contratação constam da proposta comercial.
 
 - **Avulso** (1 mês de campanha): R$ 499
-- **3 meses** (3 meses de campanha): R$ 1.049, equivale a R$ 349/mês
-- **6 meses** (6 meses de campanha): R$ 1.799, equivale a R$ 299/mês
-- **12 meses** (12 meses de campanha): R$ 2.399, equivale a R$ 199/mês
+- **3 meses** (3 meses de campanha): R$ 349/mês, valor cheio de R$ 1.049
+- **6 meses** (6 meses de campanha): R$ 299/mês, valor cheio de R$ 1.799
+- **12 meses** (12 meses de campanha): R$ 199/mês, valor cheio de R$ 2.399
 
 - Nota: trata-se de simulação matemática ilustrativa baseada nas premissas informadas pelo usuário; não constitui promessa de faturamento ou condição contratual fixa.
