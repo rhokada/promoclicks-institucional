@@ -15,8 +15,8 @@ import {
   calculatePlanComparison,
   calculateRoiScenario,
   getPlanDurationLabel,
-  getPlanSavings,
-  getPlanStepSavings
+  getPlanMonthlyDiscount,
+  getPlanSavings
 } from './roiCalculatorConfig.mjs';
 
 const PUBLISHED_AT = '2026-12-24';
@@ -138,9 +138,9 @@ const plansForSegmentTable = (segmentId) => {
 /** Tabela de preços dos planos. */
 const plansPriceTable = () => {
   const rows = ROI_PLANS.map((plan) => {
-    const step = getPlanStepSavings(plan);
-    const savingText = step
-      ? `${money(step.monthlyAmount)} por mês (${Math.round(step.pct)}%) frente ${step.previous.months === 1 ? 'ao avulso' : `ao plano de ${step.previous.name}`}`
+    const discount = getPlanMonthlyDiscount(plan);
+    const savingText = discount
+      ? `<strong>${Math.round(discount.pct)}%</strong> (${money(discount.monthlyAmount)} a menos por mês)`
       : 'Referência de comparação';
     return `<tr><td><strong>${plan.name}</strong></td><td>${getPlanDurationLabel(plan)}</td><td><strong>${money(plan.monthlyEquivalent)}/mês</strong></td><td>${savingText}</td><td>${money(plan.totalPrice)}</td></tr>`;
   }).join('\n                ');
@@ -152,7 +152,7 @@ const plansPriceTable = () => {
                 <th scope="col">Plano</th>
                 <th scope="col">Tempo de campanha</th>
                 <th scope="col">Valor por mês</th>
-                <th scope="col">Economia frente ao pacote anterior</th>
+                <th scope="col">Desconto frente ao avulso</th>
                 <th scope="col">Valor cheio</th>
               </tr>
             </thead>
@@ -493,7 +493,7 @@ const womensDay = utc(2027, 3, 8);
 export const BLOG_POSTS_PLANS_2027 = [
   buildPost({
     slug: 'quanto-custa-fazer-uma-promocao-comercial',
-    updatedAt: '2026-12-27',
+    updatedAt: '2026-12-28',
     anchor: 'custos',
     title: 'Quanto Custa Fazer uma Promoção Comercial? | PromoClicks',
     description: `Veja o que compõe o custo de uma promoção comercial autorizada: plano da plataforma (de ${money(PLAN_SINGLE.totalPrice)} a ${money(PLAN_LONGEST.totalPrice)}), prêmios, taxa de fiscalização e IRRF.`,

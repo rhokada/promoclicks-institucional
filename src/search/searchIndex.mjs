@@ -78,7 +78,7 @@ export function buildSearchIndex() {
     {
       u: '/calculadora-roi/#precos',
       t: 'Planos e preços da PromoClicks',
-      d: `Quatro planos por tempo de campanha (${planSummary}), com o valor por mês, a economia de pacote a pacote e o valor cheio.`,
+      d: `Quatro planos por tempo de campanha (${planSummary}), com o valor por mês, o desconto frente ao avulso e o valor cheio.`,
       c: 'Ferramenta',
       k: 'preço · valor · quanto custa · plano avulso · mensalidade · orçamento'
     },

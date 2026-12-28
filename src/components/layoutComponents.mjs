@@ -143,7 +143,7 @@ ${blogPost.keywords.slice(0, 5).map((kw) => `  <meta property="article:tag" cont
 
   <link rel="preload" as="image" href="/assets/images/brand/promoclicks-logo-horizontal-light.webp" type="image/webp" fetchpriority="high">${lcpPreload}
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=6.0">
+  <link rel="stylesheet" href="/assets/css/main.css?v=6.1">
   <link rel="alternate" type="application/rss+xml" title="Blog PromoClicks — RSS" href="${SITE_CONFIG.baseUrl}/feed.xml">${route.path === '/atualizacoes-spa-mf/' ? `\n  <link rel="alternate" type="application/rss+xml" title="Atualizações da SPA/MF — RSS" href="${SITE_CONFIG.baseUrl}/spa-mf-feed.xml">` : ''}
   <!-- Descoberta de Agentes de IA e Catálogos de Recursos (RFC 8288, RFC 9727, ARD & llmstxt.org) -->
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Documentation">

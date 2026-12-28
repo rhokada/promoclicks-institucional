@@ -4,7 +4,7 @@
 
 - **Categoria:** Estratégia Promocional B2B
 - **Autor:** Roberto Okada (https://promoclicks.com.br/blog/autor/roberto-okada/)
-- **Publicado em:** 2026-12-24 | **Atualizado em:** 2026-12-27 | **Leitura:** 7 min de leitura
+- **Publicado em:** 2026-12-24 | **Atualizado em:** 2026-12-28 | **Leitura:** 6 min de leitura
 - **Artigo completo:** https://promoclicks.com.br/blog/quanto-custa-fazer-uma-promocao-comercial/
 
 O custo em quatro linhas
@@ -60,16 +60,16 @@ O custo em quatro linhas
                 Plano
                 | Tempo de campanha
                 | Valor por mês
-                | Economia frente ao pacote anterior
+                | Desconto frente ao avulso
                 | Valor cheio
 
                 | Avulso | 1 mês de campanha | R$ 499/mês | Referência de comparação | R$ 499
 
-                | 3 meses | 3 meses de campanha | R$ 349/mês | R$ 150 por mês (30%) frente ao avulso | R$ 1.049
+                | 3 meses | 3 meses de campanha | R$ 349/mês | 30% (R$ 150 a menos por mês) | R$ 1.049
 
-                | 6 meses | 6 meses de campanha | R$ 299/mês | R$ 50 por mês (14%) frente ao plano de 3 meses | R$ 1.799
+                | 6 meses | 6 meses de campanha | R$ 299/mês | 40% (R$ 200 a menos por mês) | R$ 1.799
 
-                | 12 meses | 12 meses de campanha | R$ 199/mês | R$ 100 por mês (33%) frente ao plano de 6 meses | R$ 2.399
+                | 12 meses | 12 meses de campanha | R$ 199/mês | 60% (R$ 300 a menos por mês) | R$ 2.399
 
         Quanto maior o período contratado, menor o valor equivalente por mês: o plano de 12 meses custa R$ 3.589 a menos do que 12 meses contratados no avulso. Solicitações feitas em janeiro de 2027 podem testar a plataforma por 1 mês sem custo; depois do teste, a contratação de um plano é opcional e sem cobrança automática.
 

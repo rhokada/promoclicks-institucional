@@ -48,15 +48,14 @@ export function getPlanSavings(plan) {
 }
 
 /**
- * Economia mensal de um pacote frente ao pacote imediatamente menor, pelos valores mensais divulgados.
- * Ex.: 3 meses (R$ 349/mês) frente ao avulso (R$ 499/mês) = R$ 150 a menos por mês (30%).
+ * Desconto mensal de um pacote, sempre relativo ao plano avulso (1 mês), pelos valores mensais divulgados.
+ * Ex.: 12 meses (R$ 199/mês) frente ao avulso (R$ 499/mês) = R$ 300 a menos por mês (60%).
  */
-export function getPlanStepSavings(plan) {
-  const index = ROI_PLANS.findIndex((p) => p.id === plan.id);
-  if (index <= 0) return null;
-  const previous = ROI_PLANS[index - 1];
-  const monthlyAmount = previous.monthlyEquivalent - plan.monthlyEquivalent;
-  return { previous, monthlyAmount, pct: (monthlyAmount / previous.monthlyEquivalent) * 100 };
+export function getPlanMonthlyDiscount(plan) {
+  const single = ROI_PLANS.find((p) => p.months === 1);
+  if (!single || plan.id === single.id) return null;
+  const monthlyAmount = single.monthlyEquivalent - plan.monthlyEquivalent;
+  return { monthlyAmount, pct: (monthlyAmount / single.monthlyEquivalent) * 100 };
 }
 
 export const ROI_SEGMENTS = [

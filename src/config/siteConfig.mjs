@@ -295,7 +295,7 @@ export const SITE_CONFIG = {
       description:
         'Simule o ROI de uma campanha promocional por segmento e compare os quatro planos PromoClicks: R$ 499 no avulso e até R$ 199/mês no pacote de 12 meses.',
       robots: 'index, follow',
-      lastModified: '2026-12-27',
+      lastModified: '2026-12-28',
       h1: 'Calculadora de ROI e planos para campanhas promocionais no varejo',
       searchIntent: 'Comercial e Ferramenta B2B (Simulação de retorno estimado por segmento e premissas editáveis)',
       primaryKeyword: 'calculadora de roi campanha promocional varejo',

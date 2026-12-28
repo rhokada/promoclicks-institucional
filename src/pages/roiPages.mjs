@@ -12,7 +12,7 @@ import {
   calculatePlanComparison,
   calculateRoiScenario,
   getPlanDurationLabel,
-  getPlanStepSavings
+  getPlanMonthlyDiscount
 } from '../config/roiCalculatorConfig.mjs';
 import { renderBenefitIcon, renderEditorialHero } from './pageHelpers.mjs';
 
@@ -22,12 +22,11 @@ const fmtWhole = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 });
 
 const periodLabel = (months) => `${months} ${months === 1 ? 'mês' : 'meses'}`;
 
-/** Economia mensal de um pacote frente ao pacote imediatamente menor. */
-function renderPlanStepSaving(plan) {
-  const step = getPlanStepSavings(plan);
-  if (!step) return '<p class="plan-price-card__saving plan-price-card__saving--base">Preço de referência para comparar os pacotes</p>';
-  const previousLabel = step.previous.months === 1 ? 'o avulso' : `o plano de ${step.previous.name}`;
-  return `<p class="plan-price-card__saving"><strong>Economize ${fmtBrl.format(step.monthlyAmount)}/mês</strong> ${Math.round(step.pct)}% a menos que ${previousLabel}</p>`;
+/** Desconto mensal de um pacote, sempre relativo ao plano avulso. */
+function renderPlanDiscount(plan) {
+  const discount = getPlanMonthlyDiscount(plan);
+  if (!discount) return '<p class="plan-price-card__saving plan-price-card__saving--base">Preço de referência para comparar os pacotes</p>';
+  return `<p class="plan-price-card__saving"><strong>${Math.round(discount.pct)}% de desconto</strong> ${fmtBrl.format(discount.monthlyAmount)}/mês a menos que o avulso</p>`;
 }
 
 /** Mesmo texto gerado em assets/js/roi-calculator.js (mantidos em sincronia). */
@@ -61,7 +60,7 @@ export function renderPlansPricingSection() {
             <p class="plan-price-card__duration">${getPlanDurationLabel(plan)}</p>
             <p class="plan-price-card__price">${fmtBrl.format(plan.monthlyEquivalent)}<span class="plan-price-card__unit">/mês</span></p>
             <p class="plan-price-card__equiv">por campanha</p>
-            ${renderPlanStepSaving(plan)}
+            ${renderPlanDiscount(plan)}
             <p class="plan-price-card__total">Valor cheio do plano: ${fmtBrl.format(plan.totalPrice)}</p>
             <button type="button" class="btn btn--outline btn--sm" data-roi-plan-load="${plan.id}" data-roi-scroll="true">Simular com este plano</button>
           </article>`).join('');

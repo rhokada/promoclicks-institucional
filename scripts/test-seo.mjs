@@ -14,8 +14,8 @@ import {
   ROI_SEGMENTS,
   calculatePlanComparison,
   calculateRoiScenario,
-  getPlanSavings,
-  getPlanStepSavings
+  getPlanMonthlyDiscount,
+  getPlanSavings
 } from '../src/config/roiCalculatorConfig.mjs';
 import { CASES_CATALOG } from '../src/config/casesConfig.mjs';
 import { BLOG_POSTS, CLIENT_LOGOS, CLIENT_CASE_FILTERS } from '../src/config/blogConfig.mjs';
@@ -896,16 +896,20 @@ function runTests() {
     assert.equal(outdatedFeeValues.test(readFileSync(target, 'utf8')), false, `Tabela de taxa anterior a 2025 encontrada em ${target}`);
   }
 
-  // 12. Planos: valor por mês em destaque, economia de pacote a pacote e valor cheio
-  assert.equal(getPlanStepSavings(ROI_PLANS[0]), null, 'Plano avulso é a referência, sem economia');
-  assert.deepEqual(ROI_PLANS.slice(1).map((plan) => getPlanStepSavings(plan).monthlyAmount), [150, 50, 100], 'Economia mensal de pacote a pacote');
+  // 12. Planos: valor por mês em destaque, desconto sempre relativo ao avulso e valor cheio
+  assert.equal(getPlanMonthlyDiscount(ROI_PLANS[0]), null, 'Plano avulso é a referência, sem desconto');
+  assert.deepEqual(
+    ROI_PLANS.slice(1).map((plan) => [getPlanMonthlyDiscount(plan).monthlyAmount, Math.round(getPlanMonthlyDiscount(plan).pct)]),
+    [[150, 30], [200, 40], [300, 60]],
+    'Desconto mensal de cada pacote deve ser relativo ao avulso'
+  );
   const pricingHtml = readFileSync(join(DIST, 'calculadora-roi', 'index.html'), 'utf8').replace(/\u00a0/g, ' ');
   for (const plan of ROI_PLANS) {
     assert.equal(pricingHtml.includes(`<p class="plan-price-card__price">R$ ${plan.monthlyEquivalent}<span class="plan-price-card__unit">/mês</span></p>`), true, `Card do plano ${plan.id} deve destacar o valor por mês`);
     assert.equal(pricingHtml.includes(`Valor cheio do plano: R$ ${plan.totalPrice.toLocaleString('pt-BR')}`), true, `Card do plano ${plan.id} deve informar o valor cheio`);
   }
-  for (const amount of [150, 50, 100]) {
-    assert.equal(pricingHtml.includes(`Economize R$ ${amount}/mês`), true, `Cards devem exibir a economia de R$ ${amount} por mês`);
+  for (const [pct, amount] of [[30, 150], [40, 200], [60, 300]]) {
+    assert.equal(pricingHtml.includes(`<strong>${pct}% de desconto</strong> R$ ${amount}/mês a menos que o avulso`), true, `Cards devem exibir ${pct}% de desconto frente ao avulso`);
   }
   const markSaintHtml = readFileSync(join(DIST, 'cases', 'marksaint', 'index.html'), 'utf8');
   assert.equal(markSaintHtml.includes('/assets/images/cases/banner-marksaint-natal-premiado.jpg'), true, 'Case MarkSaint deve exibir a peça da campanha');
