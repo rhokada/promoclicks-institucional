@@ -12384,3 +12384,49 @@ body.search-lock {
   font-size: 0.875rem;
   color: var(--pc-text-muted);
 }
+
+/* ==========================================================================
+   Vídeo institucional (Home e Quem somos)
+   ========================================================================== */
+.institutional-video {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.institutional-video__copy h2 {
+  margin-bottom: 0.75rem;
+}
+
+.institutional-video__copy p {
+  margin-bottom: 1.25rem;
+  color: var(--pc-text-secondary);
+}
+
+.institutional-video__frame {
+  min-width: 0;
+  margin: 0;
+}
+
+.institutional-video__player {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  background: #0d0d0d;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+}
+
+.institutional-video__caption {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--pc-text-muted);
+}
+
+@media (min-width: 900px) {
+  .institutional-video {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 3rem;
+  }
+}

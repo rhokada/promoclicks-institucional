@@ -1432,6 +1432,15 @@
   }
 
   /* ==========================================================================
+     Vídeo institucional: medição de início e conclusão (uma vez por carregamento)
+     ========================================================================== */
+  $$('[data-institutional-video]').forEach((video) => {
+    const location = video.getAttribute('data-institutional-video');
+    video.addEventListener('play', () => track('institutional_video_start', { location }), { once: true });
+    video.addEventListener('ended', () => track('institutional_video_complete', { location }), { once: true });
+  });
+
+  /* ==========================================================================
      Busca no site (índice estático gerado no build, consultado só no navegador)
      ========================================================================== */
   const siteSearch = $('#site-search');

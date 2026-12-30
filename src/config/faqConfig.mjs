@@ -203,7 +203,7 @@ export const PAGE_FAQS = {
       {
         question: 'Como conferir se um site, e-mail ou WhatsApp é realmente da PromoClicks?',
         answer:
-          'Verifique sempre o domínio oficial: promoclicks.com.br (institucional) e natalpremiado.promoclicks.com.br (portal do consumidor). Os e-mails oficiais usam apenas @promoclicks.com.br (contato@promoclicks.com.br para comercial e natalpremiado@promoclicks.com.br para suporte ao consumidor), o WhatsApp comercial oficial é +55 (15) 3247-1698 e o Instagram oficial é @promoclicks.oficial.'
+          'Verifique sempre o domínio oficial: promoclicks.com.br (institucional) e natalpremiado.promoclicks.com.br (portal do consumidor). Os e-mails oficiais usam apenas @promoclicks.com.br (contato@promoclicks.com.br para comercial e natalpremiado@promoclicks.com.br para suporte ao consumidor), o WhatsApp comercial oficial é +55 (15) 3247-1698, o Instagram oficial é @promoclicks.oficial e a página oficial no LinkedIn é linkedin.com/company/promoclicks-brasil.'
       },
       {
         question: 'Como a PromoClicks protege meus dados pessoais e notas fiscais (LGPD)?',

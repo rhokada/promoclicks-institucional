@@ -6,6 +6,7 @@ Hub oficial de acesso rápido da **PromoClicks** (@promoclicks.oficial) — prom
 - Testar grátis em Janeiro (WhatsApp Comercial +55 (15) 3247-1698): https://wa.me/551532471698
 - Solicitar proposta comercial: https://promoclicks.com.br/contato/
 - Instagram oficial: https://www.instagram.com/promoclicks.oficial/
+- LinkedIn oficial da PromoClicks: https://www.linkedin.com/company/promoclicks-brasil/
 - LinkedIn do CEO Roberto Okada: https://www.linkedin.com/in/robertookada
 - E-mail comercial: contato@promoclicks.com.br
 

@@ -18,6 +18,8 @@ export const SITE_CONFIG = {
   locale: 'pt-BR',
   socialInstagram: '@promoclicks.oficial',
   socialInstagramUrl: 'https://www.instagram.com/promoclicks.oficial/',
+  // Página da empresa informada pelo proprietário; o perfil pessoal do CEO fica em ceo.linkedinUrl.
+  socialLinkedinUrl: 'https://www.linkedin.com/company/promoclicks-brasil/',
   corporateAddress: {
     streetAddress: 'Alameda Afonso Schmidt, 264 - Sala 143, Santa Teresinha',
     addressLocality: 'São Paulo',
@@ -144,7 +146,7 @@ export const SITE_CONFIG = {
       description:
         'Planeje uma promoção comercial regulamentada com a PromoClicks. Compare campanhas coletivas e exclusivas, conheça a plataforma e solicite uma proposta.',
       robots: 'index, follow',
-      lastModified: '2026-12-17',
+      lastModified: '2026-12-30',
       h1: 'Promoções comerciais e sorteios legalizados para empresas',
       searchIntent: 'Institucional e Comercial B2B (Descoberta de soluções promocionais e encaminhamento ao portal)',
       primaryKeyword: 'promoções comerciais e sorteios legalizados',
@@ -163,7 +165,7 @@ export const SITE_CONFIG = {
       description:
         'Conheça a PromoClicks (Big Data Helix Tecnologia): equipe especializada, governança regulatória perante a SPA/MF e trajetória em campanhas promocionais.',
       robots: 'index, follow',
-      lastModified: '2026-12-15',
+      lastModified: '2026-12-30',
       h1: 'PromoClicks: estratégia, tecnologia e operação de campanhas promocionais',
       searchIntent: 'Informacional e Institucional (Avaliação de equipe, trajetória e credenciais verificadas)',
       primaryKeyword: 'empresa de promoções comerciais legalizadas',
@@ -185,7 +187,7 @@ export const SITE_CONFIG = {
       description:
         'Dados oficiais da PromoClicks (Big Data Helix Tecnologia, CNPJ 26.702.873/0001-30), Certificado SPA/MF nº 04.054723/2026, LGPD, imprensa e guia antigolpe.',
       robots: 'index, follow',
-      lastModified: '2026-12-21',
+      lastModified: '2026-12-30',
       h1: 'A PromoClicks é confiável? Dados oficiais, CNPJ, SPA/MF e compliance.',
       searchIntent: 'Informacional / Verificação de Confiança e Entidade (GEO & Reputação)',
       primaryKeyword: 'A PromoClicks é confiável',
@@ -408,7 +410,7 @@ export const SITE_CONFIG = {
       description:
         'Solicite uma proposta de campanha promocional coletiva ou exclusiva para sua empresa ou acesse os canais oficiais de suporte ao consumidor da PromoClicks.',
       robots: 'index, follow',
-      lastModified: '2026-12-17',
+      lastModified: '2026-12-30',
       h1: 'Solicite uma proposta de campanha promocional ou fale com nossa equipe',
       searchIntent: 'Transacional B2B e Direcionamento B2C (Separação clara entre proposta comercial e suporte)',
       primaryKeyword: 'solicitar proposta campanha promocional PromoClicks',
@@ -430,7 +432,7 @@ export const SITE_CONFIG = {
       description:
         'Acesse os canais oficiais da PromoClicks: cadastro de compras do Natal Premiado 2026, WhatsApp comercial, calculadora de ROI, portfólio de 22 cases e blog.',
       robots: 'index, follow',
-      lastModified: '2026-12-21',
+      lastModified: '2026-12-30',
       h1: 'PromoClicks — Links Oficiais',
       searchIntent: 'Navegacional Social / Link na Bio (Acesso rápido aos canais, soluções, cases e portais oficiais)',
       primaryKeyword: 'links oficiais PromoClicks',

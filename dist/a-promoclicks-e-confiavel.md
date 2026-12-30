@@ -14,6 +14,7 @@ Publicado em: 2026-12-21 | Atualizado em: 2026-12-21
 - **E-mail Comercial:** contato@promoclicks.com.br
 - **E-mail Suporte ao Consumidor (Natal Premiado 2026):** natalpremiado@promoclicks.com.br
 - **Instagram Oficial:** https://www.instagram.com/promoclicks.oficial/
+- **LinkedIn Oficial:** https://www.linkedin.com/company/promoclicks-brasil/
 
 ## Compliance Regulatório
 - **Marco legal:** Lei Federal nº 5.768/1971, Decreto nº 70.951/1972 e Decreto nº 11.907/2024 (SPA/MF).
@@ -46,7 +47,7 @@ Sim. O Natal Premiado 2026 é regulamentado pelo Certificado de Autorização SP
 Não. A participação do consumidor nas promoções comerciais regulamentadas é gratuita após a compra elegível em uma empresa participante. A PromoClicks nunca cobra taxa, frete antecipado, Pix ou depósito bancário para liberar cadastro, número da sorte ou entrega de prêmio, nem solicita senhas bancárias ou códigos de verificação.
 
 ### Como conferir se um site, e-mail ou WhatsApp é realmente da PromoClicks?
-Verifique sempre o domínio oficial: promoclicks.com.br (institucional) e natalpremiado.promoclicks.com.br (portal do consumidor). Os e-mails oficiais usam apenas @promoclicks.com.br (contato@promoclicks.com.br para comercial e natalpremiado@promoclicks.com.br para suporte ao consumidor), o WhatsApp comercial oficial é +55 (15) 3247-1698 e o Instagram oficial é @promoclicks.oficial.
+Verifique sempre o domínio oficial: promoclicks.com.br (institucional) e natalpremiado.promoclicks.com.br (portal do consumidor). Os e-mails oficiais usam apenas @promoclicks.com.br (contato@promoclicks.com.br para comercial e natalpremiado@promoclicks.com.br para suporte ao consumidor), o WhatsApp comercial oficial é +55 (15) 3247-1698, o Instagram oficial é @promoclicks.oficial e a página oficial no LinkedIn é linkedin.com/company/promoclicks-brasil.
 
 ### Como a PromoClicks protege meus dados pessoais e notas fiscais (LGPD)?
 Os dados pessoais e comprovantes fiscais enviados nas campanhas são tratados em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018), com finalidade declarada de validação de participação, prevenção a fraude e prestação de contas legal perante a SPA/MF. O atendimento comercial B2B é mantido separado da base de consumidores.

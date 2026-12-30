@@ -9,6 +9,7 @@
 
 import { SITE_CONFIG, getUniqueOgImageForRoute } from '../config/siteConfig.mjs';
 import { BLOG_POSTS, CLIENT_LOGOS } from '../config/blogConfig.mjs';
+import { getInstitutionalVideoSchema } from '../config/videoConfig.mjs';
 import {
   GLOSSARY_TERMS,
   GLOSSARY_FAQS,
@@ -84,6 +85,7 @@ export function getOrganizationSchema() {
     },
     sameAs: [
       SITE_CONFIG.socialInstagramUrl,
+      SITE_CONFIG.socialLinkedinUrl,
       SITE_CONFIG.campaignPortalUrl,
       ...PRESS_ARTICLES.map((p) => p.url)
     ],
@@ -197,8 +199,10 @@ export function generateJsonLdForRoute(routeKey, customRoute = null) {
       isPartOf: { '@id': `${SITE_CONFIG.baseUrl}/#website` },
       about: { '@id': `${SITE_CONFIG.baseUrl}/#organization` }
     });
+    graph.push(getInstitutionalVideoSchema());
   } else if (routeKey === '/quem-somos/') {
     graph.push(getOrganizationSchema());
+    graph.push(getInstitutionalVideoSchema());
     graph.push(getCeoPersonSchema());
     graph.push({
       '@type': 'AboutPage',

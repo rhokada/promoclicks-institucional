@@ -143,7 +143,7 @@ ${blogPost.keywords.slice(0, 5).map((kw) => `  <meta property="article:tag" cont
 
   <link rel="preload" as="image" href="/assets/images/brand/promoclicks-logo-horizontal-light.webp" type="image/webp" fetchpriority="high">${lcpPreload}
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=6.1">
+  <link rel="stylesheet" href="/assets/css/main.css?v=6.2">
   <link rel="alternate" type="application/rss+xml" title="Blog PromoClicks — RSS" href="${SITE_CONFIG.baseUrl}/feed.xml">${route.path === '/atualizacoes-spa-mf/' ? `\n  <link rel="alternate" type="application/rss+xml" title="Atualizações da SPA/MF — RSS" href="${SITE_CONFIG.baseUrl}/spa-mf-feed.xml">` : ''}
   <!-- Descoberta de Agentes de IA e Catálogos de Recursos (RFC 8288, RFC 9727, ARD & llmstxt.org) -->
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Documentation">
@@ -674,6 +674,7 @@ export function renderFooter(currentPath = '') {
               <li><a href="${getCommercialWhatsappUrl('Olá! Vim pelo rodapé da PromoClicks e gostaria de atendimento comercial.')}" target="_blank" rel="noopener noreferrer" data-track="whatsapp_click" data-track-label="footer_whatsapp">WhatsApp Comercial: ${SITE_CONFIG.channels.whatsappCommercialDisplay} ↗</a></li>
               <li><a href="mailto:${NATAL_PREMIADO_2026.consumerSupportEmail}">Suporte ao consumidor: ${NATAL_PREMIADO_2026.consumerSupportEmail} ↗</a></li>
               <li><a href="${SITE_CONFIG.socialInstagramUrl}" target="_blank" rel="noopener noreferrer">Instagram: ${SITE_CONFIG.socialInstagram} ↗</a></li>
+              <li><a href="${SITE_CONFIG.socialLinkedinUrl}" target="_blank" rel="noopener noreferrer">LinkedIn: PromoClicks ↗</a></li>
             </ul>
           </div>
         </div>
@@ -769,7 +770,7 @@ export function renderFooter(currentPath = '') {
   </div>
 
   <script src="/assets/js/analytics.js?v=2.0" defer></script>
-  <script src="/assets/js/main.js?v=4.3" defer></script>${roiScriptTag}`;
+  <script src="/assets/js/main.js?v=4.4" defer></script>${roiScriptTag}`;
 }
 
 function renderBioCookieAndScripts() {
@@ -817,7 +818,7 @@ function renderBioCookieAndScripts() {
     </div>
   </aside>
   <script src="/assets/js/analytics.js?v=2.0" defer></script>
-  <script src="/assets/js/main.js?v=4.3" defer></script>`;
+  <script src="/assets/js/main.js?v=4.4" defer></script>`;
 }
 
 export function renderPageLayout(routeKey, mainContentHtml, customRoute = null) {

@@ -8,6 +8,7 @@ import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { join, extname, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseByteRange } from '../src/worker.mjs';
 
 const DIST = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 const PORT = Number(process.env.PORT || 5178);
@@ -23,7 +24,9 @@ const MIME = {
   '.png': 'image/png',
   '.xml': 'application/xml; charset=utf-8',
   '.txt': 'text/plain; charset=utf-8',
-  '.ico': 'image/x-icon'
+  '.ico': 'image/x-icon',
+  '.mp4': 'video/mp4',
+  '.vtt': 'text/vtt; charset=utf-8'
 };
 
 const LINK_HEADER = '</.well-known/api-catalog>; rel="api-catalog", </.well-known/ai-catalog.json>; rel="service-desc", </auth.md>; rel="service-doc"';
@@ -105,8 +108,18 @@ createServer(async (req, res) => {
       headers['Link'] = LINK_HEADER;
     }
 
+    const content = await readFile(file);
+    if (extname(file) === '.mp4') {
+      headers['Accept-Ranges'] = 'bytes';
+      const range = parseByteRange(req.headers.range, content.length);
+      if (range) {
+        headers['Content-Range'] = `bytes ${range.start}-${range.end}/${content.length}`;
+        res.writeHead(206, headers);
+        return res.end(content.subarray(range.start, range.end + 1));
+      }
+    }
     res.writeHead(200, headers);
-    res.end(await readFile(file));
+    res.end(content);
   } catch {
     res.writeHead(404, { 'Content-Type': MIME['.html'] });
     res.end(await readFile(join(DIST, '404.html')));

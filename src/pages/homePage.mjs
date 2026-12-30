@@ -11,6 +11,7 @@ import { GLOSSARY_TERMS } from '../config/glossaryConfig.mjs';
 import { CASES_CATALOG } from '../config/casesConfig.mjs';
 import { renderCompactBrandsStrip } from '../components/layoutComponents.mjs';
 import { renderVisualHowItWorks } from '../components/interactiveComponents.mjs';
+import { renderInstitutionalVideoSection } from '../components/videoComponents.mjs';
 import { renderBenefitIcon, renderPageFaqSection } from './pageHelpers.mjs';
 import { renderRoiSimulatorSection } from './roiPages.mjs';
 import { renderPressPreviewMedia } from './pressPages.mjs';
@@ -122,6 +123,14 @@ export function getHomeContent() {
       title: 'Marcas e redes que já operaram com a PromoClicks',
       ctaHref: '/cases/',
       ctaLabel: `Ver catálogo completo (${CASES_CATALOG.length} cases)`
+    })}
+
+    ${renderInstitutionalVideoSection({
+      heading: 'Conheça a PromoClicks com Roberto Okada',
+      text: 'Em pouco mais de um minuto, o fundador e CEO conta como a empresa nasceu e qual foi o primeiro projeto.',
+      ctaHref: '/quem-somos/',
+      ctaLabel: 'Conhecer a empresa',
+      trackLabel: 'home'
     })}
 
     <!-- 2. Como Funciona na Prática (3 etapas visuais) -->

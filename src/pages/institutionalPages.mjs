@@ -13,6 +13,7 @@ import { CASES_CATALOG } from '../config/casesConfig.mjs';
 import { renderResponsiveImage, renderCompactBrandsStrip, renderClientLogosTrustStrip } from '../components/layoutComponents.mjs';
 import { renderAuthorityPillars } from '../components/interactiveComponents.mjs';
 import { renderContactFormCard } from '../components/contactFormComponents.mjs';
+import { renderInstitutionalVideoSection } from '../components/videoComponents.mjs';
 import {
   BRAND_HTML,
   renderTimeStampBar,
@@ -36,6 +37,15 @@ export function getQuemSomosContent() {
             <a href="/servicos/" class="btn btn--primary">Conhecer nossas soluções <span aria-hidden="true">→</span></a>
             <a href="/contato/?assunto=Quero+incluir+minha+empresa+/+loja+em+uma+campanha" class="btn btn--secondary">Falar com nossa equipe</a>
           </div>`
+    })}
+
+    ${renderInstitutionalVideoSection({
+      heading: 'Roberto Okada apresenta a PromoClicks',
+      text: 'O fundador e CEO conta como a empresa nasceu e o primeiro projeto: ligar o QR Code de rastreabilidade das embalagens da SIG Combibloc a promoções comerciais, da prateleira até a mesa do consumidor.',
+      ctaHref: '/cases/sig-combibloc/',
+      ctaLabel: 'Ver o case SIG Combibloc',
+      surface: 'surface-warm',
+      trackLabel: 'quem_somos'
     })}
 
     <!-- Quem Opera e o que a Equipe Assume (Abertura Operacional) -->
@@ -374,6 +384,11 @@ export function getConfiavelContent() {
                 <td><strong>${SITE_CONFIG.socialInstagram}</strong></td>
                 <td><a href="${SITE_CONFIG.socialInstagramUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">Acessar perfil oficial ↗</a></td>
               </tr>
+              <tr>
+                <th scope="row">LinkedIn Oficial</th>
+                <td><strong>PromoClicks</strong></td>
+                <td><a href="${SITE_CONFIG.socialLinkedinUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">Acessar página da empresa ↗</a></td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -461,7 +476,7 @@ export function getConfiavelContent() {
               <li>Endereço começa com <strong>https://promoclicks.com.br</strong> ou <strong>https://natalpremiado.promoclicks.com.br</strong> (cadeado SSL válido).</li>
               <li>Todo material de campanha exibe o número completo do <strong>Certificado de Autorização SPA/MF</strong> (ex.: <code>${campaign.certificateNumber}</code>) e link direto para o regulamento PDF.</li>
               <li>E-mails oficiais terminam exclusivamente em <strong>@promoclicks.com.br</strong>.</li>
-              <li>Comunicação comercial ocorre pelo WhatsApp oficial <strong>${channels.whatsappCommercialDisplay}</strong> e Instagram <strong>${SITE_CONFIG.socialInstagram}</strong>.</li>
+              <li>Comunicação comercial ocorre pelo WhatsApp oficial <strong>${channels.whatsappCommercialDisplay}</strong>. Os perfis oficiais são o Instagram <strong>${SITE_CONFIG.socialInstagram}</strong> e a <a href="${SITE_CONFIG.socialLinkedinUrl}" target="_blank" rel="noopener noreferrer">página da PromoClicks no LinkedIn ↗</a>.</li>
             </ul>
           </article>
 
@@ -938,6 +953,9 @@ export function getContatoContent() {
               <p style="font-size: 0.95rem; margin-bottom: 0.5rem;">
                 <strong>Horário operacional:</strong> ${SITE_CONFIG.channels.commercialHours}.
               </p>
+              <p style="font-size: 0.95rem; margin-bottom: 0.5rem;">
+                <strong>LinkedIn oficial:</strong> <a href="${SITE_CONFIG.socialLinkedinUrl}" target="_blank" rel="noopener noreferrer" style="color: var(--color-brand-red); font-weight: 600;">PromoClicks ↗</a>
+              </p>
               <p style="font-size: 0.95rem; margin-bottom: 0;">
                 <strong>Instagram oficial:</strong> <a href="${SITE_CONFIG.socialInstagramUrl}" target="_blank" rel="noopener noreferrer" style="color: var(--color-brand-red); font-weight: 600;">${SITE_CONFIG.socialInstagram} ↗</a>
               </p>
@@ -1222,7 +1240,7 @@ export function getLinksBioContent() {
           <a href="${SITE_CONFIG.socialInstagramUrl}" target="_blank" rel="noopener noreferrer" class="bio-social-btn" aria-label="Instagram oficial @promoclicks.oficial" data-track="bio_social_instagram">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
           </a>
-          <a href="${SITE_CONFIG.ceo.linkedinUrl}" target="_blank" rel="noopener noreferrer" class="bio-social-btn" aria-label="LinkedIn do CEO Roberto Okada" data-track="bio_social_linkedin">
+          <a href="${SITE_CONFIG.socialLinkedinUrl}" target="_blank" rel="noopener noreferrer" class="bio-social-btn" aria-label="LinkedIn oficial da PromoClicks" data-track="bio_social_linkedin">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
           </a>
           <a href="mailto:${SITE_CONFIG.channels.commercialEmail}" class="bio-social-btn" aria-label="Enviar e-mail comercial para ${SITE_CONFIG.channels.commercialEmail}" data-track="mailto_proposal_click" data-track-label="bio_social_email">

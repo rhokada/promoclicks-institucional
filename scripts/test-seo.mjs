@@ -3,7 +3,7 @@
  * Executa sem dependências externas via `node:assert`.
  */
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, statSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE_CONFIG } from '../src/config/siteConfig.mjs';
@@ -34,6 +34,8 @@ import {
   getSpaUpdateScopes
 } from '../src/config/spaUpdatesConfig.mjs';
 import { validateInternalHref } from './seoValidators.mjs';
+import { INSTITUTIONAL_VIDEO } from '../src/config/videoConfig.mjs';
+import { parseByteRange } from '../src/worker.mjs';
 import { SEGMENT_GUIDE_RING, SEGMENT_PILLAR_SLUG, getPageReading, getRelatedPosts } from '../src/config/contentClusters.mjs';
 import { GLOSSARY_DEDICATED_TERMS } from '../src/config/glossaryConfig.mjs';
 
@@ -507,6 +509,7 @@ function runTests() {
   assert.equal(bioHtml.includes('"CollectionPage"'), true, 'Link na Bio deve emitir JSON-LD CollectionPage');
   assert.equal(bioHtml.includes('wa.me/551532471698'), true, 'Link na Bio deve conter WhatsApp comercial oficial');
   assert.equal(bioHtml.includes('instagram.com/promoclicks.oficial'), true, 'Link na Bio deve conter Instagram oficial');
+  assert.equal(bioHtml.includes('linkedin.com/company/promoclicks-brasil/'), true, 'Link na Bio deve conter o LinkedIn oficial da empresa');
   for (const requiredHref of ['/calculadora-roi/', '/cases/', '/natal-premiado/', '/na-midia/', '/blog/', '/glossario/']) {
     assert.equal(bioHtml.includes(`href="${requiredHref}"`), true, `Link na Bio deve conter atalho ${requiredHref}`);
   }
@@ -913,6 +916,29 @@ function runTests() {
   }
   const markSaintHtml = readFileSync(join(DIST, 'cases', 'marksaint', 'index.html'), 'utf8');
   assert.equal(markSaintHtml.includes('/assets/images/cases/banner-marksaint-natal-premiado.jpg'), true, 'Case MarkSaint deve exibir a peça da campanha');
+
+  // 13. Vídeo institucional na Home e em Quem somos
+  for (const [videoPage, videoRoute] of [['index.html', '/'], [join('quem-somos', 'index.html'), '/quem-somos/']]) {
+    const videoHtml = readFileSync(join(DIST, videoPage), 'utf8');
+    assert.equal((videoHtml.match(/<video\b/g) || []).length, 1, `${videoRoute} deve ter um player de vídeo`);
+    assert.equal(/<video[^>]*\bcontrols\b[^>]*preload="none"/.test(videoHtml), true, `${videoRoute}: vídeo com controles e sem download antes do play`);
+    assert.equal(/<video[^>]*\bautoplay\b/.test(videoHtml), false, `${videoRoute}: vídeo não pode iniciar sozinho`);
+    assert.equal(videoHtml.includes('<track kind="captions"'), true, `${videoRoute}: vídeo deve ter legendas`);
+    assert.equal(videoHtml.includes('"@type":"VideoObject"') || videoHtml.includes('"@type": "VideoObject"'), true, `${videoRoute} deve emitir VideoObject`);
+  }
+  for (const videoFile of [INSTITUTIONAL_VIDEO.desktopSrc, INSTITUTIONAL_VIDEO.mobileSrc]) {
+    assert.equal(statSync(join(DIST, videoFile)).size < 25 * 1024 * 1024, true, `${videoFile} deve respeitar o limite de 25 MiB por arquivo do Cloudflare`);
+  }
+  for (const videoAsset of [INSTITUTIONAL_VIDEO.captionsSrc, INSTITUTIONAL_VIDEO.poster, INSTITUTIONAL_VIDEO.thumbnail]) {
+    assert.equal(existsSync(join(DIST, videoAsset)), true, `${videoAsset} deve existir em dist/`);
+  }
+  assert.deepEqual(parseByteRange('bytes=0-1', 100), { start: 0, end: 1 });
+  assert.deepEqual(parseByteRange('bytes=90-', 100), { start: 90, end: 99 });
+  assert.deepEqual(parseByteRange('bytes=-10', 100), { start: 90, end: 99 });
+  assert.equal(parseByteRange('bytes=100-', 100), false);
+  assert.equal(parseByteRange('', 100), null);
+  const wranglerForVideo = readFileSync(join(ROOT, 'wrangler.jsonc'), 'utf8');
+  assert.equal(wranglerForVideo.includes('"!/assets/*"'), false, 'Vídeos em /assets/video/ precisam passar pelo worker (Range para Safari/iOS)');
 
   console.log('✔ Suíte scripts/test-seo.mjs concluída com sucesso (todos os assertions passaram).');
 }

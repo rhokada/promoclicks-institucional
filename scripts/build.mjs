@@ -293,6 +293,8 @@ const headersTxt = [
   '  Cache-Control: public, max-age=31536000, stale-while-revalidate=86400',
   '/assets/images/*',
   '  Cache-Control: public, max-age=31536000, stale-while-revalidate=604800',
+  '/assets/video/*',
+  '  Cache-Control: public, max-age=31536000, stale-while-revalidate=604800',
   '/assets/fonts/*',
   '  Cache-Control: public, max-age=31536000, immutable',
   '  Access-Control-Allow-Origin: *',

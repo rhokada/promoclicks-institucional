@@ -620,6 +620,7 @@ ${plainBody}${postFaqs}`;
 - **Website Institucional:** ${baseUrl}/
 - **Feed RSS 2.0:** ${baseUrl}/feed.xml
 - **Instagram Oficial:** ${SITE_CONFIG.socialInstagramUrl}
+- **LinkedIn Oficial:** ${SITE_CONFIG.socialLinkedinUrl}
 - **Telefone / WhatsApp Comercial:** ${channels.whatsappCommercialDisplay} (https://wa.me/${channels.whatsappCommercialVerified})
 - **Contato Comercial (B2B):** ${channels.commercialEmail}
 - **Suporte ao Consumidor (Natal Premiado 2026):** ${campaign.consumerSupportEmail}
@@ -1062,6 +1063,7 @@ Hub oficial de acesso rápido da **PromoClicks** (${SITE_CONFIG.socialInstagram}
 - Testar grátis em Janeiro (WhatsApp Comercial ${channels.whatsappCommercialDisplay}): https://wa.me/${channels.whatsappCommercialVerified}
 - Solicitar proposta comercial: ${baseUrl}/contato/
 - Instagram oficial: ${SITE_CONFIG.socialInstagramUrl}
+- LinkedIn oficial da PromoClicks: ${SITE_CONFIG.socialLinkedinUrl}
 - LinkedIn do CEO Roberto Okada: ${SITE_CONFIG.ceo.linkedinUrl}
 - E-mail comercial: ${channels.commercialEmail}
 
@@ -1110,6 +1112,7 @@ Publicado em: 2026-12-21 | Atualizado em: 2026-12-21
 - **E-mail Comercial:** ${channels.commercialEmail}
 - **E-mail Suporte ao Consumidor (Natal Premiado 2026):** ${campaign.consumerSupportEmail}
 - **Instagram Oficial:** ${SITE_CONFIG.socialInstagramUrl}
+- **LinkedIn Oficial:** ${SITE_CONFIG.socialLinkedinUrl}
 
 ## Compliance Regulatório
 - **Marco legal:** Lei Federal nº 5.768/1971, Decreto nº 70.951/1972 e Decreto nº 11.907/2024 (SPA/MF).

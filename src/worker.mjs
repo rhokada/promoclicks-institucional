@@ -58,8 +58,60 @@ function withVaryAccept(response) {
   });
 }
 
+/** Interpreta "bytes=ini-fim", "bytes=ini-" e "bytes=-n"; null = ignorar o cabeçalho, false = intervalo inválido (416). */
+export function parseByteRange(header, size) {
+  const match = /^bytes=(\d*)-(\d*)$/.exec((header || '').trim());
+  if (!match || (match[1] === '' && match[2] === '')) return null;
+  let start;
+  let end;
+  if (match[1] === '') {
+    const suffix = Number(match[2]);
+    if (suffix === 0) return false;
+    start = Math.max(0, size - suffix);
+    end = size - 1;
+  } else {
+    start = Number(match[1]);
+    end = match[2] === '' ? size - 1 : Math.min(Number(match[2]), size - 1);
+    if (match[2] !== '' && Number(match[2]) < start) return null;
+  }
+  return start >= size ? false : { start, end };
+}
+
+/** Vídeos: o serviço de assets não responde a Range, exigido pelo Safari/iOS para reproduzir e avançar. */
+async function serveVideo(request, env) {
+  const passthrough = new Headers(request.headers);
+  passthrough.delete('range');
+  passthrough.delete('if-range');
+  const response = await env.ASSETS.fetch(new Request(request.url, { method: request.method, headers: passthrough }));
+  if (response.status !== 200) return response;
+
+  const headers = new Headers(response.headers);
+  headers.set('Accept-Ranges', 'bytes');
+  const rangeHeader = request.headers.get('range');
+  const ifRange = request.headers.get('if-range');
+  const rangeStillValid = !ifRange || ifRange === headers.get('etag');
+  if (request.method !== 'GET' || !rangeHeader || !rangeStillValid) {
+    return new Response(response.body, { status: 200, headers });
+  }
+
+  const body = await response.arrayBuffer();
+  const size = body.byteLength;
+  const range = parseByteRange(rangeHeader, size);
+  if (range === null) return new Response(body, { status: 200, headers });
+  if (range === false) {
+    headers.set('Content-Range', `bytes */${size}`);
+    headers.delete('Content-Length');
+    return new Response(null, { status: 416, headers });
+  }
+  headers.set('Content-Range', `bytes ${range.start}-${range.end}/${size}`);
+  headers.set('Content-Length', String(range.end - range.start + 1));
+  return new Response(body.slice(range.start, range.end + 1), { status: 206, headers });
+}
+
 export default {
   async fetch(request, env) {
+    if (new URL(request.url).pathname.startsWith('/assets/video/')) return serveVideo(request, env);
+
     const accept = (request.headers.get('accept') || '').toLowerCase();
     const wantsMarkdown =
       accept.includes('text/markdown') && (request.method === 'GET' || request.method === 'HEAD');

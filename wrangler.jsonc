@@ -11,7 +11,11 @@
     "not_found_handling": "404-page",
     "run_worker_first": [
       "/*",
-      "!/assets/*",
+      "!/assets/css/*",
+      "!/assets/data/*",
+      "!/assets/fonts/*",
+      "!/assets/images/*",
+      "!/assets/js/*",
       "!/.well-known/*",
       "!/api/*",
       "!/sitemap.xml",
